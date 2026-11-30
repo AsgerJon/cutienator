@@ -1,6 +1,13 @@
 //  Written by hand on 2026-11-25 from
-//  QtGui/6.12.0/QtGui/private/qrhimetal_p.h, Qt 6.12.0, from Qt's
-//  source. Kept as it is when the generator runs again.
+//  QtGui/6.12.0/QtGui/private/qrhimetal_p.h, Qt 6.12.0, from Qt's source.
+//  Edited by hand on 2026-11-30: the constructor and destructor of each of
+//  the 14 classes a ritual here makes, from QRhiMetal to QMetalSwapChain,
+//  are taken, each with 'inline' put before it, at the end of the code
+//  taken; the Macs found them in no library. So is the static 'takeIndex',
+//  line 5821, before 'addVertexAttribute', which calls it, and from
+//  'qrhi.cpp' QRhiImplementation's 'effectiveSampleCount', line 9043, and
+//  'clampedSubResourceUploadSize', line 12217, which Qt's library for macOS
+//  keeps to itself. Kept as it is when the generator runs again.
 //  Objective-C++: Qt writes these functions only in 'qrhimetal.mm', the
 //  Metal backend of QRhi, and Qt's library has no name for them, so their
 //  code is copied here, with the structures of private data of the backend
@@ -11,21 +18,20 @@
 //  reached through the object; a class a ritual here makes has every
 //  function of it copied, its virtual ones among them, so that the compiler
 //  writes its table of virtual functions here, which Qt's library keeps to
-//  itself.
-//  Edited by hand on 2026-11-26: Qt's 'enum class BindingType' of
+//  itself. Edited by hand on 2026-11-26: Qt's 'enum class BindingType' of
 //  qrhimetal.mm, line 1195, is taken too, which 'mapBinding' and the code
 //  that calls it name; it was missing (the Apple-silicon Mac refused the
 //  file); so are the struct 'QMetalPipelineCacheDataHeader', line 1023,
 //  which the code taken for the pipeline cache names, and
-//  'QMetalGraphicsPipelineData::ExtraBufferManager::acquireWorkBuffer',
-//  line 6215, with the word 'inline' put before it, which the code taken
-//  calls and Qt's library keeps to itself, and so, at the end of the
-//  code taken, are 'QMetalGraphicsPipelineData::setupStageInputDescriptor'
-//  and the four functions of its 'Tessellation' that the code taken
-//  calls, lines 5542 to 5986, each with the word 'inline' put before it,
-//  after the eight static functions of the file they call; and the
-//  static 'tempComputeEncoder', line 2134, before the code that calls it.
-//  Kept as it is when the generator runs again.
+//  'QMetalGraphicsPipelineData::ExtraBufferManager::acquireWorkBuffer', line
+//  6215, with the word 'inline' put before it, which the code taken calls
+//  and Qt's library keeps to itself, and so, at the end of the code taken,
+//  are 'QMetalGraphicsPipelineData::setupStageInputDescriptor' and the four
+//  functions of its 'Tessellation' that the code taken calls, lines 5542 to
+//  5986, each with the word 'inline' put before it, after the eight static
+//  functions of the file they call; and the static 'tempComputeEncoder',
+//  line 2134, before the code that calls it. Kept as it is when the
+//  generator runs again.
 #include <QtGui/qtguiglobal.h>
 #include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
 #if QT_CONFIG(metal)
@@ -6499,6 +6505,12 @@ static void addUnusedVertexAttribute(const T &variable, QRhiMetal *rhiD, quint32
     }
 }
 
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 5821
+static inline void takeIndex(quint32 index, quint64 &indices)
+{
+    indices |= 1 << index;
+}
+
 //  from qtbase/src/gui/rhi/qrhimetal.mm, line 5877
 template<typename T>
 static void addVertexAttribute(const T &variable, int binding, QRhiMetal *rhiD, int &index, quint32 &offset, MTLVertexAttributeDescriptorArray *attributes, quint64 &indices, quint32 &vertexAlignment)
@@ -6931,6 +6943,289 @@ inline id<MTLRenderPipelineState> QMetalGraphicsPipelineData::Tessellation::tese
         pipeline->d->ps = ps;
     }
     return ps;
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 507
+inline QRhiMetal::QRhiMetal(QRhiMetalInitParams *params, QRhiMetalNativeHandles *importDevice)
+{
+    Q_UNUSED(params);
+
+    d = new QRhiMetalData(this);
+
+    importedDevice = importDevice != nullptr;
+    if (importedDevice) {
+        if (importDevice->dev) {
+            d->dev = (id<MTLDevice>) importDevice->dev;
+            importedCmdQueue = importDevice->cmdQueue != nullptr;
+            if (importedCmdQueue)
+                d->cmdQueue = (id<MTLCommandQueue>) importDevice->cmdQueue;
+        } else {
+            qWarning("No MTLDevice given, cannot import");
+            importedDevice = false;
+        }
+    }
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 527
+inline QRhiMetal::~QRhiMetal()
+{
+    delete d;
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 3821
+inline QMetalBuffer::QMetalBuffer(QRhiImplementation *rhi, Type type, UsageFlags usage, quint32 size)
+    : QRhiBuffer(rhi, type, usage, size),
+      d(new QMetalBufferData)
+{
+    for (int i = 0; i < QMTL_FRAMES_IN_FLIGHT; ++i)
+        d->buf[i] = nil;
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 3829
+inline QMetalBuffer::~QMetalBuffer()
+{
+    destroy();
+    delete d;
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 4190
+inline QMetalRenderBuffer::QMetalRenderBuffer(QRhiImplementation *rhi, Type type, const QSize &pixelSize,
+                                       int sampleCount, QRhiRenderBuffer::Flags flags,
+                                       QRhiTexture::Format backingFormatHint)
+    : QRhiRenderBuffer(rhi, type, pixelSize, sampleCount, flags, backingFormatHint),
+      d(new QMetalRenderBufferData)
+{
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 4198
+inline QMetalRenderBuffer::~QMetalRenderBuffer()
+{
+    destroy();
+    delete d;
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 4293
+inline QMetalTexture::QMetalTexture(QRhiImplementation *rhi, Format format, const QSize &pixelSize, int depth,
+                             int arraySize, int sampleCount, Flags flags)
+    : QRhiTexture(rhi, format, pixelSize, depth, arraySize, sampleCount, flags),
+      d(new QMetalTextureData(this))
+{
+    for (int i = 0; i < QMTL_FRAMES_IN_FLIGHT; ++i)
+        d->stagingBuf[i] = nil;
+
+    for (int i = 0; i < QRhi::MAX_MIP_LEVELS; ++i)
+        d->perLevelViews[i] = nil;
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 4305
+inline QMetalTexture::~QMetalTexture()
+{
+    destroy();
+    delete d;
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 4507
+inline QMetalSampler::QMetalSampler(QRhiImplementation *rhi, Filter magFilter, Filter minFilter, Filter mipmapMode,
+                             AddressMode u, AddressMode v, AddressMode w)
+    : QRhiSampler(rhi, magFilter, minFilter, mipmapMode, u, v, w),
+      d(new QMetalSamplerData)
+{
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 4514
+inline QMetalSampler::~QMetalSampler()
+{
+    destroy();
+    delete d;
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 4631
+inline QMetalShadingRateMap::QMetalShadingRateMap(QRhiImplementation *rhi)
+    : QRhiShadingRateMap(rhi),
+      d(new QMetalShadingRateMapData)
+{
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 4637
+inline QMetalShadingRateMap::~QMetalShadingRateMap()
+{
+    destroy();
+    delete d;
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 4682
+inline QMetalRenderPassDescriptor::QMetalRenderPassDescriptor(QRhiImplementation *rhi)
+    : QRhiRenderPassDescriptor(rhi)
+{
+    serializedFormatData.reserve(16);
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 4688
+inline QMetalRenderPassDescriptor::~QMetalRenderPassDescriptor()
+{
+    destroy();
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 4763
+inline QMetalSwapChainRenderTarget::QMetalSwapChainRenderTarget(QRhiImplementation *rhi, QRhiSwapChain *swapchain)
+    : QRhiSwapChainRenderTarget(rhi, swapchain),
+      d(new QMetalRenderTargetData)
+{
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 4769
+inline QMetalSwapChainRenderTarget::~QMetalSwapChainRenderTarget()
+{
+    destroy();
+    delete d;
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 4795
+inline QMetalTextureRenderTarget::QMetalTextureRenderTarget(QRhiImplementation *rhi,
+                                                     const QRhiTextureRenderTargetDescription &desc,
+                                                     Flags flags)
+    : QRhiTextureRenderTarget(rhi, desc, flags),
+      d(new QMetalRenderTargetData)
+{
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 4803
+inline QMetalTextureRenderTarget::~QMetalTextureRenderTarget()
+{
+    destroy();
+    delete d;
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 4945
+inline QMetalShaderResourceBindings::QMetalShaderResourceBindings(QRhiImplementation *rhi)
+    : QRhiShaderResourceBindings(rhi)
+{
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 4950
+inline QMetalShaderResourceBindings::~QMetalShaderResourceBindings()
+{
+    destroy();
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 5006
+inline QMetalGraphicsPipeline::QMetalGraphicsPipeline(QRhiImplementation *rhi)
+    : QRhiGraphicsPipeline(rhi),
+      d(new QMetalGraphicsPipelineData)
+{
+    d->q = this;
+    d->tess.q = d;
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 5014
+inline QMetalGraphicsPipeline::~QMetalGraphicsPipeline()
+{
+    destroy();
+    delete d;
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 6526
+inline QMetalComputePipeline::QMetalComputePipeline(QRhiImplementation *rhi)
+    : QRhiComputePipeline(rhi),
+      d(new QMetalComputePipelineData)
+{
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 6532
+inline QMetalComputePipeline::~QMetalComputePipeline()
+{
+    destroy();
+    delete d;
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 6676
+inline QMetalCommandBuffer::QMetalCommandBuffer(QRhiImplementation *rhi)
+    : QRhiCommandBuffer(rhi),
+      d(new QMetalCommandBufferData)
+{
+    resetState();
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 6683
+inline QMetalCommandBuffer::~QMetalCommandBuffer()
+{
+    destroy();
+    delete d;
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 6750
+inline QMetalSwapChain::QMetalSwapChain(QRhiImplementation *rhi)
+    : QRhiSwapChain(rhi),
+      rtWrapper(rhi, this),
+      cbWrapper(rhi),
+      d(new QMetalSwapChainData)
+{
+    for (int i = 0; i < QMTL_FRAMES_IN_FLIGHT; ++i) {
+        d->sem[i] = nullptr;
+        d->msaaTex[i] = nil;
+    }
+}
+
+//  from qtbase/src/gui/rhi/qrhimetal.mm, line 6762
+inline QMetalSwapChain::~QMetalSwapChain()
+{
+    destroy();
+    delete d;
+}
+
+//  from qtbase/src/gui/rhi/qrhi.cpp, line 9043
+inline int QRhiImplementation::effectiveSampleCount(int sampleCount) const
+{
+    // Stay compatible with QSurfaceFormat and friends where samples == 0 means the same as 1.
+    const int s = qBound(1, sampleCount, 64);
+    const QList<int> supported = supportedSampleCounts();
+    int result = 1;
+
+    // Stay compatible with Qt 5 in that requesting an unsupported sample count
+    // is not an error (although we still do a categorized debug print about
+    // this), and rather a supported value, preferably a close one, not just 1,
+    // is used instead. This is actually deviating from Qt 5 as that performs a
+    // clamping only and does not handle cases such as when sample count 2 is
+    // not supported but 4 is. (OpenGL handles things like that gracefully,
+    // other APIs may not, so improve this by picking the next largest, or in
+    // absence of that, the largest value; this with the goal to not reduce
+    // quality by rather picking a larger-than-requested value than a smaller one)
+
+    for (int i = 0, ie = supported.count(); i != ie; ++i) {
+        // assumes the 'supported' list is sorted
+        if (supported[i] >= s) {
+            result = supported[i];
+            break;
+        }
+    }
+
+    if (result != s) {
+        if (result == 1 && !supported.isEmpty())
+            result = supported.last();
+        qCDebug(QRHI_LOG_INFO, "Attempted to set unsupported sample count %d, using %d instead",
+                sampleCount, result);
+    }
+
+    return result;
+}
+
+//  from qtbase/src/gui/rhi/qrhi.cpp, line 12217
+inline QSize QRhiImplementation::clampedSubResourceUploadSize(QSize size, QPoint dstPos, int level, QSize textureSizeAtLevelZero, bool warn)
+{
+    const QSize subResSize = q->sizeForMipLevel(level, textureSizeAtLevelZero);
+    const bool outOfBoundsHoriz = dstPos.x() + size.width() > subResSize.width();
+    const bool outOfBoundsVert = dstPos.y() + size.height() > subResSize.height();
+    if (Q_UNLIKELY(outOfBoundsHoriz || outOfBoundsVert)) {
+        if (warn) {
+            qWarning("Invalid texture upload issued; size %dx%d dst.position %d,%d dst.subresource size %dx%d; size will be clamped",
+                     size.width(), size.height(), dstPos.x(), dstPos.y(), subResSize.width(), subResSize.height());
+        }
+        if (outOfBoundsHoriz)
+            size.setWidth(subResSize.width() - dstPos.x());
+        if (outOfBoundsVert)
+            size.setHeight(subResSize.height() - dstPos.y());
+    }
+    return size;
 }
 
 QT_END_NAMESPACE

@@ -1,10 +1,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGui/6.12.0/QtGui/private/qrhivulkan_p.h, Qt 6.12.0.
-//  Edited by hand on 2026-11-25: the whole file stands also under
-//  '__has_include(<vulkan/vulkan.h>)', as Qt's 'qvulkaninstance.h'
-//  checks it, since 'qrhivulkan_p.h' needs Vulkan's headers, which a
-//  machine may lack though its Qt was built with Vulkan. Kept as it is
-//  when the generator runs again.
+//  QtGui/6.12.0/QtGui/private/qrhivulkan_p.h, Qt 6.12.0. Edited by hand on
+//  2026-11-25: the whole file stands also under
+//  '__has_include(<vulkan/vulkan.h>)', as Qt's 'qvulkaninstance.h' checks
+//  it, since 'qrhivulkan_p.h' needs Vulkan's headers, which a machine may
+//  lack though its Qt was built with Vulkan. Edited by hand on 2026-11-30:
+//  the line pulling in 'qrhid3d12_p.h' stands under
+//  '__has_include(<D3D12MemAlloc.h>)', as in q_rhi_gles2.cpp: that header
+//  includes 'D3D12MemAlloc.h', a library Qt keeps in its source and never
+//  installs, and no ritual here needs it; Windows dropped the line. Kept as
+//  it is when the generator runs again.
 #include <QtGui/qtguiglobal.h>
 #include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
 #if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
@@ -3178,7 +3182,9 @@ void ritual_set_10QRhiVulkan30vkCmdSetFragmentShadingRateKHR(
 #endif
 #ifdef Q_OS_WIN
 #include <QtGui/private/qrhid3d11_p.h>
+#if __has_include(<D3D12MemAlloc.h>)
 #include <QtGui/private/qrhid3d12_p.h>
+#endif
 #endif
 #if QT_CONFIG(metal)
 #include <QtGui/private/qrhimetal_p.h>
