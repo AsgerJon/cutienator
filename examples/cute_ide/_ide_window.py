@@ -23,7 +23,12 @@ from cutienator.QtWidgets import QWidget
 
 from ..cute_kit import Command, Menu, Row, SaveQuestion
 from ._ai_completion import AiCompletion
+from ._ai_runtime import AiRuntime
+from ._art_distributor import ArtDistributor
+from ._managed_pins import ManagedPins
+from ._scheme_pack import SchemePack
 from ._ai_memory import AiMemory
+from ._history_library import HistoryLibrary
 from ._breadcrumbs import Breadcrumbs
 from ._code_analysis import CodeAnalysis
 from ._code_formatter import CodeFormatter
@@ -108,6 +113,12 @@ class IdeWindow(QMainWindow):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   #  Class Variables
+  #  The shape of a question to the model, see 'findAiShape': letters
+  #  before the cursor and after it, most tokens, 0 for the setting,
+  #  and milliseconds before the line it has is given, 0 for none; on a
+  #  GPU, and light, on the processor.
+  FULL_SHAPE = (6000, 2000, 0, 0)
+  LIGHT_SHAPE = (2000, 400, 32, 1500)
   TICK = 100
   PAUSE = 0.35
   #  The commands whose keys the editor takes itself, and only while the
@@ -123,7 +134,11 @@ class IdeWindow(QMainWindow):
   __window_session__ = None
   __local_history__ = None
   __window_ai__ = None
+  __ai_runtime__ = None
   __ai_memory__ = None
+  __history_library__ = None
+  #  The server and model the cache was built for by a first question.
+  __ai_warmed__ = None
   #  The suggestions taken, waiting to be judged kept or erased.
   __ai_pending__ = None
   #  The shrug shown when no model is found; see 'getShrug'.
@@ -131,6 +146,8 @@ class IdeWindow(QMainWindow):
   __ai_asked__ = None
   __ai_typed_at__ = None
   __ai_told__ = None
+  #  The model the user was told is slow on the processor, once.
+  __light_told__ = None
   __window_index__ = None
   __window_history__ = None
   __window_tabs__ = None
@@ -148,6 +165,15 @@ class IdeWindow(QMainWindow):
   __default_keys__ = None
   #  The color scheme and the font of code the editors were given.
   __applied_look__ = None
+  __art_distributor__ = None
+  #  The menu View, Color Scheme, its commands, the scheme of each by the
+  #  text of the command, and the names of the schemes it was filled
+  #  with.
+  __scheme_menu__ = None
+  __scheme_commands__ = None
+  __menu_names__ = None
+  #  The fonts of a scheme the user was told the machine has none of.
+  __fonts_told__ = None
   __status_labels__ = None
   __timer_id__ = None
   __analysis_due__ = None
@@ -217,6 +243,55 @@ class IdeWindow(QMainWindow):
           os.path.dirname(self.getSession().getPath()), 'ai_memory.jsonl'))
       self.__ai_memory__ = memory
     return self.__ai_memory__
+
+  def getAiRuntime(self) -> AiRuntime:
+    """Gives what runs the server of the language model, when Cute IDE
+    runs it itself; see 'AiRuntime'."""
+    if self.__ai_runtime__ is None:
+      self.__ai_runtime__ = AiRuntime()
+    return self.__ai_runtime__
+
+  def getHistoryLibrary(self) -> HistoryLibrary:
+    """Gives the library of the suggestions kept the model is shown
+    before each question; see 'HistoryLibrary'."""
+    if self.__history_library__ is None:
+      self.__history_library__ = HistoryLibrary()
+    return self.__history_library__
+
+  def findHistory(self) -> List[Tuple[str, str]]:
+    """Gives the files of the suggestions kept the model is shown, none
+    when it does not learn: at most 'aiHistoryChars' letters of them,
+    fewer where the context of the model Cute IDE runs has no room: its
+    tokens for them, at the letters a token the server last counted,
+    'AiCompletion.getLettersPerToken', less a tenth to spare."""
+    settings = self.getSettings()
+    if not settings.get('aiLearn'):
+      return []
+    budget = settings.get('aiHistoryChars')
+    if settings.get('aiMode') == 'managed':
+      room = self.getAiRuntime().countHistoryRoom()
+      budget = min(budget, int(
+          room * self.getAi().getLettersPerToken() * 0.9))
+    return self.getHistoryLibrary().findFiles(
+        self.getAiMemory().getKept(), budget)
+
+  def isAiLight(self) -> bool:
+    """Tells whether the model Cute IDE runs runs light, on the
+    processor; see 'AiRuntime.isLight'."""
+    return self.getSettings().get('aiMode') == 'managed' and (
+        self.getAiRuntime().isLight())
+
+  def findAiShape(self) -> Tuple[int, int, int, int]:
+    """Gives how a question to the model is shaped: the letters of code
+    before the cursor and after it, the most tokens it writes, 0 for the
+    setting, and the milliseconds after which it gives the line it has,
+    0 for none. Light, on the processor, all are small, as each letter
+    the model reads there costs: see 'LIGHT_SHAPE'."""
+    if self.isAiLight():
+      before, after, tokens, limit = self.LIGHT_SHAPE
+      return before, after, min(tokens, self.getSettings().get(
+          'aiMaxTokens')), limit
+    return self.FULL_SHAPE
 
   def getAi(self) -> AiCompletion:
     """Gives what asks a language model how to go on with the code,
@@ -468,8 +543,11 @@ class IdeWindow(QMainWindow):
     self.setCentralWidget(tabs)
     self.__window_tabs__, self.__find_bar__ = tabs, findBar
     self._buildPanels()
+    refused = self.loadSchemes()
     self._buildMenus()
     self._buildStatus()
+    if refused:
+      self.say('Color schemes left out: %s' % ' '.join(refused))
     self._applyKeymap(self.getSettings())
     self._applyLook(self.getSettings())
     self.__window_picker__ = QuickPicker(self)
@@ -559,27 +637,145 @@ class IdeWindow(QMainWindow):
     return command
 
   def _applyLook(self, settings: IdeSettings) -> None:
-    """Gives code the color scheme and the font of code the settings
-    choose, in every editor, when they differ from those it has. A
-    scheme that cannot be read is told of in the status bar, and the
-    one in use kept."""
+    """Gives code the color scheme the settings choose, in every
+    editor, when it differs from the one it has, with the pictures and
+    the font of code of the scheme where it is one in a folder, or made
+    from one, see 'ColorScheme.getPack' and 'ColorScheme.getFonts'; the
+    fixed font of the system for another, or where the machine has none
+    of the scheme's fonts. A scheme that cannot be read is told of in
+    the status bar, and the one in use kept."""
+    name, saved = settings.get('colorScheme'), settings.get('colorSchemes')
+    pack = CodeStyle.getSchemePack()
     try:
-      scheme = ColorScheme.getScheme(settings.get('colorScheme'),
-                                     settings.get('colorSchemes'))
+      scheme = ColorScheme.getScheme(name, saved)
+      pack = ColorScheme.getPack(name, saved)
     except (KeyError, ValueError) as refusal:
       self.say('The color scheme is kept: %s' % refusal)
       scheme = CodeStyle.getScheme()
-    family = settings.get('codeFont')
-    if (scheme, family) == self.__applied_look__:
+    fonts = ColorScheme.getFonts(name, saved) if pack else ()
+    family = CodeStyle.findFamily(fonts)
+    if fonts and not family and self.__fonts_told__ != fonts:
+      self.__fonts_told__ = fonts
+      self.say("This machine has none of the fonts of '%s' (%s): the "
+               "fixed font of the system is used." % (name, ', '.join(
+                   fonts)))
+    if tuple(ColorScheme.getNames(saved)) != self.__menu_names__:
+      self.fillSchemeMenu()
+    self._checkScheme(name)
+    key = (scheme, family, None if pack is None else pack.getFolder())
+    if key == self.__applied_look__:
       return
+    CodeStyle.setArtDistributor(self.getArtDistributor())
+    CodeStyle.setSchemePack(pack)
     CodeStyle.setScheme(scheme)
     CodeStyle.setFontFamily(family)
-    self.__applied_look__ = (scheme, family)
+    self.__applied_look__ = key
     if self.__window_tabs__ is None:
       return
     for editor in self.__window_tabs__.getEditors():
       editor.applyStyle()
       editor.applyColors()
+
+  def getSchemeFolders(self) -> List[str]:
+    """Gives the folders the schemes in folders are found in: Cute IDE's
+    own, 'schemes' beside its code, then the user's, 'schemes' beside the
+    session file, whose scheme of a name replaces Cute IDE's."""
+    return [os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                         'schemes'),
+            os.path.join(os.path.dirname(self.getSession().getPath()),
+                         'schemes')]
+
+  def loadSchemes(self) -> List[str]:
+    """Reads the schemes in the folders of 'getSchemeFolders' and gives
+    them to 'ColorScheme', by the names they give themselves; gives why
+    each folder that holds no scheme that can be read is left out, the
+    others read."""
+    packs, refused = {}, []
+    for folder in SchemePack.findFolders(*self.getSchemeFolders()).values():
+      try:
+        pack = SchemePack.load(folder)
+        if pack.getName() in ColorScheme.PRESETS:
+          raise ValueError("%s has the name '%s', which a scheme Cute IDE "
+                           "comes with has." % (folder, pack.getName()))
+      except ValueError as refusal:
+        refused.append(str(refusal))
+        continue
+      packs[pack.getName()] = pack
+    ColorScheme.setPacks(packs)
+    return refused
+
+  def chooseScheme(self, name: str) -> None:
+    """Sets the color scheme of a name in the settings, so every editor
+    shows it at once, its pictures too, and the session keeps it."""
+    self.setSettings(self.getSettings().replace(colorScheme=name))
+    pack = ColorScheme.getPacks().get(name)
+    self.say('Color scheme: %s%s.' % (name, (
+        ', by %s' % pack.getAuthor()) if pack is not None and (
+        pack.getAuthor()) else ''))
+
+  def fillSchemeMenu(self) -> None:
+    """Fills the menu View, Color Scheme anew: each scheme there is, see
+    'ColorScheme.getNames', checked where it is the one in use, and
+    'Reload Color Schemes', which reads the schemes in folders again.
+    Each is a command, found by Find Action too."""
+    menu = self.__scheme_menu__
+    if menu is None:
+      return
+    reload = 'Reload Color Schemes'
+    for text in list(self.__scheme_commands__ or {}) + [reload]:
+      self.__window_commands__.pop(text, None)
+      self.__default_keys__.pop(text, None)
+    menu.clear()
+    commands = {}
+    saved = self.getSettings().get('colorSchemes')
+    names = ColorScheme.getNames(saved)
+    for number, name in enumerate(names):
+      if number in (len(ColorScheme.PRESETS), len(ColorScheme.PRESETS)
+                    + len(ColorScheme.getPacks())):
+        menu.addSeparator()
+      text = 'Color Scheme: %s' % name
+      command = self._addCommand(
+          menu, text, None, lambda name=name: self.chooseScheme(name))
+      command.setCheckable(True)
+      commands[text] = (name, command)
+    menu.addSeparator()
+    self._addCommand(menu, reload, None, self.reloadSchemes)
+    self.__scheme_commands__ = commands
+    self.__menu_names__ = tuple(names)
+    self._checkScheme(self.getSettings().get('colorScheme'))
+
+  def reloadSchemes(self) -> None:
+    """Reads the schemes in folders again, as after one was put in or
+    changed, fills the menu again and shows the scheme in use anew; a
+    folder that cannot be read is told of."""
+    refused = self.loadSchemes()
+    self.fillSchemeMenu()
+    self.__applied_look__ = None
+    self._applyLook(self.getSettings())
+    count = len(ColorScheme.getPacks())
+    self.say('%d color scheme%s in folders, in %s.' % (
+        count, '' if count == 1 else 's',
+        ' and '.join(self.getSchemeFolders())))
+    if refused:
+      self._warn('Color Schemes', 'Left out:\n\n%s' % '\n\n'.join(
+          refused))
+
+  def _checkScheme(self, name: str) -> None:
+    """Checks in the menu of color schemes the one of a name, and no
+    other."""
+    for schemeName, command in (self.__scheme_commands__ or {}).values():
+      command.setChecked(schemeName == name)
+
+  def getArtDistributor(self) -> ArtDistributor:
+    """Gives what grants the windows of a scheme in a folder their
+    pictures, kept in 'art.json' beside the session file; see
+    'ArtDistributor'."""
+    if self.__art_distributor__ is None:
+      distributor = ArtDistributor()
+      distributor.setPath(os.path.join(
+          os.path.dirname(self.getSession().getPath()), 'art.json'))
+      self.__art_distributor__ = distributor
+    return self.__art_distributor__
 
   def _giveSuggestionKeys(self, editor: CodeEditor) -> None:
     """Gives an editor the keys of the commands that take the next word
@@ -677,6 +873,7 @@ class IdeWindow(QMainWindow):
         self.removeUnusedImports)
     add(menu, 'Reformat C&ode', 'Ctrl+Alt+L', self.reformatCode)
     add(menu, 'Update Copyright &Notice', None, self.updateNotice)
+    add(menu, 'Download AI &Model', None, self.downloadAiModel)
     menu.addSeparator()
     add(menu, '&Fold', 'Ctrl+-', edit(lambda e: e.foldHere()))
     add(menu, '&Unfold', 'Ctrl+=', edit(lambda e: e.unfoldHere()))
@@ -742,6 +939,9 @@ class IdeWindow(QMainWindow):
     add(menu, '&Bigger Font', 'Ctrl+Alt+=', lambda: self.zoom(1))
     add(menu, '&Smaller Font', 'Ctrl+Alt+-', lambda: self.zoom(-1))
     add(menu, '&Reset Font', 'Ctrl+Alt+0', lambda: self.zoom(0))
+    menu.addSeparator()
+    self.__scheme_menu__ = self._addMenu('Color &Scheme', menu)
+    self.fillSchemeMenu()
     menu = self._addMenu('&Help')
     add(menu, '&About Cute IDE', None, self.showAbout)
 
@@ -1142,8 +1342,9 @@ class IdeWindow(QMainWindow):
     asks it."""
     if self.__window_ai__ is None:
       return
-    self.__window_ai__.setServer(settings.get('aiServer'),
-                                 settings.get('aiModel'))
+    if settings.get('aiMode') == 'external':
+      self.__window_ai__.setServer(settings.get('aiServer'),
+                                   settings.get('aiModel'))
     self.__window_ai__.setMaxTokens(settings.get('aiMaxTokens'))
 
   def _tickAi(self, editor: CodeEditor, now: float) -> None:
@@ -1153,10 +1354,33 @@ class IdeWindow(QMainWindow):
     asked. The model found, or why none is, shows in the status bar."""
     settings = self.getSettings()
     self._judgeAccepted(now)
+    runtime = self.getAiRuntime()
     if not settings.get('aiComplete'):
+      if runtime.isRunning():
+        runtime.stop()
       self._showAi(None, '')
       return
     ai = self.getAi()
+    if settings.get('aiMode') == 'managed':
+      runtime.setChoice(settings.get('aiManagedModel'),
+                        settings.get('aiGpu'))
+      state, detail = runtime.poll()
+      if state != 'ready':
+        self._showRuntime(state, detail)
+        return
+      ai.setServer(runtime.getServer(), runtime.getModel(),
+                   runtime.getApiKey())
+      model = runtime.getModel()
+      if runtime.isLight() and model != ManagedPins.CPU_MODEL and (
+          self.__light_told__ != model):
+        self.__light_told__ = model
+        self.say('%s runs on the processor here, which is slow for it: '
+                 'without a GPU, %s is recommended (Settings, AI '
+                 'Completion).' % (model, ManagedPins.CPU_MODEL))
+    else:
+      if runtime.isRunning():
+        runtime.stop()
+      ai.setServer(settings.get('aiServer'), settings.get('aiModel'))
     answer = ai.poll()
     here = (id(editor), editor.document().revision(),
             editor.textCursor().position())
@@ -1164,11 +1388,20 @@ class IdeWindow(QMainWindow):
       state, tag, text = answer
       if state == 'done' and tag == here and text.strip():
         editor.setSuggestion(text)
+      elif state == 'retry':
+        #  Too long for the model: asked again, with less history.
+        self.__ai_asked__ = None
+        if tag == 'warm':
+          self.__ai_warmed__ = None
       elif state == 'failed' and self.__ai_told__ != text:
         self.__ai_told__ = text
         self.say('AI completion: %s' % text)
     model = ai.getModel()
     self._showAi(model, ai.getDownReason())
+    if model is not None and not ai.isWaiting() and (
+        self.__ai_warmed__ != (ai.getServer(), model)):
+      self._warmAi(editor)
+      return
     typed = self.__ai_typed_at__
     if model is None or ai.isWaiting() or typed is None or (
         now - typed < settings.get('aiDelay') / 1000.0):
@@ -1184,15 +1417,29 @@ class IdeWindow(QMainWindow):
       return
     text = editor.toPlainText()
     place = self._findIndex(text, cursor.position())
-    before = text[max(0, place - 6000):place]
-    after = text[place:place + 2000]
-    examples = []
-    if settings.get('aiLearn'):
-      kept = self.getAiMemory().findKept(before, settings.get('aiExamples'),
-                                         2500)
-      examples = [AiMemory.showExample(entry) for entry in kept]
-    if ai.ask(before, after, here, examples, editor.getPath() or ''):
+    sizeBefore, sizeAfter, tokens, limit = self.findAiShape()
+    before, after = AiCompletion.cutWindow(text, place, sizeBefore,
+                                           sizeAfter)
+    if ai.ask(before, after, here, self.findHistory(),
+              editor.getPath() or '', tokens, 0, limit):
       self.__ai_asked__ = here
+
+  def _warmAi(self, editor: CodeEditor) -> None:
+    """Asks the model once, as soon as it is found, about the code at
+    the cursor, the answer dropped: the server reads the library of what
+    the user kept and the code into its cache before the user types, as
+    comp1337 does at the start. One token is asked: the reading is what
+    counts; and it may take 'AiCompletion.WARM_TIMEOUT', as reading the
+    whole library without a GPU takes a while."""
+    ai = self.getAi()
+    self.__ai_warmed__ = (ai.getServer(), ai.getModel())
+    text = editor.toPlainText()
+    place = self._findIndex(text, editor.textCursor().position())
+    sizeBefore, sizeAfter = self.findAiShape()[:2]
+    before, after = AiCompletion.cutWindow(text, place, sizeBefore,
+                                           sizeAfter)
+    ai.ask(before, after, 'warm', self.findHistory(),
+           editor.getPath() or '', 1, AiCompletion.WARM_TIMEOUT)
 
   def _noteAccepted(self, editor: CodeEditor, start: int, end: int,
                     text: str, continued: bool) -> None:
@@ -1257,6 +1504,55 @@ class IdeWindow(QMainWindow):
         self.say('The suggestion taken cannot be remembered: %s' % refusal)
     self.__ai_pending__ = waiting
 
+  def _showRuntime(self, state: str, detail: str) -> None:
+    """Shows in the status bar what the server Cute IDE runs itself
+    does while it is not ready, and tells once in the status bar when
+    it needs a download or failed."""
+    label = self.__status_labels__['ai']
+    model = self.getAiRuntime().getModel()
+    if state == 'missing':
+      text, tip = 'AI: \u2193', (
+          'AI completion needs llama-server and %s: %s. Nothing is '
+          'downloaded until you ask: Code, Download AI Model, or the '
+          'settings, Ctrl+Alt+S.' % (model, detail))
+      told = tip
+    elif state == 'downloading':
+      text, tip, told = 'AI: \u2193 %s' % detail.split(' ', 1)[0], (
+          'Downloading llama-server and %s: %s.' % (model, detail)), None
+    elif state == 'starting':
+      text, tip, told = 'AI: \u2026', '%s.' % detail, None
+    else:
+      text, tip = 'AI: %s' % self.getShrug(), (
+          'No model to offer code: %s' % detail)
+      told = 'AI completion: %s' % detail
+    self._setStatus('ai', text)
+    if label.toolTip() != tip:
+      label.setToolTip(tip)
+    if told is not None and self.__ai_told__ != told:
+      self.__ai_told__ = told
+      self.say(told)
+
+  def downloadAiModel(self) -> None:
+    """Downloads llama-server and the model the settings choose, for Cute
+    IDE to run itself; the status bar shows how far it is."""
+    settings = self.getSettings()
+    runtime = self.getAiRuntime()
+    model = settings.get('aiManagedModel')
+    if runtime.isDownloading():
+      self.say('The language model is being downloaded already.')
+      return
+    try:
+      pending = runtime.countPending(model)
+      if not pending:
+        self.say('%s is downloaded already.' % model)
+        return
+      runtime.download(model)
+    except ValueError as refusal:
+      self._warn('Download AI Model', str(refusal))
+      return
+    self.say('Downloading llama-server and %s: %d MB.' % (
+        model, -(-pending // 1000000)))
+
   def _showAi(self, model: Optional[str], why: str) -> None:
     """Shows in the status bar the model asked for code, or, where none
     is found to ask, a shrug, and why in its tip; nothing while the
@@ -1266,9 +1562,17 @@ class IdeWindow(QMainWindow):
       self._setStatus('ai', 'AI: %s' % model)
       tip = 'Code is offered by %s, at %s.' % (model,
                                                self.getAi().getServer())
+      if self.isAiLight():
+        tip += (' It runs light, on the processor: %d threads, below '
+                'your other programs, small questions.' % (
+                    AiRuntime.findThreads()))
+        if self.getAiRuntime().getModel() != ManagedPins.CPU_MODEL:
+          tip += (' Without a GPU, %s is recommended: about a second a '
+                  'key.' % ManagedPins.CPU_MODEL)
       if self.getSettings().get('aiLearn'):
-        tip += ' It is shown the suggestions you kept most like your code: '
-        tip += '%d kept so far.' % self.getAiMemory().countKept()
+        tip += (' It is shown the suggestions you kept before each '
+                'question: %d kept so far.' % (
+                    self.getAiMemory().countKept()))
     elif why:
       self._setStatus('ai', 'AI: %s' % self.getShrug())
       tip = ('No model to offer code: %s. The server, %s, is asked again '
@@ -1473,6 +1777,9 @@ class IdeWindow(QMainWindow):
     self.__run_panel__.stop()
     self.__debug_panel__.stop()
     self.__console_panel__.stop()
+    if self.__ai_runtime__ is not None:
+      self.__ai_runtime__.cancelDownload()
+      self.__ai_runtime__.stop()
     if self.__window_index__ is not None:
       self._saveSession()
     if self.__timer_id__ is not None:
@@ -2295,6 +2602,8 @@ class IdeWindow(QMainWindow):
     dialog = SettingsDialog(self.getSettings(), self)
     dialog.setCommands(self.getDefaultKeys())
     dialog.setSuggestionCommands(self.SUGGESTION_COMMANDS)
+    dialog.setAiRuntime(self.getAiRuntime())
+    dialog.setAiMemory(self.getAiMemory())
     dialog.exec()
     if dialog.isAccepted():
       self.setSettings(dialog.createSettings())

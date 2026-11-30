@@ -6,7 +6,13 @@
 //  a class of the part Qt keeps to itself, whose ritual file carries moc's
 //  output, drafted by a copy of the generator that lets those names through.
 //  A copy of a meta-object is a second one: 'qobject_cast' between it and
-//  Qt's own does not match. Kept as it is when the generator runs again.
+//  Qt's own does not match. Edited by hand on 2026-11-30: the constructor
+//  and the destructor taken from Qt are no longer 'inline': the one
+//  definition the target file has of each, which the ritual file of
+//  AxisRenderer calls (under Microsoft's ABI its own copy of the
+//  constructor wrote the table of virtual functions there, with a
+//  destructor no library has). Kept as it is when the generator runs
+//  again.
 #include <QtQuick/qtquickglobal.h>
 #include <QtGui/qtguiglobal.h>
 #include <QtGraphs/qgraphsglobal.h>
@@ -245,10 +251,10 @@ inline void AxisLine::componentComplete()
 }
 
 //  from ../qtgraphs/src/graphs2d/axis/axisline.cpp, line 16, as _ZN8AxisLineD0Ev
-inline AxisLine::~AxisLine() {}
+AxisLine::~AxisLine() {}
 
 //  from ../qtgraphs/src/graphs2d/axis/axisline.cpp, line 10, as _ZN8AxisLineC1EP10QQuickItem
-inline AxisLine::AxisLine(QQuickItem *parent) :
+AxisLine::AxisLine(QQuickItem *parent) :
       QQuickShaderEffect(parent)
 {
 

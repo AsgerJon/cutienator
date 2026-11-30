@@ -383,6 +383,31 @@ class TestOccultSummon(BaseTest):
     with self.assertRaises(TypeException):
       build.setOutsideLibraries(None)
 
+  def test_the_definitions_for_outside_libraries(self) -> None:
+    """ICU's functions named by the version of the ICU joined; nothing
+    for other libraries; two versions of ICU refused."""
+    build = Summon()
+    self.assertEqual(build.getOutsideDefines(), ())
+    build.setOutsideLibraries('/usr/lib/libzstd.so.1.5.7',
+                              '/qt/lib/libicui18n.so.73.2',
+                              '/qt/lib/libicuuc.so.73')
+    self.assertEqual(build.getOutsideDefines(),
+                     ('-DU_ICU_ENTRY_POINT_RENAME(x)=x##_73',))
+    self.assertEqual(Summon.readOutsideDefines(
+        ('/usr/lib/libbrotlidec.so.1.2.0',)), ())
+    with self.assertRaises(ValueError):
+      Summon.readOutsideDefines(('/a/libicuuc.so.73', '/b/libicuuc.so.78'))
+
+  def test_the_compiler_is_told_the_version_of_icu(self) -> None:
+    """The definition stands in the precompiled header's command and a
+    ritual file's alike, as the two must agree."""
+    build = self._build(_ONE)
+    build.setOutsideLibraries('/qt/lib/libicuuc.so.73.2')
+    define = '-DU_ICU_ENTRY_POINT_RENAME(x)=x##_73'
+    self.assertIn(define, build.getPrecompileCommand())
+    for ritualFile in build.getRitualFiles():
+      self.assertIn(define, build.getCompileCommand(ritualFile))
+
   def test_the_job_count(self) -> None:
     """As many jobs as processors, or as told; a count that is no
     'int', a 'bool', or below one, is refused."""

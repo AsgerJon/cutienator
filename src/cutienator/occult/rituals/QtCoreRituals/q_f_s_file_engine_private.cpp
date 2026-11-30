@@ -15,7 +15,11 @@
 //  code taken from Qt's source no longer stands under defined(Q_OS_LINUX),
 //  which Qt does not write there; its rituals stand under
 //  defined(Q_OS_UNIX), as the code taken from Qt for Unix they call does,
-//  not defined(Q_OS_LINUX). Kept as it is when the generator runs again.
+//  not defined(Q_OS_LINUX). Edited by hand on 2026-11-30: the copies of
+//  QFileSystemEntry's functions that the ritual file of QFileSystemEntry now
+//  carries as the one definition (not 'inline') are taken out; under
+//  Microsoft's ABI an inline copy beside it is refused. Kept as it is when
+//  the generator runs again.
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if !defined(QT_NO_FSFILEENGINE)
@@ -317,13 +321,6 @@ inline bool QFileSystemEngine::fillMetaData(int fd, QFileSystemMetaData &data)
     return false;
 }
 #endif  // defined(Q_OS_UNIX)
-
-//  from src/corelib/io/qfilesystementry.cpp, line 106, as _ZNK16QFileSystemEntry14nativeFilePathEv
-inline QFileSystemEntry::NativePath QFileSystemEntry::nativeFilePath() const
-{
-    resolveNativeFilePath();
-    return m_nativeFilePath;
-}
 
 //  from src/corelib/io/qfsfileengine.cpp, line 260, as _ZN20QFSFileEnginePrivate6openFhE6QFlagsIN13QIODeviceBase12OpenModeFlagEEP8_IO_FILE
 #if !defined(QT_NO_FSFILEENGINE)

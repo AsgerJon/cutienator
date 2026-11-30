@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 from worktoy.waitaminute import MissingVariable
 
 from cutienator.QtCore import QEvent, QPointF, QRect, QRectF, Qt
-from cutienator.QtGui import QFontMetricsF, QKeyEvent, QKeySequence
+from cutienator.QtGui import QColor, QFontMetricsF, QKeyEvent, QKeySequence
 from cutienator.QtGui import QPainter, QPainterPath, QPalette, QPen
 from cutienator.QtGui import QTextCursor
 from cutienator.QtWidgets import QFrame, QPlainTextEdit, QToolTip, QWidget
@@ -213,6 +213,10 @@ class CodeEditor(QPlainTextEdit):
   #  text it was read at; see 'findRegions'.
   __region_kinds__ = None
   __region_revision__ = None
+  #  The blocks and spans of 'findBlocks', and the revision and module
+  #  name they were read at.
+  __editor_blocks__ = None
+  __blocks_key__ = None
   __zoom_action__ = None
   __breakpoint_action__ = None
   __editor_breakpoints__ = None
@@ -365,7 +369,8 @@ class CodeEditor(QPlainTextEdit):
     background, or for a file not of Python. While Python cannot read
     the text, as with a bracket not yet closed, the kinds read last
     stay."""
-    if not self.isPython() or not CodeStyle.hasRegions():
+    if not self.isPython() or (not CodeStyle.hasRegions() and (
+        CodeStyle.getSchemePack() is None)):
       return None
     revision = self.document().revision()
     if revision != self.__region_revision__:
@@ -375,6 +380,59 @@ class CodeEditor(QPlainTextEdit):
       except (tokenize.TokenError, SyntaxError):
         pass
     return self.__region_kinds__
+
+  def getModuleName(self) -> str:
+    """Gives the name of the file's module, as the names of what a
+    window of the scheme in a folder belongs to begin: its name without
+    '.py', or its folder's for '__init__.py'; the name it has until it
+    is saved."""
+    stem = os.path.splitext(self.getTitle())[0]
+    if stem == '__init__' and self.__editor_path__ is not None:
+      return os.path.basename(os.path.dirname(self.__editor_path__))
+    return stem
+
+  def findBlocks(self) -> Optional[Tuple[List[Tuple[str, ...]],
+                                         List[Tuple[str, int, int, str]]]]:
+    """Gives the blocks each line stands in and the spans of the
+    docstrings and bodies, see 'LineRegions.findBlocks', read again
+    when the text changed; None while the color scheme is none in a
+    folder, or for a file not of Python. While Python cannot read the
+    text, those read last stay; None before any was read."""
+    if not self.isPython() or CodeStyle.getSchemePack() is None:
+      return None
+    key = (self.document().revision(), self.getModuleName())
+    if key != self.__blocks_key__:
+      self.__blocks_key__ = key
+      try:
+        self.__editor_blocks__ = LineRegions.findBlocks(
+            self.toPlainText(), key[1])
+      except (SyntaxError, ValueError):
+        pass
+    return self.__editor_blocks__
+
+  def findLineFill(self, line: int, kind: str
+                   ) -> Optional[Tuple[str, Dict[str, Any]]]:
+    """Gives the kind or block whose fill of the scheme in a folder a
+    line takes, and the fill, see 'SchemePack.findFill'; None where the
+    scheme gives it none, or the scheme is none in a folder."""
+    pack = CodeStyle.getSchemePack()
+    found = self.findBlocks()
+    if pack is None or found is None:
+      return None
+    blocks = found[0]
+    chain = blocks[line] if line < len(blocks) else ('module',)
+    return pack.findFill(kind, chain)
+
+  def findSpan(self, line: int, kind: str
+               ) -> Optional[Tuple[str, int, int, str]]:
+    """Gives the innermost span of a kind, as 'docstring', a line stands
+    in, None where it stands in none."""
+    found = self.findBlocks()
+    span = None
+    for one in (found[1] if found is not None else ()):
+      if one[0] == kind and one[1] <= line <= one[2]:
+        span = one
+    return span
 
   def findStickyLines(self) -> List[int]:
     """Gives the numbers, from 0, of the lines drawn at the top of the
@@ -676,9 +734,22 @@ class CodeEditor(QPlainTextEdit):
     if kinds:
       for block, top, line, text in lines:
         kind = kinds[line] if line < len(kinds) else 'code'
-        color = CodeStyle.getRegionColor(kind)
-        if color is not None:
-          painter.fillRect(QRectF(0, top, width, height), color)
+        rect = QRectF(0, top, width, height)
+        found = self.findLineFill(line, kind)
+        if found is None:
+          color = CodeStyle.getRegionColor(kind)
+          if color is not None:
+            painter.fillRect(rect, color)
+          continue
+        name, fill = found
+        if 'color' in fill:
+          painter.fillRect(rect, QColor(*fill['color']))
+        elif 'image' in fill:
+          self._drawPicture(painter, rect, line, fill)
+        else:
+          span = self.findSpan(line, name)
+          if span is not None:
+            self._drawWindow(painter, rect, top, line, span, fill)
     if not cursor.hasSelection():
       number = cursor.blockNumber()
       for block, top, line, text in lines:
@@ -708,6 +779,61 @@ class CodeEditor(QPlainTextEdit):
     painter.setPen(CodeStyle.getColor('margin'))
     painter.drawLine(QPointF(margin, 0), QPointF(margin,
                                                  self.viewport().height()))
+
+  def _drawPicture(self, painter: QPainter, rect: QRectF, line: int,
+                   fill: Dict[str, Any]) -> None:
+    """Draws a picture of the scheme in a folder faint behind a line:
+    repeated down and across the document, scrolling with it, for
+    'tile'; spread over the view and held still, for 'fixed'."""
+    painter.save()
+    painter.setClipRect(rect)
+    painter.setOpacity(fill['opacity'])
+    if fill['mode'] == 'tile':
+      #  The place in the picture at the line's left end: the line's
+      #  place in the document, so the picture scrolls with the text.
+      picture = CodeStyle.getPicture(fill['image'])
+      painter.drawTiledPixmap(rect, picture, QPointF(
+          self.horizontalScrollBar().value() % picture.width(),
+          line * self.getLineHeight() % picture.height()))
+    else:
+      view = self.viewport()
+      picture = CodeStyle.getCoverPicture(fill['image'], view.width(),
+                                          view.height())
+      painter.drawPixmap(rect, picture, rect)
+    painter.restore()
+
+  def _drawWindow(self, painter: QPainter, rect: QRectF, top: float,
+                  line: int, span: Tuple[str, int, int, str],
+                  fill: Dict[str, Any]) -> None:
+    """
+    Draws behind a line of a docstring or a body its window into the
+    picture granted to what it belongs to, see 'ArtDistributor'.
+
+    The picture is as wide as the view, and at least as high as the
+    span; as the span goes from the top of the view to the bottom, the
+    window shows the picture from its top to its bottom.
+    """
+    pack = CodeStyle.getSchemePack()
+    folder = pack.getFolder()
+    names = [os.path.relpath(path, folder)
+             for path in pack.getPool(fill['window'])]
+    granted = CodeStyle.getArtDistributor().grant(
+        pack.getName(), fill['window'], span[3], names)
+    height = self.getLineHeight()
+    spanTop = top - (line - span[1]) * height
+    spanHeight = (span[2] - span[1] + 1) * height
+    view = self.viewport()
+    picture = CodeStyle.getWidePicture(os.path.join(folder, granted),
+                                       view.width(), int(spanHeight + 1))
+    through = (spanTop + spanHeight) / (view.height() + spanHeight)
+    through = min(1.0, max(0.0, through))
+    shift = through * (picture.height() - spanHeight)
+    painter.save()
+    painter.setClipRect(rect)
+    painter.setOpacity(fill['opacity'])
+    painter.drawPixmap(QPointF((view.width() - picture.width()) / 2,
+                               spanTop - shift), picture)
+    painter.restore()
 
   def _drawGuides(self, painter: QPainter, lines: List[Line], left: float,
                   height: float) -> None:
@@ -1134,7 +1260,12 @@ class CodeEditor(QPlainTextEdit):
       for row, number in enumerate(numbers):
         top = row * height
         if number < len(kinds):
-          color = CodeStyle.getRegionColor(kinds[number])
+          found = self.findLineFill(number, kinds[number])
+          if found is None:
+            color = CodeStyle.getRegionColor(kinds[number])
+          else:
+            color = (QColor(*found[1]['color']) if 'color' in found[1]
+                     else None)
           if color is not None:
             painter.fillRect(QRectF(0, top, width, height), color)
         layout = document.findBlockByNumber(number).layout()

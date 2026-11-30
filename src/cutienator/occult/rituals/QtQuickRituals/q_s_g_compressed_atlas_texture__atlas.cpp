@@ -4,8 +4,12 @@
 //  writes for a class of the part Qt keeps to itself, whose ritual file
 //  carries moc's output, drafted by a copy of the generator that lets those
 //  names through. A copy of a meta-object is a second one: 'qobject_cast'
-//  between it and Qt's own does not match. Kept as it is when the generator
-//  runs again.
+//  between it and Qt's own does not match. Edited by hand on 2026-11-30: the
+//  copy of Texture's constructor taken from Qt is taken out: under
+//  Microsoft's ABI it had this file write Texture's whole table of virtual
+//  functions, whose destructor the Windows linker found in no library; the
+//  ritual file of Texture carries the one definition. Kept as it is when the
+//  generator runs again.
 #include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -111,25 +115,6 @@ inline void Atlas::enqueueTextureUpload(QSGRhiAtlasTexture::TextureBase *t, QRhi
 
     qCDebug(QSG_LOG_TEXTUREIO, "compressed atlastexture upload, size %dx%d format 0x%x",
             t->textureSize().width(), t->textureSize().height(), m_format);
-}
-}  // namespace QSGCompressedAtlasTexture
-
-//  from ../qtdeclarative/src/quick/scenegraph/compressedtexture/qsgcompressedatlastexture.cpp, line 89, as _ZN25QSGCompressedAtlasTexture7TextureC1EPNS_5AtlasERK5QRect14QByteArrayViewRK5QSize
-namespace QSGCompressedAtlasTexture {
-inline Texture::Texture(Atlas *atlas, const QRect &textureRect, QByteArrayView data, const QSize &size)
-    : QSGRhiAtlasTexture::TextureBase(atlas, textureRect),
-      m_nonatlas_texture(nullptr),
-      m_data(data.toByteArray()),
-      m_size(size)
-{
-    float w = atlas->size().width();
-    float h = atlas->size().height();
-    const QRect &r = atlasSubRect();
-    // offset by half-pixel to prevent bleeding when scaling
-    m_texture_coords_rect = QRectF((r.x() + .5) / w,
-                                   (r.y() + .5) / h,
-                                   (size.width() - 1.) / w,
-                                   (size.height() - 1.) / h);
 }
 }  // namespace QSGCompressedAtlasTexture
 

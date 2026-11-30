@@ -8,7 +8,11 @@
 //  constructors and the rituals of its own functions need them. Kept as it
 //  is when the generator runs again. Qt does not export this class: only its
 //  virtual functions are called, through the object, and its inline
-//  functions. Not written: the constructors, 'tr'.
+//  functions. Not written: the constructors, 'tr'. Edited by hand on
+//  2026-11-30, again: the linker is asked for 'uxtheme', 'gdi32' and
+//  'user32', which Qt's build joins to the module; without 'uxtheme' the
+//  Windows linker refused this file, and with it the files that lean on
+//  it (QQC2::style, QQuickStyleItem, QWindowsStyle).
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if defined(Q_OS_WIN)
@@ -23,6 +27,16 @@
 #include <QtGui/qpalette.h>
 #include <QtGui/qicon.h>
 #include <QtGui/qpainter.h>
+
+//  IsThemeActive, IsAppThemed and the other themes' functions the code
+//  taken from Qt calls lie in 'uxtheme.lib', and the rest in 'gdi32.lib'
+//  and 'user32.lib', which Qt's build joins to the module (its
+//  CMakeLists.txt): this file asks the linker for them as well.
+#if defined(Q_OS_WIN)
+#pragma comment(lib, "gdi32")
+#pragma comment(lib, "user32")
+#pragma comment(lib, "uxtheme")
+#endif
 
 #if defined(Q_OS_WIN)
 //  Qt's own code, from here to the line of dashes: taken from

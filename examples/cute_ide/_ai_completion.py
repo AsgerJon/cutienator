@@ -61,30 +61,64 @@ class AiCompletion:
 
   @classmethod
   def writePrompt(cls, model: str, before: str, after: str,
-                  examples: Sequence[str] = (), path: str = '') -> str:
+                  files: Sequence[Tuple[str, str]] = (), path: str = ''
+                  ) -> str:
     """
     Gives the prompt asking a model what goes between two texts.
 
-    Examples, as the suggestions the user kept, are put before them in
-    the form of a repository Qwen2.5-Coder learned, each a file of its
-    own, '<|repo_name|>', '<|file_sep|>' and the name of each file, the
-    file of the cursor last; a model of another family is not shown
-    them.
+    Files, each a name and a text, as the library of the suggestions the
+    user kept, see 'HistoryLibrary', are put before them in the form of
+    a repository Qwen2.5-Coder learned, '<|repo_name|>', then
+    '<|file_sep|>' and the name of each file, the file of the cursor
+    last; a model of another family is not shown them. The files come
+    first and change seldom, so the server reads them from its cache.
     """
     prefix, suffix, middle, _ = cls.findTemplate(model)
     if 'codestral' in model.lower():
       #  Codestral asks the text after first.
       return '%s%s%s%s' % (prefix, after, suffix, before)
     asked = '%s%s%s%s%s' % (prefix, before, suffix, after, middle)
-    if not examples or prefix != '<|fim_prefix|>':
+    if not files or prefix != '<|fim_prefix|>':
       return asked
-    ending = os.path.splitext(path)[1] or '.py'
-    files = ['<|repo_name|>kept_suggestions']
-    for number, example in enumerate(examples, 1):
-      files.append('<|file_sep|>kept_%d%s\n%s' % (number, ending, example))
-    files.append('<|file_sep|>%s\n%s' % (
-        os.path.basename(path) or 'current%s' % ending, asked))
-    return '\n'.join(files)
+    parts = ['<|repo_name|>kept_suggestions']
+    for name, text in files:
+      parts.append('<|file_sep|>%s\n%s' % (name, text))
+    parts.append('<|file_sep|>%s\n%s' % (
+        os.path.basename(path) or 'current%s' % (
+            os.path.splitext(path)[1] or '.py'), asked))
+    return '\n'.join(parts)
+
+  @staticmethod
+  def readOverflow(answer: Any) -> int:
+    """Gives the tokens of a question llama.cpp's server refused as more
+    than its context has room for, as its answer tells, else 0."""
+    try:
+      error = answer['error']
+      if error.get('type') == 'exceed_context_size_error':
+        return int(error['n_prompt_tokens'])
+    except (KeyError, TypeError, ValueError, AttributeError):
+      pass  # No such refusal: another failure, told as it is.
+    return 0
+
+  @classmethod
+  def cutWindow(cls, text: str, place: int, before: int, after: int
+                ) -> Tuple[str, str]:
+    """
+    Gives the code a question shows around a place in a text: at least
+    'before' letters before it and at most 'after' after it.
+
+    The start does not follow each letter typed: it is set back to a
+    multiple of 'STEP' and on to the start of the next line, so it stays
+    put while the user types, and the server reads the code before the
+    cursor from its cache, the new letters alone anew.
+    """
+    start = max(0, place - before)
+    if start:
+      start -= start % cls.STEP
+      line = text.find('\n', start, place)
+      if line >= 0:
+        start = line + 1
+    return text[start:place], text[place:place + after]
 
   @classmethod
   def cleanAnswer(cls, model: str, text: str, after: str) -> str:
@@ -113,13 +147,21 @@ class AiCompletion:
   #  Seconds before a server that did not answer is asked again.
   RETRY = 60.0
   #  Milliseconds a question may take.
-  TIMEOUT = 20000
+  TIMEOUT = 60000
+  #  Letters the start of the code before the cursor moves by at once;
+  #  see 'cutWindow'.
+  STEP = 1024
+  #  Milliseconds the question that warms the cache may take: it reads
+  #  the whole library of what the user kept, a minute for 25,000
+  #  tokens of it on the processor of gcloud, without a GPU.
+  WARM_TIMEOUT = 300000
 
   #  Fallback Variables
 
   #  Private Variables
   __ai_server__ = 'http://127.0.0.1:1234/v1'
   __ai_named_model__ = ''
+  __ai_key__ = ''
   __ai_model__ = None
   __max_tokens__ = 96
   __ai_manager__ = None
@@ -127,6 +169,10 @@ class AiCompletion:
   __reply_kind__ = None
   __reply_tag__ = None
   __reply_texts__ = None
+  __reply_letters__ = 0
+  #  Letters of a prompt for each of its tokens, as the server last
+  #  counted them; 3 until it did, as comp1337 counts.
+  __letters_per_token__ = 3.0
   __down_until__ = 0.0
   __down_why__ = ''
 
@@ -145,6 +191,11 @@ class AiCompletion:
   def getModel(self) -> Optional[str]:
     """Gives the model asked, or None while none is found."""
     return self.__ai_model__
+
+  def getLettersPerToken(self) -> float:
+    """Gives how many letters of a prompt make a token of the model, as
+    the server counted the last prompt, 3 until it did."""
+    return self.__letters_per_token__
 
   def isReady(self) -> bool:
     """Tells whether a model is found to ask."""
@@ -168,14 +219,18 @@ class AiCompletion:
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def setServer(self, server: str, model: str = '') -> None:
-    """Sets the address of the API and the model to ask, '' for the first
-    it has; a change finds the server again."""
+  def setServer(self, server: str, model: str = '', key: str = '') -> None:
+    """Sets the address of the API, the model to ask, '' for the first
+    it has, and the key the server asks for, '' for none, sent as
+    'Authorization: Bearer' with each question; a change finds the
+    server again."""
     server = server.strip().rstrip('/')
-    model = model.strip()
-    if (server, model) == (self.__ai_server__, self.__ai_named_model__):
+    model, key = model.strip(), key.strip()
+    if (server, model, key) == (self.__ai_server__,
+                                self.__ai_named_model__, self.__ai_key__):
       return
     self.__ai_server__, self.__ai_named_model__ = server, model
+    self.__ai_key__ = key
     self.reset()
 
   def setMaxTokens(self, count: int) -> None:
@@ -203,29 +258,51 @@ class AiCompletion:
     self.__down_why__ = ''
 
   def ask(self, before: str, after: str, tag: Any,
-          examples: Sequence[str] = (), path: str = '') -> bool:
-    """Asks what goes between two texts, shown the examples given, in
-    a file at the path given, dropping a question still waiting; tells
-    whether it was asked, which it is not while no model is found."""
+          files: Sequence[Tuple[str, str]] = (), path: str = '',
+          tokens: int = 0, timeout: int = 0, limit: int = 0) -> bool:
+    """
+    Asks what goes between two texts, shown the files given before them,
+    in a file at the path given; drops a question still waiting; tells
+    whether it was asked, which it is not while no model is found.
+
+    The model writes at most so many tokens, 0 for 'setMaxTokens', and
+    the question may take so many milliseconds, 0 for 'TIMEOUT'. With a
+    limit, in milliseconds, llama.cpp's server stops writing once it
+    wrote that long and ended a line, and gives what it has: the line
+    at the cursor comes in time on a slow machine. Other servers have
+    no such limit; it is for the server Cute IDE runs.
+    """
     if not self.isReady():
       return False
     self._drop()
     model = self.__ai_model__
     body = {
         'model': model,
-        'prompt': self.writePrompt(model, before, after, examples, path),
-        'max_tokens': self.__max_tokens__,
+        'prompt': self.writePrompt(model, before, after, files, path),
+        'max_tokens': tokens or self.__max_tokens__,
         'temperature': 0.1,
         'stream': False,
         'stop': list(self.findTemplate(model)[3]),
     }
-    self._send('completion', tag, '/completions', body, (before, after))
+    if limit:
+      body['t_max_predict_ms'] = limit
+    self._send('completion', tag, '/completions', body, (before, after),
+               timeout)
+    self.__reply_letters__ = len(body['prompt'])
     return True
 
   def poll(self) -> Optional[Answer]:
-    """Looks whether the question waiting is answered: gives ('done',
-    tag, text) or ('failed', tag, why) once, else None. Finds the server
-    first, when it is time to."""
+    """
+    Looks whether the question waiting is answered: gives ('done', tag,
+    text) or ('failed', tag, why) once, else None. Finds the server
+    first, when it is time to.
+
+    The tokens of the prompt the server tells, as 'usage', give
+    'getLettersPerToken'. A question llama.cpp's server refuses as more
+    than its context has room for gives ('retry', tag, why): the letters
+    for each token are taken from its refusal, the server is not
+    counted as down, and the question is to be asked again, shorter.
+    """
     if self.__ai_reply__ is None:
       if self.__ai_model__ is None and time.time() >= self.__down_until__:
         self._send('models', None, '/models', None, None)
@@ -237,13 +314,14 @@ class AiCompletion:
                         self.__reply_texts__)
     failed = reply.error() is not QNetworkReply.NetworkError.NoError
     why = reply.errorString() if failed else ''
-    data = b'' if failed else bytes(reply.readAll())
+    data = bytes(reply.readAll())
+    letters = self.__reply_letters__
     self._drop()
     answer = None  # type: Optional[Dict[str, Any]]
-    if not failed:
-      try:
-        answer = json.loads(data.decode('utf-8'))
-      except ValueError as refusal:
+    try:
+      answer = json.loads(data.decode('utf-8'))
+    except ValueError as refusal:
+      if not failed:
         failed, why = True, 'the server gave no JSON: %s' % refusal
     if kind == 'models':
       if not failed:
@@ -259,11 +337,24 @@ class AiCompletion:
         self.__down_until__ = time.time() + self.RETRY
         self.__down_why__ = why
       return None
+    if failed:
+      tokens = self.readOverflow(answer)
+      if tokens:
+        self.__letters_per_token__ = letters / tokens
+        return 'retry', tag, ('the question had %d tokens, more than the '
+                              'model has room for' % tokens)
     if not failed:
       try:
         text = answer['choices'][0]['text']
       except (KeyError, IndexError, TypeError):
         failed, why = True, 'the server gave no text: %r' % (answer,)
+    if not failed:
+      try:
+        tokens = int(answer['usage']['prompt_tokens'])
+      except (KeyError, TypeError, ValueError):
+        tokens = 0
+      if tokens > 0:
+        self.__letters_per_token__ = letters / tokens
     if failed:
       self.__ai_model__ = None
       self.__down_until__ = time.time() + self.RETRY
@@ -288,10 +379,14 @@ class AiCompletion:
 
   def _send(self, kind: str, tag: Any, path: str,
             body: Optional[Dict[str, Any]],
-            texts: Optional[Tuple[str, str]]) -> None:
-    """Sends a question: a GET without a body, else a POST of JSON."""
+            texts: Optional[Tuple[str, str]], timeout: int = 0) -> None:
+    """Sends a question: a GET without a body, else a POST of JSON,
+    given so many milliseconds, 0 for 'TIMEOUT'."""
     request = QNetworkRequest(QUrl(self.__ai_server__ + path))
-    request.setTransferTimeout(self.TIMEOUT)
+    request.setTransferTimeout(timeout or self.TIMEOUT)
+    if self.__ai_key__:
+      request.setRawHeader(QByteArray(b'Authorization'), QByteArray(
+          ('Bearer %s' % self.__ai_key__).encode('ascii')))
     manager = self._getManager()
     if body is None:
       reply = manager.get(request)

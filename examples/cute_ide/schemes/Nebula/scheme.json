@@ -1,0 +1,86 @@
+{
+  "name": "Nebula",
+  "author": "Cute IDE",
+  "description": "Deep space behind the docstrings: gas clouds in violet, teal and rose, dust lanes, star fields and a far galaxy or the edge of a planet; the class bodies lie in faint star dust.",
+  "base": "Cute Dark",
+  "colors": {
+    "keyword": "#ff6fa6 bold",
+    "constant": "#ffb070",
+    "builtin": "#9fa8ff",
+    "self": "#e7a0e0 italic",
+    "string": "#86e3b9",
+    "comment": "#6f759e italic",
+    "number": "#72c8ff",
+    "decorator": "#f2d27a italic",
+    "definition": "#4fe0e0 bold",
+    "magic": "#e9a8ff italic",
+    "text": "#dcdcf5",
+    "background": "#0a0b1a",
+    "selection": "#38306e",
+    "selected text": "#f4f1ff",
+    "current line": "#13152c",
+    "gutter": "#080916",
+    "number area": "#6a6f9c",
+    "current number": "#c4c8f2",
+    "margin": "#20223e",
+    "guide": "#1c1e3a",
+    "occurrence": "#3b3478",
+    "match": "#6fd8e0",
+    "current match": "#ff8fc0",
+    "bracket": "#5fe0d0",
+    "fold": "#7a7fb0",
+    "class background": "#14123a",
+    "def background": "#101830",
+    "decorator background": "#1a1238",
+    "docstring background": "#0d0f26",
+    "comment background": "#0e1a2a",
+    "import background": "#111330",
+    "code background": "none",
+    "error": "#ff6a86",
+    "warning": "#ffc266",
+    "weak": "#9096c6",
+    "output": "#d4d6f4",
+    "system": "#8e95c4 italic",
+    "echo": "#5fe0e8",
+    "link": "#74b8ff",
+    "breakpoint": "#ff5a80",
+    "execution": "#27346a",
+    "execution mark": "#ffd96a",
+    "bookmark": "#b896ff",
+    "added": "#4fd4a0",
+    "changed": "#6a9cff",
+    "deleted": "#a994cc"
+  },
+  "pools": {
+    "space": [
+      "art/nebula_1.png",
+      "art/nebula_2.png",
+      "art/nebula_3.png",
+      "art/nebula_4.png",
+      "art/nebula_5.png",
+      "art/nebula_6.png"
+    ]
+  },
+  "regions": {
+    "docstring": {
+      "window": "space",
+      "opacity": 0.3
+    },
+    "classBody": {
+      "image": "art/dust_tile.png",
+      "opacity": 0.07,
+      "mode": "tile"
+    }
+  },
+  "fonts": [
+    "JetBrainsMono Nerd Font Mono",
+    "JetBrains Mono",
+    "Cascadia Mono",
+    "JetBrains Mono",
+    "Fira Code",
+    "DejaVu Sans Mono",
+    "Liberation Mono",
+    "Consolas",
+    "Menlo"
+  ]
+}

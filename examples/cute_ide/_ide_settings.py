@@ -7,6 +7,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ._managed_pins import ManagedPins
+
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, Tuple
 
@@ -14,7 +16,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 class IdeSettings:
   """
   The settings, each a name with a value of one type, a default, and
-  for a number the least and the most it may be:
+  for a number the least and the most it may be, for a text the texts
+  it may be, where it may not be any:
 
   The style of code: 'indentSize', the spaces of a step of indentation;
   'useTabs', a tab for each step instead; 'tabWidth', how wide a tab is
@@ -32,8 +35,11 @@ class IdeSettings:
 
   The look: 'colorScheme', the name of the color scheme of the code,
   one Cute IDE comes with or one of 'colorSchemes', those the user
-  saved, a dict of colors by name each, see 'ColorScheme'; 'codeFont',
-  the family of the font of code, '' for the fixed font of the system.
+  saved, a dict of colors by name each, see 'ColorScheme'; a scheme in
+  a folder, as an artist makes one, shows pictures behind the kinds of
+  lines as well and names the font of code, see 'SchemePack' and
+  'IdeWindow.getSchemeFolders'; the others have the fixed font of the
+  system.
 
   The editor: 'stickyLines', the most headers of the blocks the top of
   the view is in, as a 'class' and a 'def', drawn at the top of it, 0
@@ -56,13 +62,19 @@ class IdeSettings:
 
   AI completion: 'aiComplete', a language model on this machine offers
   how to go on with the code once typing stops for 'aiDelay'
-  milliseconds, writing at most 'aiMaxTokens' of its tokens; the server
-  at 'aiServer', an API as OpenAI's, as LM Studio's; 'aiModel', the
-  model asked, '' for the first the server has; see 'AiCompletion'.
+  milliseconds, writing at most 'aiMaxTokens' of its tokens. 'aiMode',
+  who runs the model: 'managed', Cute IDE itself, which downloads
+  llama.cpp's server and the model 'aiManagedModel' when asked, one of
+  'ManagedPins.MODELS', and runs it on the GPU with 'aiGpu', else
+  light, on the processor, see 'AiRuntime'; or 'external', a server of
+  the user's own at 'aiServer', an API as OpenAI's, as LM Studio's,
+  asking 'aiModel', '' for the first the server has. See
+  'AiCompletion'.
   'aiLearn', each suggestion taken with Tab remembered as kept when it
   still stands 'aiKeepSeconds' later, else as erased, and the model
-  shown at most 'aiExamples' of those kept most like the code at the
-  cursor; see 'AiMemory'.
+  shown those kept before each question, at most 'aiHistoryChars'
+  letters of them, fewer where the context of the model Cute IDE runs
+  has no room; see 'AiMemory' and 'HistoryLibrary'.
 
   The keymap: 'keymap', the keys of the commands of the menus the user
   changed, by the text of the command without '&', as 'Save All', each
@@ -104,6 +116,10 @@ class IdeSettings:
                            "dicts of them, not %r: %r." % (name, key, text))
         made[key] = dict(text) if isinstance(text, dict) else text
       return made
+    if isinstance(default, str) and len(field) > 1 and (
+        value not in field[1]):
+      raise ValueError("The setting '%s' is one of %s, not %r." % (
+          name, ', '.join(field[1]), value))
     if isinstance(default, int) and not isinstance(default, bool):
       least, most = field[1], field[2]
       if not least <= value <= most:
@@ -121,18 +137,27 @@ class IdeSettings:
     ------
 
     ValueError
-      The record is no dict, names a setting there is not, or gives one a
-      value it does not take.
+      The record is no dict, names a setting there is not, nor was in
+      'RETIRED', or gives one a value it does not take.
     """
     if not isinstance(record, dict):
       raise ValueError('The settings are a dict, not %r.' % (record,))
-    return cls(**record)
+    return cls(**{name: value for name, value in record.items()
+                  if name not in cls.RETIRED})
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   #  Class Variables
+  #  Settings Cute IDE had and has no more, dropped from a session read:
+  #  'aiExamples', how many suggestions kept the model was shown, before
+  #  'aiHistoryChars'.
+  #  'themePack', the theme pack apart from the color scheme, before the
+  #  schemes in folders took its place.
+  #  'codeFont', the font of code apart from the scheme, before the
+  #  schemes named their fonts.
+  RETIRED = ('aiExamples', 'themePack', 'codeFont')
   FIELDS = {
       'indentSize': (4, 1, 8),
       'useTabs': (False,),
@@ -156,18 +181,20 @@ class IdeSettings:
       'autoSaveSeconds': (15, 1, 600),
       'autoSaveFocus': (True,),
       'aiComplete': (True,),
+      'aiMode': ('managed', ('managed', 'external')),
+      'aiManagedModel': ('qwen2.5-coder-1.5b', tuple(ManagedPins.MODELS)),
+      'aiGpu': (True,),
       'aiServer': ('http://127.0.0.1:1234/v1',),
       'aiModel': ('',),
       'aiDelay': (400, 100, 5000),
       'aiMaxTokens': (96, 8, 1024),
       'aiLearn': (True,),
       'aiKeepSeconds': (30, 1, 600),
-      'aiExamples': (3, 0, 8),
+      'aiHistoryChars': (60000, 1000, 300000),
       'keymap': ({},),
       'inspections': ({},),
       'colorScheme': ('Cute Dark',),
       'colorSchemes': ({},),
-      'codeFont': ('',),
       'stickyLines': (5, 0, 10),
   }
 

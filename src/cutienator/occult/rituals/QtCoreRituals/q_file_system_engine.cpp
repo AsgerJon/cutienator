@@ -14,7 +14,12 @@
 //  defined(Q_OS_UNIX), as the code taken from Qt for Unix they call does,
 //  not defined(Q_OS_LINUX). Edited by hand on 2026-11-30: getJunctionTarget
 //  stands for Windows too, with the code it calls there taken from
-//  qfilesystemengine_win.cpp. Kept as it is when the generator runs again.
+//  qfilesystemengine_win.cpp. Edited by hand on 2026-11-30, again:
+//  qCheckFileNameFail, which Q_CHECK_FILE_NAME calls and Qt's library does
+//  not export, is taken from qfilesystemengine.cpp for Windows, the one
+//  definition the copies of the part call (without it the Windows linker
+//  refused junctionTarget, absoluteName, fillMetaData and, through them, the
+//  copies of QFileSystemEntry). Kept as it is when the generator runs again.
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -456,9 +461,14 @@ QFileSystemEngine *ritual_ZN17QFileSystemEngineC1ERKS_(
 #if __has_include(<sys/disk.h>)
 #endif
 #if defined(Q_OS_DARWIN)
-# include <UniformTypeIdentifiers/UTType.h>
-# include <UniformTypeIdentifiers/UTCoreTypes.h>
-# include <Foundation/Foundation.h>
+//  Objective-C headers, as in Qt's source: only where the file is read
+//  as Objective-C++ (put back by hand on 2026-11-30, the macOS compiler
+//  refused them in C++).
+# ifdef __OBJC__
+#  include <UniformTypeIdentifiers/UTType.h>
+#  include <UniformTypeIdentifiers/UTCoreTypes.h>
+#  include <Foundation/Foundation.h>
+# endif  // __OBJC__
 #endif
 #ifdef Q_OS_MACOS
 #endif
@@ -707,6 +717,21 @@ inline QFileSystemEntry::QFileSystemEntry()
 //  'inline' put before it where Qt did not write it. Taken by hand.
 
 using namespace Qt::StringLiterals;
+
+//  from src/corelib/io/qfilesystemengine.cpp, line 17, taken by hand on
+//  2026-11-30: Q_CHECK_FILE_NAME calls it, and Qt's library does not
+//  export it. Not 'inline': the one definition in the target file, which
+//  the copies here and in the ritual file of QFileSystemEntry call.
+bool qCheckFileNameFail(const char *msg, const char *file, int line, const char *function)
+{
+#ifdef QT_NO_WARNING_OUTPUT
+    Q_UNUSED(msg); Q_UNUSED(file); Q_UNUSED(line); Q_UNUSED(function);
+#else
+    QMessageLogger(file, line, function).warning("%s", msg);
+#endif
+    errno = EINVAL;
+    return false;
+}
 
 //  from src/corelib/io/qfilesystemengine_win.cpp, line 46, as local:qfilesystemengine_win.cpp:REPARSE_DATA_BUFFER
 #ifndef SPI_GETPLATFORMTYPE

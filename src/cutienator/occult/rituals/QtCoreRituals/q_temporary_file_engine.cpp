@@ -3,7 +3,11 @@
 //  hand on 2026-11-27: code taken from Qt's source no longer stands under
 //  defined(Q_OS_LINUX), which Qt does not write there; its rituals no longer
 //  stand under defined(Q_OS_LINUX), as the code taken from Qt they call no
-//  longer does. Kept as it is when the generator runs again.
+//  longer does. Edited by hand on 2026-11-30: the copies of
+//  QFileSystemEntry's functions that the ritual file of QFileSystemEntry now
+//  carries as the one definition (not 'inline') are taken out; under
+//  Microsoft's ABI an inline copy beside it is refused. Kept as it is when
+//  the generator runs again.
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if QT_CONFIG(temporaryfile)
@@ -186,12 +190,6 @@ inline bool QTemporaryFileEngine::rename(const QString &newName)
     return QFSFileEngine::rename(newName);
 }
 #endif  // QT_CONFIG(temporaryfile)
-
-//  from src/corelib/io/qfilesystementry.cpp, line 312, as _ZNK16QFileSystemEntry7isEmptyEv
-inline bool QFileSystemEntry::isEmpty() const
-{
-    return m_filePath.isEmpty() && m_nativeFilePath.isEmpty();
-}
 
 //  from src/corelib/io/qtemporaryfile.cpp, line 420, as _ZNK20QTemporaryFileEngine8fileNameEN19QAbstractFileEngine8FileNameE
 #if QT_CONFIG(temporaryfile)

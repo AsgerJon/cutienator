@@ -7,7 +7,12 @@
 //  Qt keeps to itself, whose ritual file carries moc's output, drafted by a
 //  copy of the generator that lets those names through. A copy of a meta-
 //  object is a second one: 'qobject_cast' between it and Qt's own does not
-//  match. Kept as it is when the generator runs again.
+//  match. Edited by hand on 2026-11-30: the constructor and the destructor
+//  taken from Qt are no longer 'inline': the one definition the target file
+//  has of each, which another ritual file of the part calls (under
+//  Microsoft's ABI its own copy of the constructor wrote the table of
+//  virtual functions there, with a destructor no library has). Kept as it is
+//  when the generator runs again.
 #include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -243,7 +248,7 @@ inline void AtlasBase::remove(TextureBase *t)
 
 //  from ../qtdeclarative/src/quick/scenegraph/compressedtexture/qsgcompressedatlastexture.cpp, line 89, as _ZN25QSGCompressedAtlasTexture7TextureC1EPNS_5AtlasERK5QRect14QByteArrayViewRK5QSize
 namespace QSGCompressedAtlasTexture {
-inline Texture::Texture(Atlas *atlas, const QRect &textureRect, QByteArrayView data, const QSize &size)
+Texture::Texture(Atlas *atlas, const QRect &textureRect, QByteArrayView data, const QSize &size)
     : QSGRhiAtlasTexture::TextureBase(atlas, textureRect),
       m_nonatlas_texture(nullptr),
       m_data(data.toByteArray()),
@@ -262,7 +267,7 @@ inline Texture::Texture(Atlas *atlas, const QRect &textureRect, QByteArrayView d
 
 //  from ../qtdeclarative/src/quick/scenegraph/compressedtexture/qsgcompressedatlastexture.cpp, line 105, as _ZN25QSGCompressedAtlasTexture7TextureD1Ev
 namespace QSGCompressedAtlasTexture {
-inline Texture::~Texture()
+Texture::~Texture()
 {
     delete m_nonatlas_texture;
 }

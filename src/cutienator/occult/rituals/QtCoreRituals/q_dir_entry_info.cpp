@@ -3,7 +3,11 @@
 //  on 2026-11-27: code taken from Qt's source no longer stands under
 //  defined(Q_OS_LINUX), which Qt does not write there; its rituals no longer
 //  stand under defined(Q_OS_LINUX), as the code taken from Qt they call no
-//  longer does. Kept as it is when the generator runs again.
+//  longer does. Edited by hand on 2026-11-30: the copies of
+//  QFileSystemEntry's functions that the ritual file of QFileSystemEntry now
+//  carries as the one definition (not 'inline') are taken out; under
+//  Microsoft's ABI an inline copy beside it is refused. Kept as it is when
+//  the generator runs again.
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -123,13 +127,6 @@ inline QString QFileSystemEntry::completeSuffix() const
     return m_filePath.mid(qMax((qint16)0, m_lastSeparator) + m_firstDotInFileName + 1);
 }
 
-//  from src/corelib/io/qfilesystementry.cpp, line 100, as _ZNK16QFileSystemEntry8filePathEv
-inline QString QFileSystemEntry::filePath() const
-{
-    resolveFilePath();
-    return m_filePath;
-}
-
 //  from src/corelib/io/qfilesystementry.cpp, line 319, as _ZNK16QFileSystemEntry17findLastSeparatorEv
 inline void QFileSystemEntry::findLastSeparator() const
 {
@@ -139,17 +136,6 @@ inline void QFileSystemEntry::findLastSeparator() const
     }
 }
 
-//  from src/corelib/io/qfilesystementry.cpp, line 112, as _ZNK16QFileSystemEntry15resolveFilePathEv
-inline void QFileSystemEntry::resolveFilePath() const
-{
-    if (m_filePath.isEmpty() && !m_nativeFilePath.isEmpty()) {
-#ifdef Q_OS_WIN
-        m_filePath = QDir::fromNativeSeparators(m_nativeFilePath);
-#else
-        m_filePath = QDir::fromNativeSeparators(QFile::decodeName(m_nativeFilePath));
-#endif
-    }
-}
 //  -----------------------------------------------------------------------
 
 //  QDirEntryInfo::QDirEntryInfo()

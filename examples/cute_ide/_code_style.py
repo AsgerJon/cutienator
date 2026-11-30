@@ -5,13 +5,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from cutienator.QtCore import QRect, Qt
 from cutienator.QtGui import QColor, QFont, QFontDatabase
-from cutienator.QtGui import QFontMetricsF, QTextCharFormat
+from cutienator.QtGui import QFontMetricsF, QPixmap, QTextCharFormat
+from worktoy.waitaminute import MissingVariable
 
 from ._color_scheme import ColorScheme
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Dict, Optional
+  from typing import Dict, Optional, Sequence
+
+  from ._art_distributor import ArtDistributor
+  from ._scheme_pack import SchemePack
 
 
 class CodeStyle:
@@ -25,6 +30,12 @@ class CodeStyle:
   at every paint; what is given is not to be changed. Setting a scheme
   or a font makes them anew; what holds one already, as a document
   highlighted, is to be made again by its owner.
+
+  The scheme in a folder set by 'setSchemePack', None for none, gives the
+  kinds of lines and the blocks backgrounds of its own, before the
+  scheme's; see 'SchemePack'. Its pictures are read once and kept, and
+  so is each picture made to a size; the windows of the pack draw their
+  pictures through the 'ArtDistributor' set by 'setArtDistributor'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -63,6 +74,16 @@ class CodeStyle:
     cls.__font_size__ = max(6.0, min(40.0, float(size)))
     cls.__made_font__ = None
     cls.__made_advance__ = None
+
+  @staticmethod
+  def findFamily(families: Sequence[str]) -> str:
+    """Gives the first of families of fonts the machine has, '' where
+    it has none of them, for the fixed font of the system."""
+    there = set(QFontDatabase.families())
+    for family in families:
+      if family in there:
+        return family
+    return ''
 
   @classmethod
   def getFontFamily(cls) -> str:
@@ -155,6 +176,93 @@ class CodeStyle:
     return cls.getColor(name)
 
   @classmethod
+  def getSchemePack(cls) -> Optional[SchemePack]:
+    """Gives the scheme in a folder in use, None for none."""
+    return cls.__scheme_pack__
+
+  @classmethod
+  def setSchemePack(cls, pack: Optional[SchemePack]) -> None:
+    """Sets the scheme in a folder whose pictures are shown, None for
+    none; the pictures read of the one before are let go."""
+    if pack is not cls.__scheme_pack__:
+      cls.__scheme_pack__ = pack
+      cls.__made_pictures__ = {}
+      cls.__made_sizes__ = {}
+
+  @classmethod
+  def getArtDistributor(cls) -> ArtDistributor:
+    """
+    Gives what grants the windows of the scheme in a folder their pictures.
+
+    Raises
+    ------
+
+    MissingVariable
+      'setArtDistributor' has not been called.
+    """
+    if cls.__art_distributor__ is None:
+      raise MissingVariable(cls, '__art_distributor__', 'ArtDistributor')
+    return cls.__art_distributor__
+
+  @classmethod
+  def setArtDistributor(cls, distributor: ArtDistributor) -> None:
+    """Sets what grants the windows of the scheme in a folder their
+    pictures."""
+    cls.__art_distributor__ = distributor
+
+  @classmethod
+  def getPicture(cls, path: str) -> QPixmap:
+    """
+    Gives a picture of the scheme in a folder, read once.
+
+    Raises
+    ------
+
+    ValueError
+      Qt cannot read the file as a picture.
+    """
+    made = cls.__made_pictures__.get(path)
+    if made is None:
+      made = QPixmap(path)
+      if made.isNull():
+        raise ValueError('%s cannot be read as a picture.' % path)
+      cls.__made_pictures__[path] = made
+    return made
+
+  @classmethod
+  def getWidePicture(cls, path: str, width: int, least: int) -> QPixmap:
+    """Gives a picture made as wide as given, and at least as high as
+    given, by its proportions; made once for each size."""
+    key = ('wide', path, width, least)
+    made = cls.__made_sizes__.get(key)
+    if made is None:
+      picture = cls.getPicture(path)
+      made = picture.scaledToWidth(
+          max(1, width), Qt.TransformationMode.SmoothTransformation)
+      if made.height() < least:
+        made = picture.scaledToHeight(
+            least, Qt.TransformationMode.SmoothTransformation)
+      cls.__made_sizes__[key] = made
+    return made
+
+  @classmethod
+  def getCoverPicture(cls, path: str, width: int, height: int) -> QPixmap:
+    """Gives a picture made to cover a size, by its proportions, its
+    middle cut to the size; made once for each size."""
+    key = ('cover', path, width, height)
+    made = cls.__made_sizes__.get(key)
+    if made is None:
+      scaled = cls.getPicture(path).scaled(
+          max(1, width), max(1, height),
+          Qt.AspectRatioMode.KeepAspectRatioByExpanding,
+          Qt.TransformationMode.SmoothTransformation)
+      made = scaled.copy(QRect((scaled.width() - width) // 2,
+                               (scaled.height() - height) // 2,
+                               width, height))
+      cls.__made_sizes__[key] = made
+    return made
+
+  @classmethod
   def hasRegions(cls) -> bool:
     """Tells whether the scheme gives any kind of line a background."""
     if cls.__code_scheme__ is None:
@@ -202,6 +310,13 @@ class CodeStyle:
   __code_colors__ = None
   __bold_kinds__ = None
   __italic_kinds__ = None
+  #  The scheme in a folder whose pictures are shown, what grants its
+  #  windows their pictures, and its pictures as read and as made to a
+  #  size.
+  __scheme_pack__ = None
+  __art_distributor__ = None
+  __made_pictures__ = {}
+  __made_sizes__ = {}
 
   #  Public Variables
 

@@ -12,8 +12,13 @@
 //  of each of its functions in the target file
 //  (QWindowsRemovableDriveListener included); one line of it reaches the
 //  thread's data through the exported QThread::currentThread(), see there.
-//  The rituals taken out on 2026-11-25 can now be written again. Kept as it
-//  is when the generator runs again.
+//  The rituals taken out on 2026-11-25 can now be written again. Edited by
+//  hand on 2026-11-30, again: the linker is asked for 'user32' as well,
+//  where UnregisterDeviceNotification lies; without it Windows refused the
+//  whole of the code taken from qfilesystemwatcher_win.cpp, with its
+//  includes, and so the rest of the file and the ritual files of the thread,
+//  the handle and QFileSystemWatcherPrivate. Kept as it is when the
+//  generator runs again.
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if QT_CONFIG(filesystemwatcher) && defined(Q_OS_WIN)
@@ -39,10 +44,13 @@
 #include <QtCore/private/qlocking_p.h>
 #include <QtCore/qt_windows.h>
 //  The completion ports and change notifications the code taken
-//  from Qt calls on Windows lie in 'kernel32.lib', which Qt's
-//  library joins for itself: this file asks the linker for it.
+//  from Qt calls on Windows lie in 'kernel32.lib', and
+//  RegisterDeviceNotification and UnregisterDeviceNotification in
+//  'user32.lib', which Qt's library joins for itself: this file asks
+//  the linker for them.
 #if defined(Q_OS_WIN)
 #pragma comment(lib, "kernel32")
+#pragma comment(lib, "user32")
 #endif
 #  include <QtCore/qabstractnativeeventfilter.h>
 #  include <QtCore/qcoreapplication.h>

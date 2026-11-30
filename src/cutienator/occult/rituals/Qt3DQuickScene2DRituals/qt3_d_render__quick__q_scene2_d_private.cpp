@@ -4,8 +4,12 @@
 //  writes for a class of the part Qt keeps to itself, whose ritual file
 //  carries moc's output, drafted by a copy of the generator that lets those
 //  names through. A copy of a meta-object is a second one: 'qobject_cast'
-//  between it and Qt's own does not match. Kept as it is when the generator
-//  runs again.
+//  between it and Qt's own does not match. Edited by hand on 2026-11-30: the
+//  copy of Scene2DManager's constructor taken from Qt is taken out: under
+//  Microsoft's ABI it had this file write Scene2DManager's whole table of
+//  virtual functions, whose destructor the Windows linker found in no
+//  library; the ritual file of Scene2DManager carries the one definition.
+//  Kept as it is when the generator runs again.
 #include <Qt3DQuickScene2D/6.12.0/Qt3DQuickScene2D/private/qt3dquickscene2d_global_p.h>
 #include <Qt3DQuickScene2D/Qt3DQuickScene2D>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -67,37 +71,6 @@ using namespace Qt3DCore;
 inline void Scene2DManager::cleanup()
 {
     stopAndClean();
-}
-}  // namespace Qt3DRender::Quick
-
-//  from ../qt3d/src/quick3d/quick3dscene2d/items/scene2dmanager.cpp, line 40, as _ZN10Qt3DRender5Quick14Scene2DManagerC1EPNS0_15QScene2DPrivateE
-namespace Qt3DRender::Quick {
-using namespace Qt3DCore;
-inline Scene2DManager::Scene2DManager(QScene2DPrivate *priv)
-    : m_rootItem(nullptr)
-    , m_item(nullptr)
-    , m_priv(priv)
-    , m_sharedObject(new Scene2DSharedObject(this))
-    , m_renderPolicy(QScene2D::Continuous)
-    , m_requested(false)
-    , m_initialized(false)
-    , m_renderSyncRequested(false)
-    , m_backendInitialized(false)
-    , m_mouseEnabled(true)
-{
-    // Create render control
-    m_sharedObject->m_renderControl = new RenderControl(nullptr);
-
-    // Create window to render the QML with
-    m_sharedObject->m_quickWindow = new QQuickWindow(m_sharedObject->m_renderControl);
-    // TODOQT6 see qtdeclarative 0d43e21429ee23442ec3a99f641a5665d66e75e2
-    //m_sharedObject->m_quickWindow->setClearBeforeRendering(true);
-    m_sharedObject->m_quickWindow->setColor(Qt::transparent);
-
-    connect(m_sharedObject->m_renderControl, &QQuickRenderControl::renderRequested,
-            this, &Scene2DManager::requestRender);
-    connect(m_sharedObject->m_renderControl, &QQuickRenderControl::sceneChanged,
-            this, &Scene2DManager::requestRenderSync);
 }
 }  // namespace Qt3DRender::Quick
 

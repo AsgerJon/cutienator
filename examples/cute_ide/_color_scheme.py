@@ -13,6 +13,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   Scheme = Dict[str, str]
   Look = Tuple[Tuple[int, int, int], bool, bool]
 
+  from ._scheme_pack import SchemePack
+
 
 class ColorScheme:
   """
@@ -30,6 +32,12 @@ class ColorScheme:
   was made from, named under 'BASE', 'Cute Dark' when none is: so a
   color a later Cute IDE adds comes from the preset. A preset changed
   by the user is kept so too, under its own name, without 'BASE'.
+
+  Schemes in folders, as an artist makes them, 'SchemePack', are set
+  by 'setPacks', and are chosen and built on as the presets are: they
+  carry, besides their colors, pictures behind the kinds of lines. A
+  scheme the user saves from one keeps its pictures, by 'BASE'; see
+  'getPack'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -198,6 +206,8 @@ class ColorScheme:
   #  Fallback Variables
 
   #  Private Variables
+  #  The schemes in folders, by name; see 'setPacks'.
+  __scheme_packs__ = {}
 
   #  Public Variables
 
@@ -208,11 +218,77 @@ class ColorScheme:
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @classmethod
+  def getPacks(cls) -> Dict[str, SchemePack]:
+    """Gives the schemes in folders, by name; see 'setPacks'."""
+    return dict(cls.__scheme_packs__)
+
+  @classmethod
+  def setPacks(cls, packs: Dict[str, SchemePack]) -> None:
+    """Sets the schemes in folders, by name. A name of a scheme Cute IDE
+    comes with is refused.
+
+    Raises
+    ------
+
+    ValueError
+      A scheme in a folder has the name of one Cute IDE comes with.
+    """
+    for name in packs:
+      if name in cls.PRESETS:
+        raise ValueError("The scheme in %s has the name '%s', which a "
+                         "scheme Cute IDE comes with has." % (
+                             packs[name].getFolder(), name))
+    cls.__scheme_packs__ = dict(packs)
+
+  @classmethod
+  def isBuiltIn(cls, name: str) -> bool:
+    """Tells whether a scheme is no scheme the user saved: one Cute IDE
+    comes with, or one in a folder."""
+    return name in cls.PRESETS or name in cls.__scheme_packs__
+
+  @classmethod
+  def getBaseColors(cls, base: str) -> Scheme:
+    """
+    Gives the colors of a scheme others are made from: a preset, or a
+    scheme in a folder.
+
+    Raises
+    ------
+
+    KeyError
+      There is no such scheme.
+    """
+    if base in cls.PRESETS:
+      return dict(cls.PRESETS[base])
+    if base in cls.__scheme_packs__:
+      return cls.__scheme_packs__[base].getColors()
+    raise KeyError("There is no color scheme '%s' to make one from." % base)
+
+  @classmethod
   def getNames(cls, saved: Dict[str, Scheme]) -> List[str]:
-    """Gives the names of the schemes: those Cute IDE comes with, then
-    those the user saved."""
-    return list(cls.PRESETS) + sorted(name for name in saved
-                                      if name not in cls.PRESETS)
+    """Gives the names of the schemes: those Cute IDE comes with, those
+    in folders, then those the user saved."""
+    return list(cls.PRESETS) + sorted(cls.__scheme_packs__) + sorted(
+        name for name in saved if not cls.isBuiltIn(name))
+
+  @classmethod
+  def getFonts(cls, name: str, saved: Dict[str, Scheme]
+               ) -> Tuple[str, ...]:
+    """Gives the families of the font of code a scheme names, the one
+    preferred first: those of the scheme in a folder it is or is made
+    from; none for the others, which have the fixed font of the
+    system."""
+    pack = cls.getPack(name, saved)
+    return () if pack is None else pack.getFonts()
+
+  @classmethod
+  def getPack(cls, name: str, saved: Dict[str, Scheme]
+              ) -> Optional[SchemePack]:
+    """Gives the scheme in a folder whose pictures a scheme shows: its
+    own, for a scheme in a folder, or that of the scheme it was made
+    from; None for none."""
+    base = cls.getBase(name, saved)
+    return cls.__scheme_packs__.get(base)
 
   @classmethod
   def getScheme(cls, name: str, saved: Dict[str, Scheme]) -> Scheme:
@@ -230,17 +306,18 @@ class ColorScheme:
       A color of the scheme is no color, or no color of 'ENTRIES'.
     """
     own = dict(saved.get(name, {}))
-    if name in cls.PRESETS:
+    if cls.isBuiltIn(name):
       base = own.pop(cls.BASE, name)
     elif name in saved:
       base = own.pop(cls.BASE, cls.DEFAULT)
     else:
       raise KeyError("There is no color scheme '%s'; there are: %s." % (
           name, ', '.join(cls.getNames(saved))))
-    if base not in cls.PRESETS:
+    if not cls.isBuiltIn(base):
       raise KeyError("The color scheme '%s' is made from '%s', which is "
-                     "no scheme Cute IDE comes with." % (name, base))
-    scheme = dict(cls.PRESETS[base])
+                     "no scheme Cute IDE comes with nor one in a folder."
+                     % (name, base))
+    scheme = cls.getBaseColors(base)
     for color, value in own.items():
       if color not in scheme:
         raise ValueError("The color scheme '%s' names a color there is "
@@ -251,17 +328,17 @@ class ColorScheme:
 
   @classmethod
   def getBase(cls, name: str, saved: Dict[str, Scheme]) -> str:
-    """Gives the preset a scheme is made from: a preset itself, or the
-    one a scheme of the user names."""
-    if name in cls.PRESETS:
+    """Gives the scheme a scheme is made from: a preset or a scheme in a
+    folder itself, or the one a scheme of the user names."""
+    if cls.isBuiltIn(name):
       return name
     return saved.get(name, {}).get(cls.BASE, cls.DEFAULT)
 
   @classmethod
   def findChanges(cls, scheme: Scheme, base: str) -> Scheme:
-    """Gives the colors of a scheme that differ from a preset, as the
-    settings keep them."""
-    preset = cls.PRESETS[base]
+    """Gives the colors of a scheme that differ from a preset or a scheme
+    in a folder, as the settings keep them."""
+    preset = cls.getBaseColors(base)
     return {color: value for color, value in scheme.items()
             if preset.get(color) != value}
 

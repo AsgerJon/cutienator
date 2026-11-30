@@ -1,0 +1,91 @@
+{
+  "name": "Neon",
+  "author": "Cute IDE",
+  "description": "A rain-soaked city at night: each docstring is a window onto a skyline of lit windows, magenta and cyan glow and wet streets, and the class bodies lie on faint rain.",
+  "pools": {
+    "skylines": [
+      "art/window_1.png",
+      "art/window_2.png",
+      "art/window_3.png",
+      "art/window_4.png",
+      "art/window_5.png",
+      "art/window_6.png"
+    ]
+  },
+  "regions": {
+    "docstring": {
+      "window": "skylines",
+      "opacity": 0.3
+    },
+    "classBody": {
+      "image": "art/rain.png",
+      "opacity": 0.06,
+      "mode": "tile"
+    },
+    "decorator": {
+      "color": "#2e2442"
+    },
+    "comment": {
+      "color": "#1f2a3a"
+    }
+  },
+  "fonts": [
+    "MartianMono Nerd Font Mono",
+    "Martian Mono",
+    "Cascadia Mono",
+    "JetBrains Mono",
+    "Fira Code",
+    "DejaVu Sans Mono",
+    "Liberation Mono",
+    "Consolas",
+    "Menlo"
+  ],
+  "colors": {
+    "keyword": "#ff4fd8 bold",
+    "constant": "#ffe66b",
+    "builtin": "#3ff5ff",
+    "self": "#c39bff italic",
+    "string": "#7dffb2",
+    "comment": "#7a6fa3 italic",
+    "number": "#ff9f5a",
+    "decorator": "#3ff5ff italic",
+    "definition": "#ffffff bold",
+    "magic": "#b98cff",
+    "text": "#e6e0ff",
+    "background": "#140d24",
+    "selection": "#3b2266",
+    "selected text": "#ffffff",
+    "current line": "#1d1333",
+    "gutter": "#100a1d",
+    "number area": "#5f5388",
+    "current number": "#e6e0ff",
+    "margin": "#2a1c46",
+    "guide": "#23183a",
+    "occurrence": "#33205a",
+    "match": "#ffe66b",
+    "current match": "#ff9f5a",
+    "bracket": "#3ff5ff",
+    "fold": "#7a6fa3",
+    "class background": "#1e1236",
+    "def background": "#1b1131",
+    "decorator background": "none",
+    "docstring background": "none",
+    "comment background": "none",
+    "import background": "#170f2b",
+    "code background": "none",
+    "error": "#ff4f6b",
+    "warning": "#ffe66b",
+    "weak": "#8479ad",
+    "output": "#e6e0ff",
+    "system": "#8479ad italic",
+    "echo": "#ff4fd8",
+    "link": "#3ff5ff",
+    "breakpoint": "#ff3f6b",
+    "execution": "#2d1f5a",
+    "execution mark": "#ffe66b",
+    "bookmark": "#3ff5ff",
+    "added": "#7dffb2",
+    "changed": "#5aa8ff",
+    "deleted": "#8479ad"
+  }
+}

@@ -5,9 +5,11 @@ commands."""
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import os
 from typing import TYPE_CHECKING
 
-from cutienator.QtGui import QColor, QFontDatabase, QKeySequence
+from cutienator.QtCore import Qt
+from cutienator.QtGui import QColor, QKeySequence, QPixmap
 from cutienator.QtWidgets import QCheckBox, QColorDialog, QComboBox, QDialog
 from cutienator.QtWidgets import QFormLayout, QHBoxLayout, QKeySequenceEdit
 from cutienator.QtWidgets import QLabel, QLineEdit
@@ -23,12 +25,16 @@ from ._color_scheme import ColorScheme
 from ._fuzzy_match import FuzzyMatch
 from ._inspections import Inspections
 from ._ide_settings import IdeSettings
+from ._managed_pins import ManagedPins
 from ._python_highlighter import PythonHighlighter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, List, Optional, Sequence, Tuple
 
   from cutienator.QtCore import QTimerEvent
+
+  from ._ai_memory import AiMemory
+  from ._ai_runtime import AiRuntime
 
 
 class SettingsDialog(QDialog):
@@ -37,7 +43,9 @@ class SettingsDialog(QDialog):
   sample of code reformatted to the style as it is set; Color Scheme,
   the colors of code and of the editor and the font of code, shown at
   once in a sample, and in the editors when OK keeps them; Actions on
-  Save; Auto-Save; AI Completion; Inspections, each check of
+  Save; Auto-Save; AI Completion, with what Cute IDE downloaded for the
+  language model it runs itself, from 'setAiRuntime', and the buttons
+  to download it and to delete it; Inspections, each check of
   'Inspections' with a check box, its code or name and what it means,
   found by a line of text; and Keymap, the commands of the menus
   with their keys, given by 'setCommands', found by their names or
@@ -53,7 +61,8 @@ class SettingsDialog(QDialog):
   Each setting has one widget, by its name: a 'QSpinBox' for a number,
   bounded as the setting is, a 'QCheckBox' for a yes or no, a
   'QPlainTextEdit' for the text of the notice, and a 'QComboBox' for
-  where the notice goes. Qt would tell of each change by a signal; the
+  where the notice goes and for a setting of texts, as who runs the
+  language model. Qt would tell of each change by a signal; the
   dialog asks its widgets on a timer, every 'TICK' milliseconds, and
   reformats the sample when the settings changed, finds the commands
   again when the text to find them by changed, and gives the command
@@ -108,6 +117,11 @@ class SettingsDialog(QDialog):
                  'Save As makes a scheme of your own of what is shown. A '
                  'background of a kind of line may be none, for the '
                  'ground of the editor.')
+  #  The pictures of a scheme in a folder shown under the box of
+  #  schemes, and their size.
+  THUMBNAILS = 7
+  THUMBNAIL_WIDTH = 60
+  THUMBNAIL_HEIGHT = 90
   KEYMAP_HELP = ('Choose a command, click the box and press its keys. '
                  'Keys another command has are taken from it. A command '
                  'whose keys you changed is marked blue. The keys of a '
@@ -118,6 +132,17 @@ class SettingsDialog(QDialog):
 
   #  Private Variables
   __dialog_fields__ = None
+  #  The values of a setting of texts, by the place in its box of each.
+  __dialog_choices__ = None
+  #  What runs the server of the language model, and the line telling
+  #  what it does.
+  __dialog_runtime__ = None
+  __runtime_note__ = None
+  __runtime_buttons__ = None
+  #  What remembers the suggestions kept, and the line counting them.
+  __dialog_memory__ = None
+  __history_note__ = None
+  __history_button__ = None
   __dialog_preview__ = None
   __dialog_highlighter__ = None
   __dialog_accepted__ = False
@@ -148,7 +173,14 @@ class SettingsDialog(QDialog):
   #  one chosen, its colors as edited, the scheme and font shown, and
   #  those in use when the dialog opened, given back by Cancel.
   __scheme_names__ = None
-  __scheme_fonts__ = None
+  #  The line telling of the scheme in a folder chosen, the folder of
+  #  the one shown in the sample, and the one in use before.
+  __pack_note__ = None
+  __pack_previewed__ = ''
+  __pack_original__ = None
+  __pack_pictures__ = None
+  #  The tabs of the pages.
+  __dialog_tabs__ = None
   __scheme_fields__ = None
   __scheme_line__ = None
   __scheme_note__ = None
@@ -206,10 +238,6 @@ class SettingsDialog(QDialog):
     shows."""
     return self.__scheme_preview__
 
-  def getFontChoice(self) -> QComboBox:
-    """Gives the list of the fonts of code to choose from."""
-    return self.__scheme_fonts__
-
   def getInspectionBox(self, key: str) -> QCheckBox:
     """Gives the check box of an inspection, by its key, as 'E302'."""
     return self.__inspection_boxes__[key][0]
@@ -256,6 +284,8 @@ class SettingsDialog(QDialog):
   def _readValue(self, name: str) -> Any:
     """Gives what the widget of a setting holds."""
     widget = self.__dialog_fields__[name]
+    if name in self.__dialog_choices__:
+      return self.__dialog_choices__[name][widget.currentIndex()]
     if isinstance(widget, QSpinBox):
       return widget.value()
     if isinstance(widget, QCheckBox):
@@ -278,7 +308,6 @@ class SettingsDialog(QDialog):
     values['inspections'] = chosen
     values['colorScheme'] = self.__scheme_name__
     values['colorSchemes'] = self._keepScheme(self.__scheme_saved__)
-    values['codeFont'] = self._readFamily()
     return IdeSettings(**values)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,7 +318,9 @@ class SettingsDialog(QDialog):
     """Shows settings in the widgets."""
     for name, widget in self.__dialog_fields__.items():
       value = settings.get(name)
-      if isinstance(widget, QSpinBox):
+      if name in self.__dialog_choices__:
+        widget.setCurrentIndex(self.__dialog_choices__[name].index(value))
+      elif isinstance(widget, QSpinBox):
         widget.setValue(value)
       elif isinstance(widget, QCheckBox):
         widget.setChecked(value)
@@ -316,12 +347,18 @@ class SettingsDialog(QDialog):
           ColorScheme.DEFAULT, self.__scheme_saved__)
     self._fillSchemeNames()
     self._showScheme()
-    fonts, family = self.__scheme_fonts__, settings.get('codeFont')
-    index = fonts.findText(family) if family else 0
-    if index < 0:
-      fonts.addItem(family)
-      index = fonts.count() - 1
-    fonts.setCurrentIndex(index)
+
+  def setAiRuntime(self, runtime: AiRuntime) -> None:
+    """Sets what runs the server of the language model, whose downloads
+    the page of AI completion shows, makes and deletes."""
+    self.__dialog_runtime__ = runtime
+    self._pollRuntime()
+
+  def setAiMemory(self, memory: AiMemory) -> None:
+    """Sets what remembers the suggestions kept, which the page of AI
+    completion counts and deletes."""
+    self.__dialog_memory__ = memory
+    self._pollRuntime()
 
   def setCommands(self, defaults: Dict[str, str]) -> None:
     """Sets the commands the page Keymap lists, in their order, each
@@ -387,11 +424,14 @@ class SettingsDialog(QDialog):
     super().__init__(parent)
     self.setWindowTitle('Settings')
     self.__dialog_fields__ = {}
+    self.__dialog_choices__ = {}
     self.__scheme_original__ = (CodeStyle.getScheme(),
                                 CodeStyle.getFontFamily())
+    self.__pack_original__ = CodeStyle.getSchemePack()
     self.__dialog_keymap__ = {}
     self.__default_keys__ = {}
     tabs = QTabWidget()
+    self.__dialog_tabs__ = tabs
     tabs.addTab(self._buildStyle(), 'Code Style')
     tabs.addTab(self._buildScheme(), 'Color Scheme')
     tabs.addTab(self._buildActions(), 'Actions on Save')
@@ -431,6 +471,19 @@ class SettingsDialog(QDialog):
     if suffix:
       box.setSuffix(suffix)
     self.__dialog_fields__[name] = box
+    form.addRow(label, box)
+    return box
+
+  def _addChoice(self, form: QFormLayout, name: str, label: str,
+                 texts: Sequence[str]) -> QComboBox:
+    """Puts the box of a setting of texts in a form, each value of it
+    shown as the text at its place."""
+    values = IdeSettings.FIELDS[name][1]
+    box = QComboBox()
+    for text in texts:
+      box.addItem(text)
+    self.__dialog_fields__[name] = box
+    self.__dialog_choices__[name] = values
     form.addRow(label, box)
     return box
 
@@ -539,6 +592,41 @@ class SettingsDialog(QDialog):
     form = QFormLayout(page)
     self._addCheck(form, 'aiComplete', 'Offer how to go on with the code, '
                    'from a language model on this machine')
+    self._addChoice(form, 'aiMode', 'Run by:', (
+        "Cute IDE, with llama.cpp's server it downloads",
+        'A server of my own (advanced)'))
+    self._addChoice(form, 'aiManagedModel', 'Model:', [
+        ManagedPins.MODELS[name][0] for name in ManagedPins.MODELS])
+    self._addCheck(form, 'aiGpu', 'Run it on the GPU, where there is one; '
+                   'else it runs light, on the processor')
+    note = QLabel('')
+    note.setWordWrap(True)
+    self.__runtime_note__ = note
+    form.addRow(note)
+    download, delete = (Button('Download Now'),
+                        Button('Delete Downloaded Files'))
+    download.setAction(self._downloadModel)
+    delete.setAction(self._deleteDownloads)
+    holder = QWidget()
+    line = QHBoxLayout(holder)
+    line.setContentsMargins(0, 0, 0, 0)
+    line.addWidget(download)
+    line.addWidget(delete)
+    line.addStretch(1)
+    form.addRow(holder)
+    self.__runtime_buttons__ = (download, delete)
+    self._addNote(form, '<b>Without a GPU, choose 0.5B.</b> On the '
+                  'processor it answers in about a second a key; 1.5B '
+                  'takes more than two, 7B far longer (8 processors, '
+                  'measured). It runs light there: half the processors, '
+                  'below your other programs, about 12,000 letters of '
+                  'history, and small questions that give the line at the '
+                  'cursor within 1.5 seconds.')
+    self._addNote(form, "Cute IDE runs llama.cpp's server on this machine "
+                  'only, behind a new key at each start, and stops it '
+                  'when it closes. Nothing is downloaded until you ask; '
+                  'each download is checked against its SHA-256. A '
+                  'server of your own:')
     for name, label, shown in (
         ('aiServer', 'Server:', 'http://127.0.0.1:1234/v1'),
         ('aiModel', 'Model:', 'The first the server has')):
@@ -552,12 +640,28 @@ class SettingsDialog(QDialog):
                    'show the model those most like the code')
     self._addSpin(form, 'aiKeepSeconds', 'Kept when it still stands after:',
                   ' seconds')
-    self._addSpin(form, 'aiExamples', 'Show the model at most:', ' kept')
-    self._addNote(form, 'An API as OpenAI\'s, as LM Studio, llama.cpp\'s '
-                  'server and Ollama give. Tab takes what is offered, Esc '
-                  'drops it. A model of code that fills in the middle, as '
-                  'Qwen2.5-Coder, fits best. What is kept and erased is '
-                  'remembered in ai_memory.jsonl beside the session.')
+    self._addSpin(form, 'aiHistoryChars', 'Show the model at most:',
+                  ' letters of them')
+    history = QLabel('')
+    history.setWordWrap(True)
+    self.__history_note__ = history
+    forget = Button('Delete History')
+    forget.setAction(self._deleteHistory)
+    self.__history_button__ = forget
+    form.addRow(history)
+    form.addRow(forget)
+    self._addNote(form, 'No training: the suggestions you kept go before '
+                  'each question, the oldest first, so the server reads '
+                  'them from its cache and only one kept since anew. Cute '
+                  'IDE runs its model with room for some 86,000 letters '
+                  'of them (7B: 37,000); without a GPU keep it small, as '
+                  'a long prompt slows each answer.')
+    self._addNote(form, 'For a server of your own: an API as OpenAI\'s, as '
+                  'LM Studio, llama.cpp\'s server and Ollama give; a '
+                  'model of code that fills in the middle, as '
+                  'Qwen2.5-Coder, fits best. Tab takes what is offered, '
+                  'Esc drops it. What is kept and erased is remembered '
+                  'in ai_memory.jsonl beside the session.')
     return page
 
   def _buildScheme(self) -> QWidget:
@@ -578,14 +682,6 @@ class SettingsDialog(QDialog):
     top.addWidget(names, 1)
     for widget in (restore, delete, line, saveAs):
       top.addWidget(widget)
-    fonts = QComboBox()
-    fonts.addItem('The fixed font of the system')
-    for family in QFontDatabase.families():
-      if QFontDatabase.isFixedPitch(family):
-        fonts.addItem(family)
-    fontLine = QHBoxLayout()
-    fontLine.addWidget(QLabel('Font of code:'))
-    fontLine.addWidget(fonts, 1)
     inner = QWidget()
     colors = QVBoxLayout(inner)
     fields, buttons, group = {}, [restore, delete, saveAs], None
@@ -614,6 +710,9 @@ class SettingsDialog(QDialog):
     scroll.setWidgetResizable(True)
     scroll.setWidget(inner)
     preview = CodeEditor()
+    #  A name of Python's, so the sample has its kinds of lines, blocks
+    #  and windows; its windows are granted as 'preview.Greeter'.
+    preview.setUntitledName('preview.py')
     preview.applySettings(IdeSettings())
     preview.setPlainText(self.PREVIEW)
     preview.setReadOnly(True)
@@ -623,12 +722,26 @@ class SettingsDialog(QDialog):
     note = QLabel(self.SCHEME_HELP)
     note.setWordWrap(True)
     note.setStyleSheet('color: #8a8a92;')
+    packNote = QLabel('')
+    packNote.setWordWrap(True)
+    packNote.setStyleSheet('color: #8a8a92;')
+    self.__pack_note__ = packNote
+    strip = QHBoxLayout()
+    pictures = []
+    for _ in range(self.THUMBNAILS):
+      picture = QLabel()
+      picture.setFixedSize(self.THUMBNAIL_WIDTH, self.THUMBNAIL_HEIGHT)
+      strip.addWidget(picture)
+      pictures.append(picture)
+    strip.addStretch(1)
+    self.__pack_pictures__ = pictures
     rows = QVBoxLayout(page)
     rows.addLayout(top)
-    rows.addLayout(fontLine)
+    rows.addWidget(packNote)
+    rows.addLayout(strip)
     rows.addLayout(columns, 1)
     rows.addWidget(note)
-    self.__scheme_names__, self.__scheme_fonts__ = names, fonts
+    self.__scheme_names__ = names
     self.__scheme_fields__, self.__scheme_line__ = fields, line
     self.__scheme_note__, self.__scheme_preview__ = note, preview
     self.__scheme_buttons__ = buttons
@@ -655,10 +768,15 @@ class SettingsDialog(QDialog):
         italic.setChecked(isItalic)
 
   def _readFamily(self) -> str:
-    """Gives the family of the font of code chosen, '' for the fixed font
-    of the system."""
-    fonts = self.__scheme_fonts__
-    return '' if fonts.currentIndex() <= 0 else fonts.currentText()
+    """Gives the family of the font of code of the scheme chosen, the
+    first of its fonts the machine has; '' for the fixed font of the
+    system."""
+    try:
+      fonts = ColorScheme.getFonts(self.__scheme_name__,
+                                   self.__scheme_saved__)
+    except KeyError:
+      fonts = ()
+    return CodeStyle.findFamily(fonts)
 
   def _keepScheme(self, saved: Dict[str, Dict[str, str]]
                   ) -> Dict[str, Dict[str, str]]:
@@ -668,7 +786,7 @@ class SettingsDialog(QDialog):
     name = self.__scheme_name__
     base = ColorScheme.getBase(name, saved)
     changes = ColorScheme.findChanges(self.__scheme_working__, base)
-    if name in ColorScheme.PRESETS:
+    if ColorScheme.isBuiltIn(name):
       if changes:
         kept[name] = changes
       else:
@@ -714,6 +832,46 @@ class SettingsDialog(QDialog):
     self.__scheme_preview__.applyColors()
     self.__dialog_highlighter__.rehighlight()
 
+  def _showSchemePack(self) -> None:
+    """Shows what the scheme chosen carries besides its colors, where it
+    is one in a folder or made from one, see 'ColorScheme.getPack': its
+    pictures in the sample, its author and what it says of itself, and
+    its pictures under the box of schemes; nothing for another. Shown
+    in 'CodeStyle' until the dialog closes."""
+    try:
+      pack = ColorScheme.getPack(self.__scheme_name__,
+                                 self.__scheme_saved__)
+    except KeyError:
+      pack = None
+    folder = None if pack is None else pack.getFolder()
+    if folder == self.__pack_previewed__:
+      return
+    self.__pack_previewed__ = folder
+    told = ''
+    if pack is not None:
+      family = CodeStyle.findFamily(pack.getFonts())
+      told = '%s%s%s Font: %s.' % (pack.getName(), (
+          ', by %s' % pack.getAuthor()) if pack.getAuthor() else '', (
+          ': %s' % pack.getDescription()) if pack.getDescription()
+                         else '.', family or (
+          'the fixed font of the system%s' % (
+              ', as this machine has none of %s' % ', '.join(
+                  pack.getFonts()) if pack.getFonts() else '')))
+    self.__pack_note__.setText(told)
+    shown = pack.findPictures()[:self.THUMBNAILS] if pack else []
+    for number, label in enumerate(self.__pack_pictures__):
+      if number < len(shown):
+        label.setPixmap(QPixmap(shown[number]).scaled(
+            self.THUMBNAIL_WIDTH, self.THUMBNAIL_HEIGHT,
+            Qt.AspectRatioMode.KeepAspectRatio,
+            Qt.TransformationMode.SmoothTransformation))
+        label.setToolTip(os.path.relpath(shown[number], folder))
+      else:
+        label.clear()
+        label.setToolTip('')
+    CodeStyle.setSchemePack(pack)
+    self.__scheme_preview__.viewport().update()
+
   @staticmethod
   def _paintSwatch(rgb: Optional[Tuple[int, int, int]]) -> str:
     """Gives the style sheet of a swatch of a color, or of none."""
@@ -737,7 +895,7 @@ class SettingsDialog(QDialog):
     from."""
     name = self.__scheme_name__
     base = ColorScheme.getBase(name, self.__scheme_saved__)
-    self.__scheme_working__ = dict(ColorScheme.PRESETS[base])
+    self.__scheme_working__ = ColorScheme.getBaseColors(base)
     self._showScheme()
     self.__scheme_note__.setText("'%s' has the colors of '%s' again." % (
         name, base))
@@ -745,10 +903,10 @@ class SettingsDialog(QDialog):
   def _deleteScheme(self) -> None:
     """Deletes a scheme of the user, and chooses the default one."""
     name = self.__scheme_name__
-    if name in ColorScheme.PRESETS:
-      self.__scheme_note__.setText("A scheme Cute IDE comes with is not "
-                                   "deleted; Restore takes back what you "
-                                   "changed of it.")
+    if ColorScheme.isBuiltIn(name):
+      self.__scheme_note__.setText("A scheme Cute IDE comes with, or one "
+                                   "in a folder, is not deleted; Restore "
+                                   "takes back what you changed of it.")
       return
     self.__scheme_saved__.pop(name, None)
     self.__scheme_name__ = ColorScheme.DEFAULT
@@ -973,6 +1131,62 @@ class SettingsDialog(QDialog):
   #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _pollRuntime(self) -> None:
+    """Tells on the page of AI completion what is downloaded of the
+    model chosen in its box, and how much the downloads take."""
+    memory, history = self.__dialog_memory__, self.__history_note__
+    if memory is not None and history is not None:
+      try:
+        told = '%d suggestions kept, %d erased, in %s.' % (
+            memory.countKept(), memory.countErased(), memory.getPath())
+      except ValueError as refusal:
+        told = str(refusal)
+      if history.text() != told:
+        history.setText(told)
+    runtime, note = self.__dialog_runtime__, self.__runtime_note__
+    if runtime is None or note is None:
+      return
+    model = self._readValue('aiManagedModel')
+    try:
+      if runtime.isDownloading():
+        text = 'Downloading: %s.' % runtime.poll()[1]
+      else:
+        pending = runtime.countPending(model)
+        text = ('Downloaded.' if not pending else
+                '%d MB to download.' % -(-pending // 1000000))
+      text += ' The downloads take %d MB, in %s.' % (
+          -(-runtime.countDownloaded() // 1000000),
+          runtime.getInstall().getRoot())
+    except ValueError as refusal:
+      text = str(refusal)
+    if note.text() != text:
+      note.setText(text)
+
+  def _downloadModel(self) -> None:
+    """Downloads llama.cpp's server and the model chosen in the box."""
+    runtime = self.__dialog_runtime__
+    if runtime is None or runtime.isDownloading():
+      return
+    try:
+      runtime.download(self._readValue('aiManagedModel'))
+    except ValueError as refusal:
+      self.__runtime_note__.setText(str(refusal))
+
+  def _deleteHistory(self) -> None:
+    """Deletes every suggestion remembered, kept and erased alike."""
+    if self.__dialog_memory__ is not None:
+      self.__dialog_memory__.forget()
+      self._pollRuntime()
+
+  def _deleteDownloads(self) -> None:
+    """Stops the server and deletes all it downloaded."""
+    runtime = self.__dialog_runtime__
+    if runtime is None:
+      return
+    freed = runtime.deleteDownloads()
+    self.__runtime_note__.setText('Deleted %d MB.' % (
+        -(-freed // 1000000)))
+
   def timerEvent(self, event: QTimerEvent) -> None:
     """Reformats the sample when the settings changed, and follows the
     page of the keys."""
@@ -980,6 +1194,8 @@ class SettingsDialog(QDialog):
     self._pollKeymap()
     self._pollInspections()
     self._pollScheme()
+    self._showSchemePack()
+    self._pollRuntime()
 
   def done(self, code: int) -> None:
     """Stops asking the widgets as the dialog closes; unless OK closed
@@ -991,6 +1207,7 @@ class SettingsDialog(QDialog):
       scheme, family = self.__scheme_original__
       CodeStyle.setScheme(scheme)
       CodeStyle.setFontFamily(family)
+      CodeStyle.setSchemePack(self.__pack_original__)
     super().done(code)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

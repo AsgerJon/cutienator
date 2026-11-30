@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -607,6 +608,58 @@ class Summon:
     set."""
     return self.__outside_libraries__
 
+  @staticmethod
+  def readOutsideDefines(paths: Paths) -> Paths:
+    """
+    Gives the definitions the compiler is told so that code taken from
+    Qt's source calls the libraries outside Qt the target file is
+    joined to by the names they offer.
+
+    ICU puts its major version into the name of each of its functions,
+    'ucnv_close_73' in ICU 73, by its headers' macro
+    'U_ICU_ENTRY_POINT_RENAME'. The headers on a machine may be of
+    another ICU than the one Qt was built with and ships, as GitHub's
+    runner of Linux has the headers of ICU 78 and Qt's 'libicuuc.so.73':
+    the macro, which the headers define only where it is not, is then
+    given on the command line with the version of the library joined,
+    read from its name.
+
+    Parameters
+    ----------
+
+    paths : Paths
+      The libraries outside Qt, as 'setOutsideLibraries' takes them.
+
+    Returns
+    -------
+
+    Paths
+      '-DU_ICU_ENTRY_POINT_RENAME(x)=x##_73' where a library of ICU 73
+      is among them; else nothing.
+
+    Raises
+    ------
+
+    ValueError
+      Libraries of two versions of ICU are among them.
+    """
+    versions = set()
+    for path in paths:
+      found = re.match(r'libicu\w+\.so\.(\d+)', os.path.basename(path))
+      if found:
+        versions.add(found.group(1))
+    if len(versions) > 1:
+      raise ValueError('The libraries outside Qt are of %d versions of '
+                       'ICU, %s: %s' % (len(versions), ', '.join(sorted(
+                           versions)), ', '.join(paths)))
+    return tuple('-DU_ICU_ENTRY_POINT_RENAME(x)=x##_%s' % version
+                 for version in versions)
+
+  def getOutsideDefines(self) -> Paths:
+    """Gives what 'readOutsideDefines' reads from the libraries outside
+    Qt 'setOutsideLibraries' set."""
+    return self.readOutsideDefines(self.getOutsideLibraries())
+
   def getObjectFolder(self) -> str:
     """
     Gives the folder the object files are kept in.
@@ -1012,7 +1065,7 @@ class Summon:
       A 'Tuple[str, ...]', one argument per entry: 'clang++', then
       '-std=gnu++17', '-O2', '-fno-access-control',
       '-DQT_USE_QSTRINGBUILDER' and '-DQT_NO_DEBUG', as for a ritual
-      file;
+      file, and what 'getOutsideDefines' gives;
       what the system adds for the compiler, as for a ritual file;
       '-I' with the folder of Qt's headers;
       '-fpch-instantiate-templates', so the templates the headers use
@@ -1041,6 +1094,7 @@ class Summon:
     return (
         'clang++', self._getStandardFlag('c++17'), '-O2',
         '-fno-access-control', '-DQT_USE_QSTRINGBUILDER', '-DQT_NO_DEBUG',
+        *self.getOutsideDefines(),
         *system.getCompilerFlags(qtFolder),
         '-I%s' % self.getQtHeaderFolder(),
         *('-I%s' % f for f in self.getPrivateIncludeFolders()),
@@ -1090,6 +1144,8 @@ class Summon:
       'QHttpServerResponder' a 'QPointer' where the library has a plain
       address, 'QQuickTableViewPrivate' a 'QString' more, so every
       member after them would be read at the wrong place;
+      what 'getOutsideDefines' gives, so code taken from Qt calls ICU by
+      the names of the ICU joined;
       '-c', to make an object file and join nothing yet;
       what the system adds for the compiler, which on Linux is '-fPIC'
       and the two '-fvisibility' flags. 'getCompilerFlags' of 'Linux',
@@ -1146,6 +1202,7 @@ class Summon:
     return (
         'clang++', self._getStandardFlag(standard), '-O2',
         '-fno-access-control', '-DQT_USE_QSTRINGBUILDER', '-DQT_NO_DEBUG',
+        *self.getOutsideDefines(),
         '-c',
         *system.getCompilerFlags(qtFolder),
         '-I%s' % self.getQtHeaderFolder(),

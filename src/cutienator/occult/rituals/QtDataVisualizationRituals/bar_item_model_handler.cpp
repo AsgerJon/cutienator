@@ -1,14 +1,16 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtDataVisualiz
 //  ation/6.12.0/QtDataVisualization/private/baritemmodelhandler_p.h, Qt
-//  6.12.0.
-//  Edited by hand on 2026-11-26: moc's output for 'BarItemModelHandler' is
-//  pasted in, cut from what the moc of Qt 6.12.0 writes for its header: Qt's
-//  library keeps it to itself; added are 2 rituals that lean on what moc
-//  writes for a class of the part Qt keeps to itself, whose ritual file
-//  carries moc's output, drafted by a copy of the generator that lets those
-//  names through. A copy of a meta-object is a second one: 'qobject_cast'
-//  between it and Qt's own does not match. Kept as it is when the generator
-//  runs again.
+//  6.12.0. Edited by hand on 2026-11-26: moc's output for
+//  'BarItemModelHandler' is pasted in, cut from what the moc of Qt 6.12.0
+//  writes for its header: Qt's library keeps it to itself; added are 2
+//  rituals that lean on what moc writes for a class of the part Qt keeps to
+//  itself, whose ritual file carries moc's output, drafted by a copy of the
+//  generator that lets those names through. A copy of a meta-object is a
+//  second one: 'qobject_cast' between it and Qt's own does not match. Edited
+//  by hand on 2026-11-30: the constructor and the destructor taken from Qt
+//  are no longer 'inline': the one definition the target file has of each,
+//  which the ritual file of QItemModelBarDataProxyPrivate calls. Kept as it
+//  is when the generator runs again.
 #include <QtDataVisualization/6.12.0/QtDataVisualization/private/datavisualizationglobal_p.h>
 #include <QtDataVisualization/QtDataVisualization>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -394,7 +396,7 @@ inline void BarItemModelHandler::handleDataChanged(const QModelIndex &topLeft,
 }
 
 //  from ../qtdatavis3d/src/datavisualization/data/baritemmodelhandler.cpp, line 20, as _ZN19BarItemModelHandlerD0Ev
-inline BarItemModelHandler::~BarItemModelHandler()
+BarItemModelHandler::~BarItemModelHandler()
 {
 }
 
@@ -620,7 +622,7 @@ inline void AbstractItemModelHandler::handleDataChanged(const QModelIndex &topLe
 }
 
 //  from ../qtdatavis3d/src/datavisualization/data/baritemmodelhandler.cpp, line 8, as _ZN19BarItemModelHandlerC1EP22QItemModelBarDataProxyP7QObject
-inline BarItemModelHandler::BarItemModelHandler(QItemModelBarDataProxy *proxy, QObject *parent)
+BarItemModelHandler::BarItemModelHandler(QItemModelBarDataProxy *proxy, QObject *parent)
     : AbstractItemModelHandler(parent),
       m_proxy(proxy),
       m_proxyArray(0),

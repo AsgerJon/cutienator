@@ -15,8 +15,10 @@
 //  too: under Microsoft's ABI it had this file write AxisGrid's whole table
 //  of virtual functions, whose destructor the Windows linker then found in
 //  no library; the ritual file of AxisGrid now carries the one definition of
-//  the constructor and the destructor. Kept as it is when the generator runs
-//  again.
+//  the constructor and the destructor. Edited by hand on 2026-11-30, again:
+//  the same for AxisLine, whose destructor the Windows linker found in no
+//  library (67 rituals of the file); the ritual file of AxisLine carries
+//  the one definition. Kept as it is when the generator runs again.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
 #include <QtGraphs/qgraphsglobal.h>
@@ -219,13 +221,6 @@ inline void AxisLine::setIsHorizontal(bool newIsHorizontal)
         return;
     m_isHorizontal = newIsHorizontal;
     emit isHorizontalChanged();
-}
-
-//  from ../qtgraphs/src/graphs2d/axis/axisline.cpp, line 10, as _ZN8AxisLineC1EP10QQuickItem
-inline AxisLine::AxisLine(QQuickItem *parent) :
-      QQuickShaderEffect(parent)
-{
-
 }
 
 //  from ../qtgraphs/src/graphs2d/axis/axisticker.cpp, line 177, as _ZNK10AxisTicker13subTickLengthEv

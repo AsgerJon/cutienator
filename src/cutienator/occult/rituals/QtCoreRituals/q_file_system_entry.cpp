@@ -3,13 +3,18 @@
 //  hand on 2026-11-27: code taken from Qt's source no longer stands under
 //  defined(Q_OS_LINUX), which Qt does not write there; its rituals no longer
 //  stand under defined(Q_OS_LINUX), as the code taken from Qt they call no
-//  longer does; for Windows, Qt's helpers isUncRoot and
-//  fixIfRelativeUncPath are taken under its own '#ifdef Q_OS_WIN'.
-//  Edited by hand on 2026-11-30: for Windows, Qt's isRelative is taken
-//  too (resolveNativeFilePath calls it there), and nativeFilePath and the
-//  getter of m_nativeFilePath, whose NativePath is a QString there, give
-//  it in UTF-8, as the setter reads one. Kept as it is when the generator
-//  runs again.
+//  longer does; for Windows, Qt's helpers isUncRoot and fixIfRelativeUncPath
+//  are taken under its own '#ifdef Q_OS_WIN'. Edited by hand on 2026-11-30:
+//  for Windows, Qt's isRelative is taken too (resolveNativeFilePath calls it
+//  there), and nativeFilePath and the getter of m_nativeFilePath, whose
+//  NativePath is a QString there, give it in UTF-8, as the setter reads one.
+//  Edited by hand on 2026-11-30, again: the two constructors, filePath,
+//  isEmpty, nativeFilePath and resolveFilePath taken from Qt are no longer
+//  'inline': the one definition the target file has of each, which the
+//  Windows copies of QFileSystemEngine call (Qt's library of Windows exports
+//  nothing of QFileSystemEntry); the inline copies of them in the ritual
+//  files of QDirEntryInfo, QTemporaryFileEngine and QFSFileEnginePrivate are
+//  taken out. Kept as it is when the generator runs again.
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -197,7 +202,7 @@ inline QFileSystemEntry::QFileSystemEntry()
 }
 
 //  from src/corelib/io/qfilesystementry.cpp, line 100, as _ZNK16QFileSystemEntry8filePathEv
-inline QString QFileSystemEntry::filePath() const
+QString QFileSystemEntry::filePath() const
 {
     resolveFilePath();
     return m_filePath;
@@ -235,7 +240,7 @@ inline QString QFileSystemEntry::path() const
 }
 
 //  from src/corelib/io/qfilesystementry.cpp, line 106, as _ZNK16QFileSystemEntry14nativeFilePathEv
-inline QFileSystemEntry::NativePath QFileSystemEntry::nativeFilePath() const
+QFileSystemEntry::NativePath QFileSystemEntry::nativeFilePath() const
 {
     resolveNativeFilePath();
     return m_nativeFilePath;
@@ -304,13 +309,13 @@ inline bool QFileSystemEntry::isRoot() const
 }
 
 //  from src/corelib/io/qfilesystementry.cpp, line 312, as _ZNK16QFileSystemEntry7isEmptyEv
-inline bool QFileSystemEntry::isEmpty() const
+bool QFileSystemEntry::isEmpty() const
 {
     return m_filePath.isEmpty() && m_nativeFilePath.isEmpty();
 }
 
 //  from src/corelib/io/qfilesystementry.cpp, line 112, as _ZNK16QFileSystemEntry15resolveFilePathEv
-inline void QFileSystemEntry::resolveFilePath() const
+void QFileSystemEntry::resolveFilePath() const
 {
     if (m_filePath.isEmpty() && !m_nativeFilePath.isEmpty()) {
 #ifdef Q_OS_WIN
@@ -464,7 +469,7 @@ void ritual_ZN16QFileSystemEntryD1Ev(QFileSystemEntry *self) {
 //  'inline' put before it where Qt did not write it.
 
 //  from src/corelib/io/qfilesystementry.cpp, line 58, as _ZN16QFileSystemEntryC1ERK7QString
-inline QFileSystemEntry::QFileSystemEntry(const QString &filePath)
+QFileSystemEntry::QFileSystemEntry(const QString &filePath)
     : m_filePath(QDir::fromNativeSeparators(filePath)),
     m_lastSeparator(Uninitialized),
     m_firstDotInFileName(Uninitialized),
@@ -473,7 +478,7 @@ inline QFileSystemEntry::QFileSystemEntry(const QString &filePath)
 }
 
 //  from src/corelib/io/qfilesystementry.cpp, line 71, as _ZN16QFileSystemEntryC1ERK7QStringNS_16FromInternalPathE
-inline QFileSystemEntry::QFileSystemEntry(const QString &filePath, FromInternalPath /* dummy */)
+QFileSystemEntry::QFileSystemEntry(const QString &filePath, FromInternalPath /* dummy */)
     : m_filePath(filePath),
     m_lastSeparator(Uninitialized),
     m_firstDotInFileName(Uninitialized),

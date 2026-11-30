@@ -1,13 +1,17 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtDataVisualiz
 //  ation/6.12.0/QtDataVisualization/private/qitemmodelbardataproxy_p.h, Qt
-//  6.12.0.
-//  Edited by hand on 2026-11-26: moc's output for
+//  6.12.0. Edited by hand on 2026-11-26: moc's output for
 //  'QItemModelBarDataProxyPrivate' is pasted in, cut from what the moc of Qt
 //  6.12.0 writes for its header: Qt's library keeps it to itself; added are
 //  3 rituals that lean on what moc writes for a class of the part Qt keeps
 //  to itself, whose ritual file carries moc's output, drafted by a copy of
 //  the generator that lets those names through. A copy of a meta-object is a
-//  second one: 'qobject_cast' between it and Qt's own does not match. Kept
+//  second one: 'qobject_cast' between it and Qt's own does not match. Edited
+//  by hand on 2026-11-30: the copy of BarItemModelHandler's constructor
+//  taken from Qt is taken out: under Microsoft's ABI it had this file write
+//  BarItemModelHandler's whole table of virtual functions, whose destructor
+//  the Windows linker found in no library, and the Cute class went with it;
+//  the ritual file of BarItemModelHandler carries the one definition. Kept
 //  as it is when the generator runs again.
 #include <QtDataVisualization/6.12.0/QtDataVisualization/private/datavisualizationglobal_p.h>
 #include <QtDataVisualization/QtDataVisualization>
@@ -117,19 +121,6 @@ inline void QBarDataProxyPrivate::setSeries(QAbstract3DSeries *series)
 inline QItemModelBarDataProxyPrivate::~QItemModelBarDataProxyPrivate()
 {
     delete m_itemModelHandler;
-}
-
-//  from ../qtdatavis3d/src/datavisualization/data/baritemmodelhandler.cpp, line 8, as _ZN19BarItemModelHandlerC1EP22QItemModelBarDataProxyP7QObject
-inline BarItemModelHandler::BarItemModelHandler(QItemModelBarDataProxy *proxy, QObject *parent)
-    : AbstractItemModelHandler(parent),
-      m_proxy(proxy),
-      m_proxyArray(0),
-      m_columnCount(0),
-      m_valueRole(noRoleIndex),
-      m_rotationRole(noRoleIndex),
-      m_haveValuePattern(false),
-      m_haveRotationPattern(false)
-{
 }
 
 //  from ../qtdatavis3d/src/datavisualization/data/qbardataproxy.cpp, line 529, as _ZN20QBarDataProxyPrivateC2EP13QBarDataProxy

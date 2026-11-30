@@ -3,14 +3,13 @@ from __future__ import annotations
 
 import json
 import os
-import re
 import time
 from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import MissingVariable
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, FrozenSet, List, Optional
+  from typing import Any, Dict, List, Optional
 
   Entry = Dict[str, Any]
 
@@ -25,31 +24,16 @@ class AiMemory:
   file, the model, the text before the suggestion and after it, what
   the model offered and what of it stood when it was judged.
 
-  The suggestions kept teach the model what the user likes: 'findKept'
-  gives those most like the code at the cursor, by the words they share
-  with the text before it, the newest first among equals, to be shown to
-  the model with each question; see 'AiCompletion.writePrompt'. The file
-  is also a set of examples to fine-tune a model with, the erased ones
-  telling what the user does not want.
+  The suggestions kept teach the model what the user likes: 'getKept'
+  gives them, the oldest first, for 'HistoryLibrary' to show the model
+  with each question; see 'AiCompletion.writePrompt'. The file is also
+  a set of examples to fine-tune a model with, the erased ones telling
+  what the user does not want. 'forget' deletes it.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def findWords(text: str) -> FrozenSet[str]:
-    """Gives the words of a text: names, numbers and keywords alike."""
-    return frozenset(re.findall(r'[A-Za-z_]\w*', text))
-
-  @staticmethod
-  def showExample(entry: Entry) -> str:
-    """Gives a suggestion kept as the model is shown it: the end of the
-    text before it, what stood of it, and the start of the text after
-    it."""
-    before = entry['before'][-800:]
-    after = entry['after'][:300]
-    return '%s%s%s' % (before, entry['kept'], after)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -121,30 +105,13 @@ class AiMemory:
     """Tells how many suggestions the user kept."""
     return sum(1 for e in self.getEntries() if e['outcome'] == 'kept')
 
-  def findKept(self, before: str, count: int, budget: int) -> List[Entry]:
-    """Gives at most 'count' suggestions kept, most like the code before
-    the cursor first, all together shown in at most 'budget' letters;
-    none that shares no word with it."""
-    if count <= 0:
-      return []
-    here = self.findWords(before[-600:])
-    scored = []
-    for index, entry in enumerate(self.getEntries()):
-      if entry['outcome'] != 'kept' or not entry['kept'].strip():
-        continue
-      words = self.findWords(entry['before'][-600:] + entry['kept'])
-      shared = len(here & words)
-      if shared:
-        scored.append((shared / (len(here | words) or 1), index, entry))
-    scored.sort(key=lambda found: (found[0], found[1]), reverse=True)
-    chosen, used = [], 0
-    for _, _, entry in scored:
-      size = len(self.showExample(entry))
-      if len(chosen) == count or used + size > budget:
-        continue
-      chosen.append(entry)
-      used += size
-    return chosen
+  def getKept(self) -> List[Entry]:
+    """Gives the suggestions the user kept, the oldest first."""
+    return [e for e in self.getEntries() if e['outcome'] == 'kept']
+
+  def countErased(self) -> int:
+    """Tells how many suggestions the user erased."""
+    return sum(1 for e in self.getEntries() if e['outcome'] == 'erased')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -198,3 +165,11 @@ class AiMemory:
     with open(target, 'a', encoding='utf-8') as file:
       file.write(json.dumps(entry, ensure_ascii=False) + '\n')
     return entry
+
+  def forget(self) -> None:
+    """Deletes every suggestion remembered, the file with them."""
+    path = self.getPath()
+    if os.path.isfile(path):
+      os.remove(path)
+    self.__memory_entries__ = []
+    self.__memory_stamp__ = None

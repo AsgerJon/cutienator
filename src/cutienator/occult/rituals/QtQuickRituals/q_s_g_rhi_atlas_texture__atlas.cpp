@@ -1,11 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtQuick/6.12.0/QtQuick/private/qsgrhiatlastexture_p.h, Qt 6.12.0.
-//  Edited by hand on 2026-11-26: added are 1 rituals that lean on what moc
-//  writes for a class of the part Qt keeps to itself, whose ritual file
-//  carries moc's output, drafted by a copy of the generator that lets those
-//  names through. A copy of a meta-object is a second one: 'qobject_cast'
-//  between it and Qt's own does not match. Kept as it is when the generator
-//  runs again.
+//  QtQuick/6.12.0/QtQuick/private/qsgrhiatlastexture_p.h, Qt 6.12.0. Edited
+//  by hand on 2026-11-26: added are 1 rituals that lean on what moc writes
+//  for a class of the part Qt keeps to itself, whose ritual file carries
+//  moc's output, drafted by a copy of the generator that lets those names
+//  through. A copy of a meta-object is a second one: 'qobject_cast' between
+//  it and Qt's own does not match. Edited by hand on 2026-11-30: the copy of
+//  Texture's constructor taken from Qt is taken out: under Microsoft's ABI
+//  it had this file write Texture's whole table of virtual functions, whose
+//  destructor the Windows linker found in no library; the ritual file of
+//  Texture carries the one definition. Kept as it is when the generator runs
+//  again.
 #include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -35,23 +39,6 @@
 //      GPL-3.0-only
 //  Each function is as Qt wrote it, with the word
 //  'inline' put before it where Qt did not write it.
-
-//  from ../qtdeclarative/src/quick/scenegraph/util/qsgrhiatlastexture.cpp, line 363, as _ZN18QSGRhiAtlasTexture7TextureC1EPNS_5AtlasERK5QRectRK6QImage
-namespace QSGRhiAtlasTexture {
-inline Texture::Texture(Atlas *atlas, const QRect &textureRect, const QImage &image)
-    : TextureBase(atlas, textureRect)
-    , m_image(image)
-    , m_has_alpha(image.hasAlphaChannel())
-{
-    float w = atlas->size().width();
-    float h = atlas->size().height();
-    QRect nopad = atlasSubRectWithoutPadding();
-    m_texture_coords_rect = QRectF(nopad.x() / w,
-                                   nopad.y() / h,
-                                   nopad.width() / w,
-                                   nopad.height() / h);
-}
-}  // namespace QSGRhiAtlasTexture
 
 //  from ../qtdeclarative/src/quick/scenegraph/util/qsgrhiatlastexture.cpp, line 201, as _ZN18QSGRhiAtlasTexture5Atlas15generateTextureEv
 namespace QSGRhiAtlasTexture {

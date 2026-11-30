@@ -1,14 +1,18 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DQuickScene2D/6.12.0/Qt3DQuickScene2D/private/scene2dmanager_p.h, Qt
-//  6.12.0.
-//  Edited by hand on 2026-11-26: moc's output for
+//  6.12.0. Edited by hand on 2026-11-26: moc's output for
 //  'Qt3DRender::Quick::Scene2DManager' is pasted in, cut from what the moc
 //  of Qt 6.12.0 writes for its header: Qt's library keeps it to itself;
 //  added are 2 rituals that lean on what moc writes for a class of the part
 //  Qt keeps to itself, whose ritual file carries moc's output, drafted by a
 //  copy of the generator that lets those names through. A copy of a meta-
 //  object is a second one: 'qobject_cast' between it and Qt's own does not
-//  match. Kept as it is when the generator runs again.
+//  match. Edited by hand on 2026-11-30: the constructor and the destructor
+//  taken from Qt are no longer 'inline': the one definition the target file
+//  has of each, which another ritual file of the part calls (under
+//  Microsoft's ABI its own copy of the constructor wrote the table of
+//  virtual functions there, with a destructor no library has). Kept as it is
+//  when the generator runs again.
 #include <Qt3DQuickScene2D/6.12.0/Qt3DQuickScene2D/private/qt3dquickscene2d_global_p.h>
 #include <Qt3DQuickScene2D/Qt3DQuickScene2D>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -188,7 +192,7 @@ inline bool Scene2DManager::event(QEvent *e)
 //  from ../qt3d/src/quick3d/quick3dscene2d/items/scene2dmanager.cpp, line 40, as _ZN10Qt3DRender5Quick14Scene2DManagerC1EPNS0_15QScene2DPrivateE
 namespace Qt3DRender::Quick {
 using namespace Qt3DCore;
-inline Scene2DManager::Scene2DManager(QScene2DPrivate *priv)
+Scene2DManager::Scene2DManager(QScene2DPrivate *priv)
     : m_rootItem(nullptr)
     , m_item(nullptr)
     , m_priv(priv)
@@ -219,7 +223,7 @@ inline Scene2DManager::Scene2DManager(QScene2DPrivate *priv)
 //  from ../qt3d/src/quick3d/quick3dscene2d/items/scene2dmanager.cpp, line 67, as _ZN10Qt3DRender5Quick14Scene2DManagerD1Ev
 namespace Qt3DRender::Quick {
 using namespace Qt3DCore;
-inline Scene2DManager::~Scene2DManager()
+Scene2DManager::~Scene2DManager()
 {
     m_sharedObject = nullptr;
 }

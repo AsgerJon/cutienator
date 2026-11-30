@@ -184,8 +184,9 @@ class MacOS(System):
       'QtCore.framework/Versions/A/QtCore', so it is that folder and not
       the framework that the built file has to carry.
 
-    Then Apple's frameworks a ritual file of Objective-C++ calls, and
-    the runtime of Objective-C ('-lobjc'). Nothing more: Apple's linker
+    Then Apple's frameworks a ritual file of Objective-C++ calls, the
+    runtime of Objective-C ('-lobjc') and the system's zlib ('-lz'), which
+    Qt for macOS uses as its own. Nothing more: Apple's linker
     refuses a function no Qt shared object
     offers by itself, what '-Wl,--no-undefined' asks on Linux, and
     warns that its own word for it, '-undefined error', is deprecated.
@@ -195,11 +196,13 @@ class MacOS(System):
     #  it. Code taken from Qt's source for macOS calls some more:
     #  Security, as 'getProxyAuth' of qnetworkaccessmanager.cpp does,
     #  and CoreServices, whose FSEvents qfilesystemwatcher_fsevents.mm
-    #  uses.
+    #  uses. Qt for macOS is built on the system's zlib, which the copy
+    #  of qdecompresshelper.cpp calls ('inflate').
     apple = (
         '-framework', 'Foundation', '-framework', 'AppKit',
         '-framework', 'Metal', '-framework', 'QuartzCore',
-        '-framework', 'Security', '-framework', 'CoreServices', '-lobjc')
+        '-framework', 'Security', '-framework', 'CoreServices', '-lobjc',
+        '-lz')
     return ('-Wl,-rpath,%s' % qtFolder, *apple)
 
   def readOutsideLibraries(self, qtFile: str) -> Paths:

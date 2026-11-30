@@ -1,13 +1,17 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtQuick/6.12.0/QtQuick/private/qsgrhiatlastexture_p.h, Qt 6.12.0.
-//  Edited by hand on 2026-11-26: moc's output for
-//  'QSGRhiAtlasTexture::Texture' is pasted in, cut from what the moc of Qt
-//  6.12.0 writes for its header: Qt's library keeps it to itself; added are
-//  2 rituals that lean on what moc writes for a class of the part Qt keeps
-//  to itself, whose ritual file carries moc's output, drafted by a copy of
-//  the generator that lets those names through. A copy of a meta-object is a
-//  second one: 'qobject_cast' between it and Qt's own does not match. Kept
-//  as it is when the generator runs again.
+//  QtQuick/6.12.0/QtQuick/private/qsgrhiatlastexture_p.h, Qt 6.12.0. Edited
+//  by hand on 2026-11-26: moc's output for 'QSGRhiAtlasTexture::Texture' is
+//  pasted in, cut from what the moc of Qt 6.12.0 writes for its header: Qt's
+//  library keeps it to itself; added are 2 rituals that lean on what moc
+//  writes for a class of the part Qt keeps to itself, whose ritual file
+//  carries moc's output, drafted by a copy of the generator that lets those
+//  names through. A copy of a meta-object is a second one: 'qobject_cast'
+//  between it and Qt's own does not match. Edited by hand on 2026-11-30: the
+//  constructor and the destructor taken from Qt are no longer 'inline': the
+//  one definition the target file has of each, which another ritual file of
+//  the part calls (under Microsoft's ABI its own copy of the constructor
+//  wrote the table of virtual functions there, with a destructor no library
+//  has). Kept as it is when the generator runs again.
 #include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -239,7 +243,7 @@ inline void AtlasBase::remove(TextureBase *t)
 
 //  from ../qtdeclarative/src/quick/scenegraph/util/qsgrhiatlastexture.cpp, line 363, as _ZN18QSGRhiAtlasTexture7TextureC1EPNS_5AtlasERK5QRectRK6QImage
 namespace QSGRhiAtlasTexture {
-inline Texture::Texture(Atlas *atlas, const QRect &textureRect, const QImage &image)
+Texture::Texture(Atlas *atlas, const QRect &textureRect, const QImage &image)
     : TextureBase(atlas, textureRect)
     , m_image(image)
     , m_has_alpha(image.hasAlphaChannel())
@@ -256,7 +260,7 @@ inline Texture::Texture(Atlas *atlas, const QRect &textureRect, const QImage &im
 
 //  from ../qtdeclarative/src/quick/scenegraph/util/qsgrhiatlastexture.cpp, line 377, as _ZN18QSGRhiAtlasTexture7TextureD1Ev
 namespace QSGRhiAtlasTexture {
-inline Texture::~Texture()
+Texture::~Texture()
 {
     if (m_nonatlas_texture)
         delete m_nonatlas_texture;
