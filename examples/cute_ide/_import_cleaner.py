@@ -46,13 +46,15 @@ class ImportCleaner:
       if not kept:
         edits.append((first, last, None))
         continue
-      edits.append((first, last, cls._write(record, kept)))
+      edits.append((first, last, cls.writeImport(record, kept)))
     return sorted(edits, key=lambda edit: -edit[0])
 
   @classmethod
-  def _write(cls, record: dict, kept: List[Tuple[str, Optional[str]]]
-             ) -> List[str]:
-    """Gives the lines of an import of the names kept."""
+  def writeImport(cls, record: dict,
+                  kept: List[Tuple[str, Optional[str]]]) -> List[str]:
+    """Gives the lines of an import of the names kept, each (name,
+    name as) or (name, None): the record has the 'column' it begins at,
+    the 'module', or None for 'import', and the 'level' of its dots."""
     indent = ' ' * record['column']
     words = ['%s as %s' % pair if pair[1] else pair[0] for pair in kept]
     if record['module'] is None:

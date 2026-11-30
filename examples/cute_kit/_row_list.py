@@ -7,13 +7,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from cutienator.QtCore import QPointF, QRectF, QSize, Qt
-from cutienator.QtGui import QFont, QFontMetricsF, QPainter
+from cutienator.QtGui import QFont, QFontMetricsF, QPainter, QPen
 from cutienator.QtWidgets import QAbstractScrollArea, QFrame, QWidget
 
 from ._theme import Theme
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Callable, List, Optional
+  from typing import Any, Callable, List, Optional
 
   from cutienator.QtGui import QKeyEvent, QMouseEvent, QPaintEvent
   from cutienator.QtGui import QResizeEvent
@@ -30,7 +30,9 @@ class RowList(QAbstractScrollArea):
   is current; a click makes it so, and the keys Up, Down, Page Up, Page
   Down, Home and End move it. A double click or Return chooses it: the
   function of choosing is given the row. With 'setSingleClick' a click
-  chooses at once, as in a picker.
+  chooses at once, as in a picker. A row with a check box: a click on
+  the box, or Space, gives the row to the function of checking, which
+  shows the rows anew as it decides; the list changes nothing itself.
 
   Nothing reaches Python by signals: the widget is told by its own
   functions Qt calls, 'paintEvent', 'mousePressEvent' and the others.
@@ -55,6 +57,10 @@ class RowList(QAbstractScrollArea):
   __current_action__ = None
   __empty_text__ = ''
   __single_click__ = False
+  __check_action__ = None
+  #  The size of a check box, and the room it takes before the text.
+  __check_size__ = 14
+  __check_room__ = 22
 
   #  Public Variables
 
@@ -125,6 +131,11 @@ class RowList(QAbstractScrollArea):
     """Sets the function told the row that becomes current."""
     self.__current_action__ = action
 
+  def setCheckAction(self, action: RowAction) -> None:
+    """Sets the function a row is given when its check box is clicked
+    or Space is pressed on it."""
+    self.__check_action__ = action
+
   def setEmptyText(self, text: str) -> None:
     """Sets the text shown when there are no rows."""
     self.__empty_text__ = text
@@ -164,6 +175,38 @@ class RowList(QAbstractScrollArea):
     bar.setPageStep(max(1, page))
     bar.setSingleStep(height)
 
+  def _drawCheck(self, painter: QPainter, check: Any, left: float,
+                 top: float, height: float) -> None:
+    """Draws a check box: filled and checked, filled with a dash for
+    'partial', or empty."""
+    size = self.__check_size__
+    box = QRectF(left, top + (height - size) / 2, size, size)
+    painter.setPen(Theme.getColor('muted'))
+    painter.setBrush(Theme.getColor('highlight') if check else
+                     Theme.getColor('base'))
+    painter.drawRoundedRect(box, 3, 3)
+    if not check:
+      return
+    pen = QPen(Theme.getColor('bright'))
+    pen.setWidthF(2.0)
+    painter.setPen(pen)
+    middle = box.center().y()
+    if check == 'partial':
+      painter.drawLine(QPointF(box.left() + 3, middle),
+                       QPointF(box.right() - 3, middle))
+      return
+    painter.drawLine(QPointF(box.left() + 3, middle),
+                     QPointF(box.left() + size * 0.42, box.bottom() - 3.5))
+    painter.drawLine(QPointF(box.left() + size * 0.42, box.bottom() - 3.5),
+                     QPointF(box.right() - 3, box.top() + 3.5))
+
+  def _isOnCheck(self, row: Row, x: float) -> bool:
+    """Tells whether a point of a row lies on its check box."""
+    if row.getCheck() is None:
+      return False
+    left = 8.0 + 16.0 * row.getIndent()
+    return left - 2 <= x <= left + self.__check_size__ + 4
+
   def _drawText(self, painter: QPainter, row: Row, left: float,
                 base: float, room: float) -> float:
     """Draws the text of a row from a point, its matched letters bold,
@@ -174,9 +217,10 @@ class RowList(QAbstractScrollArea):
     strong.setBold(True)
     metrics = (QFontMetricsF(plain), QFontMetricsF(strong))
     text, places = row.getText(), row.getPlaces()
+    color = row.getColor() or 'text'
     if not places:
       painter.setFont(plain)
-      painter.setPen(Theme.getColor('text'))
+      painter.setPen(Theme.getColor(color))
       shown = metrics[0].elidedText(text, Qt.TextElideMode.ElideMiddle,
                                     room)
       painter.drawText(QPointF(left, base), shown)
@@ -189,7 +233,7 @@ class RowList(QAbstractScrollArea):
         end += 1
       piece = text[start:end]
       painter.setFont(strong if matched else plain)
-      painter.setPen(Theme.getColor('highlight' if matched else 'text'))
+      painter.setPen(Theme.getColor('highlight' if matched else color))
       painter.drawText(QPointF(left, base), piece)
       left += metrics[1 if matched else 0].horizontalAdvance(piece)
       start = end
@@ -242,6 +286,9 @@ class RowList(QAbstractScrollArea):
                          Theme.getColor('highlight', 90))
       left = 8.0 + 16.0 * row.getIndent()
       base = top + (height + metrics.ascent() - metrics.descent()) / 2
+      if row.getCheck() is not None:
+        self._drawCheck(painter, row.getCheck(), left, top, height)
+        left += self.__check_room__
       badge = row.getBadge()
       if badge is not None:
         letter, color = badge
@@ -278,6 +325,11 @@ class RowList(QAbstractScrollArea):
     if index < 0:
       return
     self.setCurrentIndex(index)
+    row = self.getRows()[index]
+    if self.__check_action__ is not None and self._isOnCheck(
+        row, event.position().x()):
+      self.__check_action__(row)
+      return
     if self.__single_click__:
       self.choose()
 
@@ -302,6 +354,10 @@ class RowList(QAbstractScrollArea):
       self.setCurrentIndex(len(self.getRows()) - 1)
     elif key in (Key.Key_Return.value, Key.Key_Enter.value):
       self.choose()
+    elif key == Key.Key_Space.value and self.__check_action__ is not None:
+      row = self.getCurrent()
+      if row is not None and row.getCheck() is not None:
+        self.__check_action__(row)
     else:
       super().keyPressEvent(event)
 

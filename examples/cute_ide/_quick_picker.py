@@ -12,7 +12,7 @@ from cutienator.QtWidgets import QFrame, QLabel, QVBoxLayout, QWidget
 from ..cute_kit import RowList, SearchField
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Callable, List
+  from typing import Callable, List, Optional
 
   from ..cute_kit import Row
 
@@ -137,10 +137,12 @@ class QuickPicker(QFrame):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def showPicker(self, title: str, provider: Provider,
-                 action: Callable[[Row], None], text: str = '') -> None:
-    """Shows the picker over the top of its window, with a title, the
-    function that gives the rows of a text, the function given the row
-    chosen, and a text to begin with."""
+                 action: Callable[[Row], None], text: str = '',
+                 place: Optional[QPoint] = None) -> None:
+    """Shows the picker over the top of its window, or at a place of
+    the screen, as under the cursor, with a title, the function that
+    gives the rows of a text, the function given the row chosen, and a
+    text to begin with."""
     self.__picker_title__.setText(title)
     self.__picker_provider__ = provider
     self.__picker_action__ = action
@@ -148,9 +150,12 @@ class QuickPicker(QFrame):
     field.setText(text)
     field.syncText()
     owner = self.parentWidget()
-    width = min(680, max(360, owner.width() - 120))
-    corner = owner.mapToGlobal(QPoint((owner.width() - width) // 2, 70))
-    self.setGeometry(corner.x(), corner.y(), width, 440)
+    if place is None:
+      width = min(680, max(360, owner.width() - 120))
+      corner = owner.mapToGlobal(QPoint((owner.width() - width) // 2, 70))
+      self.setGeometry(corner.x(), corner.y(), width, 440)
+    else:
+      self.setGeometry(place.x(), place.y(), 600, 260)
     self.refresh()
     self.show()
     self.raise_()

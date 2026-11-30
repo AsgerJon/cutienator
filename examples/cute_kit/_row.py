@@ -6,7 +6,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Optional, Sequence, Tuple
+  from typing import Any, Optional, Sequence, Tuple, Union
 
 
 class Row:
@@ -16,7 +16,9 @@ class Row:
   ('C', 'cyan'); the places of the letters of the text drawn bold, as
   the letters a picker matched; how many steps it is indented; whether
   the text is bold; and whatever the program keeps with it, as the
-  path of a file.
+  path of a file. A row may have a check box, checked, not, or
+  'partial', as a group some of whose rows are checked; and its text
+  may have a color of the 'Theme' of its own, as 'blue'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -39,6 +41,8 @@ class Row:
   __row_indent__ = 0
   __row_bold__ = False
   __row_places__ = ()
+  __row_check__ = None
+  __row_color__ = None
 
   #  Public Variables
 
@@ -76,6 +80,16 @@ class Row:
     """Gives the places of the letters drawn bold."""
     return self.__row_places__
 
+  def getCheck(self) -> Optional[Union[bool, str]]:
+    """Gives the state of the check box: True, False or 'partial', or
+    None for a row without one."""
+    return self.__row_check__
+
+  def getColor(self) -> Optional[str]:
+    """Gives the color of the text, a name of the 'Theme', or None for
+    the color of text."""
+    return self.__row_color__
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -99,8 +113,21 @@ class Row:
   def __init__(self, text: str, detail: str = '',
                badge: Optional[Tuple[str, str]] = None, payload: Any = None,
                indent: int = 0, bold: bool = False,
-               places: Sequence[int] = ()) -> None:
-    """A row of a text, and what else it shows and holds."""
+               places: Sequence[int] = (),
+               check: Optional[Union[bool, str]] = None,
+               color: Optional[str] = None) -> None:
+    """
+    A row of a text, and what else it shows and holds.
+
+    Raises
+    ------
+
+    ValueError
+      The check is none of True, False, 'partial' and None.
+    """
+    if check not in (None, True, False, 'partial'):
+      raise ValueError("A check is True, False, 'partial' or None, not "
+                       '%r.' % (check,))
     self.__row_text__ = text
     self.__row_detail__ = detail
     self.__row_badge__ = badge
@@ -108,6 +135,8 @@ class Row:
     self.__row_indent__ = indent
     self.__row_bold__ = bold
     self.__row_places__ = frozenset(places)
+    self.__row_check__ = check
+    self.__row_color__ = color
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

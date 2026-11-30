@@ -34,6 +34,7 @@ from ._git_changes import GitChanges
 from ._ide_settings import IdeSettings
 from ._line_gutter import LineGutter
 from ._line_marks import LineMarks
+from ._problem import Problem
 from ._python_highlighter import PythonHighlighter
 from ._python_lexer import PythonLexer
 from ._selection_steps import SelectionSteps
@@ -46,8 +47,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from cutienator.QtGui import QFocusEvent, QMouseEvent
   from cutienator.QtGui import QPaintEvent, QResizeEvent, QTextBlock
   from cutienator.QtGui import QWheelEvent
-
-  from ._problem import Problem
 
   Line = Tuple[QTextBlock, float, int, str]
   Edit = Tuple[int, int, Optional[List[str]]]
@@ -278,12 +277,15 @@ class CodeEditor(QPlainTextEdit):
     return self.__parsed_analysis__
 
   def getProblemMarks(self) -> Dict[int, str]:
-    """Gives the worst severity of the problems of each line."""
+    """Gives the worst severity of the problems of each line; a line
+    with only problems not highlighted has no mark."""
     marks = {}
     order = ('weak', 'warning', 'error')
     for line, problems in (self.__problem_lines__ or {}).items():
-      marks[line] = max((p.getSeverity() for p in problems),
-                        key=order.index)
+      shown = [p.getSeverity() for p in problems
+               if p.getSeverity() != Problem.INFO]
+      if shown:
+        marks[line] = max(shown, key=order.index)
     return marks
 
   def getProblemsAt(self, line: int, column: int) -> List[Problem]:
@@ -910,6 +912,8 @@ class CodeEditor(QPlainTextEdit):
     boxes = []
     for block, top, line, text in lines:
       for problem in problems.get(line + 1, ()):
+        if problem.getSeverity() == Problem.INFO:
+          continue
         column = min(problem.getColumn(), max(0, len(text) - 1))
         end = min(len(text), column + problem.getLength())
         x = self._findX(text, column, block, left)

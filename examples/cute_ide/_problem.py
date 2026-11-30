@@ -6,7 +6,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  pass
+  from typing import Optional
 
 
 class Problem:
@@ -14,7 +14,13 @@ class Problem:
   One thing wrong in a file: the line, counted from 1, the column and
   the length in characters, how bad it is and what it is. 'ERROR' is
   code Python refuses, 'WARNING' code that runs but is likely wrong,
-  'WEAK' code that does nothing, as an import never used.
+  'WEAK' code that does nothing, as an import never used; 'INFO' one
+  the profile of inspections wants listed, and not marked in the code.
+  An inspection's profile may give its problems any of the four.
+
+  A problem an inspection found has its key, as 'E302' or
+  'unusedLocal', by which a comment may suppress it; see
+  'Suppressions'. Python's own refusal has none.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -29,6 +35,7 @@ class Problem:
   ERROR = 'error'
   WARNING = 'warning'
   WEAK = 'weak'
+  INFO = 'info'
 
   #  Fallback Variables
 
@@ -38,6 +45,7 @@ class Problem:
   __problem_length__ = None
   __problem_severity__ = None
   __problem_message__ = None
+  __problem_key__ = None
 
   #  Public Variables
 
@@ -60,8 +68,13 @@ class Problem:
     return self.__problem_length__
 
   def getSeverity(self) -> str:
-    """Gives 'ERROR', 'WARNING' or 'WEAK'."""
+    """Gives 'ERROR', 'WARNING', 'WEAK' or 'INFO'."""
     return self.__problem_severity__
+
+  def getKey(self) -> Optional[str]:
+    """Gives the key of the inspection that found it, or None for
+    Python's own refusal."""
+    return self.__problem_key__
 
   def getMessage(self) -> str:
     """Gives what is wrong, in a sentence."""
@@ -90,16 +103,17 @@ class Problem:
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def __init__(self, line: int, column: int, length: int, severity: str,
-               message: str) -> None:
+               message: str, key: Optional[str] = None) -> None:
     """A problem at a line and a column, of a length, a severity and a
     message."""
-    if severity not in (self.ERROR, self.WARNING, self.WEAK):
+    if severity not in (self.ERROR, self.WARNING, self.WEAK, self.INFO):
       raise ValueError('no severity %r' % (severity,))
     self.__problem_line__ = max(1, int(line))
     self.__problem_column__ = max(0, int(column))
     self.__problem_length__ = max(1, int(length))
     self.__problem_severity__ = severity
     self.__problem_message__ = message
+    self.__problem_key__ = key
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

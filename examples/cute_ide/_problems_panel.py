@@ -36,6 +36,7 @@ class ProblemsPanel(RowList):
       Problem.ERROR: ('E', 'red'),
       Problem.WARNING: ('W', 'yellow'),
       Problem.WEAK: ('i', 'muted'),
+      Problem.INFO: ('-', 'muted'),
   }
 
   #  Fallback Variables

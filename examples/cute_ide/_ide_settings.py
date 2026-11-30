@@ -5,8 +5,10 @@ the commands."""
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import copy
 from typing import TYPE_CHECKING
 
+from ._inspections import Inspections
 from ._managed_pins import ManagedPins
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -29,9 +31,12 @@ class IdeSettings:
   lines in a row; 'spacesBeforeComment', before a comment after code;
   'spacesAroundOperators' and 'spaceAfterComma', for a reformat.
 
-  The inspections: 'inspections', those the user turned off, or on,
-  'off' or 'on' by key, as 'E302'; any other is as 'Inspections' has
-  it by default.
+  The inspections: 'inspectionProfiles', the profiles of the
+  inspections by name, each what the user changed of them, and
+  'inspectionProfile', the name of the one in use, 'Default' unless
+  the user chose another; see 'Inspections'. A session that has the
+  setting 'inspections' of before, the inspections turned 'on' or
+  'off' by key, has them in the profile 'Default'.
 
   The look: 'colorScheme', the name of the color scheme of the code,
   one Cute IDE comes with or one of 'colorSchemes', those the user
@@ -105,6 +110,8 @@ class IdeSettings:
     if type(value) is not type(default):
       raise ValueError("The setting '%s' takes a %s, not %r." % (
           name, type(default).__name__, value))
+    if isinstance(default, dict) and len(field) > 1:
+      return field[1](value)
     if isinstance(default, dict):
       made = {}
       for key, text in value.items():
@@ -142,8 +149,45 @@ class IdeSettings:
     """
     if not isinstance(record, dict):
       raise ValueError('The settings are a dict, not %r.' % (record,))
-    return cls(**{name: value for name, value in record.items()
-                  if name not in cls.RETIRED})
+    values = {name: value for name, value in record.items()
+              if name not in cls.RETIRED}
+    if 'inspections' in values:
+      values = cls._moveInspections(values)
+    return cls(**values)
+
+  @staticmethod
+  def _moveInspections(values: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Gives the values of a record of before the profiles of inspections:
+    the inspections it turned 'on' or 'off' moved into the profile
+    'Default', where that profile does not exist yet.
+
+    Raises
+    ------
+
+    ValueError
+      The setting holds what is not 'on' or 'off' by the key of an
+      inspection, or the record has the profile 'Default' already.
+    """
+    moved = dict(values)
+    chosen = moved.pop('inspections')
+    if not isinstance(chosen, dict) or not all(
+        isinstance(key, str) and value in ('on', 'off')
+        for key, value in chosen.items()):
+      raise ValueError("The setting 'inspections' is 'on' or 'off' by the "
+                       'key of an inspection, not %r.' % (chosen,))
+    profiles = dict(moved.get('inspectionProfiles', {}))
+    if Inspections.DEFAULT in profiles:
+      raise ValueError("The settings have both 'inspections' of before "
+                       "and the profile 'Default'.")
+    profile = {}
+    for key, value in chosen.items():
+      if (value == 'on') != Inspections.getEntry(key)[5]:
+        profile[key] = {'on': value == 'on'}
+    if profile:
+      profiles[Inspections.DEFAULT] = profile
+    moved['inspectionProfiles'] = profiles
+    return moved
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,7 +236,8 @@ class IdeSettings:
       'aiKeepSeconds': (30, 1, 600),
       'aiHistoryChars': (60000, 1000, 300000),
       'keymap': ({},),
-      'inspections': ({},),
+      'inspectionProfile': ('Default',),
+      'inspectionProfiles': ({}, Inspections.checkProfiles),
       'colorScheme': ('Cute Dark',),
       'colorSchemes': ({},),
       'stickyLines': (5, 0, 10),
@@ -225,8 +270,7 @@ class IdeSettings:
       raise KeyError("There is no setting '%s'." % name)
     value = self.__settings_values__[name]
     if isinstance(value, dict):
-      return {key: dict(inner) if isinstance(inner, dict) else inner
-              for key, inner in value.items()}
+      return copy.deepcopy(value)
     return value
 
   def getIndentUnit(self) -> str:
@@ -285,7 +329,8 @@ class IdeSettings:
     ------
 
     ValueError
-      A name is no setting, or a value is not one it takes.
+      A name is no setting, a value is not one it takes, or the profile
+      of inspections in use is not there.
     """
     for name in values:
       if name not in self.FIELDS:
@@ -293,6 +338,12 @@ class IdeSettings:
     made = {}
     for name, field in self.FIELDS.items():
       made[name] = self._check(name, values.get(name, field[0]), field)
+    chosen = made['inspectionProfile']
+    if chosen != Inspections.DEFAULT and (
+        chosen not in made['inspectionProfiles']):
+      raise ValueError("The profile of inspections '%s' in use is none of "
+                       'the profiles: %s.' % (chosen, ', '.join(sorted(
+                           made['inspectionProfiles'])) or 'none'))
     self.__settings_values__ = made
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

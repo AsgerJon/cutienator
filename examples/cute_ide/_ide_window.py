@@ -3,6 +3,7 @@
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import ast
 import difflib
 import keyword
 import os
@@ -48,12 +49,15 @@ from ._git_changes import GitChanges
 from ._ide_settings import IdeSettings
 from ._ide_icons import IdeIcons
 from ._import_cleaner import ImportCleaner
+from ._inspection_panel import InspectionPanel
+from ._inspections import Inspections
 from ._local_history import LocalHistory
 from ._local_history_dialog import LocalHistoryDialog
 from ._navigation_history import NavigationHistory
 from ._problems_panel import ProblemsPanel
 from ._project_index import ProjectIndex
 from ._project_tree import ProjectTree
+from ._quick_fixes import QuickFixes
 from ._quick_picker import QuickPicker
 from ._run_config import RunConfig
 from ._run_config_dialog import RunConfigDialog
@@ -62,12 +66,15 @@ from ._save_actions import SaveActions
 from ._session import Session
 from ._settings_dialog import SettingsDialog
 from ._structure_panel import StructurePanel
+from ._suppressions import Suppressions
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
   from cutienator.QtGui import QCloseEvent, QDragEnterEvent, QDropEvent
   from cutienator.QtCore import QTimerEvent
+
+  from ._problem import Problem
 
   Keys = Union[str, QKeySequence.StandardKey, None]
 
@@ -93,6 +100,10 @@ class IdeWindow(QMainWindow):
   loses the focus, without the actions on save. A save the user asks
   for runs the actions first and only then asks whether the file has
   changes, so Ctrl+S on a file with none still reformats it.
+
+  Alt+Enter, Show Context Actions as PyCharm names it, offers for a
+  problem at the cursor the comments that suppress it, turning its
+  inspection off, and its settings; see 'findContextActions'.
 
   cutienator has no signals yet, so the window asks on a timer, every
   'TICK' milliseconds: whether the text of the editor shown changed,
@@ -126,7 +137,7 @@ class IdeWindow(QMainWindow):
   #  'CodeEditor.event'.
   SUGGESTION_COMMANDS = ('Accept Suggested Word', 'Accept Suggested Line')
   PANELS = ('Project', 'Structure', 'Run', 'Debug', 'Console', 'Find',
-            'Problems')
+            'Problems', 'Inspection')
 
   #  Fallback Variables
 
@@ -156,6 +167,7 @@ class IdeWindow(QMainWindow):
   __structure_panel__ = None
   __problems_panel__ = None
   __find_panel__ = None
+  __inspection_panel__ = None
   __run_panel__ = None
   __console_panel__ = None
   __window_picker__ = None
@@ -334,6 +346,10 @@ class IdeWindow(QMainWindow):
   def getProblemsPanel(self) -> ProblemsPanel:
     """Gives the list of problems."""
     return self.__problems_panel__
+
+  def getInspectionPanel(self) -> InspectionPanel:
+    """Gives the panel of Inspect Code."""
+    return self.__inspection_panel__
 
   def getFindPanel(self) -> FindPanel:
     """Gives Find in Files."""
@@ -570,6 +586,13 @@ class IdeWindow(QMainWindow):
     finder.setFilesSource(lambda: self.getIndex().getFiles())
     finder.setRelativeSource(lambda path: self.getIndex().getRelative(path))
     finder.setOpenAction(self.openAt)
+    inspector = InspectionPanel()
+    inspector.setRelativeSource(lambda path: self.getIndex().getRelative(
+        path))
+    inspector.setOpenAction(self.openAt)
+    inspector.setSettingsSource(self.getSettings)
+    inspector.setTextSource(self._findOpenText)
+    self.__inspection_panel__ = inspector
     run = RunPanel(False)
     run.setAgainAction(self.runAgain)
     run.setOpenAction(self.openAt)
@@ -592,11 +615,12 @@ class IdeWindow(QMainWindow):
                                ('Debug', debug, bottom),
                                ('Console', console, bottom),
                                ('Find', finder, bottom),
-                               ('Problems', problems, bottom)):
+                               ('Problems', problems, bottom),
+                               ('Inspection', inspector, bottom)):
       self._addDock(name, widget, area)
     docks = self.__window_docks__
     self.tabifyDockWidget(docks['Project'], docks['Structure'])
-    for name in ('Debug', 'Console', 'Find', 'Problems'):
+    for name in ('Debug', 'Console', 'Find', 'Problems', 'Inspection'):
       self.tabifyDockWidget(docks['Run'], docks[name])
     docks['Project'].raise_()
     docks['Run'].raise_()
@@ -872,6 +896,9 @@ class IdeWindow(QMainWindow):
     add(menu, 'Remove &Unused Imports', 'Ctrl+Alt+O',
         self.removeUnusedImports)
     add(menu, 'Reformat C&ode', 'Ctrl+Alt+L', self.reformatCode)
+    add(menu, 'Show Context &Actions', 'Alt+Return',
+        self.showContextActions)
+    add(menu, '&Inspect Code...', None, self.inspectCode)
     add(menu, 'Update Copyright &Notice', None, self.updateNotice)
     add(menu, 'Download AI &Model', None, self.downloadAiModel)
     menu.addSeparator()
@@ -935,6 +962,8 @@ class IdeWindow(QMainWindow):
                          ('3', 'Find'), ('6', 'Problems')):
       add(menu, '&%s Panel' % name, 'Alt+%s' % number,
           lambda name=name: self.togglePanel(name))
+    add(menu, 'I&nspection Panel', None,
+        lambda: self.togglePanel('Inspection'))
     menu.addSeparator()
     add(menu, '&Bigger Font', 'Ctrl+Alt+=', lambda: self.zoom(1))
     add(menu, '&Smaller Font', 'Ctrl+Alt+-', lambda: self.zoom(-1))
@@ -2073,6 +2102,177 @@ class IdeWindow(QMainWindow):
     editor.poll()
     self.say('Removed the unused imports of %d lines.' % len(edits))
 
+  def findContextActions(self, editor: CodeEditor) -> List[Row]:
+    """
+    Gives what Alt+Enter offers at the cursor of an editor, for each
+    problem an inspection found there, or on the cursor's line when none
+    is under it: first its fixes, see 'QuickFixes', with Rename for a
+    name that hides a built-in or reads as a digit and Remove All Unused
+    Imports for an import; then the comments that suppress it, for its
+    line, its statement, function, class or file, as 'Suppressions'
+    writes them; turning its inspection off in the profile in use; and
+    the settings of its inspection. Each row holds the function that
+    does it.
+    """
+    analysis = editor.getAnalysis()
+    if analysis is None or not analysis.isParsed():
+      return []
+    line, column = editor.getCursorPlace()
+    problems = editor.getProblemsAt(line, column - 1) or [
+        problem for problem in analysis.getProblems()
+        if problem.getLine() == line]
+    text = editor.toPlainText()
+    try:
+      tree = ast.parse(text)
+    except SyntaxError:
+      return []
+    fixes, rows, seen = [], [], set()
+    settings = self.getSettings()
+    for problem in problems:
+      key = problem.getKey()
+      if key is None or key in seen:
+        continue
+      seen.add(key)
+      for fixTitle, maker in QuickFixes.findFixes(text, problem, settings):
+        fixes.append(Row(fixTitle, key, ('F', 'green'), lambda maker=(
+            maker), fixTitle=fixTitle: self._applyFix(editor, maker,
+                                                      fixTitle)))
+      if key in ('shadowedBuiltin', 'E741'):
+        fixes.append(Row('Rename...', key, ('F', 'green'),
+                         lambda problem=problem: self._renameAt(
+                             editor, problem)))
+      if key == 'unusedImport':
+        fixes.append(Row('Remove All Unused Imports', key, ('F', 'green'),
+                         self.removeUnusedImports))
+      title = Inspections.getEntry(key)[2]
+      name = Inspections.getSuppressName(key)
+      for scope, _ in Suppressions.findScopes(tree, problem):
+        written = '# noqa: %s' % key if scope == 'line' else (
+            '# noinspection %s' % name)
+        rows.append(Row(
+            'Suppress for %s' % scope, written,
+            ('S', 'cyan'), lambda problem=problem, scope=scope: (
+                self._suppress(editor, problem, scope))))
+      rows.append(Row("Disable Inspection '%s'" % title, key,
+                      ('D', 'orange'), lambda key=key: (
+                          self._disableInspection(key))))
+      rows.append(Row("Edit Inspection Settings of '%s'" % title, key,
+                      ('E', 'violet'), lambda key=key: (
+                          self.openSettings(key))))
+    return fixes + rows
+
+  def _applyFix(self, editor: CodeEditor, maker: Callable[[], str],
+                title: str) -> None:
+    """Puts in the text a quick fix makes, as one step to undo."""
+    try:
+      text = maker()
+    except (ValueError, RuntimeError) as refusal:
+      self.say(str(refusal))
+      return
+    if text == editor.toPlainText():
+      self.say('Nothing to change.')
+      return
+    editor.replaceText(text)
+    editor.poll()
+    self.say('%s: done.' % title)
+
+  def _renameAt(self, editor: CodeEditor, problem: Problem) -> None:
+    """Puts the cursor on the name of a problem and asks for its new
+    name."""
+    editor.goTo(problem.getLine(), problem.getColumn())
+    self.renameName()
+
+  def findInspectScopes(self) -> List[Row]:
+    """Gives the scopes Inspect Code offers, as PyCharm's: the whole
+    project, the file shown, and the folder of the file shown; each row
+    holds the scope's title and its files."""
+    files = self.getIndex().getFiles()
+    rows = [Row('Whole Project', '%d files' % sum(
+        1 for path in files if path.endswith('.py')), ('P', 'cyan'),
+        ('Whole Project', files))]
+    editor = self.getCurrent()
+    path = None if editor is None else editor.getPath()
+    if path is not None and path.endswith('.py'):
+      name = os.path.basename(path)
+      rows.append(Row("File '%s'" % name, '', ('F', 'cyan'),
+                      ("File '%s'" % name, [path])))
+      folder = os.path.dirname(path)
+      inside = InspectionPanel.findFolderFiles(files, folder)
+      shown = self.getIndex().getRelative(folder) or folder
+      rows.append(Row("Folder '%s'" % shown, '%d files' % sum(
+          1 for one in inside if one.endswith('.py')), ('D', 'cyan'),
+          ("Folder '%s'" % shown, inside)))
+    return rows
+
+  def inspectCode(self) -> None:
+    """Asks what to inspect, and inspects it in the panel Inspection,
+    with the profile of inspections in use."""
+    rows = self.findInspectScopes()
+
+    def provide(text: str) -> List[Row]:
+      return [row for row in rows if FuzzyMatch.score(
+          text, row.getText()) is not None]
+
+    self.__window_picker__.showPicker(
+        'Inspect Code: %s' % self.getSettings().get('inspectionProfile'),
+        provide, lambda row: self.startInspection(*row.getPayload()))
+
+  def _findOpenText(self, path: str) -> Optional[str]:
+    """Gives the text of a file open in an editor, as typed, or None
+    for a file not open."""
+    editor = self.__window_tabs__.findEditor(path)
+    return None if editor is None else editor.toPlainText()
+
+  def startInspection(self, title: str, files: List[str]) -> None:
+    """Inspects files in the panel Inspection, and shows it."""
+    self.__inspection_panel__.start(title, files)
+    self._showPanel('Inspection')
+
+  def showContextActions(self) -> None:
+    """Shows what Alt+Enter offers at the cursor, under the cursor; see
+    'findContextActions'."""
+    editor = self.getCurrent()
+    if editor is None or not editor.isPython():
+      return
+    rows = self.findContextActions(editor)
+    if not rows:
+      self.say('No problem at the cursor.')
+      return
+
+    def provide(text: str) -> List[Row]:
+      return [row for row in rows if FuzzyMatch.score(
+          text, row.getText()) is not None]
+
+    place = editor.viewport().mapToGlobal(editor.cursorRect().bottomLeft())
+    self.__window_picker__.showPicker(
+        'Context Actions', provide, lambda row: row.getPayload()(),
+        place=place)
+
+  def _suppress(self, editor: CodeEditor, problem: Problem,
+                scope: str) -> None:
+    """Writes the comment that suppresses a problem in a scope, as one
+    step to undo."""
+    text = editor.toPlainText()
+    try:
+      edit = Suppressions.createEdit(text, ast.parse(text), problem, scope)
+    except (SyntaxError, ValueError) as refusal:
+      self.say(str(refusal))
+      return
+    editor.applyLineEdits([edit])
+    editor.poll()
+    self.say('Suppressed for the %s.' % scope)
+
+  def _disableInspection(self, key: str) -> None:
+    """Turns an inspection off in the profile of inspections in use."""
+    settings = self.getSettings()
+    name = settings.get('inspectionProfile')
+    profiles = settings.get('inspectionProfiles')
+    profiles[name] = Inspections.changeProfile(
+        Inspections.findProfile(profiles, name), key, 'on', False)
+    self.setSettings(settings.replace(inspectionProfiles=profiles))
+    self.say("'%s' is off in the profile '%s'." % (
+        Inspections.getEntry(key)[2], name))
+
   def stepProblem(self, step: int) -> None:
     """Goes to the next problem after the cursor, or before it."""
     editor = self.getCurrent()
@@ -2597,13 +2797,16 @@ class IdeWindow(QMainWindow):
     self.say('Put back the version of %s kept %s.' % (
         editor.getTitle(), LocalHistoryDialog.showStamp(stamp)))
 
-  def openSettings(self) -> None:
-    """Shows the settings, and keeps what is set when OK closes them."""
+  def openSettings(self, inspection: Optional[str] = None) -> None:
+    """Shows the settings, on the page of an inspection when one is
+    given by its key, and keeps what is set when OK closes them."""
     dialog = SettingsDialog(self.getSettings(), self)
     dialog.setCommands(self.getDefaultKeys())
     dialog.setSuggestionCommands(self.SUGGESTION_COMMANDS)
     dialog.setAiRuntime(self.getAiRuntime())
     dialog.setAiMemory(self.getAiMemory())
+    if inspection is not None:
+      dialog.showInspection(inspection)
     dialog.exec()
     if dialog.isAccepted():
       self.setSettings(dialog.createSettings())

@@ -5,13 +5,16 @@ commands."""
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import copy
+import json
 import os
 from typing import TYPE_CHECKING
 
 from cutienator.QtCore import Qt
 from cutienator.QtGui import QColor, QKeySequence, QPixmap
 from cutienator.QtWidgets import QCheckBox, QColorDialog, QComboBox, QDialog
-from cutienator.QtWidgets import QFormLayout, QHBoxLayout, QKeySequenceEdit
+from cutienator.QtWidgets import QFileDialog, QFormLayout, QHBoxLayout
+from cutienator.QtWidgets import QKeySequenceEdit
 from cutienator.QtWidgets import QLabel, QLineEdit
 from cutienator.QtWidgets import QPlainTextEdit, QScrollArea, QSpinBox
 from cutienator.QtWidgets import QSplitter
@@ -123,6 +126,14 @@ class SettingsDialog(QDialog):
   THUMBNAILS = 7
   THUMBNAIL_WIDTH = 60
   THUMBNAIL_HEIGHT = 90
+  INSPECTION_HELP = ('Check what is inspected; Space turns the row chosen '
+                     'on or off. What you changed of Cute IDE\'s own is '
+                     'blue, and Reset to Default takes it back. A profile '
+                     'is a set of such changes: Copy makes one of yours '
+                     'from the one shown, named as typed; the one chosen '
+                     'here is used when OK keeps it.')
+  #  What an exported profile of inspections is marked by, and its form.
+  PROFILE_MARK = 'cuteIdeInspectionProfile'
   KEYMAP_HELP = ('Choose a command, click the box and press its keys. '
                  'Keys another command has are taken from it. A command '
                  'whose keys you changed is marked blue. The keys of a '
@@ -163,12 +174,27 @@ class SettingsDialog(QDialog):
   __suggestion_commands__ = frozenset()
   #  Python holds the buttons, whose overrides die with the cute objects.
   __keymap_buttons__ = None
-  #  The box and the line of explanation of each inspection, by key, the
-  #  heading of each group, and the text they were found by.
-  __inspection_boxes__ = None
-  __inspection_headings__ = None
+  #  The page Inspections: the profiles as edited, by name, and the one
+  #  chosen; the list of the inspections and the text they are found by;
+  #  the inspection or group shown at the right, as ('key', 'E302') or
+  #  ('group', 'PEP 8'), and its widgets: title, words, severity, the
+  #  row of each option, by key and name, and Reset to Default.
+  __inspection_profiles__ = None
+  __inspection_profile__ = None
+  __profile_names__ = None
+  __profile_line__ = None
+  __profile_note__ = None
+  __inspection_list__ = None
   __inspection_search__ = None
   __inspection_filter__ = None
+  __inspection_shown__ = None
+  __inspection_title__ = None
+  __inspection_words__ = None
+  __inspection_severity__ = None
+  __severity_row__ = None
+  __option_fields__ = None
+  __inspection_reset__ = None
+  #  Python holds the buttons of the page.
   __inspection_buttons__ = None
   #  The page Color Scheme: its widgets, the schemes of the user and the
   #  one chosen, its colors as edited, the scheme and font shown, and
@@ -243,9 +269,43 @@ class SettingsDialog(QDialog):
     shows."""
     return self.__scheme_preview__
 
-  def getInspectionBox(self, key: str) -> QCheckBox:
-    """Gives the check box of an inspection, by its key, as 'E302'."""
-    return self.__inspection_boxes__[key][0]
+  def getInspectionList(self) -> RowList:
+    """Gives the list of the groups and inspections, each row with a
+    check box."""
+    return self.__inspection_list__
+
+  def getInspectionProfiles(self) -> Dict[str, Dict[str, Any]]:
+    """Gives the profiles of inspections as edited, by name."""
+    return copy.deepcopy(self.__inspection_profiles__)
+
+  def getInspectionProfile(self) -> str:
+    """Gives the name of the profile of inspections chosen."""
+    return self.__inspection_profile__
+
+  def getProfileNames(self) -> QComboBox:
+    """Gives the box of the profiles of inspections."""
+    return self.__profile_names__
+
+  def getProfileLine(self) -> QLineEdit:
+    """Gives the line a new name of a profile is typed in."""
+    return self.__profile_line__
+
+  def getProfileNote(self) -> QLabel:
+    """Gives the line telling what was done to the profiles."""
+    return self.__profile_note__
+
+  def getSeverityBox(self) -> QComboBox:
+    """Gives the box of the severity of the inspection shown."""
+    return self.__inspection_severity__
+
+  def getOptionField(self, key: str, name: str) -> QWidget:
+    """Gives the field of an option of an inspection: a check box, a
+    box of a number or a line of text."""
+    return self.__option_fields__[key, name][1]
+
+  def getInspectionReset(self) -> Button:
+    """Gives the button Reset to Default of the inspection shown."""
+    return self.__inspection_reset__
 
   def getInspectionSearch(self) -> QLineEdit:
     """Gives the line of text the inspections are found by."""
@@ -306,11 +366,11 @@ class SettingsDialog(QDialog):
     values = {name: self._readValue(name)
               for name in self.__dialog_fields__}
     values['keymap'] = dict(self.__dialog_keymap__)
-    chosen = {}
-    for key, (box, _) in self.__inspection_boxes__.items():
-      if box.isChecked() != Inspections.getEntry(key)[5]:
-        chosen[key] = 'on' if box.isChecked() else 'off'
-    values['inspections'] = chosen
+    profiles = copy.deepcopy(self.__inspection_profiles__)
+    if not profiles.get(Inspections.DEFAULT, True):
+      profiles.pop(Inspections.DEFAULT)
+    values['inspectionProfiles'] = profiles
+    values['inspectionProfile'] = self.__inspection_profile__
     values['colorScheme'] = self.__scheme_name__
     values['colorSchemes'] = self._keepScheme(self.__scheme_saved__)
     return IdeSettings(**values)
@@ -337,9 +397,12 @@ class SettingsDialog(QDialog):
         widget.setPlainText(value)
     self.__dialog_keymap__ = settings.get('keymap')
     self._refreshKeymap(True)
-    chosen = settings.get('inspections')
-    for key, (box, _) in self.__inspection_boxes__.items():
-      box.setChecked(Inspections.isOn(chosen, key))
+    profiles = settings.get('inspectionProfiles')
+    profiles.setdefault(Inspections.DEFAULT, {})
+    self.__inspection_profiles__ = profiles
+    self.__inspection_profile__ = settings.get('inspectionProfile')
+    self._fillProfileNames()
+    self._showInspections()
     self.__scheme_saved__ = settings.get('colorSchemes')
     self.__scheme_name__ = settings.get('colorScheme')
     try:
@@ -954,77 +1017,479 @@ class SettingsDialog(QDialog):
         new, base))
 
   def _buildInspections(self) -> QWidget:
-    """Makes the page of the inspections: each with a check box, its
-    code or name, and what it means, by group, and a line of text to
-    find them by."""
+    """Makes the page of the inspections, as PyCharm's: the profile and
+    what is done with it at the top; at the left, the groups and their
+    inspections, each with a check box, found by a line of text; at the
+    right, the one chosen: what it means, its severity, its options and
+    Reset to Default."""
     page = QWidget()
-    search = QLineEdit()
-    search.setPlaceholderText('Find an inspection by its code or words')
-    inner = QWidget()
-    rows = QVBoxLayout(inner)
-    boxes, headings, buttons = {}, {}, []
-    for group in Inspections.GROUPS:
-      heading = QLabel('<b>%s</b>' % group)
-      every, none = Button('All On'), Button('All Off')
-      every.setAction(lambda group=group: self._turnGroup(group, True))
-      none.setAction(lambda group=group: self._turnGroup(group, False))
-      line = QHBoxLayout()
-      line.addWidget(heading)
-      line.addStretch(1)
-      line.addWidget(every)
-      line.addWidget(none)
-      rows.addLayout(line)
-      headings[group] = heading
-      buttons += [every, none]
-      for key, _, title, explanation, severity, _ in (
-          Inspections.getEntries(group)):
-        shown = title if group != 'PEP 8' else '%s  %s' % (key, title)
-        box = QCheckBox(shown)
-        note = QLabel(explanation)
-        note.setWordWrap(True)
-        note.setContentsMargins(24, 0, 0, 6)
-        note.setStyleSheet('color: #8a8a92;')
-        rows.addWidget(box)
-        rows.addWidget(note)
-        boxes[key] = (box, note)
-    rows.addStretch(1)
-    scroll = QScrollArea()
-    scroll.setWidgetResizable(True)
-    scroll.setWidget(inner)
-    note = QLabel('Uncheck what you do not want shown. E111 follows the '
-                  'indentation of the file or of Code Style, E501 the '
-                  'line length of Code Style.')
+    names = QComboBox()
+    line = QLineEdit()
+    line.setPlaceholderText('Name of a profile')
+    buttons = {text: Button(text) for text in (
+        'Copy', 'Rename', 'Delete', 'Export...', 'Import...')}
+    buttons['Copy'].setAction(self._copyProfile)
+    buttons['Rename'].setAction(self._renameProfile)
+    buttons['Delete'].setAction(self._deleteProfile)
+    buttons['Export...'].setAction(self._askExport)
+    buttons['Import...'].setAction(self._askImport)
+    top = QHBoxLayout()
+    top.addWidget(QLabel('Profile:'))
+    top.addWidget(names, 1)
+    top.addWidget(line)
+    for button in buttons.values():
+      top.addWidget(button)
+    note = QLabel('')
     note.setWordWrap(True)
     note.setStyleSheet('color: #8a8a92;')
+    note.setVisible(False)
+    search = QLineEdit()
+    search.setPlaceholderText('Find an inspection by its code or words')
+    rows = RowList()
+    rows.setEmptyText('No inspection matches.')
+    rows.setCheckAction(self._checkInspection)
+    rows.setCurrentAction(lambda row: self._showInspection(
+        row.getPayload()))
+    left = QWidget()
+    leftRows = QVBoxLayout(left)
+    leftRows.setContentsMargins(0, 0, 0, 0)
+    leftRows.addWidget(search)
+    leftRows.addWidget(rows, 1)
+    resetAll = Button('Reset Profile')
+    resetAll.setAction(self._resetProfile)
+    leftRows.addWidget(resetAll)
+    right = QWidget()
+    detail = QVBoxLayout(right)
+    title = QLabel('')
+    title.setWordWrap(True)
+    words = QLabel('')
+    words.setWordWrap(True)
+    severity = QComboBox()
+    for value in Inspections.SEVERITIES:
+      severity.addItem(Inspections.NAMES[value])
+    severityRow = QWidget()
+    severityLine = QHBoxLayout(severityRow)
+    severityLine.setContentsMargins(0, 0, 0, 0)
+    severityLine.addWidget(QLabel('Severity:'))
+    severityLine.addWidget(severity, 1)
+    detail.addWidget(title)
+    detail.addWidget(words)
+    detail.addWidget(severityRow)
+    fields = {}
+    for key, options in Inspections.OPTIONS.items():
+      for option in options:
+        name, label, default = option[:3]
+        holder = QWidget()
+        held = QHBoxLayout(holder)
+        held.setContentsMargins(0, 0, 0, 0)
+        if isinstance(default, bool):
+          field = QCheckBox(label)
+          held.addWidget(field)
+        else:
+          field = QSpinBox() if isinstance(default, int) else QLineEdit()
+          if isinstance(default, int):
+            field.setRange(option[3], option[4])
+          held.addWidget(QLabel('%s:' % label))
+          held.addWidget(field, 1)
+        holder.setVisible(False)
+        detail.addWidget(holder)
+        fields[key, name] = (holder, field)
+    reset = Button('Reset to Default')
+    reset.setAction(self._resetShown)
+    detail.addWidget(reset)
+    detail.addStretch(1)
+    split = QSplitter(Qt.Orientation.Horizontal)
+    split.setChildrenCollapsible(False)
+    split.addWidget(left)
+    split.addWidget(right)
+    split.setStretchFactor(0, 3)
+    split.setStretchFactor(1, 2)
+    split.setSizes([3000, 2000])
+    told = QLabel(self.INSPECTION_HELP)
+    told.setWordWrap(True)
+    told.setStyleSheet('color: #8a8a92;')
     column = QVBoxLayout(page)
-    column.addWidget(search)
-    column.addWidget(scroll, 1)
+    column.addLayout(top)
     column.addWidget(note)
-    self.__inspection_boxes__ = boxes
-    self.__inspection_headings__ = headings
+    column.addWidget(split, 1)
+    column.addWidget(told)
+    self.__profile_names__, self.__profile_line__ = names, line
+    self.__profile_note__ = note
+    self.__inspection_list__ = rows
     self.__inspection_search__ = search
-    self.__inspection_buttons__ = buttons
     self.__inspection_filter__ = ''
+    self.__inspection_title__, self.__inspection_words__ = title, words
+    self.__inspection_severity__ = severity
+    self.__severity_row__ = severityRow
+    self.__option_fields__ = fields
+    self.__inspection_reset__ = reset
+    self.__inspection_buttons__ = [*buttons.values(), resetAll, reset]
+    self.__inspection_profiles__ = {Inspections.DEFAULT: {}}
+    self.__inspection_profile__ = Inspections.DEFAULT
     return page
 
-  def _turnGroup(self, group: str, on: bool) -> None:
-    """Turns every inspection of a group on or off."""
-    for entry in Inspections.getEntries(group):
-      self.__inspection_boxes__[entry[0]][0].setChecked(on)
+  def showInspection(self, key: str) -> None:
+    """
+    Shows the page Inspections with an inspection chosen, as Alt+Enter's
+    Edit Inspection Settings asks.
+
+    Raises
+    ------
+
+    KeyError
+      There is no inspection of the key.
+    """
+    Inspections.getEntry(key)
+    tabs = self.__dialog_tabs__
+    tabs.setCurrentIndex([tabs.tabText(index) for index in range(
+        tabs.count())].index('Inspections'))
+    self.__inspection_search__.setText('')
+    self.__inspection_filter__ = ''
+    self.__inspection_shown__ = ('key', key)
+    self._showInspections()
+
+  def _tellProfile(self, text: str) -> None:
+    """Says what was done to the profiles under them; the line is hidden
+    while it says nothing."""
+    self.__profile_note__.setText(text)
+    self.__profile_note__.setVisible(bool(text))
+
+  def _getProfile(self) -> Dict[str, Any]:
+    """Gives the profile chosen, as edited."""
+    return self.__inspection_profiles__[self.__inspection_profile__]
+
+  def _setProfile(self, profile: Dict[str, Any]) -> None:
+    """Puts the profile chosen as edited, and shows it."""
+    self.__inspection_profiles__[self.__inspection_profile__] = profile
+    self._showInspections()
+
+  def _fillProfileNames(self) -> None:
+    """Fills the box of profiles, 'Default' first, the one chosen
+    current."""
+    names = self.__profile_names__
+    names.clear()
+    shown = [Inspections.DEFAULT] + sorted(
+        name for name in self.__inspection_profiles__
+        if name != Inspections.DEFAULT)
+    for name in shown:
+      names.addItem(name)
+    names.setCurrentIndex(shown.index(self.__inspection_profile__))
+
+  def _findRows(self) -> List[Row]:
+    """Gives the rows of the groups and inspections the text typed
+    finds: a group, checked when all of its inspections are on, partly
+    when some are, then its inspections; what the profile changes of
+    Cute IDE's own blue, a group too when it changes any of its own."""
+    profile, text = self._getProfile(), self.__inspection_filter__
+    rows = []
+    for group in Inspections.GROUPS:
+      entries = [entry for entry in Inspections.getEntries(group)
+                 if not text or text in ' '.join(
+                     (entry[0], entry[2], entry[3])).lower()]
+      if not entries:
+        continue
+      every = Inspections.getEntries(group)
+      on = sum(1 for entry in every
+               if Inspections.isOn(profile, entry[0]))
+      check = True if on == len(every) else 'partial' if on else False
+      changed = any(Inspections.isChanged(profile, entry[0])
+                    for entry in every)
+      rows.append(Row(group, '%d of %d on' % (on, len(every)),
+                      payload=('group', group), bold=True, check=check,
+                      color='blue' if changed else None))
+      for entry in entries:
+        key = entry[0]
+        shown = entry[2] if group == 'Python' else '%s  %s' % (
+            key, entry[2])
+        rows.append(Row(
+            shown, Inspections.NAMES[Inspections.getSeverity(
+                profile, key)], payload=('key', key), indent=1,
+            check=Inspections.isOn(profile, key),
+            color='blue' if Inspections.isChanged(profile, key) else None))
+    return rows
+
+  def _showInspections(self) -> None:
+    """Shows the rows anew, the same one current, and what is chosen at
+    the right."""
+    rows = self._findRows()
+    shown = self.__inspection_shown__
+    self.__inspection_list__.setRows(rows, True)
+    payloads = [row.getPayload() for row in rows]
+    if shown in payloads:
+      self.__inspection_list__.setCurrentIndex(payloads.index(shown),
+                                               False)
+    elif rows:
+      self.__inspection_list__.setCurrentIndex(0, False)
+      shown = payloads[0]
+    self._showInspection(shown)
+
+  def _showInspection(self, shown: Optional[Tuple[str, str]]) -> None:
+    """Shows a group or an inspection at the right: for an inspection,
+    its title, code and group, what it means, its severity and options
+    as the profile has them; for a group, how many are on. Reset to
+    Default is offered where the profile changes anything."""
+    self.__inspection_shown__ = shown
+    profile = self._getProfile()
+    for holder, _ in self.__option_fields__.values():
+      holder.setVisible(False)
+    if shown is None:
+      self.__inspection_title__.setText('')
+      self.__inspection_words__.setText('')
+      self.__severity_row__.setVisible(False)
+      self.__inspection_reset__.setEnabled(False)
+      return
+    kind, name = shown
+    if kind == 'group':
+      entries = Inspections.getEntries(name)
+      on = sum(1 for entry in entries
+               if Inspections.isOn(profile, entry[0]))
+      self.__inspection_title__.setText('<b>%s</b>' % name)
+      self.__inspection_words__.setText(
+          '%d inspections, %d of them on. Reset to Default takes back '
+          'what the profile changes of each.' % (len(entries), on))
+      self.__severity_row__.setVisible(False)
+      self.__inspection_reset__.setEnabled(any(
+          Inspections.isChanged(profile, entry[0]) for entry in entries))
+      return
+    key, group, title, words = Inspections.getEntry(name)[:4]
+    self.__inspection_title__.setText('<b>%s</b><br><span style="color: '
+                                      '#8a8a92;">%s, %s</span>' % (
+                                          title, key, group))
+    extra = {'E111': ' It follows the indentation of the file, or of Code '
+                     'Style.',
+             'E501': ' It follows the line length of Code Style.'}
+    self.__inspection_words__.setText(words + extra.get(key, ''))
+    self.__severity_row__.setVisible(True)
+    self.__inspection_severity__.setCurrentIndex(
+        Inspections.SEVERITIES.index(Inspections.getSeverity(profile,
+                                                             key)))
+    for option in Inspections.getOptions(key):
+      holder, field = self.__option_fields__[key, option[0]]
+      value = Inspections.getOption(profile, key, option[0])
+      if isinstance(field, QCheckBox):
+        field.setChecked(value)
+      elif isinstance(field, QSpinBox):
+        field.setValue(value)
+      else:
+        field.setText(value)
+        field.setStyleSheet('')
+      holder.setVisible(True)
+    self.__inspection_reset__.setEnabled(
+        Inspections.isChanged(profile, key))
+
+  def _checkInspection(self, row: Row) -> None:
+    """Turns an inspection on or off, or a group: all on, or all off
+    when all were on."""
+    profile = self._getProfile()
+    kind, name = row.getPayload()
+    keys = [name] if kind == 'key' else [
+        entry[0] for entry in Inspections.getEntries(name)]
+    on = not all(Inspections.isOn(profile, key) for key in keys)
+    for key in keys:
+      profile = Inspections.changeProfile(profile, key, 'on', on)
+    self._setProfile(profile)
+
+  def _resetShown(self) -> None:
+    """Takes back what the profile changes of the inspection shown, or
+    of each inspection of the group shown."""
+    shown = self.__inspection_shown__
+    if shown is None:
+      return
+    kind, name = shown
+    keys = [name] if kind == 'key' else [
+        entry[0] for entry in Inspections.getEntries(name)]
+    profile = self._getProfile()
+    for key in keys:
+      profile = Inspections.resetProfile(profile, key)
+    self._setProfile(profile)
+
+  def _resetProfile(self) -> None:
+    """Takes back everything the profile chosen changes."""
+    self._setProfile({})
+    self._tellProfile("'%s' is as Cute IDE has it." %
+                      self.__inspection_profile__)
 
   def _pollInspections(self) -> None:
-    """Shows only the inspections found by the text typed, by code,
-    title or explanation, when the text changed."""
+    """Follows the page: another profile chosen, the text typed, the
+    severity or an option of the inspection shown changed. A text option
+    Python cannot read as a regular expression is red, and not kept."""
+    chosen = self.__profile_names__.currentText()
+    if chosen and chosen != self.__inspection_profile__:
+      self.__inspection_profile__ = chosen
+      self._tellProfile('')
+      self._showInspections()
     text = self.__inspection_search__.text().strip().lower()
-    if text == self.__inspection_filter__:
+    if text != self.__inspection_filter__:
+      self.__inspection_filter__ = text
+      self._showInspections()
+    shown = self.__inspection_shown__
+    if shown is None or shown[0] != 'key':
       return
-    self.__inspection_filter__ = text
-    for key, (box, note) in self.__inspection_boxes__.items():
-      _, _, title, explanation, _, _ = Inspections.getEntry(key)
-      shown = not text or text in ' '.join(
-          (key, title, explanation)).lower()
-      box.setVisible(shown)
-      note.setVisible(shown)
+    key = shown[1]
+    profile = self._getProfile()
+    changed = profile
+    severity = Inspections.SEVERITIES[
+        self.__inspection_severity__.currentIndex()]
+    if severity != Inspections.getSeverity(profile, key):
+      changed = Inspections.changeProfile(changed, key, 'severity',
+                                          severity)
+    for option in Inspections.getOptions(key):
+      field = self.__option_fields__[key, option[0]][1]
+      if isinstance(field, QCheckBox):
+        value = field.isChecked()
+      elif isinstance(field, QSpinBox):
+        value = field.value()
+      else:
+        value = field.text()
+        try:
+          Inspections.checkOption(option, value, key)
+        except ValueError:
+          field.setStyleSheet('color: #ee6262;')
+          continue
+        field.setStyleSheet('')
+      if value != Inspections.getOption(changed, key, option[0]):
+        changed = Inspections.changeProfile(changed, key, 'options',
+                                            value, option[0])
+    if changed != profile:
+      self._setProfile(changed)
+
+  def _findNewName(self, wanted: str) -> Optional[str]:
+    """Gives the name typed, or one made from what is wanted, when no
+    profile has it yet; None, and says so, when one has."""
+    typed = self.__profile_line__.text().strip()
+    name = typed or wanted
+    if name in self.__inspection_profiles__:
+      self._tellProfile(
+          "A profile '%s' is there already; type another name." % name)
+      return None
+    return name
+
+  def _copyProfile(self) -> None:
+    """Makes a profile of the one chosen, named as typed, or as the one
+    chosen with ' copy', and chooses it."""
+    old = self.__inspection_profile__
+    name = self._findNewName('%s copy' % old)
+    if name is None:
+      return
+    self.__inspection_profiles__[name] = copy.deepcopy(self._getProfile())
+    self.__inspection_profile__ = name
+    self.__profile_line__.clear()
+    self._fillProfileNames()
+    self._showInspections()
+    self._tellProfile("'%s' is made from '%s'." % (name, old))
+
+  def _renameProfile(self) -> None:
+    """Names the profile chosen as typed; not 'Default'."""
+    old = self.__inspection_profile__
+    if old == Inspections.DEFAULT:
+      self._tellProfile("'Default' keeps its name; Copy makes "
+                        'one to name.')
+      return
+    if not self.__profile_line__.text().strip():
+      self._tellProfile('Type the new name first.')
+      return
+    name = self._findNewName(old)
+    if name is None:
+      return
+    self.__inspection_profiles__[name] = (
+        self.__inspection_profiles__.pop(old))
+    self.__inspection_profile__ = name
+    self.__profile_line__.clear()
+    self._fillProfileNames()
+    self._tellProfile("'%s' is named '%s'." % (old, name))
+
+  def _deleteProfile(self) -> None:
+    """Deletes the profile chosen, and chooses 'Default'; not
+    'Default'."""
+    old = self.__inspection_profile__
+    if old == Inspections.DEFAULT:
+      self._tellProfile("'Default' cannot be deleted; Reset "
+                        'Profile takes back its changes.')
+      return
+    self.__inspection_profiles__.pop(old)
+    self.__inspection_profile__ = Inspections.DEFAULT
+    self._fillProfileNames()
+    self._showInspections()
+    self._tellProfile("'%s' is deleted." % old)
+
+  def exportProfile(self, path: str) -> None:
+    """
+    Writes the profile chosen to a file, as JSON, with its name.
+
+    Raises
+    ------
+
+    OSError
+      The file cannot be written.
+    """
+    record = {self.PROFILE_MARK: 1, 'name': self.__inspection_profile__,
+              'inspections': self._getProfile()}
+    with open(path, 'w', encoding='utf-8') as file:
+      json.dump(record, file, indent=2, sort_keys=True)
+      file.write('\n')
+    self._tellProfile("'%s' is written to %s." % (
+        self.__inspection_profile__, path))
+
+  def importProfile(self, path: str) -> str:
+    """
+    Reads a profile exported to a file and makes it one of the
+    profiles, named as typed, else as in the file, and chooses it.
+    Gives its name.
+
+    Raises
+    ------
+
+    OSError
+      The file cannot be read.
+    ValueError
+      The file holds no profile of inspections of Cute IDE, or a
+      profile there is already has the name.
+    """
+    with open(path, encoding='utf-8') as file:
+      try:
+        record = json.load(file)
+      except ValueError as refusal:
+        raise ValueError('%s is no JSON: %s' % (path, refusal))
+    if not isinstance(record, dict) or record.get(
+        self.PROFILE_MARK) != 1 or not isinstance(
+        record.get('name'), str):
+      raise ValueError('%s holds no profile of inspections of Cute IDE.'
+                       % path)
+    typed = self.__profile_line__.text().strip()
+    name = typed or record['name']
+    if name in self.__inspection_profiles__:
+      raise ValueError("A profile '%s' is there already; type another "
+                       'name to import it as.' % name)
+    profile = Inspections.checkProfiles({name: record.get(
+        'inspections')})[name]
+    self.__inspection_profiles__[name] = profile
+    self.__inspection_profile__ = name
+    self.__profile_line__.clear()
+    self._fillProfileNames()
+    self._showInspections()
+    self._tellProfile("'%s' is read from %s." % (name, path))
+    return name
+
+  def _askExport(self) -> None:
+    """Asks where to write the profile chosen, and writes it there."""
+    path = QFileDialog.getSaveFileName(
+        self, 'Export Profile', '%s.json' % self.__inspection_profile__)
+    if not path:
+      return
+    try:
+      self.exportProfile(path)
+    except OSError as refusal:
+      self._tellProfile(str(refusal))
+
+  def _askImport(self) -> None:
+    """Asks for a file of a profile exported, and reads it."""
+    path = QFileDialog.getOpenFileName(self, 'Import Profile', '')
+    if not path:
+      return
+    try:
+      self.importProfile(path)
+    except (OSError, ValueError) as refusal:
+      self._tellProfile(str(refusal))
 
   def _buildKeymap(self) -> QWidget:
     """Makes the page of the keys of the commands."""

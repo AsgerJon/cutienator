@@ -230,7 +230,10 @@ class Pep8Checker:
                         'equals'))
       elif text in cls.ASSIGNS or text in cls.COMPARES or (
           text in cls.ARITHMETIC):
-        found += cls._checkOperator(token, before, gapBefore, gapAfter)
+        #  An operator that ends its line, inside brackets, as 'a %' before
+        #  the line goes on, has no space after it to measure.
+        found += cls._checkOperator(token, before, gapBefore,
+                                    -1 if ending else gapAfter)
     return found
 
   @classmethod

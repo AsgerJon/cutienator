@@ -16,6 +16,8 @@ from ._inspections import Inspections
 from ._outline_entry import OutlineEntry
 from ._pep8_checker import Pep8Checker
 from ._problem import Problem
+from ._python_checker import PythonChecker
+from ._suppressions import Suppressions
 from ._text_units import TextUnits
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -35,13 +37,16 @@ class CodeAnalysis:
   with Python's own 'ast'. Code Python refuses gives one problem, an
   'ERROR' where Python says, and nothing else.
 
-  The other problems are the inspections the settings turn on, see
+  The other problems are the inspections the profile of the settings
+  turns on, each as bad as the profile says and with its options, see
   'Inspections': what a careful reader would point out, as an import
   never used, a local variable never read, an f-string without
   placeholders, a mutable default argument, code after a 'return', a
   name that hides a built-in, and every warning Python itself gives
   when it compiles the file; and the rules of PEP 8, see 'Pep8Checker',
   each shown with its code, as 'E302 Expected 2 blank lines, found 1'.
+  A problem a comment silences, '# noinspection' or '# noqa', is left
+  out; see 'Suppressions'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -81,7 +86,9 @@ class CodeAnalysis:
     the inspections of the group 'Python' that are on by default."""
     analysis = cls()
     if settings is not None:
-      analysis.__analysis_chosen__ = settings.get('inspections')
+      analysis.__analysis_chosen__ = Inspections.findProfile(
+          settings.get('inspectionProfiles'),
+          settings.get('inspectionProfile'))
     analysis.__analysis_lines__ = text.split('\n')
     analysis.__analysis_file__ = fileName
     with warnings.catch_warnings(record=True) as caught:
@@ -101,16 +108,25 @@ class CodeAnalysis:
         break
       line = getattr(warned, 'lineno', 1) or 1
       message = str(warned.message).split('\n')[0]
-      analysis._addLineProblem(line, Problem.WARNING, message)
+      analysis._addLineProblem(line, analysis.getSeverity(
+          'compileWarning'), message, 'compileWarning')
     analysis._study(tree)
+    for line, column, length, key, message in PythonChecker.check(
+        text, tree, analysis.isOn, analysis.getOption):
+      analysis._addProblem(line, column, length, analysis.getSeverity(key),
+                           message, key)
     if settings is not None:
       size = indentSize or settings.get('indentSize')
       for line, column, length, code, message in Pep8Checker.check(
           text, tree, size, settings.get('maxLineLength')):
         if analysis.isOn(code):
           analysis._addProblem(line, column, length,
-                               Inspections.getEntry(code)[4],
-                               '%s %s' % (code, message))
+                               analysis.getSeverity(code),
+                               '%s %s' % (code, message), code)
+    suppressions = Suppressions.read(text, tree)
+    analysis.__analysis_problems__ = [
+        problem for problem in analysis.__analysis_problems__ or []
+        if not suppressions.isSuppressed(problem)]
     return analysis
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -123,7 +139,7 @@ class CodeAnalysis:
 
   #  Private Variables
   __analysis_lines__ = None
-  #  The inspections the settings turn on or off; None without settings.
+  #  The profile of inspections of the settings; None without settings.
   __analysis_chosen__ = None
   __analysis_file__ = None
   __analysis_parsed__ = False
@@ -135,6 +151,7 @@ class CodeAnalysis:
   __analysis_classes__ = None
   __unused_imports__ = None
   __def_pattern__ = re.compile(r'(?:async\s+)?(?:def|class)\s+(\w+)')
+  __type_comment__ = re.compile(r'#\s*type:\s*(?!ignore\b)(.+?)\s*$')
 
   #  Public Variables
 
@@ -152,6 +169,17 @@ class CodeAnalysis:
       entry = Inspections.getEntry(key)
       return entry[1] == 'Python' and entry[5]
     return Inspections.isOn(self.__analysis_chosen__, key)
+
+  def getSeverity(self, key: str) -> str:
+    """Gives how bad a problem an inspection finds is, as the profile
+    of the settings says, else as the inspection has it."""
+    return Inspections.getSeverity(self.__analysis_chosen__ or {}, key)
+
+  def getOption(self, key: str, name: str) -> Any:
+    """Gives an option of an inspection, as the profile of the settings
+    says, else its default."""
+    return Inspections.getOption(self.__analysis_chosen__ or {}, key,
+                                 name)
 
   def isParsed(self) -> bool:
     """Tells whether Python took the text: when not, only the problem
@@ -226,22 +254,25 @@ class CodeAnalysis:
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def _addProblem(self, line: int, column: int, length: int,
-                  severity: str, message: str) -> None:
-    """Notes a problem."""
+                  severity: str, message: str,
+                  key: Optional[str] = None) -> None:
+    """Notes a problem, of the inspection of a key, or Python's own
+    refusal without one."""
     if self.__analysis_problems__ is None:
       self.__analysis_problems__ = []
     self.__analysis_problems__.append(
-        Problem(line, column, length, severity, message))
+        Problem(line, column, length, severity, message, key))
 
-  def _addLineProblem(self, line: int, severity: str, message: str) -> None:
+  def _addLineProblem(self, line: int, severity: str, message: str,
+                      key: Optional[str] = None) -> None:
     """Notes a problem covering the text of a line."""
     text = self._getLine(line)
     start = len(text) - len(text.lstrip())
     self._addProblem(line, start, max(1, len(text.rstrip()) - start),
-                     severity, message)
+                     severity, message, key)
 
   def _addNodeProblem(self, node: ast.AST, severity: str,
-                      message: str) -> None:
+                      message: str, key: Optional[str] = None) -> None:
     """Notes a problem covering a node, or its first line."""
     column = self._getColumn(node)
     end = getattr(node, 'end_lineno', None) or node.lineno
@@ -250,7 +281,8 @@ class CodeAnalysis:
       length = TextUnits.fromBytes(text, node.end_col_offset) - column
     else:
       length = len(self._getLine(node.lineno).rstrip()) - column
-    self._addProblem(node.lineno, column, max(1, length), severity, message)
+    self._addProblem(node.lineno, column, max(1, length), severity, message,
+                     key)
 
   def _addDefinition(self, name: str, line: int, column: int,
                      kind: str, first: bool = False) -> None:
@@ -411,8 +443,14 @@ class CodeAnalysis:
 
   def _findUsedNames(self, tree: ast.Module) -> Set[str]:
     """Gives every name read anywhere in the module, the names listed in
-    '__all__' and the names in annotations written as strings."""
+    '__all__', the names in annotations written as strings, and those
+    in type comments, as '# type: Dict[str, int]', which PyCharm reads
+    too."""
     used = set()
+    for line in self.__analysis_lines__:
+      found = self.__type_comment__.search(line)
+      if found is not None:
+        used.update(self._findNamesInText(found.group(1)))
     for node in ast.walk(tree):
       if isinstance(node, ast.Name) and not isinstance(node.ctx, ast.Store):
         used.add(node.id)
@@ -459,8 +497,9 @@ class CodeAnalysis:
     if isinstance(node, ast.JoinedStr) and id(node) not in specs:
       if self.isOn('emptyFString') and not any(
           isinstance(value, ast.FormattedValue) for value in node.values):
-        self._addNodeProblem(node, Problem.WEAK,
-                             'This f-string has no placeholders')
+        self._addNodeProblem(node, self.getSeverity('emptyFString'),
+                             'This f-string has no placeholders',
+                             'emptyFString')
     elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and (
         self.isOn('mutableDefault')):
       defaults = list(node.args.defaults) + [
@@ -468,8 +507,9 @@ class CodeAnalysis:
       for default in defaults:
         if isinstance(default, (ast.List, ast.Dict, ast.Set, ast.ListComp,
                                 ast.DictComp, ast.SetComp)):
-          self._addNodeProblem(default, Problem.WARNING,
-                               'A mutable default is shared by every call')
+          self._addNodeProblem(default, self.getSeverity('mutableDefault'),
+                               'A mutable default is shared by every call',
+                               'mutableDefault')
     for field in ('body', 'orelse', 'finalbody'):
       body = getattr(node, field, None)
       if isinstance(body, list) and self.isOn('unreachable'):
@@ -480,8 +520,8 @@ class CodeAnalysis:
     leaving = (ast.Return, ast.Raise, ast.Continue, ast.Break)
     for before, after in zip(body, body[1:]):
       if isinstance(before, leaving) and isinstance(after, ast.stmt):
-        self._addLineProblem(after.lineno, Problem.WARNING,
-                             'This code is unreachable')
+        self._addLineProblem(after.lineno, self.getSeverity('unreachable'),
+                             'This code is unreachable', 'unreachable')
         return
 
   def _checkLocals(self, function: ast.AST) -> None:
@@ -513,11 +553,14 @@ class CodeAnalysis:
       if isinstance(node, ast.Name) and not isinstance(node.ctx, ast.Store):
         loaded.add(node.id)
       pending.extend(ast.iter_child_nodes(node))
+    ignored = re.compile(self.getOption('unusedLocal', 'ignoredPattern'))
+    severity = self.getSeverity('unusedLocal')
     for name, target in stored.items():
-      if name in loaded or name in declared or name.startswith('_'):
+      if name in loaded or name in declared or ignored.search(name):
         continue
-      self._addNodeProblem(target, Problem.WEAK,
-                           "Local variable '%s' is never read" % name)
+      self._addNodeProblem(target, severity,
+                           "Local variable '%s' is never read" % name,
+                           'unusedLocal')
 
   def _checkShadowing(self, tree: ast.Module) -> None:
     """Notes each name that hides a built-in: a variable or a function
@@ -525,48 +568,61 @@ class CodeAnalysis:
     an import; not an attribute or a method of a class."""
     hidden = {name for name in dir(builtins) if not name.startswith('_')}
     hidden -= {'copyright', 'credits', 'license', 'exit', 'quit'}
+    hidden -= {name.strip() for name in self.getOption(
+        'shadowedBuiltin', 'ignored').split(',')}
+    inClasses = self.getOption('shadowedBuiltin', 'inClass')
+    severity = self.getSeverity('shadowedBuiltin')
     pending = [(node, False) for node in tree.body]
     while pending:
       node, inClass = pending.pop()
       if isinstance(node, ast.ClassDef):
-        if not inClass and node.name in hidden:
+        if (inClasses or not inClass) and node.name in hidden:
           self._addProblem(node.lineno, self._findNameColumn(node),
-                           len(node.name), Problem.WEAK,
-                           "'%s' hides the built-in" % node.name)
+                           len(node.name), severity,
+                           "'%s' hides the built-in" % node.name,
+                           'shadowedBuiltin')
         pending.extend((child, True) for child in node.body)
         continue
       if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-        if not inClass and node.name in hidden:
+        if (inClasses or not inClass) and node.name in hidden:
           self._addProblem(node.lineno, self._findNameColumn(node),
-                           len(node.name), Problem.WEAK,
-                           "'%s' hides the built-in" % node.name)
+                           len(node.name), severity,
+                           "'%s' hides the built-in" % node.name,
+                           'shadowedBuiltin')
         arguments = node.args
         for arg in (arguments.posonlyargs + arguments.args
                     + arguments.kwonlyargs + [arguments.vararg,
                                               arguments.kwarg]):
           if arg is not None and arg.arg in hidden:
-            self._addNodeProblem(arg, Problem.WEAK,
-                                 "'%s' hides the built-in" % arg.arg)
+            self._addNodeProblem(arg, severity,
+                                 "'%s' hides the built-in" % arg.arg,
+                                 'shadowedBuiltin')
         pending.extend((child, False) for child in node.body)
         continue
       if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
-        if not inClass and node.id in hidden:
-          self._addNodeProblem(node, Problem.WEAK,
-                               "'%s' hides the built-in" % node.id)
+        if (inClasses or not inClass) and node.id in hidden:
+          self._addNodeProblem(node, severity,
+                               "'%s' hides the built-in" % node.id,
+                               'shadowedBuiltin')
       elif isinstance(node, (ast.Import, ast.ImportFrom)):
         for alias in node.names:
           bound = alias.asname or alias.name.split('.')[0]
           if bound in hidden:
             line, column = self._findAliasPlace(node, alias)
-            self._addProblem(line, column, len(bound), Problem.WEAK,
-                             "'%s' hides the built-in" % bound)
+            self._addProblem(line, column, len(bound), severity,
+                             "'%s' hides the built-in" % bound,
+                             'shadowedBuiltin')
       pending.extend((child, inClass) for child in ast.iter_child_nodes(
           node) if not isinstance(child, (ast.Lambda,)))
 
   def _checkImports(self, tree: ast.Module, used: Set[str]) -> None:
     """Notes each name imported and never used, and the imports that
-    hold them, except in a file '__init__.py', which imports to give."""
-    if self.__analysis_file__.endswith('__init__.py'):
+    hold them, except in a file '__init__.py', which imports to give,
+    unless the option of the inspection says so; the imports of such a
+    file are never taken out, see 'getUnusedImports'."""
+    inInit = self.__analysis_file__.endswith('__init__.py')
+    if inInit and not (self.isOn('unusedImport') and self.getOption(
+        'unusedImport', 'inInit')):
       return
     for node in ast.walk(tree):
       if not isinstance(node, (ast.Import, ast.ImportFrom)):
@@ -586,8 +642,9 @@ class CodeAnalysis:
           continue
         line, column = self._findAliasPlace(node, alias)
         self._addProblem(line, column, len(alias.asname or alias.name),
-                         Problem.WEAK, "Unused import '%s'" % bound)
-      if unused:
+                         self.getSeverity('unusedImport'),
+                         "Unused import '%s'" % bound, 'unusedImport')
+      if unused and not inInit:
         self.__unused_imports__.append({
             'first': node.lineno, 'last': self._getEnd(node),
             'column': self._getColumn(node),
