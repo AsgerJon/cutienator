@@ -14,6 +14,7 @@ from cutienator.QtWidgets import QCheckBox, QColorDialog, QComboBox, QDialog
 from cutienator.QtWidgets import QFormLayout, QHBoxLayout, QKeySequenceEdit
 from cutienator.QtWidgets import QLabel, QLineEdit
 from cutienator.QtWidgets import QPlainTextEdit, QScrollArea, QSpinBox
+from cutienator.QtWidgets import QSplitter
 from cutienator.QtWidgets import QTabWidget
 from cutienator.QtWidgets import QVBoxLayout, QWidget
 
@@ -179,6 +180,10 @@ class SettingsDialog(QDialog):
   __pack_previewed__ = ''
   __pack_original__ = None
   __pack_pictures__ = None
+  #  The note and pictures together, hidden for a scheme without art.
+  __pack_strip__ = None
+  #  The split between the colors of the scheme and its sample.
+  __scheme_split__ = None
   #  The tabs of the pages.
   __dialog_tabs__ = None
   __scheme_fields__ = None
@@ -716,9 +721,15 @@ class SettingsDialog(QDialog):
     preview.applySettings(IdeSettings())
     preview.setPlainText(self.PREVIEW)
     preview.setReadOnly(True)
-    columns = QHBoxLayout()
-    columns.addWidget(scroll, 3)
-    columns.addWidget(preview, 2)
+    #  The handle between the colors and the sample moves the split.
+    columns = QSplitter(Qt.Orientation.Horizontal)
+    columns.setChildrenCollapsible(False)
+    columns.addWidget(scroll)
+    columns.addWidget(preview)
+    columns.setStretchFactor(0, 3)
+    columns.setStretchFactor(1, 2)
+    columns.setSizes([3000, 2000])
+    self.__scheme_split__ = columns
     note = QLabel(self.SCHEME_HELP)
     note.setWordWrap(True)
     note.setStyleSheet('color: #8a8a92;')
@@ -726,6 +737,10 @@ class SettingsDialog(QDialog):
     packNote.setWordWrap(True)
     packNote.setStyleSheet('color: #8a8a92;')
     self.__pack_note__ = packNote
+    holder = QWidget()
+    held = QVBoxLayout(holder)
+    held.setContentsMargins(0, 0, 0, 0)
+    held.addWidget(packNote)
     strip = QHBoxLayout()
     pictures = []
     for _ in range(self.THUMBNAILS):
@@ -734,12 +749,14 @@ class SettingsDialog(QDialog):
       strip.addWidget(picture)
       pictures.append(picture)
     strip.addStretch(1)
+    held.addLayout(strip)
+    holder.setVisible(False)
     self.__pack_pictures__ = pictures
+    self.__pack_strip__ = holder
     rows = QVBoxLayout(page)
     rows.addLayout(top)
-    rows.addWidget(packNote)
-    rows.addLayout(strip)
-    rows.addLayout(columns, 1)
+    rows.addWidget(holder)
+    rows.addWidget(columns, 1)
     rows.addWidget(note)
     self.__scheme_names__ = names
     self.__scheme_fields__, self.__scheme_line__ = fields, line
@@ -869,6 +886,8 @@ class SettingsDialog(QDialog):
       else:
         label.clear()
         label.setToolTip('')
+      label.setVisible(number < len(shown))
+    self.__pack_strip__.setVisible(pack is not None)
     CodeStyle.setSchemePack(pack)
     self.__scheme_preview__.viewport().update()
 

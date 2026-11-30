@@ -29,6 +29,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 #  What 'Rituals' keeps on the class, each put back to nothing for a test.
 _KEPT = dict(
   __ritual_sigils__=None, __ritual_parts__=None, __parts_first__=None,
+  __ritual_files__=None,
   __qt_dependencies__=None, __kept_exception__=None, __kept_given__=None,
 )
 _FRESH = (
@@ -677,6 +678,20 @@ class TestOccultRituals(BaseTest):
     with self.assertRaises(NotImplementedError) as caught:
       Rituals.call('ritual_cutie_gone')
     self.assertIn("Qt's own '#if' lines", str(caught.exception))
+
+  def test_a_ritual_of_a_stale_target_file(self) -> None:
+    """A ritual the target file does not offer, whose ritual file
+    changed after the target file was built, asks for a summon."""
+    self._opened()
+    target = Rituals.getTargetFile('QtCute')
+    later = os.path.getmtime(target) + 60
+    for ritualFile in Rituals.getPartRitualFiles('QtCute'):
+      os.utime(ritualFile, (later, later))
+    with self.assertRaises(NotImplementedError) as caught:
+      Rituals.call('ritual_cutie_gone')
+    said = str(caught.exception)
+    self.assertIn('built before its ritual file', said)
+    self.assertIn('Rituals.summon()', said)
 
   def test_a_ritual_left_out_here(self) -> None:
     """A ritual 'summon' left out raises with the function and why."""

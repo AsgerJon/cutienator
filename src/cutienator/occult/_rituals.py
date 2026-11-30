@@ -213,6 +213,8 @@ class Rituals:
   __ritual_sigils__ = None  # type: Optional[Dict[str, Dict[str, Sigil]]]
   __ritual_parts__ = None  # type: Optional[Dict[str, Paths]]
   __parts_first__ = None  # type: Optional[Dict[str, Paths]]
+  #  The ritual file that writes each ritual, by part and name.
+  __ritual_files__ = None  # type: Optional[Dict[Tuple[str, str], str]]
   #  The parts each part of Qt needs, as Qt's own files name them; see
   #  'getQtDependencies'.
   __qt_dependencies__ = None  # type: Optional[Dict[str, Paths]]
@@ -792,6 +794,7 @@ class Rituals:
       do not all say the same under 'parts first'.
     """
     sigils = dict()  # type: Dict[str, Dict[str, Sigil]]
+    writtenBy = dict()  # type: Dict[Tuple[str, str], str]
     named = dict()  # type: Dict[str, List[str]]
     partsFirst = dict()  # type: Dict[str, Paths]
     saidBy = dict()  # type: Dict[str, str]
@@ -831,12 +834,14 @@ class Rituals:
             info = infoSpec % (name, partName, sigilFile)
             raise ValueError(' '.join(info.split()))
           sigils[partName][name] = (*sigil,)
+          writtenBy[partName, name] = ritualFile
           named.setdefault(name, []).append(partName)
       partsFirst.setdefault(partName, ())
     cls.__parts_first__ = partsFirst
     cls.__ritual_parts__ = {
         name: (*parts,) for name, parts in named.items()}
     cls.__ritual_sigils__ = sigils
+    cls.__ritual_files__ = writtenBy
 
   @classmethod
   def getSigils(cls, partName: str, **kwargs) -> Dict[str, Sigil]:
@@ -1682,6 +1687,15 @@ class Rituals:
         info = infoSpec % (
             leftOut[0], ritualName, cls.getTargetFile(partName),
             leftOut[1])
+        raise NotImplementedError(' '.join(info.split()))
+      target = cls.getTargetFile(partName)
+      ritualFile = cls.__ritual_files__[partName, ritualName]
+      if os.path.getmtime(target) < os.path.getmtime(ritualFile):
+        #  The same test 'Summon.getStaleRitualFiles' makes.
+        infoSpec = """The ritual '%s' is not offered by '%s', which was
+        built before its ritual file '%s' last changed. Rituals.summon()
+        builds it again."""
+        info = infoSpec % (ritualName, target, ritualFile)
         raise NotImplementedError(' '.join(info.split()))
       infoSpec = """The ritual '%s' calls a function the Qt of this
       machine does not have: its ritual file has it between Qt's own
