@@ -50,6 +50,9 @@
     "ritual_get_19QLocalSocketPrivate14fullServerName": ["text", "address"],
     "ritual_set_19QLocalSocketPrivate14fullServerName": [
       "nothing", "address", "text"
+    ],
+    "ritual_ZN19QLocalSocketPrivate33_qt_property_socketOptions_offsetEv": [
+      "size_t"
     ]
   }
 }

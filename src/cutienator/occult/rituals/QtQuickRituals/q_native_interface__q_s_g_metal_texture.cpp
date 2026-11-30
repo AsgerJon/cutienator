@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtQuick/qsgtexture_platform.h, Qt 6.12.0. Changes made here are lost.
+//  QtQuick/qsgtexture_platform.h, Qt 6.12.0. Edited by hand on 2026-11-30:
+//  the ritual of fromNative calls the function by the name Qt's library for
+//  macOS exports it by, which names its texture 'id<MTLTexture>'
+//  (Objective-C++), as C++ writes a plain 'id' and so another name. Kept as
+//  it is when the generator runs again.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
 #if QT_CONFIG(metal) || defined(Q_QDOC)
@@ -63,6 +67,16 @@ id ritual_ZNK16QNativeInterface15QSGMetalTexture13nativeTextureEv(
   return self->nativeTexture();
 }
 
+//  Qt declares fromNative's texture as QT_OBJC_PROTOCOL(MTLTexture):
+//  'id<MTLTexture>' in Objective-C++, where Qt's library is built, and
+//  a plain 'id' in C++, as here. The two get different names, so the
+//  function is declared once more under the name Qt's library for macOS
+//  exports it by; it is the same function, taking the same arguments.
+extern QSGTexture *cuteMetalFromNative(
+    id texture, QQuickWindow *window, const QSize &size,
+    QQuickWindow::CreateTextureOptions options)
+    __asm__("__ZN16QNativeInterface15QSGMetalTexture10fromNativeEPU21objcproto10MTLTexture11objc_objectP12QQuickWindowRK5QSize6QFlagsINS3_19CreateTextureOptionEE");
+
 //  QSGTexture *QNativeInterface::QSGMetalTexture::fromNative(id texture,
 //      QQuickWindow *window, const QSize &size,
 //      QQuickWindow::CreateTextureOptions options)
@@ -72,7 +86,7 @@ QSGTexture *ritual_ZN16QNativeInterface15QSGMetalTexture10fromNativeEP11objc_obj
     QQuickWindow *window,
     const QSize *size,
     int options) {
-  return QNativeInterface::QSGMetalTexture::fromNative(
+  return cuteMetalFromNative(
       texture,
       window,
       *size,

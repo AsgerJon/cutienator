@@ -1,6 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qmetasequence.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by
-//  hand, instances of templates of the class: 8. Kept as it is when the
+//  hand, instances of templates of the class: 8. Edited by hand on
+//  2026-11-30: gives the move constructors of QIterator<QMetaSequence> and
+//  QConstIterator<QMetaSequence> on Windows, which Qt's library there does
+//  not export (see the block after the includes). Kept as it is when the
 //  generator runs again.
 #include <QtCore/qmetasequence.h>
 #include <QtCore/qmetacontainer.h>
@@ -8,6 +11,39 @@
 #include <QtCore/qvariant.h>
 #include <QtCore/qlist.h>
 #include <QtCore/qstring.h>
+
+#if defined(Q_OS_WIN) && defined(Q_CC_MSVC)
+//  Edited by hand on 2026-11-30: the move constructors the compiler
+//  writes for QIterator<QMetaSequence> and QConstIterator<QMetaSequence>.
+//  Code here calls them through the import table, as for every member of
+//  a class Qt's library exports (the exported QSequentialIterator and
+//  QSequentialConstIterator make their bases imported), but Qt's library
+//  for Windows exports the copy constructors and not these. They add
+//  nothing to their base, so each moves the base QBaseIterator, whose
+//  move constructor Qt exports, as the compiler's would, and the import
+//  table entry the calls read is given here.
+static QIterator<QMetaSequence> *cuteMoveIterator(
+    QIterator<QMetaSequence> *self, QIterator<QMetaSequence> *other) {
+  ::new (static_cast<void *>(self))
+      QBaseIterator<QMetaSequence>(std::move(*other));
+  return self;
+}
+
+static QConstIterator<QMetaSequence> *cuteMoveConstIterator(
+    QConstIterator<QMetaSequence> *self,
+    QConstIterator<QMetaSequence> *other) {
+  ::new (static_cast<void *>(self))
+      QBaseIterator<QMetaSequence>(std::move(*other));
+  return self;
+}
+
+__declspec(selectany) void *cuteImportMoveIterator __asm__(
+    "__imp_??0?$QIterator@VQMetaSequence@@@@QEAA@$$QEAU0@@Z") =
+    reinterpret_cast<void *>(&cuteMoveIterator);
+__declspec(selectany) void *cuteImportMoveConstIterator __asm__(
+    "__imp_??0?$QConstIterator@VQMetaSequence@@@@QEAA@$$QEAU0@@Z") =
+    reinterpret_cast<void *>(&cuteMoveConstIterator);
+#endif  // defined(Q_OS_WIN) && defined(Q_CC_MSVC)
 
 //  QtMetaContainerPrivate::Sequence::Sequence()
 extern "C" Q_DECL_EXPORT

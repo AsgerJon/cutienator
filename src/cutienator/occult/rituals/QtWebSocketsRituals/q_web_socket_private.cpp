@@ -8,7 +8,13 @@
 //  code taken from Qt's source no longer stands under defined(Q_OS_LINUX),
 //  which Qt does not write there; its rituals no longer stand under
 //  defined(Q_OS_LINUX), as the code taken from Qt they call no longer does.
-//  Kept as it is when the generator runs again.
+//  Edited by hand on 2026-11-30: the copy of QWebSocketDataProcessor's
+//  constructor taken from Qt is taken out: under Microsoft's ABI it had this
+//  file write QWebSocketDataProcessor's whole table of virtual functions,
+//  whose destructor the Windows linker then found in no library; the ritual
+//  file of QWebSocketDataProcessor now carries the one definition of the
+//  constructor and the destructor. Kept as it is when the generator runs
+//  again.
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #include <QtWebSockets/qwebsocket.h>
 #include <QtWebSockets/QtWebSockets>
@@ -173,28 +179,6 @@ inline QWebSocketConfiguration::QWebSocketConfiguration() :
 #endif
     m_pSocket(nullptr)
 {
-}
-
-//  from ../qtwebsockets/src/websockets/qwebsocketdataprocessor.cpp, line 39, as _ZN23QWebSocketDataProcessorC1EP7QObject
-inline QWebSocketDataProcessor::QWebSocketDataProcessor(QObject *parent) :
-    QObject(parent),
-    m_processingState(PS_READ_HEADER),
-    m_isFinalFrame(false),
-    m_isFragmented(false),
-    m_opCode(QWebSocketProtocol::OpCodeClose),
-    m_isControlFrame(false),
-    m_hasMask(false),
-    m_mask(0),
-    m_payloadLength(0),
-    m_decoder(QStringDecoder(QStringDecoder::Utf8, QStringDecoder::Flag::ConvertInvalidToNull)),
-    m_waitTimer(new QChronoTimer(this))
-{
-    clear();
-    // initialize the internal timeout timer
-    using namespace std::chrono_literals;
-    m_waitTimer->setInterval(5s);
-    m_waitTimer->setSingleShot(true);
-    m_waitTimer->callOnTimeout(this, &QWebSocketDataProcessor::timeout);
 }
 
 //  from ../qtwebsockets/src/websockets/qwebsocket_p.cpp, line 179, as _ZN17QWebSocketPrivateD1Ev
@@ -1377,4 +1361,1171 @@ void ritual_set_17QWebSocketPrivate19m_outgoingFrameSize(
     QWebSocketPrivate *self,
     quint64 value) {
   self->m_outgoingFrameSize = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtwebsockets/src/websockets/qwebsocketprotocol.cpp, line 158, as _ZN18QWebSocketProtocol4maskEP10QByteArrayj
+inline void QWebSocketProtocol::mask(QByteArray *payload, quint32 maskingKey)
+{
+    Q_ASSERT(payload);
+    mask(payload->data(), quint64(payload->size()), maskingKey);
+}
+
+//  from ../qtwebsockets/src/websockets/qwebsocketprotocol.cpp, line 170, as _ZN18QWebSocketProtocol4maskEPcyj
+inline void QWebSocketProtocol::mask(char *payload, quint64 size, quint32 maskingKey)
+{
+    Q_ASSERT(payload);
+    const quint8 mask[] = { quint8((maskingKey & 0xFF000000u) >> 24),
+                            quint8((maskingKey & 0x00FF0000u) >> 16),
+                            quint8((maskingKey & 0x0000FF00u) >> 8),
+                            quint8((maskingKey & 0x000000FFu))
+                          };
+    quint64 i = 0;
+    while (size-- > 0)
+        *payload++ ^= mask[i++ % 4];
+}
+
+//  from ../qtwebsockets/src/websockets/qwebsocket_p.cpp, line 523, as _ZN17QWebSocketPrivate4pingERK10QByteArray
+inline void QWebSocketPrivate::ping(const QByteArray &payload)
+{
+    QByteArray payloadTruncated = payload.left(125);
+    m_pingTimer.start();
+    quint32 maskingKey = 0;
+    if (m_mustMask)
+        maskingKey = generateMaskingKey();
+    QByteArray pingFrame = getFrameHeader(QWebSocketProtocol::OpCodePing,
+                                          quint64(payloadTruncated.size()),
+                                          maskingKey, true);
+    if (m_mustMask)
+        QWebSocketProtocol::mask(&payloadTruncated, maskingKey);
+    pingFrame.append(payloadTruncated);
+    qint64 ret = writeFrame(pingFrame);
+    Q_UNUSED(ret);
+}
+
+//  from ../qtwebsockets/src/websockets/qwebsocket_p.cpp, line 968, as _ZN17QWebSocketPrivate16processHandshakeEP10QTcpSocket
+#if defined(Q_OS_LINUX)
+inline void QWebSocketPrivate::processHandshake(QTcpSocket *pSocket)
+{
+    Q_Q(QWebSocket);
+    if (Q_UNLIKELY(!pSocket))
+        return;
+
+    static const QByteArray endOfHeaderMarker = QByteArrayLiteral("\r\n\r\n");
+    const qint64 byteAvailable = pSocket->bytesAvailable();
+    QByteArray available = pSocket->peek(byteAvailable);
+    const int endOfHeaderIndex = available.indexOf(endOfHeaderMarker);
+    if (endOfHeaderIndex < 0) {
+        //then we don't have our header complete yet
+        //check that no one is trying to exhaust our virtual memory
+        const qint64 maxHeaderLength = MAX_HEADERLINE_LENGTH * MAX_HEADERLINES + endOfHeaderMarker.size();
+        if (Q_UNLIKELY(byteAvailable > maxHeaderLength)) {
+            setErrorString(QWebSocket::tr("Header is too large"));
+            emitErrorOccurred(QAbstractSocket::ConnectionRefusedError);
+        }
+        return;
+    }
+    const int headerSize = endOfHeaderIndex + endOfHeaderMarker.size();
+    //don't read past the header
+    QByteArrayView headers = QByteArrayView(available).first(headerSize);
+    //remove our header from the tcpSocket
+    qint64 skippedSize = pSocket->skip(headerSize);
+
+    if (Q_UNLIKELY(skippedSize != headerSize)) {
+        setErrorString(QWebSocket::tr("Read handshake request header failed"));
+        emitErrorOccurred(QAbstractSocket::ConnectionRefusedError);
+        return;
+    }
+
+    QHttpHeaderParser parser;
+    static const QByteArray endOfStatusMarker = QByteArrayLiteral("\r\n");
+    const int endOfStatusIndex = headers.indexOf(endOfStatusMarker);
+    const QByteArrayView status = headers.first(endOfStatusIndex);
+
+    if (!parser.parseStatus(status)) {
+        setErrorString(QWebSocket::tr("Read handshake request status failed"));
+        emitErrorOccurred(QAbstractSocket::ConnectionRefusedError);
+        return;
+    }
+
+    if (!parser.parseHeaders(headers.sliced(endOfStatusIndex + endOfStatusMarker.size()))) {
+        setErrorString(QWebSocket::tr("Parsing handshake request header failed"));
+        emitErrorOccurred(QAbstractSocket::ConnectionRefusedError);
+        return;
+    }
+
+    const QString acceptKey = QString::fromLatin1(parser.combinedHeaderValue(
+                                QByteArrayLiteral("sec-websocket-accept")));
+    const QString upgrade = QString::fromLatin1(parser.combinedHeaderValue(
+                                QByteArrayLiteral("upgrade")));
+    const QString connection = QString::fromLatin1(parser.combinedHeaderValue(
+                                QByteArrayLiteral("connection")));
+#if 0 // unused for the moment
+    const QString extensions = QString::fromLatin1(parser.combinedHeaderValue(
+                                QByteArrayLiteral("sec-websocket-extensions"));
+#endif
+    const QString protocol = QString::fromLatin1(parser.combinedHeaderValue(
+                                QByteArrayLiteral("sec-websocket-protocol")));
+    if (!protocol.isEmpty() && !requestedSubProtocols().contains(protocol)) {
+        setErrorString(QWebSocket::tr("WebSocket server has chosen protocol %1 which has not been "
+                                      "requested")
+                               .arg(protocol));
+        emitErrorOccurred(QAbstractSocket::ConnectionRefusedError);
+        return;
+    }
+
+    const QString version = QString::fromLatin1(parser.combinedHeaderValue(
+                                QByteArrayLiteral("sec-websocket-version")));
+    bool ok = false;
+    QString errorDescription;
+    switch (parser.getStatusCode()) {
+    case 101: {
+        //HTTP/x.y 101 Switching Protocols
+        //TODO: do not check the httpStatusText right now
+        ok = (acceptKey.size() > 0
+              && parser.getMajorVersion() > 0 && parser.getMinorVersion() > 0
+              && upgrade.compare(u"websocket", Qt::CaseInsensitive) == 0
+              && connection.compare(u"upgrade", Qt::CaseInsensitive) == 0);
+
+        if (ok) {
+            const QString accept = calculateAcceptKey(m_key);
+            if (accept != acceptKey) {
+                ok = false;
+                errorDescription = QWebSocket::tr(
+                        "Accept-Key received from server %1 does not match the client key %2.")
+                            .arg(acceptKey, accept);
+            }
+        } else {
+            const QString upgradeParms = QLatin1String(
+                    "Accept-key size: %1, version: %2.%3, upgrade: %4, connection: %5").arg(
+                    QString::number(acceptKey.size()), QString::number(parser.getMajorVersion()),
+                    QString::number(parser.getMinorVersion()), upgrade, connection);
+            errorDescription = QWebSocket::tr(
+                "Invalid parameter encountered during protocol upgrade: %1").arg(upgradeParms);
+        }
+        break;
+    }
+    case 400: {
+        //HTTP/1.1 400 Bad Request
+        if (!version.isEmpty()) {
+            const QStringList versions = version.split(QStringLiteral(", "), Qt::SkipEmptyParts);
+            if (!versions.contains(QString::number(QWebSocketProtocol::currentVersion()))) {
+                //if needed to switch protocol version, then we are finished here
+                //because we cannot handle other protocols than the RFC one (v13)
+                errorDescription =
+                    QWebSocket::tr("Handshake: Server requests a version that we don't support: %1.")
+                        .arg(versions.join(QStringLiteral(", ")));
+            } else {
+                //we tried v13, but something different went wrong
+                errorDescription =
+                    QWebSocket::tr("QWebSocketPrivate::processHandshake: Unknown error condition encountered. Aborting connection.");
+            }
+        } else {
+            errorDescription =
+                QWebSocket::tr("QWebSocketPrivate::processHandshake: Unknown error condition encountered. Aborting connection.");
+        }
+        break;
+    }
+    case 401: {
+        // HTTP/1.1 401 UNAUTHORIZED
+        if (m_authenticator.isNull())
+            m_authenticator.detach();
+        auto *priv = QAuthenticatorPrivate::getPrivate(m_authenticator);
+        const QList<QByteArray> challenges = parser.headerFieldValues("WWW-Authenticate");
+        const bool isSupported = std::any_of(challenges.begin(), challenges.end(),
+                                             QAuthenticatorPrivate::isMethodSupported);
+        if (isSupported)
+            priv->parseHttpResponse(parser.headers(), /*isProxy=*/false, m_request.url().host());
+        if (!isSupported || priv->method == QAuthenticatorPrivate::None) {
+            errorDescription = msgUnsupportedAuthenticateChallenges(challenges.size());
+            break;
+        }
+
+        const QUrl url = m_request.url();
+        const bool hasCredentials = !url.userName().isEmpty() || !url.password().isEmpty();
+        if (hasCredentials) {
+            m_authenticator.setUser(url.userName());
+            m_authenticator.setPassword(url.password());
+            // Unset username and password so we don't try it again
+            QUrl copy = url;
+            copy.setUserName({});
+            copy.setPassword({});
+            m_request.setUrl(copy);
+        }
+        if (priv->phase == QAuthenticatorPrivate::Done) { // No user/pass from URL:
+            emit q->authenticationRequired(&m_authenticator);
+            if (priv->phase == QAuthenticatorPrivate::Done) {
+                // user/pass was not updated:
+                errorDescription = QWebSocket::tr(
+                        "QWebSocket::processHandshake: Host requires authentication");
+                break;
+            }
+        }
+        m_needsResendWithCredentials = true;
+        if (parser.firstHeaderField("Connection").compare("close", Qt::CaseInsensitive) == 0)
+            m_needsReconnect = true;
+        else
+            m_bytesToSkipBeforeNewResponse = parser.firstHeaderField("Content-Length").toInt();
+        break;
+    }
+    default: {
+        errorDescription =
+            QWebSocket::tr("QWebSocketPrivate::processHandshake: Unhandled http status code: %1 (%2).")
+                    .arg(parser.getStatusCode()).arg(parser.getReasonPhrase());
+    }
+    }
+
+    if (ok) {
+        // handshake succeeded
+        setProtocol(protocol);
+        setSocketState(QAbstractSocket::ConnectedState);
+        Q_EMIT q->connected();
+    } else if (m_needsResendWithCredentials) {
+        if (m_needsReconnect && m_pSocket->state() != QAbstractSocket::UnconnectedState) {
+            // Disconnect here, then in processStateChanged() we reconnect when
+            // we are unconnected.
+            m_pSocket->disconnectFromHost();
+        } else {
+            // I'm cheating, this is how a handshake starts:
+            processStateChanged(QAbstractSocket::ConnectedState);
+        }
+        return;
+    } else {
+        // handshake failed
+        setErrorString(errorDescription);
+        emitErrorOccurred(QAbstractSocket::ConnectionRefusedError);
+        if (m_pSocket->state() != QAbstractSocket::UnconnectedState)
+            m_pSocket->disconnectFromHost();
+    }
+}
+
+/*!
+    \internal
+*/
+static QString removeZoneId(const QString& hostPort)
+{
+    const auto closeBracketIndex = hostPort.indexOf(u']');
+    const auto percentIndex = hostPort.indexOf(u'%');
+    // Only perform a minimal sanity check, as at this point the
+    // URI parts host and port were already used successfully to
+    // connect to the host.
+    if (!hostPort.startsWith(u'[') || closeBracketIndex == -1
+        || percentIndex == -1 || percentIndex > closeBracketIndex) {
+        return hostPort;
+    }
+
+    return hostPort.left(percentIndex) + hostPort.mid(closeBracketIndex);
+}
+
+/*!
+    \internal
+ */
+void QWebSocketPrivate::processStateChanged(QAbstractSocket::SocketState socketState)
+{
+    Q_ASSERT(m_pSocket);
+    Q_Q(QWebSocket);
+    QAbstractSocket::SocketState webSocketState = this->state();
+
+    switch (socketState) {
+    case QAbstractSocket::ConnectedState:
+#ifndef QT_NO_SSL
+        if (QSslSocket *sslSock = qobject_cast<QSslSocket *>(m_pSocket))
+            m_configuration.m_sslConfiguration = sslSock->sslConfiguration();
+#endif
+        if (webSocketState == QAbstractSocket::ConnectingState) {
+            m_key = generateKey();
+
+            QList<QPair<QString, QString> > headers;
+            QString hostHeaderOverride;
+            const auto h = m_request.headers();
+            for (qsizetype i = 0; i < h.size(); ++i) {
+                const auto name = h.nameAt(i);
+                const auto value = h.valueAt(i);
+
+                if (name.compare("Host", Qt::CaseInsensitive) == 0) {
+                    hostHeaderOverride = QString::fromLatin1(value);
+                    continue;
+                }
+                // protocols handled separately below
+                if (name.compare("Sec-WebSocket-Protocol", Qt::CaseInsensitive) == 0)
+                    continue;
+                headers << qMakePair(QString::fromLatin1(name),
+                                     QString::fromLatin1(value));
+            }
+            const QStringList subProtocols = requestedSubProtocols();
+
+            // Perform authorization if needed:
+            if (m_needsResendWithCredentials) {
+                m_needsResendWithCredentials = false;
+                // Based on QHttpNetworkRequest::uri:
+                auto uri = [](QUrl url) -> QByteArray {
+                    QUrl::FormattingOptions format(QUrl::RemoveFragment | QUrl::RemoveUserInfo
+                                                   | QUrl::FullyEncoded);
+                    if (url.path().isEmpty())
+                        url.setPath(QStringLiteral("/"));
+                    else
+                        format |= QUrl::NormalizePathSegments;
+                    return url.toEncoded(format);
+                };
+                auto *priv = QAuthenticatorPrivate::getPrivate(m_authenticator);
+                Q_ASSERT(priv);
+                QByteArray response = priv->calculateResponse("GET", uri(m_request.url()),
+                                                              m_request.url().host());
+                if (!response.isEmpty())
+                    headers << qMakePair(u"Authorization"_s, QString::fromLatin1(response));
+            }
+
+            const auto format = QUrl::RemoveScheme | QUrl::RemoveUserInfo
+                                | QUrl::RemovePath | QUrl::RemoveQuery
+                                | QUrl::RemoveFragment;
+            // mid(2) removes the prefix "//" from the remaining url
+            const QString host = hostHeaderOverride.isEmpty()
+                    ? removeZoneId(m_request.url().toString(format).mid(2))
+                    : hostHeaderOverride;
+            const QString handshake = createHandShakeRequest(m_resourceName,
+                                                             host,
+                                                             origin(),
+                                                             QString(),
+                                                             subProtocols,
+                                                             m_key,
+                                                             headers);
+            if (handshake.isEmpty()) {
+                m_pSocket->abort();
+                emitErrorOccurred(QAbstractSocket::ConnectionRefusedError);
+                return;
+            }
+            m_pSocket->write(handshake.toLatin1());
+        }
+        break;
+
+    case QAbstractSocket::ClosingState:
+        if (webSocketState == QAbstractSocket::ConnectedState)
+            setSocketState(QAbstractSocket::ClosingState);
+        break;
+
+    case QAbstractSocket::UnconnectedState:
+        if (m_needsReconnect) {
+            // Need to reinvoke the lambda queued because the underlying socket
+            // isn't done cleaning up yet...
+            auto reconnect = [this]() {
+                m_needsReconnect = false;
+                const QUrl url = m_request.url();
+#if QT_CONFIG(ssl)
+                const bool isEncrypted = url.scheme().compare(u"wss", Qt::CaseInsensitive) == 0;
+                if (isEncrypted) {
+                    // This has to work because we did it earlier; this is just us
+                    // reconnecting!
+                    auto *sslSocket = qobject_cast<QSslSocket *>(m_pSocket);
+                    Q_ASSERT(sslSocket);
+                    sslSocket->connectToHostEncrypted(url.host(), quint16(url.port(443)));
+                } else
+#endif
+                {
+                    m_pSocket->connectToHost(url.host(), quint16(url.port(80)));
+                }
+            };
+            QMetaObject::invokeMethod(q, reconnect, Qt::QueuedConnection);
+        } else if (webSocketState != QAbstractSocket::UnconnectedState) {
+            setSocketState(QAbstractSocket::UnconnectedState);
+            Q_EMIT q->disconnected();
+        }
+        break;
+
+    case QAbstractSocket::HostLookupState:
+    case QAbstractSocket::ConnectingState:
+    case QAbstractSocket::BoundState:
+    case QAbstractSocket::ListeningState:
+        //do nothing
+        //to make C++ compiler happy;
+        break;
+    }
+}
+
+/*!
+    \internal
+
+    Sends the Close frame and then either closes the connection or waits for the
+    peer to do so. \a isFailed tells whether we are failing the connection as
+    described in RFC 6455 paragraph 7.1.7, in which case the transport is closed
+    right away instead.
+ */
+void QWebSocketPrivate::doClose(QWebSocketProtocol::CloseCode closeCode,
+                                QString reason, bool isFailed)
+{
+    if (Q_UNLIKELY(!m_pSocket))
+        return;
+    Q_Q(QWebSocket);
+    if (!m_isClosingHandshakeSent) {
+        m_closeCode = closeCode;
+        // 125 is the maximum length of a control frame, and 2 bytes are used for the close code:
+        const QByteArray reasonUtf8 = reason.toUtf8().left(123);
+        m_closeReason = QString::fromUtf8(reasonUtf8);
+        const quint16 code = qToBigEndian<quint16>(closeCode);
+        QByteArray payload;
+        payload.append(static_cast<const char *>(static_cast<const void *>(&code)), 2);
+        if (!reasonUtf8.isEmpty())
+            payload.append(reasonUtf8);
+        quint32 maskingKey = 0;
+        if (m_mustMask) {
+            maskingKey = generateMaskingKey();
+            QWebSocketProtocol::mask(payload.data(), quint64(payload.size()), maskingKey);
+        }
+        QByteArray frame = getFrameHeader(QWebSocketProtocol::OpCodeClose,
+                                          quint64(payload.size()), maskingKey, true);
+
+        Q_ASSERT(payload.size() <= 125);
+        frame.append(payload);
+        m_pSocket->write(frame);
+        m_pSocket->flush();
+
+        m_isClosingHandshakeSent = true;
+
+        Q_EMIT q->aboutToClose();
+    }
+
+    static constexpr auto closeTimerName = "_closeTimer"_L1;
+    const bool waitForPeer = !m_isClosingHandshakeReceived && !isFailed;
+    if (waitForPeer) {
+        if (q->findChild<QTimer *>(closeTimerName))
+            return;
+        QTimer *closeTimer = new QTimer(q);
+        closeTimer->setObjectName(closeTimerName);
+        closeTimer->setInterval(3000);
+        closeTimer->setSingleShot(true);
+        QObject::connect(q, &QWebSocket::disconnected, closeTimer, &QTimer::stop);
+        QObject::connect(q, &QWebSocket::disconnected, closeTimer, &QTimer::deleteLater);
+        QObject::connect(closeTimer, &QTimer::timeout, m_pSocket, &QTcpSocket::close);
+        QObject::connect(closeTimer, &QTimer::timeout, closeTimer, &QTimer::deleteLater);
+        closeTimer->start();
+    } else {
+        m_pSocket->close();
+        if (QTimer *closeTimer = q->findChild<QTimer *>(closeTimerName)) {
+            closeTimer->stop();
+            delete closeTimer;
+        }
+    }
+}
+
+void QWebSocketPrivate::socketDestroyed(QObject *socket)
+{
+    Q_ASSERT(m_pSocket);
+    if (m_pSocket == socket)
+        m_pSocket = nullptr;
+}
+
+/*!
+ \internal
+ */
+void QWebSocketPrivate::processData()
+{
+    if (!m_pSocket) // disconnected with data still in-bound
+        return;
+    if (state() == QAbstractSocket::ConnectingState) {
+        if (m_bytesToSkipBeforeNewResponse > 0)
+            m_bytesToSkipBeforeNewResponse -= m_pSocket->skip(m_bytesToSkipBeforeNewResponse);
+        if (m_bytesToSkipBeforeNewResponse > 0 || !m_pSocket->canReadLine())
+            return;
+        processHandshake(m_pSocket);
+       // That may have changed state(), recheck in the next 'if' below.
+    }
+    if (state() != QAbstractSocket::ConnectingState) {
+        while (m_pSocket->bytesAvailable()) {
+            if (!m_dataProcessor->process(m_pSocket))
+                return;
+        }
+    }
+}
+
+/*!
+ \internal
+ */
+void QWebSocketPrivate::processPing(const QByteArray &data)
+{
+    Q_ASSERT(m_pSocket);
+    quint32 maskingKey = 0;
+    if (m_mustMask)
+        maskingKey = generateMaskingKey();
+    m_pSocket->write(getFrameHeader(QWebSocketProtocol::OpCodePong,
+                                    unsigned(data.size()),
+                                    maskingKey,
+                                    true));
+    if (data.size() > 0) {
+        QByteArray maskedData = data;
+        if (m_mustMask)
+            QWebSocketProtocol::mask(&maskedData, maskingKey);
+        m_pSocket->write(maskedData);
+    }
+}
+
+/*!
+ \internal
+ */
+void QWebSocketPrivate::processPong(const QByteArray &data)
+{
+    Q_Q(QWebSocket);
+    Q_EMIT q->pong(static_cast<quint64>(m_pingTimer.elapsed()), data);
+}
+
+/*!
+ \internal
+ */
+void QWebSocketPrivate::processClose(QWebSocketProtocol::CloseCode closeCode, QString closeReason)
+{
+    m_isClosingHandshakeReceived = true;
+    close(closeCode, closeReason);
+}
+
+/*!
+    \internal
+
+    Fails the connection as described in RFC 6455 paragraph 7.1.7: send a Close
+    frame, then close the connection straight away. No reply can be processed
+    afterwards, so neither endpoint has anything to wait for.
+ */
+void QWebSocketPrivate::processError(QWebSocketProtocol::CloseCode closeCode, QString reason)
+{
+    doClose(closeCode, reason, true);
+}
+
+/*!
+    \internal
+ */
+QString QWebSocketPrivate::createHandShakeRequest(QString resourceName,
+                                                  QString host,
+                                                  QString origin,
+                                                  QString extensions,
+                                                  const QStringList &protocols,
+                                                  QByteArray key,
+                                                  const QList<QPair<QString, QString> > &headers)
+{
+    QStringList handshakeRequest;
+    if (resourceName.contains(QStringLiteral("\r\n"))) {
+        setErrorString(QWebSocket::tr("The resource name contains newlines. " \
+                                      "Possible attack detected."));
+        return QString();
+    }
+    if (host.contains(QStringLiteral("\r\n"))) {
+        setErrorString(QWebSocket::tr("The hostname contains newlines. " \
+                                      "Possible attack detected."));
+        return QString();
+    }
+    if (origin.contains(QStringLiteral("\r\n"))) {
+        setErrorString(QWebSocket::tr("The origin contains newlines. " \
+                                      "Possible attack detected."));
+        return QString();
+    }
+    if (extensions.contains(QStringLiteral("\r\n"))) {
+        setErrorString(QWebSocket::tr("The extensions attribute contains newlines. " \
+                                      "Possible attack detected."));
+        return QString();
+    }
+
+    handshakeRequest << QStringLiteral("GET ") % resourceName % QStringLiteral(" HTTP/1.1") <<
+                        QStringLiteral("Host: ") % host <<
+                        QStringLiteral("Upgrade: websocket") <<
+                        QStringLiteral("Connection: Upgrade") <<
+                        QStringLiteral("Sec-WebSocket-Key: ") % QString::fromLatin1(key);
+    if (!origin.isEmpty())
+        handshakeRequest << QStringLiteral("Origin: ") % origin;
+    handshakeRequest << QStringLiteral("Sec-WebSocket-Version: ")
+                            % QString::number(QWebSocketProtocol::currentVersion());
+    if (extensions.size() > 0)
+        handshakeRequest << QStringLiteral("Sec-WebSocket-Extensions: ") % extensions;
+
+    const QStringList validProtocols = [&] {
+        QStringList validProtocols;
+        validProtocols.reserve(protocols.size());
+        for (const auto &p : protocols) {
+            if (isValidSubProtocolName(p))
+                validProtocols.append(p);
+            else
+                qWarning() << "Ignoring invalid WebSocket subprotocol name" << p;
+        }
+
+        return validProtocols;
+    }();
+
+    if (!validProtocols.isEmpty()) {
+        handshakeRequest << QStringLiteral("Sec-WebSocket-Protocol: ")
+                                % validProtocols.join(QLatin1String(", "));
+    }
+
+    for (const auto &header : headers)
+        handshakeRequest << header.first % QStringLiteral(": ") % header.second;
+
+    handshakeRequest << QStringLiteral("\r\n");
+
+    return handshakeRequest.join(QStringLiteral("\r\n"));
+}
+
+/*!
+    \internal
+ */
+QAbstractSocket::SocketState QWebSocketPrivate::state() const
+{
+    return m_socketState;
+}
+
+/*!
+    \internal
+ */
+void QWebSocketPrivate::setSocketState(QAbstractSocket::SocketState state)
+{
+    Q_Q(QWebSocket);
+    if (m_socketState != state) {
+        m_socketState = state;
+        Q_EMIT q->stateChanged(m_socketState);
+    }
+}
+
+/*!
+    \internal
+ */
+void QWebSocketPrivate::setMaxAllowedIncomingFrameSize(quint64 maxAllowedIncomingFrameSize)
+{
+    m_dataProcessor->setMaxAllowedFrameSize(maxAllowedIncomingFrameSize);
+}
+
+/*!
+    \internal
+ */
+quint64 QWebSocketPrivate::maxAllowedIncomingFrameSize() const
+{
+    return m_dataProcessor->maxAllowedFrameSize();
+}
+
+/*!
+    \internal
+ */
+void QWebSocketPrivate::setMaxAllowedIncomingMessageSize(quint64 maxAllowedIncomingMessageSize)
+{
+    m_dataProcessor->setMaxAllowedMessageSize(maxAllowedIncomingMessageSize);
+}
+
+/*!
+    \internal
+ */
+quint64 QWebSocketPrivate::maxAllowedIncomingMessageSize() const
+{
+    return m_dataProcessor->maxAllowedMessageSize();
+}
+
+/*!
+    \internal
+ */
+quint64 QWebSocketPrivate::maxIncomingMessageSize()
+{
+    return QWebSocketDataProcessor::maxMessageSize();
+}
+
+/*!
+    \internal
+ */
+quint64 QWebSocketPrivate::maxIncomingFrameSize()
+{
+    return QWebSocketDataProcessor::maxFrameSize();
+}
+
+/*!
+    \internal
+ */
+void QWebSocketPrivate::setOutgoingFrameSize(quint64 outgoingFrameSize)
+{
+    if (outgoingFrameSize <= maxOutgoingFrameSize())
+        m_outgoingFrameSize = outgoingFrameSize;
+}
+
+/*!
+    \internal
+ */
+quint64 QWebSocketPrivate::outgoingFrameSize() const
+{
+    return m_outgoingFrameSize;
+}
+
+/*!
+    \internal
+ */
+quint64 QWebSocketPrivate::maxOutgoingFrameSize()
+{
+    return MAX_OUTGOING_FRAME_SIZE_IN_BYTES;
+}
+
+
+/*!
+    \internal
+ */
+void QWebSocketPrivate::setErrorString(const QString &errorString)
+{
+    if (m_errorString != errorString)
+        m_errorString = errorString;
+}
+
+/*!
+    \internal
+ */
+QHostAddress QWebSocketPrivate::localAddress() const
+{
+    QHostAddress address;
+    if (Q_LIKELY(m_pSocket))
+        address = m_pSocket->localAddress();
+    return address;
+}
+
+/*!
+    \internal
+ */
+quint16 QWebSocketPrivate::localPort() const
+{
+    quint16 port = 0;
+    if (Q_LIKELY(m_pSocket))
+        port = m_pSocket->localPort();
+    return port;
+}
+
+/*!
+    \internal
+ */
+QAbstractSocket::PauseModes QWebSocketPrivate::pauseMode() const
+{
+    return m_pauseMode;
+}
+
+/*!
+    \internal
+ */
+QHostAddress QWebSocketPrivate::peerAddress() const
+{
+    QHostAddress address;
+    if (Q_LIKELY(m_pSocket))
+        address = m_pSocket->peerAddress();
+    return address;
+}
+
+/*!
+    \internal
+ */
+QString QWebSocketPrivate::peerName() const
+{
+    QString name;
+    if (Q_LIKELY(m_pSocket))
+        name = m_pSocket->peerName();
+    return name;
+}
+
+/*!
+    \internal
+ */
+quint16 QWebSocketPrivate::peerPort() const
+{
+    quint16 port = 0;
+    if (Q_LIKELY(m_pSocket))
+        port = m_pSocket->peerPort();
+    return port;
+}
+
+#ifndef QT_NO_NETWORKPROXY
+/*!
+    \internal
+ */
+QNetworkProxy QWebSocketPrivate::proxy() const
+{
+    return m_configuration.m_proxy;
+}
+
+/*!
+    \internal
+ */
+void QWebSocketPrivate::setProxy(const QNetworkProxy &networkProxy)
+{
+    if (m_configuration.m_proxy != networkProxy)
+        m_configuration.m_proxy = networkProxy;
+}
+#endif  //QT_NO_NETWORKPROXY
+
+/*!
+    \internal
+ */
+void QWebSocketPrivate::setMaskGenerator(const QMaskGenerator *maskGenerator)
+{
+    if (!maskGenerator)
+        m_pMaskGenerator = &m_defaultMaskGenerator;
+    else if (maskGenerator != m_pMaskGenerator)
+        m_pMaskGenerator = const_cast<QMaskGenerator *>(maskGenerator);
+}
+
+/*!
+    \internal
+ */
+const QMaskGenerator *QWebSocketPrivate::maskGenerator() const
+{
+    Q_ASSERT(m_pMaskGenerator);
+    return m_pMaskGenerator;
+}
+
+/*!
+    \internal
+ */
+qint64 QWebSocketPrivate::readBufferSize() const
+{
+    return m_readBufferSize;
+}
+
+/*!
+    \internal
+ */
+void QWebSocketPrivate::resume()
+{
+    if (Q_LIKELY(m_pSocket))
+        m_pSocket->resume();
+}
+
+/*!
+  \internal
+ */
+void QWebSocketPrivate::setPauseMode(QAbstractSocket::PauseModes pauseMode)
+{
+    m_pauseMode = pauseMode;
+    if (Q_LIKELY(m_pSocket))
+        m_pSocket->setPauseMode(m_pauseMode);
+}
+
+/*!
+    \internal
+ */
+void QWebSocketPrivate::setReadBufferSize(qint64 size)
+{
+    m_readBufferSize = size;
+    if (Q_LIKELY(m_pSocket))
+        m_pSocket->setReadBufferSize(m_readBufferSize);
+}
+
+void QWebSocketPrivate::emitErrorOccurred(QAbstractSocket::SocketError error)
+{
+    Q_Q(QWebSocket);
+    Q_EMIT q->errorOccurred(error);
+#if QT_DEPRECATED_SINCE(6, 5)
+    QT_WARNING_PUSH
+    QT_WARNING_DISABLE_DEPRECATED
+    Q_EMIT q->error(error);
+    QT_WARNING_POP
+#endif
+}
+
+#ifndef Q_OS_WASM
+/*!
+    \internal
+ */
+bool QWebSocketPrivate::isValid() const
+{
+    return (m_pSocket && m_pSocket->isValid() &&
+            (m_socketState == QAbstractSocket::ConnectedState));
+}
+#endif
+
+QT_END_NAMESPACE
+
+#endif  // defined(Q_OS_LINUX)
+
+//  from ../qtwebsockets/src/websockets/qwebsocket_p.cpp, line 828, as _ZN17QWebSocketPrivate13doWriteFramesERK10QByteArrayb
+inline qint64 QWebSocketPrivate::doWriteFrames(const QByteArray &data, bool isBinary)
+{
+    qint64 payloadWritten = 0;
+    if (Q_UNLIKELY(!m_pSocket) || (state() != QAbstractSocket::ConnectedState))
+        return payloadWritten;
+
+    const QWebSocketProtocol::OpCode firstOpCode = isBinary ?
+                QWebSocketProtocol::OpCodeBinary : QWebSocketProtocol::OpCodeText;
+
+    int numFrames = data.size() / int(outgoingFrameSize());
+    QByteArray tmpData(data);
+    tmpData.detach();
+    char *payload = tmpData.data();
+    quint64 sizeLeft = quint64(data.size()) % outgoingFrameSize();
+    if (Q_LIKELY(sizeLeft))
+        ++numFrames;
+
+    //catch the case where the payload is zero bytes;
+    //in this case, we still need to send a frame
+    if (Q_UNLIKELY(numFrames == 0))
+        numFrames = 1;
+    quint64 currentPosition = 0;
+    quint64 bytesLeft = quint64(data.size());
+
+    for (int i = 0; i < numFrames; ++i) {
+        quint32 maskingKey = 0;
+        if (m_mustMask)
+            maskingKey = generateMaskingKey();
+
+        const bool isLastFrame = (i == (numFrames - 1));
+        const bool isFirstFrame = (i == 0);
+
+        const quint64 size = qMin(bytesLeft, outgoingFrameSize());
+        const QWebSocketProtocol::OpCode opcode = isFirstFrame ? firstOpCode
+                                                               : QWebSocketProtocol::OpCodeContinue;
+
+        //write header
+        m_pSocket->write(getFrameHeader(opcode, size, maskingKey, isLastFrame));
+
+        //write payload
+        if (Q_LIKELY(size > 0)) {
+            char *currentData = payload + currentPosition;
+            if (m_mustMask)
+                QWebSocketProtocol::mask(currentData, size, maskingKey);
+            qint64 written = m_pSocket->write(currentData, static_cast<qint64>(size));
+            if (Q_LIKELY(written > 0)) {
+                payloadWritten += written;
+            } else {
+                m_pSocket->flush();
+                setErrorString(QWebSocket::tr("Error writing bytes to socket: %1.")
+                               .arg(m_pSocket->errorString()));
+                emitErrorOccurred(QAbstractSocket::NetworkError);
+                break;
+            }
+        }
+        currentPosition += size;
+        bytesLeft -= size;
+    }
+    if (Q_UNLIKELY(payloadWritten != data.size())) {
+        setErrorString(QWebSocket::tr("Bytes written %1 != %2.")
+                       .arg(payloadWritten).arg(data.size()));
+        emitErrorOccurred(QAbstractSocket::NetworkError);
+    }
+    return payloadWritten;
+}
+
+//  from ../qtwebsockets/src/websockets/qwebsocket_p.cpp, line 693, as _ZN17QWebSocketPrivate18releaseConnectionsEPK10QTcpSocket
+inline void QWebSocketPrivate::releaseConnections(const QTcpSocket *pTcpSocket)
+{
+    if (Q_LIKELY(pTcpSocket)) {
+        // Explicitly disconnect this signal to avoid warning being printed about a destroyed-signal
+        // being disconnected with the wildcard disconnect below
+        disconnect(pTcpSocket, &QObject::destroyed, this, &QWebSocketPrivate::socketDestroyed);
+        pTcpSocket->disconnect();
+        // Re-connect, we need 'socketDestroyed' slot executed
+        QObjectPrivate::connect(pTcpSocket, &QObject::destroyed,
+                                this, &QWebSocketPrivate::socketDestroyed);
+    }
+    m_dataProcessor->disconnect();
+}
+
+//  from ../qtwebsockets/src/websockets/qwebsocket_p.cpp, line 782, as _ZN17QWebSocketPrivate14getFrameHeaderEN18QWebSocketProtocol6OpCodeEyjb
+inline QByteArray QWebSocketPrivate::getFrameHeader(QWebSocketProtocol::OpCode opCode,
+                                             quint64 payloadLength, quint32 maskingKey,
+                                             bool lastFrame)
+{
+    QByteArray header;
+    bool ok = payloadLength <= 0x7FFFFFFFFFFFFFFFULL;
+
+    if (Q_LIKELY(ok)) {
+        //FIN, RSV1-3, opcode (RSV-1, RSV-2 and RSV-3 are zero)
+        quint8 byte = static_cast<quint8>((opCode & 0x0F) | (lastFrame ? 0x80 : 0x00));
+        header.append(static_cast<char>(byte));
+
+        byte = 0x00;
+        if (maskingKey != 0)
+            byte |= 0x80;
+        if (payloadLength <= 125) {
+            byte |= static_cast<quint8>(payloadLength);
+            header.append(static_cast<char>(byte));
+        } else if (payloadLength <= 0xFFFFU) {
+            byte |= 126;
+            header.append(static_cast<char>(byte));
+            quint16 swapped = qToBigEndian<quint16>(static_cast<quint16>(payloadLength));
+            header.append(static_cast<const char *>(static_cast<const void *>(&swapped)), 2);
+        } else if (payloadLength <= 0x7FFFFFFFFFFFFFFFULL) {
+            byte |= 127;
+            header.append(static_cast<char>(byte));
+            quint64 swapped = qToBigEndian<quint64>(payloadLength);
+            header.append(static_cast<const char *>(static_cast<const void *>(&swapped)), 8);
+        }
+
+        if (maskingKey != 0) {
+            const quint32 mask = qToBigEndian<quint32>(maskingKey);
+            header.append(static_cast<const char *>(static_cast<const void *>(&mask)),
+                          sizeof(quint32));
+        }
+    } else {
+        setErrorString(QStringLiteral("WebSocket::getHeader: payload too big!"));
+        emitErrorOccurred(QAbstractSocket::DatagramTooLargeError);
+    }
+
+    return header;
+}
+
+//  Taken by hand on 2026-11-30: what the copies above call that Qt's
+//  library offers under no name, on Windows (QWebSocketPrivate) or on
+//  Linux (close, QWebSocketDataProcessor).
+
+//  from ../qtwebsockets/src/websockets/qwebsocket_p.cpp, line 390, taken by hand
+inline void QWebSocketPrivate::close(QWebSocketProtocol::CloseCode closeCode, QString reason)
+{
+    doClose(closeCode, reason, false);
+}
+
+//  Where the copy of processHandshake above stands (Linux), it brings
+//  these five with it.
+#if !defined(Q_OS_LINUX)
+//  from ../qtwebsockets/src/websockets/qwebsocket_p.cpp, line 1763, taken by hand
+inline void QWebSocketPrivate::emitErrorOccurred(QAbstractSocket::SocketError error)
+{
+    Q_Q(QWebSocket);
+    Q_EMIT q->errorOccurred(error);
+#if QT_DEPRECATED_SINCE(6, 5)
+    QT_WARNING_PUSH
+    QT_WARNING_DISABLE_DEPRECATED
+    Q_EMIT q->error(error);
+    QT_WARNING_POP
+#endif
+}
+
+//  from ../qtwebsockets/src/websockets/qwebsocket_p.cpp, line 1601, taken by hand
+inline quint64 QWebSocketPrivate::outgoingFrameSize() const
+{
+    return m_outgoingFrameSize;
+}
+
+//  from ../qtwebsockets/src/websockets/qwebsocket_p.cpp, line 1618, taken by hand
+inline void QWebSocketPrivate::setErrorString(const QString &errorString)
+{
+    if (m_errorString != errorString)
+        m_errorString = errorString;
+}
+
+//  from ../qtwebsockets/src/websockets/qwebsocket_p.cpp, line 1369, taken by hand
+inline void QWebSocketPrivate::socketDestroyed(QObject *socket)
+{
+    Q_ASSERT(m_pSocket);
+    if (m_pSocket == socket)
+        m_pSocket = nullptr;
+}
+
+//  from ../qtwebsockets/src/websockets/qwebsocket_p.cpp, line 1524, taken by hand
+inline QAbstractSocket::SocketState QWebSocketPrivate::state() const
+{
+    return m_socketState;
+}
+#endif  // !defined(Q_OS_LINUX)
+
+//  from ../qtwebsockets/src/websockets/qwebsocketframe.cpp, line 50, taken by hand
+inline quint64 QWebSocketFrame::maxFrameSize()
+{
+    return MAX_FRAME_SIZE_IN_BYTES;
+}
+
+//  from ../qtwebsockets/src/websockets/qwebsocketframe.cpp, line 33, taken by hand
+inline void QWebSocketFrame::setMaxAllowedFrameSize(quint64 maxAllowedFrameSize)
+{
+    if (maxAllowedFrameSize <= maxFrameSize())
+        m_maxAllowedFrameSize = maxAllowedFrameSize;
+}
+
+//  from ../qtwebsockets/src/websockets/qwebsocketframe.cpp, line 42, taken by hand
+inline quint64 QWebSocketFrame::maxAllowedFrameSize() const
+{
+    return m_maxAllowedFrameSize;
+}
+
+//  from ../qtwebsockets/src/websockets/qwebsocketdataprocessor.cpp, line 106, taken by hand
+inline quint64 QWebSocketDataProcessor::maxFrameSize()
+{
+   return QWebSocketFrame::maxFrameSize();
+}
+
+//  from ../qtwebsockets/src/websockets/qwebsocketdataprocessor.cpp, line 98, taken by hand
+inline quint64 QWebSocketDataProcessor::maxMessageSize()
+{
+    return MAX_MESSAGE_SIZE_IN_BYTES;   //COV_NF_LINE
+}
+
+//  from ../qtwebsockets/src/websockets/qwebsocketdataprocessor.cpp, line 68, taken by hand
+inline void QWebSocketDataProcessor::setMaxAllowedFrameSize(quint64 maxAllowedFrameSize)
+{
+    frame.setMaxAllowedFrameSize(maxAllowedFrameSize);
+}
+
+//  from ../qtwebsockets/src/websockets/qwebsocketdataprocessor.cpp, line 81, taken by hand
+inline void QWebSocketDataProcessor::setMaxAllowedMessageSize(quint64 maxAllowedMessageSize)
+{
+    if (maxAllowedMessageSize <= maxMessageSize())
+        m_maxAllowedMessageSize = maxAllowedMessageSize;
+}
+
+//  from ../qtwebsockets/src/websockets/qwebsocketdataprocessor.cpp, line 73, taken by hand
+inline quint64 QWebSocketDataProcessor::maxAllowedFrameSize() const
+{
+    return frame.maxAllowedFrameSize();
+}
+
+//  from ../qtwebsockets/src/websockets/qwebsocketdataprocessor.cpp, line 90, taken by hand
+inline quint64 QWebSocketDataProcessor::maxAllowedMessageSize() const
+{
+    return m_maxAllowedMessageSize;
+}
+
+//  -----------------------------------------------------------------------
+
+//  void QWebSocketPrivate::ping(const QByteArray &payload)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QWebSocketPrivate4pingERK10QByteArray(
+    QWebSocketPrivate *self,
+    const QByteArray *payload) {
+  self->ping(*payload);
+}
+
+#if defined(Q_OS_LINUX)
+//  void QWebSocketPrivate::processHandshake(QTcpSocket *pSocket)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QWebSocketPrivate16processHandshakeEP10QTcpSocket(
+    QWebSocketPrivate *self,
+    QTcpSocket *pSocket) {
+  self->processHandshake(pSocket);
+}
+#endif  // defined(Q_OS_LINUX)
+
+//  qint64 QWebSocketPrivate::doWriteFrames(const QByteArray &data, bool
+//      isBinary)
+extern "C" Q_DECL_EXPORT
+qint64 ritual_ZN17QWebSocketPrivate13doWriteFramesERK10QByteArrayb(
+    QWebSocketPrivate *self,
+    const QByteArray *data,
+    bool isBinary) {
+  return self->doWriteFrames(*data, isBinary);
+}
+
+//  void QWebSocketPrivate::releaseConnections(const QTcpSocket *pTcpSocket)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QWebSocketPrivate18releaseConnectionsEPK10QTcpSocket(
+    QWebSocketPrivate *self,
+    const QTcpSocket *pTcpSocket) {
+  self->releaseConnections(pTcpSocket);
+}
+
+//  QByteArray QWebSocketPrivate::getFrameHeader(QWebSocketProtocol::OpCode
+//      opCode, quint64 payloadLength, quint32 maskingKey, bool lastFrame)
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_ZN17QWebSocketPrivate14getFrameHeaderEN18QWebSocketProtocol6OpCodeEyjb(
+    QWebSocketPrivate *self,
+    QWebSocketProtocol::OpCode opCode,
+    quint64 payloadLength,
+    quint32 maskingKey,
+    bool lastFrame) {
+  return new QByteArray(
+      self->getFrameHeader(
+          opCode,
+          payloadLength,
+          maskingKey,
+          lastFrame));
 }

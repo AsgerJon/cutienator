@@ -1571,3 +1571,419 @@ void ritual_set_28QOpenGL2PaintEngineExPrivate26multisamplingAlwaysEnabled(
     bool value) {
   self->multisamplingAlwaysEnabled = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#include <QtOpenGL/6.12.0/QtOpenGL/private/qopengl2pexvertexarray_p.h>
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from src/opengl/qopenglpaintengine.cpp, line 100, as local:qopenglpaintengine.cpp:qt_premultiplyColor
+inline QColor qt_premultiplyColor(QColor c, GLfloat opacity)
+{
+    qreal alpha = c.alphaF() * opacity;
+    c.setAlphaF(alpha);
+    c.setRedF(c.redF() * alpha);
+    c.setGreenF(c.greenF() * alpha);
+    c.setBlueF(c.blueF() * alpha);
+    return c;
+}
+
+//  from src/opengl/qopenglpaintengine.cpp, line 616, as local:qopenglpaintengine.cpp:setCoords
+static inline void setCoords(GLfloat *coords, const QOpenGLRect &rect)
+{
+    coords[0] = rect.left;
+    coords[1] = rect.top;
+    coords[2] = rect.right;
+    coords[3] = rect.top;
+    coords[4] = rect.right;
+    coords[5] = rect.bottom;
+    coords[6] = rect.left;
+    coords[7] = rect.bottom;
+}
+
+//  from src/opengl/qopenglpaintengine.cpp, line 805, as local:qopenglpaintengine.cpp:QOpenGL2PEVectorPathCache
+struct QOpenGL2PEVectorPathCache
+{
+#ifdef QT_OPENGL_CACHE_AS_VBOS
+    GLuint vbo;
+    GLuint ibo;
+#else
+    float *vertices;
+    void *indices;
+#endif
+    int vertexCount;
+    int indexCount;
+    GLenum primitiveType;
+    qreal iscale;
+    QVertexIndexVector::Type indexType;
+};
+
+//  from src/opengl/qopenglpaintengine.cpp, line 1703, as local:qopenglpaintengine.cpp:QOpenGLStaticTextUserData
+namespace {
+class QOpenGLStaticTextUserData: public QStaticTextUserData
+    {
+    public:
+        QOpenGLStaticTextUserData()
+            : QStaticTextUserData(OpenGLUserData), cacheSize(0, 0), cacheSerialNumber(0)
+        {
+        }
+
+        ~QOpenGLStaticTextUserData()
+        {
+        }
+
+        QSize cacheSize;
+        QOpenGL2PEXVertexArray vertexCoordinateArray;
+        QOpenGL2PEXVertexArray textureCoordinateArray;
+        QFontEngine::GlyphFormat glyphFormat;
+        int cacheSerialNumber;
+    };
+}  // namespace
+
+//  from src/opengl/qopengl2pexvertexarray.cpp, line 19, as _ZNK22QOpenGL2PEXVertexArray12boundingRectEv
+inline QOpenGLRect QOpenGL2PEXVertexArray::boundingRect() const
+{
+    if (boundingRectDirty)
+        return QOpenGLRect(0.0, 0.0, 0.0, 0.0);
+    else
+        return QOpenGLRect(minX, minY, maxX, maxY);
+}
+
+//  from src/opengl/qopengl2pexvertexarray.cpp, line 34, as _ZN22QOpenGL2PEXVertexArray11addCentroidERK11QVectorPathi
+inline void QOpenGL2PEXVertexArray::addCentroid(const QVectorPath &path, int subPathIndex)
+{
+    const QPointF *const points = reinterpret_cast<const QPointF *>(path.points());
+    const QPainterPath::ElementType *const elements = path.elements();
+
+    QPointF sum = points[subPathIndex];
+    int count = 1;
+
+    for (int i = subPathIndex + 1; i < path.elementCount() && (!elements || elements[i] != QPainterPath::MoveToElement); ++i) {
+        sum += points[i];
+        ++count;
+    }
+
+    const QPointF centroid = sum / qreal(count);
+    vertexArray.add(centroid);
+}
+
+//  from src/opengl/qopengl2pexvertexarray.cpp, line 124, as _ZN22QOpenGL2PEXVertexArray11lineToArrayEff
+inline void QOpenGL2PEXVertexArray::lineToArray(const GLfloat x, const GLfloat y)
+{
+    vertexArray.add(QOpenGLPoint(x, y));
+
+    if (x > maxX)
+        maxX = x;
+    else if (x < minX)
+        minX = x;
+    if (y > maxY)
+        maxY = y;
+    else if (y < minY)
+        minY = y;
+}
+
+//  from src/opengl/qopengl2pexvertexarray.cpp, line 27, as _ZN22QOpenGL2PEXVertexArray14addClosingLineEi
+inline void QOpenGL2PEXVertexArray::addClosingLine(int index)
+{
+    QPointF point(vertexArray.at(index));
+    if (point != QPointF(vertexArray.last()))
+        vertexArray.add(point);
+}
+
+//  from src/opengl/qopenglpaintengine.cpp, line 317, as _ZN28QOpenGL2PaintEngineExPrivate19updateBrushUniformsEv
+inline void QOpenGL2PaintEngineExPrivate::updateBrushUniforms()
+{
+//     qDebug("QOpenGL2PaintEngineExPrivate::updateBrushUniforms()");
+    Qt::BrushStyle style = currentBrush.style();
+
+    if (style == Qt::NoBrush)
+        return;
+
+    QTransform brushQTransform = currentBrush.transform();
+    bool isCosmetic = false;
+
+    if (style == Qt::SolidPattern) {
+        QColor col = qt_premultiplyColor(currentBrush.color(), (GLfloat)q->state()->opacity);
+        shaderManager->currentProgram()->setUniformValue(location(QOpenGLEngineShaderManager::FragmentColor), col);
+    }
+    else {
+        // All other brushes have a transform and thus need the translation point:
+        QPointF translationPoint;
+
+        if (style <= Qt::DiagCrossPattern) {
+            QColor col = qt_premultiplyColor(currentBrush.color(), (GLfloat)q->state()->opacity);
+
+            shaderManager->currentProgram()->setUniformValue(location(QOpenGLEngineShaderManager::PatternColor), col);
+
+            QVector2D halfViewportSize(width*0.5, height*0.5);
+            shaderManager->currentProgram()->setUniformValue(location(QOpenGLEngineShaderManager::HalfViewportSize), halfViewportSize);
+
+            isCosmetic = !q->painter()->testRenderHint(QPainter::NonCosmeticBrushPatterns);
+        }
+        else if (style == Qt::LinearGradientPattern) {
+            const QLinearGradient *g = static_cast<const QLinearGradient *>(currentBrush.gradient());
+
+            QPointF realStart = g->start();
+            QPointF realFinal = g->finalStop();
+            translationPoint = realStart;
+
+            QPointF l = realFinal - realStart;
+
+            QVector3D linearData(
+                l.x(),
+                l.y(),
+                1.0f / (l.x() * l.x() + l.y() * l.y())
+            );
+
+            shaderManager->currentProgram()->setUniformValue(location(QOpenGLEngineShaderManager::LinearData), linearData);
+
+            QVector2D halfViewportSize(width*0.5, height*0.5);
+            shaderManager->currentProgram()->setUniformValue(location(QOpenGLEngineShaderManager::HalfViewportSize), halfViewportSize);
+        }
+        else if (style == Qt::ConicalGradientPattern) {
+            const QConicalGradient *g = static_cast<const QConicalGradient *>(currentBrush.gradient());
+            translationPoint   = g->center();
+
+            GLfloat angle = -qDegreesToRadians(g->angle());
+
+            shaderManager->currentProgram()->setUniformValue(location(QOpenGLEngineShaderManager::Angle), angle);
+
+            QVector2D halfViewportSize(width*0.5, height*0.5);
+            shaderManager->currentProgram()->setUniformValue(location(QOpenGLEngineShaderManager::HalfViewportSize), halfViewportSize);
+        }
+        else if (style == Qt::RadialGradientPattern) {
+            const QRadialGradient *g = static_cast<const QRadialGradient *>(currentBrush.gradient());
+            QPointF realCenter = g->center();
+            QPointF realFocal  = g->focalPoint();
+            qreal   realRadius = g->centerRadius() - g->focalRadius();
+            translationPoint   = realFocal;
+
+            QPointF fmp = realCenter - realFocal;
+            shaderManager->currentProgram()->setUniformValue(location(QOpenGLEngineShaderManager::Fmp), fmp);
+
+            GLfloat fmp2_m_radius2 = -fmp.x() * fmp.x() - fmp.y() * fmp.y() + realRadius*realRadius;
+            shaderManager->currentProgram()->setUniformValue(location(QOpenGLEngineShaderManager::Fmp2MRadius2), fmp2_m_radius2);
+            shaderManager->currentProgram()->setUniformValue(location(QOpenGLEngineShaderManager::Inverse2Fmp2MRadius2),
+                                                             GLfloat(1.0 / (2.0*fmp2_m_radius2)));
+            shaderManager->currentProgram()->setUniformValue(location(QOpenGLEngineShaderManager::SqrFr),
+                                                             GLfloat(g->focalRadius() * g->focalRadius()));
+            shaderManager->currentProgram()->setUniformValue(location(QOpenGLEngineShaderManager::BRadius),
+                                                             GLfloat(2 * (g->centerRadius() - g->focalRadius()) * g->focalRadius()),
+                                                             g->focalRadius(),
+                                                             g->centerRadius() - g->focalRadius());
+
+            QVector2D halfViewportSize(width*0.5, height*0.5);
+            shaderManager->currentProgram()->setUniformValue(location(QOpenGLEngineShaderManager::HalfViewportSize), halfViewportSize);
+        }
+        else if (style == Qt::TexturePattern) {
+            const QPixmap& texPixmap = currentBrush.texture();
+
+            if (qHasPixmapTexture(currentBrush) && currentBrush.texture().isQBitmap()) {
+                QColor col = qt_premultiplyColor(currentBrush.color(), (GLfloat)q->state()->opacity);
+                shaderManager->currentProgram()->setUniformValue(location(QOpenGLEngineShaderManager::PatternColor), col);
+            }
+
+            QSizeF invertedTextureSize(1.0 / texPixmap.width(), 1.0 / texPixmap.height());
+            shaderManager->currentProgram()->setUniformValue(location(QOpenGLEngineShaderManager::InvertedTextureSize), invertedTextureSize);
+
+            QVector2D halfViewportSize(width*0.5, height*0.5);
+            shaderManager->currentProgram()->setUniformValue(location(QOpenGLEngineShaderManager::HalfViewportSize), halfViewportSize);
+        }
+        else
+            qWarning("QOpenGL2PaintEngineEx: Unimplemented fill style");
+
+        const QPointF &brushOrigin = q->state()->brushOrigin;
+        QTransform matrix;
+        if (!isCosmetic)
+            matrix = q->state()->matrix;
+        matrix.translate(brushOrigin.x(), brushOrigin.y());
+        if (!isCosmetic)
+            matrix = brushQTransform * matrix;
+
+        QTransform translate(1, 0, 0, 1, -translationPoint.x(), -translationPoint.y());
+        qreal m22 = -1;
+        qreal dy = height;
+        if (device->paintFlipped()) {
+            m22 = 1;
+            dy = 0;
+        }
+        QTransform gl_to_qt(1, 0, 0, m22, 0, dy);
+        QTransform inv_matrix = gl_to_qt * matrix.inverted() * translate;
+
+        shaderManager->currentProgram()->setUniformValue(location(QOpenGLEngineShaderManager::BrushTransform), inv_matrix);
+        shaderManager->currentProgram()->setUniformValue(location(QOpenGLEngineShaderManager::BrushTexture), QT_BRUSH_TEXTURE_UNIT);
+    }
+    brushUniformsDirty = false;
+}
+
+//  from src/opengl/qopenglpaintengine.cpp, line 1306, as _ZN28QOpenGL2PaintEngineExPrivate9compositeERK11QOpenGLRect
+inline void QOpenGL2PaintEngineExPrivate::composite(const QOpenGLRect& boundingRect)
+{
+    setCoords(staticVertexCoordinateArray, boundingRect);
+
+    uploadData(QT_VERTEX_COORDS_ATTR, staticVertexCoordinateArray, 8);
+    funcs.glDrawArrays(GL_TRIANGLE_FAN, 0, 4);
+}
+
+//  from src/opengl/qopenglpaintengine.cpp, line 1193, as _ZN28QOpenGL2PaintEngineExPrivate17resetClipIfNeededEv
+inline void QOpenGL2PaintEngineExPrivate::resetClipIfNeeded()
+{
+    if (maxClip != (GL_STENCIL_HIGH_BIT - 1))
+        return;
+
+    Q_Q(QOpenGL2PaintEngineEx);
+
+    useSimpleShader();
+    funcs.glEnable(GL_STENCIL_TEST);
+    funcs.glColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
+
+    QRectF bounds = q->state()->matrix.inverted().mapRect(QRectF(0, 0, width, height));
+    QOpenGLRect rect(bounds.left(), bounds.top(), bounds.right(), bounds.bottom());
+
+    // Set high bit on clip region
+    funcs.glStencilFunc(GL_LEQUAL, q->state()->currentClip, 0xff);
+    funcs.glStencilOp(GL_KEEP, GL_INVERT, GL_INVERT);
+    funcs.glStencilMask(GL_STENCIL_HIGH_BIT);
+    composite(rect);
+
+    // Reset clipping to 1 and everything else to zero
+    funcs.glStencilFunc(GL_NOTEQUAL, 0x01, GL_STENCIL_HIGH_BIT);
+    funcs.glStencilOp(GL_ZERO, GL_REPLACE, GL_REPLACE);
+    funcs.glStencilMask(0xff);
+    composite(rect);
+
+    q->state()->currentClip = 1;
+    q->state()->canRestoreClip = false;
+
+    maxClip = 1;
+
+    funcs.glStencilMask(0x0);
+    funcs.glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+}
+
+//  from src/opengl/qopenglpaintengine.cpp, line 821, as _ZN28QOpenGL2PaintEngineExPrivate17cleanupVectorPathEP14QPaintEngineExPv
+inline void QOpenGL2PaintEngineExPrivate::cleanupVectorPath(QPaintEngineEx *engine, void *data)
+{
+    QOpenGL2PEVectorPathCache *c = (QOpenGL2PEVectorPathCache *) data;
+#ifdef QT_OPENGL_CACHE_AS_VBOS
+    Q_ASSERT(engine->type() == QPaintEngine::OpenGL2);
+    static_cast<QOpenGL2PaintEngineEx *>(engine)->d_func()->unusedVBOSToClean << c->vbo;
+    if (c->ibo)
+        d->unusedIBOSToClean << c->ibo;
+#else
+    Q_UNUSED(engine);
+    free(c->vertices);
+    free(c->indices);
+#endif
+    delete c;
+}
+
+//  -----------------------------------------------------------------------
+
+//  void QOpenGL2PaintEngineExPrivate::uploadData(unsigned int arrayIndex,
+//      const GLfloat *data, GLuint count)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28QOpenGL2PaintEngineExPrivate10uploadDataEjPKfj(
+    QOpenGL2PaintEngineExPrivate *self,
+    unsigned int arrayIndex,
+    const GLfloat *data,
+    GLuint count) {
+  self->uploadData(arrayIndex, data, count);
+}
+
+//  void QOpenGL2PaintEngineExPrivate::drawVertexArrays(const float *data,
+//      int *stops, int stopCount, GLenum primitive)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28QOpenGL2PaintEngineExPrivate16drawVertexArraysEPKfPiij(
+    QOpenGL2PaintEngineExPrivate *self,
+    const float *data,
+    int *stops,
+    int stopCount,
+    GLenum primitive) {
+  self->drawVertexArrays(data, stops, stopCount, primitive);
+}
+
+//  void
+//      QOpenGL2PaintEngineExPrivate::drawVertexArrays(QOpenGL2PEXVertexArray
+//      &vertexArray, GLenum primitive)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28QOpenGL2PaintEngineExPrivate16drawVertexArraysER22QOpenGL2PEXVertexArrayj(
+    QOpenGL2PaintEngineExPrivate *self,
+    QOpenGL2PEXVertexArray *vertexArray,
+    GLenum primitive) {
+  self->drawVertexArrays(*vertexArray, primitive);
+}
+
+//  void QOpenGL2PaintEngineExPrivate::composite(const QOpenGLRect
+//      &boundingRect)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28QOpenGL2PaintEngineExPrivate9compositeERK11QOpenGLRect(
+    QOpenGL2PaintEngineExPrivate *self,
+    const QOpenGLRect *boundingRect) {
+  self->composite(*boundingRect);
+}
+
+//  void QOpenGL2PaintEngineExPrivate::fillStencilWithVertexArray(const float
+//      *data, int count, int *stops, int stopCount, const QOpenGLRect
+//      &bounds, StencilFillMode mode)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28QOpenGL2PaintEngineExPrivate26fillStencilWithVertexArrayEPKfiPiiRK11QOpenGLRectNS_15StencilFillModeE(
+    QOpenGL2PaintEngineExPrivate *self,
+    const float *data,
+    int count,
+    int *stops,
+    int stopCount,
+    const QOpenGLRect *bounds,
+    QOpenGL2PaintEngineExPrivate::StencilFillMode mode) {
+  self->fillStencilWithVertexArray(
+      data,
+      count,
+      stops,
+      stopCount,
+      *bounds,
+      mode);
+}
+
+//  void QOpenGL2PaintEngineExPrivate::fillStencilWithVertexArray(QOpenGL2PEX
+//      VertexArray &vertexArray, bool useWindingFill)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28QOpenGL2PaintEngineExPrivate26fillStencilWithVertexArrayER22QOpenGL2PEXVertexArrayb(
+    QOpenGL2PaintEngineExPrivate *self,
+    QOpenGL2PEXVertexArray *vertexArray,
+    bool useWindingFill) {
+  self->fillStencilWithVertexArray(*vertexArray, useWindingFill);
+}
+
+//  void QOpenGL2PaintEngineExPrivate::writeClip(const QVectorPath &path,
+//      uint value)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28QOpenGL2PaintEngineExPrivate9writeClipERK11QVectorPathj(
+    QOpenGL2PaintEngineExPrivate *self,
+    const QVectorPath *path,
+    uint value) {
+  self->writeClip(*path, value);
+}
+
+//  void QOpenGL2PaintEngineExPrivate::resetClipIfNeeded()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28QOpenGL2PaintEngineExPrivate17resetClipIfNeededEv(
+    QOpenGL2PaintEngineExPrivate *self) {
+  self->resetClipIfNeeded();
+}
+
+//  void QOpenGL2PaintEngineExPrivate::systemStateChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN28QOpenGL2PaintEngineExPrivate18systemStateChangedEv(
+    QOpenGL2PaintEngineExPrivate *self) {
+  self->QOpenGL2PaintEngineExPrivate::systemStateChanged();
+}

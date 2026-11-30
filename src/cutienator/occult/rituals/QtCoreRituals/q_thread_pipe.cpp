@@ -2,7 +2,10 @@
 //  QtCore/6.12.0/QtCore/private/qeventdispatcher_unix_p.h, Qt 6.12.0. Edited
 //  by hand on 2026-11-27: code taken from Qt's qeventdispatcher_unix.cpp
 //  stands under defined(Q_OS_UNIX), as Qt builds that file, not
-//  defined(Q_OS_LINUX). Kept as it is when the generator runs again.
+//  defined(Q_OS_LINUX). Edited by hand on 2026-11-30: the copy of Qt's
+//  constant UsingEventfd has Qt's '#else' too, false where there is no
+//  sys/eventfd.h, as on macOS (the generator took only the half Linux sees).
+//  Kept as it is when the generator runs again.
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if defined(Q_OS_UNIX) && !defined(Q_OS_WASM)
@@ -56,6 +59,8 @@
 //  from src/corelib/kernel/qeventdispatcher_unix.cpp, line 26, as local:qeventdispatcher_unix.cpp:UsingEventfd
 #if __has_include(<sys/eventfd.h>)
 static constexpr bool UsingEventfd = true;
+#else
+static constexpr bool UsingEventfd = false;
 #endif  // __has_include(<sys/eventfd.h>)
 
 //  from src/corelib/kernel/qeventdispatcher_unix.cpp, line 64, as _ZN11QThreadPipeC1Ev
@@ -157,5 +162,121 @@ void ritual_set_11QThreadPipe7wakeUps(
     const QAtomicInt *value) {
   self->wakeUps = *value;
 }
+
+#endif  // defined(Q_OS_UNIX) && !defined(Q_OS_WASM)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if defined(Q_OS_UNIX) && !defined(Q_OS_WASM)
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from src/corelib/kernel/qeventdispatcher_unix.cpp, line 98, as _ZN11QThreadPipe4initEv
+#if defined(Q_OS_LINUX)
+inline bool QThreadPipe::init()
+{
+#if defined(Q_OS_WASM)
+    // do nothing.
+#elif defined(Q_OS_VXWORKS) && QT_CONFIG(vxpipedrv)
+    RTP_DESC rtpStruct;
+    rtpInfoGet((RTP_ID)NULL, &rtpStruct);
+
+    QByteArray pipeName("/pipe/qevloop_");
+    QByteArray path(rtpStruct.pathName);
+    pipeName.append(path.mid(path.lastIndexOf(QDir::separator().toLatin1())+1, path.size()));
+    pipeName.append("_");
+    pipeName.append(QByteArray::number((uint)rtpStruct.entrAddr, 16));
+    pipeName.append("_");
+    pipeName.append(QByteArray::number((uint)QThread::currentThreadId(), 16));
+    pipeName.append("_");
+    QRandomGenerator rg(QTime::currentTime().msecsSinceStartOfDay());
+    pipeName.append(QByteArray::number(rg.generate()));
+
+    // make sure there is no pipe with this name
+    pipeDevDelete(pipeName, true);
+
+    // create the pipe
+    if (pipeDevCreate(pipeName, 128 /*maxMsg*/, 1 /*maxLength*/) != OK) {
+        qCritical("QThreadPipe: Unable to create thread pipe device %s : %s", name, std::strerror(errno));
+        return false;
+    }
+
+    if ((fds[0] = open(pipeName, O_RDWR, 0)) < 0) {
+        qCritical("QThreadPipe: Unable to open pipe device %s : %s", name, std::strerror(errno));
+        return false;
+    }
+
+    initThreadPipeFD(fds[0]);
+    fds[1] = fds[0];
+#else
+    int ret;
+#  ifdef EFD_CLOEXEC
+    ret = fds[0] = eventfd(0, EFD_NONBLOCK | EFD_CLOEXEC);
+#  endif
+    if (!UsingEventfd)
+        ret = qt_safe_pipe(fds, O_NONBLOCK);
+    if (ret == -1) {
+        perror("QThreadPipe: Unable to create pipe");
+        return false;
+    }
+#endif
+
+    return true;
+}
+#endif  // defined(Q_OS_LINUX)
+
+//  from src/corelib/kernel/qeventdispatcher_unix.cpp, line 166, as _ZN11QThreadPipe5checkERK6pollfd
+#if defined(Q_OS_LINUX)
+inline int QThreadPipe::check(const pollfd &pfd)
+{
+    Q_ASSERT(pfd.fd == fds[0]);
+
+    char c[16];
+    const int readyread = pfd.revents & POLLIN;
+
+    if (readyread) {
+        // consume the data on the thread pipe so that
+        // poll doesn't immediately return next time
+#if defined(Q_OS_VXWORKS) && QT_CONFIG(vxpipedrv)
+        ::read(fds[0], c, sizeof(c));
+        ::ioctl(fds[0], FIOFLUSH, 0);
+#else
+#  ifdef EFD_CLOEXEC
+        eventfd_t value;
+        eventfd_read(fds[0], &value);
+#  endif
+        if (!UsingEventfd) {
+            while (::read(fds[0], c, sizeof(c)) > 0) {}
+        }
+#endif
+
+        if (!wakeUps.testAndSetRelease(1, 0)) {
+            // hopefully, this is dead code
+            qWarning("QThreadPipe: internal error, wakeUps.testAndSetRelease(1, 0) failed!");
+        }
+    }
+
+    return readyread;
+}
+#endif  // defined(Q_OS_LINUX)
+
+//  -----------------------------------------------------------------------
+
+#if defined(Q_OS_LINUX)
+//  bool QThreadPipe::init()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN11QThreadPipe4initEv(QThreadPipe *self) {
+  return self->init();
+}
+#endif  // defined(Q_OS_LINUX)
 
 #endif  // defined(Q_OS_UNIX) && !defined(Q_OS_WASM)

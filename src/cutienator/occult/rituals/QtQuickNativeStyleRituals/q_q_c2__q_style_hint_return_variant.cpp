@@ -41,33 +41,41 @@
 //  'inline' put before it where Qt did not write it.
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 546, as _ZN4QQC216QStyleHintReturnC2Eii
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleHintReturn::QStyleHintReturn(int versionIn, int type)
     : version(versionIn), type(type)
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 555, as _ZN4QQC216QStyleHintReturnD2Ev
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleHintReturn::~QStyleHintReturn()
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 577, as _ZN4QQC223QStyleHintReturnVariantC1Ev
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleHintReturnVariant::QStyleHintReturnVariant() : QStyleHintReturn(Version, Type)
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 581, as _ZN4QQC223QStyleHintReturnVariantD1Ev
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleHintReturnVariant::~QStyleHintReturnVariant()
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  -----------------------------------------------------------------------
 
@@ -92,6 +100,27 @@ void ritual_set_4QQC223QStyleHintReturnVariant7variant(
     QQC2::QStyleHintReturnVariant *self,
     const QVariant *value) {
   self->variant = *value;
+}
+
+#endif  // defined(Q_OS_MACOS) || defined(Q_OS_WIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
+
+//  QQC2::QStyleHintReturnVariant::QStyleHintReturnVariant()
+extern "C" Q_DECL_EXPORT
+QQC2::QStyleHintReturnVariant *ritual_ZN4QQC223QStyleHintReturnVariantC1Ev() {
+  return new QQC2::QStyleHintReturnVariant();
+}
+
+//  QQC2::QStyleHintReturnVariant::~QStyleHintReturnVariant()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN4QQC223QStyleHintReturnVariantD1Ev(
+    QQC2::QStyleHintReturnVariant *self) {
+  delete self;
 }
 
 #endif  // defined(Q_OS_MACOS) || defined(Q_OS_WIN)

@@ -1,7 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtMultimedia/6.12.0/QtMultimedia/private/qvideoframe_p.h, Qt 6.12.0.
 //  Edited by hand on 2026-11-25: added by hand, instances of templates of
-//  the class: 4. Kept as it is when the generator runs again.
+//  the class: 4. Edited by hand on 2026-11-30: for Apple systems the
+//  destructor of QExplicitlySharedDataPointer<QVideoFramePrivate> is taken
+//  from qvideoframe.cpp (QT_DEFINE_QESDP_SPECIALIZATION_DTOR), which Qt's
+//  library for macOS carries under no name (see the block after the
+//  includes). Kept as it is when the generator runs again.
 #include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
 #include <QtMultimedia/QtMultimedia>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -9,6 +13,23 @@
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtMultimedia/qvideoframe.h>
 #include <memory>
+
+#if defined(Q_OS_APPLE)
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Taken by hand on 2026-11-30 for Apple systems: qvideoframe.h declares
+//  this destructor and qvideoframe.cpp defines it, but Qt's library for
+//  macOS carries it under no name (Linux's exports it); this is the one
+//  definition of it in the target file there.
+
+//  from ../qtmultimedia/src/multimedia/video/qvideoframe.cpp, line 25, taken by hand
+QT_DEFINE_QESDP_SPECIALIZATION_DTOR(QVideoFramePrivate);
+//  -----------------------------------------------------------------------
+#endif  // defined(Q_OS_APPLE)
 
 //  QVideoFramePrivate::QVideoFramePrivate()
 extern "C" Q_DECL_EXPORT

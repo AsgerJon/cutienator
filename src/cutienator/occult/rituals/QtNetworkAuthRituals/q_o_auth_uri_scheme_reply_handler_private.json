@@ -33,6 +33,9 @@
     ],
     "ritual_set_34QOAuthUriSchemeReplyHandlerPrivate9listening": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN34QOAuthUriSchemeReplyHandlerPrivate20_q_handleRedirectUrlERK4QUrl": [
+      "bool", "address", "address"
     ]
   }
 }

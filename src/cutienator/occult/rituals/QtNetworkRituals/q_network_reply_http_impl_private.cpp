@@ -4,13 +4,15 @@
 //  qnetworkaccessdebugpipebackend_p.h, which Qt installs only when built
 //  with private tests, and which no ritual here needs. Edited by hand on
 //  2026-11-27: code taken from Qt's source no longer stands under
-//  defined(Q_OS_LINUX), which Qt does not write there. Kept as it is when
-//  the generator runs again.
-//  Edited by hand again on 2026-11-29: the code of
-//  'QHttpNetworkRequest::operator=' and of the destructor of
-//  'QHttpNetworkRequestPrivate', which the ritual writing 'httpRequest'
-//  calls and Qt's library offers under no name, is taken from Qt's
-//  source, before that ritual.
+//  defined(Q_OS_LINUX), which Qt does not write there. Edited by hand on
+//  2026-11-30: for macOS Qt's getProxyAuth and its logging category lcQnam
+//  are taken from qnetworkaccessmanager.cpp, as proxyAuthenticationRequired
+//  calls it there; it calls Apple's Security framework, which the summon
+//  links on macOS. Kept as it is when the generator runs again. Edited by
+//  hand again on 2026-11-29: the code of 'QHttpNetworkRequest::operator='
+//  and of the destructor of 'QHttpNetworkRequestPrivate', which the ritual
+//  writing 'httpRequest' calls and Qt's library offers under no name, is
+//  taken from Qt's source, before that ritual.
 #include <QtNetwork/qtnetworkglobal.h>
 #include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
 #if QT_CONFIG(http)
@@ -138,6 +140,85 @@
 //      GPL-3.0-only
 //  Each function is as Qt wrote it, with the word
 //  'inline' put before it where Qt did not write it.
+
+#if defined(Q_OS_MACOS)
+//  from src/network/access/qnetworkaccessmanager.cpp, line 70, taken by hand
+using namespace Qt::StringLiterals;
+
+//  from src/network/access/qnetworkaccessmanager.cpp, line 74, taken by hand
+Q_STATIC_LOGGING_CATEGORY(lcQnam, "qt.network.access.manager")
+
+//  from src/network/access/qnetworkaccessmanager.cpp, line 86, taken by hand:
+//  proxyAuthenticationRequired calls it on macOS; Qt's library there
+//  exports it under no name; it calls Apple's Security framework
+inline bool getProxyAuth(const QString& proxyHostname, const QString &scheme, QString& username, QString& password)
+{
+    CFStringRef protocolType = nullptr;
+    if (scheme.compare("ftp"_L1, Qt::CaseInsensitive) == 0) {
+        protocolType = kSecAttrProtocolFTPProxy;
+    } else if (scheme.compare("http"_L1, Qt::CaseInsensitive) == 0
+               || scheme.compare("preconnect-http"_L1, Qt::CaseInsensitive) == 0) {
+        protocolType = kSecAttrProtocolHTTPProxy;
+    } else if (scheme.compare("https"_L1,Qt::CaseInsensitive)==0
+               || scheme.compare("preconnect-https"_L1, Qt::CaseInsensitive) == 0) {
+        protocolType = kSecAttrProtocolHTTPSProxy;
+    } else {
+        qCWarning(lcQnam) << "Cannot query user name and password for a proxy, unnknown protocol:"
+                          << scheme;
+        return false;
+    }
+
+    QCFType<CFMutableDictionaryRef> query(CFDictionaryCreateMutable(kCFAllocatorDefault,
+                                                                    0, nullptr, nullptr));
+    Q_ASSERT(query);
+
+    CFDictionaryAddValue(query, kSecClass, kSecClassInternetPassword);
+    CFDictionaryAddValue(query, kSecAttrProtocol, protocolType);
+
+    QCFType<CFStringRef> serverName; // Note the scope.
+    if (proxyHostname.size()) {
+        serverName = proxyHostname.toCFString();
+        CFDictionaryAddValue(query, kSecAttrServer, serverName);
+    }
+
+    // This is to get the user name in the result:
+    CFDictionaryAddValue(query, kSecReturnAttributes, kCFBooleanTrue);
+    // This one to get the password:
+    CFDictionaryAddValue(query, kSecReturnData, kCFBooleanTrue);
+
+    // The default for kSecMatchLimit key is 1 (the first match only), which is fine,
+    // so don't set this value explicitly.
+
+    QCFType<CFTypeRef> replyData;
+    if (SecItemCopyMatching(query, &replyData) != errSecSuccess) {
+        qCWarning(lcQnam, "Failed to extract user name and password from the keychain.");
+        return false;
+    }
+
+    if (!replyData || CFDictionaryGetTypeID() != CFGetTypeID(replyData)) {
+        qCWarning(lcQnam, "Query returned data in unexpected format.");
+        return false;
+    }
+
+    CFDictionaryRef accountData = replyData.as<CFDictionaryRef>();
+    const void *value = CFDictionaryGetValue(accountData, kSecAttrAccount);
+    if (!value || CFGetTypeID(value) != CFStringGetTypeID()) {
+        qCWarning(lcQnam, "Cannot find user name or its format is unknown.");
+        return false;
+    }
+    username = QString::fromCFString(static_cast<CFStringRef>(value));
+
+    value = CFDictionaryGetValue(accountData, kSecValueData);
+    if (!value || CFGetTypeID(value) != CFDataGetTypeID()) {
+        qCWarning(lcQnam, "Cannot find password or its format is unknown.");
+        return false;
+    }
+    const CFDataRef passData = static_cast<const CFDataRef>(value);
+    password = QString::fromLocal8Bit(reinterpret_cast<const char *>(CFDataGetBytePtr(passData)),
+                                      qsizetype(CFDataGetLength(passData)));
+    return true;
+}
+#endif  // defined(Q_OS_MACOS)
 
 //  from src/network/access/qhttpnetworkrequest.cpp, line 178, as _ZN19QHttpNetworkRequestC1ERK4QUrlNS_9OperationENS_8PriorityE
 inline QHttpNetworkRequest::QHttpNetworkRequest(const QUrl &url, Operation operation, Priority priority)
@@ -1662,6 +1743,163 @@ void ritual_set_28QNetworkReplyHttpImplPrivate15redirectRequest(
     QNetworkReplyHttpImplPrivate *self,
     const QNetworkRequest *value) {
   self->redirectRequest = *value;
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(http)
+#if QT_CONFIG(http)
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source by hand, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+using namespace Qt::StringLiterals;
+
+//  from src/network/access/qnetworkreplyhttpimpl.cpp, line 43, taken by hand
+static constexpr QByteArrayView bytesEqualPrefix() noexcept { return "bytes="; }
+
+//  from src/network/access/qnetworkreplyhttpimpl.cpp, line 1414, taken by hand
+static constexpr QLatin1StringView locationHeader() noexcept { return "location"_L1; }
+
+//  from src/network/access/qhttpnetworkheader.cpp, line 9, taken by hand
+//  (the Windows ABI makes an inline function only where it is used)
+inline QHttpNetworkHeader::~QHttpNetworkHeader()
+    = default;
+
+//  from src/network/access/qhttpnetworkheader.cpp, line 12, taken by hand
+//  (QHttpNetworkRequestPrivate's constructor, below, builds on it)
+inline QHttpNetworkHeaderPrivate::QHttpNetworkHeaderPrivate(const QUrl &newUrl)
+    :url(newUrl)
+{
+}
+
+//  from src/network/access/qhttpnetworkrequest.cpp, line 14, taken by hand
+//  (QHttpNetworkRequest's constructor, copied above, makes one)
+inline QHttpNetworkRequestPrivate::QHttpNetworkRequestPrivate(QHttpNetworkRequest::Operation op,
+        QHttpNetworkRequest::Priority pri, const QUrl &newUrl)
+    : QHttpNetworkHeaderPrivate(newUrl), operation(op), priority(pri), uploadByteDevice(nullptr),
+      autoDecompress(false), pipeliningAllowed(false), http2Allowed(true),
+      http2Direct(false), withCredentials(true), preConnect(false), redirectCount(0),
+      redirectPolicy(QNetworkRequest::ManualRedirectPolicy)
+{
+}
+
+//  from src/network/access/qnetworkreplyhttpimpl.cpp, line 467, taken by hand
+inline QNetworkReplyHttpImplPrivate::QNetworkReplyHttpImplPrivate()
+    : QNetworkReplyPrivate()
+    , manager(nullptr)
+    , managerPrivate(nullptr)
+    , synchronous(false)
+    , state(Idle)
+    , statusCode(0)
+    , uploadByteDevicePosition(false)
+    , uploadDeviceChoking(false)
+    , outgoingData(nullptr)
+    , bytesUploaded(-1)
+    , cacheLoadDevice(nullptr)
+    , loadingFromCache(false)
+    , cacheSaveDevice(nullptr)
+    , cacheEnabled(false)
+    , resumeOffset(0)
+    , bytesDownloaded(0)
+    , bytesBuffered(0)
+    , transferTimeout(nullptr)
+    , downloadBufferReadPosition(0)
+    , downloadBufferCurrentSize(0)
+    , downloadZerocopyBuffer(nullptr)
+    , pendingDownloadDataEmissions(std::make_shared<QAtomicInt>())
+    , pendingDownloadProgressEmissions(std::make_shared<QAtomicInt>())
+    #ifndef QT_NO_SSL
+    , pendingIgnoreAllSslErrors(false)
+    #endif
+
+{
+}
+
+//  from src/network/access/qnetworkreplyhttpimpl.cpp, line 1416, taken by hand
+inline void QNetworkReplyHttpImplPrivate::checkForRedirect(const int statusCode)
+{
+    Q_Q(QNetworkReplyHttpImpl);
+    switch (statusCode) {
+    case 301:                   // Moved Permanently
+    case 302:                   // Found
+    case 303:                   // See Other
+    case 307:                   // Temporary Redirect
+    case 308:                   // Permanent Redirect
+        // What do we do about the caching of the HTML note?
+        // The response to a 303 MUST NOT be cached, while the response to
+        // all of the others is cacheable if the headers indicate it to be
+        QByteArrayView header = q->headers().value(locationHeader());
+        QUrl url = QUrl(QString::fromUtf8(header));
+        if (!url.isValid())
+            url = QUrl(QLatin1StringView(header));
+        q->setAttribute(QNetworkRequest::RedirectionTargetAttribute, url);
+    }
+}
+
+//  from src/network/access/qnetworkreplyhttpimpl.cpp, line 1957, taken by hand
+inline bool QNetworkReplyHttpImplPrivate::canResume() const
+{
+    Q_Q(const QNetworkReplyHttpImpl);
+
+    // Only GET operation supports resuming.
+    if (operation != QNetworkAccessManager::GetOperation)
+        return false;
+
+    const auto h = q->headers();
+
+    // Can only resume if server/resource supports Range header.
+    const auto acceptRanges = h.value(QHttpHeaders::WellKnownHeader::AcceptRanges);
+    if (acceptRanges.empty() || acceptRanges == "none")
+        return false;
+
+    // We only support resuming for byte ranges.
+    const auto range = h.value(QHttpHeaders::WellKnownHeader::Range);
+    if (!range.empty()) {
+        if (!range.startsWith(bytesEqualPrefix()))
+            return false;
+    }
+
+    // If we're using a download buffer then we don't support resuming/migration
+    // right now. Too much trouble.
+    if (downloadZerocopyBuffer)
+        return false;
+
+    return true;
+}
+
+//  -----------------------------------------------------------------------
+
+//  QNetworkReplyHttpImplPrivate::QNetworkReplyHttpImplPrivate()
+extern "C" Q_DECL_EXPORT
+QNetworkReplyHttpImplPrivate *ritual_ZN28QNetworkReplyHttpImplPrivateC1Ev() {
+  return new CuteQNetworkReplyHttpImplPrivate();
+}
+
+//  void QNetworkReplyHttpImplPrivate::checkForRedirect(const int statusCode)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28QNetworkReplyHttpImplPrivate16checkForRedirectEi(
+    QNetworkReplyHttpImplPrivate *self,
+    int statusCode) {
+  self->checkForRedirect(statusCode);
+}
+
+//  bool QNetworkReplyHttpImplPrivate::canResume() const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK28QNetworkReplyHttpImplPrivate9canResumeEv(
+    const QNetworkReplyHttpImplPrivate *self) {
+  return self->canResume();
 }
 
 #endif  // QT_CONFIG(http)

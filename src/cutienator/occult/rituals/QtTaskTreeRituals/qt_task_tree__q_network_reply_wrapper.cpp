@@ -250,3 +250,125 @@ bool ritual_own_ZN10QtTaskTree20QNetworkReplyWrapper5eventEP6QEvent(
 }
 
 #endif  // QT_CONFIG(network)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#include <QtNetwork/qtnetworkglobal.h>
+#if QT_CONFIG(network)
+#include <QtNetwork/qnetworkrequest.h>
+#include <QtCore/qbytearray.h>
+#include <QtNetwork/qsslerror.h>
+#include <QtCore/qlist.h>
+
+//  QtTaskTree::QNetworkReplyWrapper::QNetworkReplyWrapper(QObject *parent)
+extern "C" Q_DECL_EXPORT
+QtTaskTree::QNetworkReplyWrapper *ritual_ZN10QtTaskTree20QNetworkReplyWrapperC1EP7QObject(
+    QObject *parent) {
+  return new CuteQtTaskTree_QNetworkReplyWrapper(parent);
+}
+
+//  void QtTaskTree::QNetworkReplyWrapper::setRequest(const QNetworkRequest
+//      &request)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree20QNetworkReplyWrapper10setRequestERK15QNetworkRequest(
+    QtTaskTree::QNetworkReplyWrapper *self,
+    const QNetworkRequest *request) {
+  self->setRequest(*request);
+}
+
+//  void QtTaskTree::QNetworkReplyWrapper::setOperation(QNetworkAccessManager
+//      ::Operation operation)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree20QNetworkReplyWrapper12setOperationEN21QNetworkAccessManager9OperationE(
+    QtTaskTree::QNetworkReplyWrapper *self,
+    QNetworkAccessManager::Operation operation) {
+  self->setOperation(operation);
+}
+
+//  void QtTaskTree::QNetworkReplyWrapper::setVerb(const QByteArray &verb)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree20QNetworkReplyWrapper7setVerbERK10QByteArray(
+    QtTaskTree::QNetworkReplyWrapper *self,
+    const QByteArray *verb) {
+  self->setVerb(*verb);
+}
+
+//  void QtTaskTree::QNetworkReplyWrapper::setData(const QByteArray &data)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree20QNetworkReplyWrapper7setDataERK10QByteArray(
+    QtTaskTree::QNetworkReplyWrapper *self,
+    const QByteArray *data) {
+  self->setData(*data);
+}
+
+//  void QtTaskTree::QNetworkReplyWrapper::setNetworkAccessManager(QNetworkAc
+//      cessManager *manager)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree20QNetworkReplyWrapper23setNetworkAccessManagerEP21QNetworkAccessManager(
+    QtTaskTree::QNetworkReplyWrapper *self,
+    QNetworkAccessManager *manager) {
+  self->setNetworkAccessManager(manager);
+}
+
+//  QNetworkReply *QtTaskTree::QNetworkReplyWrapper::reply() const
+extern "C" Q_DECL_EXPORT
+QNetworkReply *ritual_ZNK10QtTaskTree20QNetworkReplyWrapper5replyEv(
+    const QtTaskTree::QNetworkReplyWrapper *self) {
+  return self->reply();
+}
+
+//  void QtTaskTree::QNetworkReplyWrapper::start()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree20QNetworkReplyWrapper5startEv(
+    QtTaskTree::QNetworkReplyWrapper *self) {
+  self->start();
+}
+
+//  void QtTaskTree::QNetworkReplyWrapper::started()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree20QNetworkReplyWrapper7startedEv(
+    QtTaskTree::QNetworkReplyWrapper *self) {
+  self->started();
+}
+
+//  void QtTaskTree::QNetworkReplyWrapper::downloadProgress(qint64
+//      bytesReceived, qint64 bytesTotal)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree20QNetworkReplyWrapper16downloadProgressExx(
+    QtTaskTree::QNetworkReplyWrapper *self,
+    qint64 bytesReceived,
+    qint64 bytesTotal) {
+  self->downloadProgress(bytesReceived, bytesTotal);
+}
+
+#if QT_CONFIG(ssl)
+//  void QtTaskTree::QNetworkReplyWrapper::sslErrors(const QList<QSslError>
+//      &errors)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree20QNetworkReplyWrapper9sslErrorsERK5QListI9QSslErrorE(
+    QtTaskTree::QNetworkReplyWrapper *self,
+    const QList<QSslError> *errors) {
+  self->sslErrors(*errors);
+}
+#endif  // QT_CONFIG(ssl)
+
+//  void QtTaskTree::QNetworkReplyWrapper::done(QtTaskTree::DoneResult
+//      result)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree20QNetworkReplyWrapper4doneENS_10DoneResultE(
+    QtTaskTree::QNetworkReplyWrapper *self,
+    QtTaskTree::DoneResult result) {
+  self->done(result);
+}
+
+//  bool QtTaskTree::QNetworkReplyWrapper::event(QEvent *event)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN10QtTaskTree20QNetworkReplyWrapper5eventEP6QEvent(
+    QtTaskTree::QNetworkReplyWrapper *self,
+    QEvent *event) {
+  return self->event(event);
+}
+
+#endif  // QT_CONFIG(network)

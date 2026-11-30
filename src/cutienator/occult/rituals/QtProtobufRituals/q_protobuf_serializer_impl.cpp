@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtProtobuf/6.12.0/QtProtobuf/private/qprotobufserializer_p.h, Qt 6.12.0.
-//  Changes made here are lost.
+//  Edited by hand on 2026-11-30: the constructor, with the code its
+//  table of virtual functions needs, is added at the end. Kept as it
+//  is when the generator runs again.
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #include <QtProtobuf/QtProtobuf>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -176,4 +178,362 @@ void ritual_set_23QProtobufSerializerImpl7m_state(
     QProtobufSerializerImpl *self,
     const QList<QByteArray> *value) {
   self->m_state = *value;
+}
+
+//  Added by hand on 2026-11-30: the constructor, and what the tables of
+//  virtual functions of QProtobufSerializerImpl and of its base name
+//  that this file did not have, taken from qprotobufserializer.cpp and
+//  qprotobufserializerbase.cpp. Qt's library keeps both classes to
+//  itself, so their tables are written here, from these copies made
+//  'inline'.
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it. Taken by hand.
+
+using namespace QtProtobufPrivate;
+using namespace ProtobufScalarSerializers;
+
+//  from ../qtgrpc/src/protobuf/protobufscalarserializers_p.cpp, line 8, as _ZN25ProtobufScalarSerializers25serializeVarintCommonImplEy
+inline QByteArray ProtobufScalarSerializers::serializeVarintCommonImpl(quint64 value)
+{
+    if (value == 0)
+        return { 1, char(0) };
+
+    QByteArray result;
+    while (value != 0) {
+        // Put 7 bits to result buffer and mark as "not last" (0b10000000)
+        result.append((value & 0b01111111) | 0b10000000);
+        // Divide values to chunks of 7 bits and move to next chunk
+        value >>= 7;
+    }
+
+    result.back() &= ~0b10000000;
+    return result;
+}
+
+//  from ../qtgrpc/src/protobuf/protobufscalarserializers_p.cpp, line 31, as _ZN25ProtobufScalarSerializers26prependLengthDelimitedSizeERK10QByteArray
+inline QByteArray ProtobufScalarSerializers::prependLengthDelimitedSize(const QByteArray &data)
+{
+    return serializeVarintCommonImpl(data.size()) + data;
+}
+
+//  from ../qtgrpc/src/protobuf/protobufscalarserializers_p.cpp, line 36, as _ZN25ProtobufScalarSerializers26deserializeLengthDelimitedER26QProtobufSelfcheckIterator
+inline std::optional<QByteArray>
+ProtobufScalarSerializers::deserializeLengthDelimited(QProtobufSelfcheckIterator &it)
+{
+    if (it.bytesLeft() != 0) {
+        if (auto opt = deserializeVarintCommon<QtProtobuf::uint64>(it); opt) {
+            if (quint64 length = opt.value(); it.isValid() && quint64(it.bytesLeft()) >= length
+                && length <= quint64(QByteArray::maxSize())) {
+                QByteArray result(it.data(), qsizetype(length));
+                it += length;
+                return { std::move(result) };
+            }
+        }
+    }
+    return std::nullopt;
+}
+
+//  from ../qtgrpc/src/protobuf/qprotobufserializer.cpp, line 44, as local:qprotobufserializer.cpp:findIntegratedTypeHandler
+template<std::size_t N>
+using SerializerRegistryType =
+        std::array<QProtobufSerializerPrivate::ProtobufSerializationHandler, N>;
+
+namespace {
+
+#define QT_CONSTRUCT_PROTOBUF_SERIALIZATION_HANDLER(Type, WireType)             \
+    { QMetaType::fromType<Type>(),                                              \
+      QProtobufSerializerPrivate::serializeWrapper<Type, serializeBasic<Type>>, \
+      deserializeBasic<Type>, ProtobufFieldPresenceChecker::isPresent<Type>, WireType }
+#define QT_CONSTRUCT_PROTOBUF_LIST_SERIALIZATION_HANDLER(ListType, Type)               \
+    { QMetaType::fromType<ListType>(),                                                 \
+      QProtobufSerializerPrivate::serializeWrapper<ListType, serializeListType<Type>>, \
+      deserializeList<Type>, ProtobufFieldPresenceChecker::isPresent<ListType>,        \
+      QtProtobuf::WireTypes::LengthDelimited }
+
+#define QT_CONSTRUCT_PROTOBUF_NON_PACKED_LIST_SERIALIZATION_HANDLER(ListType, Type, WireType) \
+    { QMetaType::fromType<ListType>(),                                                        \
+      QProtobufSerializerPrivate::serializeNonPackedWrapper<ListType,                         \
+                                                            serializeNonPackedList<Type>>,    \
+      deserializeNonPackedList<Type>, ProtobufFieldPresenceChecker::isPresent<ListType>,      \
+      WireType }
+
+constexpr SerializerRegistryType<30> IntegratedTypesSerializers = { {
+        QT_CONSTRUCT_PROTOBUF_SERIALIZATION_HANDLER(float, QtProtobuf::WireTypes::Fixed32),
+        QT_CONSTRUCT_PROTOBUF_SERIALIZATION_HANDLER(double, QtProtobuf::WireTypes::Fixed64),
+        QT_CONSTRUCT_PROTOBUF_SERIALIZATION_HANDLER(QtProtobuf::int32,
+                                                    QtProtobuf::WireTypes::Varint),
+        QT_CONSTRUCT_PROTOBUF_SERIALIZATION_HANDLER(QtProtobuf::int64,
+                                                    QtProtobuf::WireTypes::Varint),
+        QT_CONSTRUCT_PROTOBUF_SERIALIZATION_HANDLER(QtProtobuf::uint32,
+                                                    QtProtobuf::WireTypes::Varint),
+        QT_CONSTRUCT_PROTOBUF_SERIALIZATION_HANDLER(QtProtobuf::uint64,
+                                                    QtProtobuf::WireTypes::Varint),
+        QT_CONSTRUCT_PROTOBUF_SERIALIZATION_HANDLER(QtProtobuf::sint32,
+                                                    QtProtobuf::WireTypes::Varint),
+        QT_CONSTRUCT_PROTOBUF_SERIALIZATION_HANDLER(QtProtobuf::sint64,
+                                                    QtProtobuf::WireTypes::Varint),
+        QT_CONSTRUCT_PROTOBUF_SERIALIZATION_HANDLER(QtProtobuf::fixed32,
+                                                    QtProtobuf::WireTypes::Fixed32),
+        QT_CONSTRUCT_PROTOBUF_SERIALIZATION_HANDLER(QtProtobuf::fixed64,
+                                                    QtProtobuf::WireTypes::Fixed64),
+        QT_CONSTRUCT_PROTOBUF_SERIALIZATION_HANDLER(QtProtobuf::sfixed32,
+                                                    QtProtobuf::WireTypes::Fixed32),
+        QT_CONSTRUCT_PROTOBUF_SERIALIZATION_HANDLER(QtProtobuf::sfixed64,
+                                                    QtProtobuf::WireTypes::Fixed64),
+        QT_CONSTRUCT_PROTOBUF_SERIALIZATION_HANDLER(QtProtobuf::boolean,
+                                                    QtProtobuf::WireTypes::Varint),
+        QT_CONSTRUCT_PROTOBUF_SERIALIZATION_HANDLER(QString,
+                                                    QtProtobuf::WireTypes::LengthDelimited),
+        QT_CONSTRUCT_PROTOBUF_SERIALIZATION_HANDLER(QByteArray,
+                                                    QtProtobuf::WireTypes::LengthDelimited),
+        QT_CONSTRUCT_PROTOBUF_LIST_SERIALIZATION_HANDLER(QtProtobuf::floatList, float),
+        QT_CONSTRUCT_PROTOBUF_LIST_SERIALIZATION_HANDLER(QtProtobuf::doubleList, double),
+        QT_CONSTRUCT_PROTOBUF_LIST_SERIALIZATION_HANDLER(QtProtobuf::int32List, QtProtobuf::int32),
+        QT_CONSTRUCT_PROTOBUF_LIST_SERIALIZATION_HANDLER(QtProtobuf::int64List, QtProtobuf::int64),
+        QT_CONSTRUCT_PROTOBUF_LIST_SERIALIZATION_HANDLER(QtProtobuf::uint32List,
+                                                         QtProtobuf::uint32),
+        QT_CONSTRUCT_PROTOBUF_LIST_SERIALIZATION_HANDLER(QtProtobuf::uint64List,
+                                                         QtProtobuf::uint64),
+        QT_CONSTRUCT_PROTOBUF_LIST_SERIALIZATION_HANDLER(QtProtobuf::sint32List,
+                                                         QtProtobuf::sint32),
+        QT_CONSTRUCT_PROTOBUF_LIST_SERIALIZATION_HANDLER(QtProtobuf::sint64List,
+                                                         QtProtobuf::sint64),
+        QT_CONSTRUCT_PROTOBUF_LIST_SERIALIZATION_HANDLER(QtProtobuf::fixed32List,
+                                                         QtProtobuf::fixed32),
+        QT_CONSTRUCT_PROTOBUF_LIST_SERIALIZATION_HANDLER(QtProtobuf::fixed64List,
+                                                         QtProtobuf::fixed64),
+        QT_CONSTRUCT_PROTOBUF_LIST_SERIALIZATION_HANDLER(QtProtobuf::sfixed32List,
+                                                         QtProtobuf::sfixed32),
+        QT_CONSTRUCT_PROTOBUF_LIST_SERIALIZATION_HANDLER(QtProtobuf::sfixed64List,
+                                                         QtProtobuf::sfixed64),
+        QT_CONSTRUCT_PROTOBUF_LIST_SERIALIZATION_HANDLER(QtProtobuf::boolList, QtProtobuf::boolean),
+        QT_CONSTRUCT_PROTOBUF_NON_PACKED_LIST_SERIALIZATION_HANDLER(
+                QStringList, QString, QtProtobuf::WireTypes::LengthDelimited),
+        QT_CONSTRUCT_PROTOBUF_NON_PACKED_LIST_SERIALIZATION_HANDLER(
+                QByteArrayList, QByteArray, QtProtobuf::WireTypes::LengthDelimited),
+} };
+
+constexpr SerializerRegistryType<13> IntegratedNonPackedSerializers = { {
+        QT_CONSTRUCT_PROTOBUF_NON_PACKED_LIST_SERIALIZATION_HANDLER(QtProtobuf::floatList, float,
+                                                                    QtProtobuf::WireTypes::Fixed32),
+        QT_CONSTRUCT_PROTOBUF_NON_PACKED_LIST_SERIALIZATION_HANDLER(QtProtobuf::doubleList, double,
+                                                                    QtProtobuf::WireTypes::Fixed64),
+        QT_CONSTRUCT_PROTOBUF_NON_PACKED_LIST_SERIALIZATION_HANDLER(
+                QtProtobuf::int32List, QtProtobuf::int32, QtProtobuf::WireTypes::Varint),
+        QT_CONSTRUCT_PROTOBUF_NON_PACKED_LIST_SERIALIZATION_HANDLER(
+                QtProtobuf::int64List, QtProtobuf::int64, QtProtobuf::WireTypes::Varint),
+        QT_CONSTRUCT_PROTOBUF_NON_PACKED_LIST_SERIALIZATION_HANDLER(
+                QtProtobuf::uint32List, QtProtobuf::uint32, QtProtobuf::WireTypes::Varint),
+        QT_CONSTRUCT_PROTOBUF_NON_PACKED_LIST_SERIALIZATION_HANDLER(
+                QtProtobuf::uint64List, QtProtobuf::uint64, QtProtobuf::WireTypes::Varint),
+        QT_CONSTRUCT_PROTOBUF_NON_PACKED_LIST_SERIALIZATION_HANDLER(
+                QtProtobuf::sint32List, QtProtobuf::sint32, QtProtobuf::WireTypes::Varint),
+        QT_CONSTRUCT_PROTOBUF_NON_PACKED_LIST_SERIALIZATION_HANDLER(
+                QtProtobuf::sint64List, QtProtobuf::sint64, QtProtobuf::WireTypes::Varint),
+        QT_CONSTRUCT_PROTOBUF_NON_PACKED_LIST_SERIALIZATION_HANDLER(
+                QtProtobuf::fixed32List, QtProtobuf::fixed32, QtProtobuf::WireTypes::Fixed32),
+        QT_CONSTRUCT_PROTOBUF_NON_PACKED_LIST_SERIALIZATION_HANDLER(
+                QtProtobuf::fixed64List, QtProtobuf::fixed64, QtProtobuf::WireTypes::Fixed64),
+        QT_CONSTRUCT_PROTOBUF_NON_PACKED_LIST_SERIALIZATION_HANDLER(
+                QtProtobuf::sfixed32List, QtProtobuf::sfixed32, QtProtobuf::WireTypes::Fixed32),
+        QT_CONSTRUCT_PROTOBUF_NON_PACKED_LIST_SERIALIZATION_HANDLER(
+                QtProtobuf::sfixed64List, QtProtobuf::sfixed64, QtProtobuf::WireTypes::Fixed64),
+        QT_CONSTRUCT_PROTOBUF_NON_PACKED_LIST_SERIALIZATION_HANDLER(
+                QtProtobuf::boolList, QtProtobuf::boolean, QtProtobuf::WireTypes::Varint),
+} };
+
+template<std::size_t N>
+std::optional<QProtobufSerializerPrivate::ProtobufSerializationHandler>
+findIntegratedTypeHandlerImpl(QMetaType metaType, const SerializerRegistryType<N> &registry)
+{
+    typename SerializerRegistryType<N>::const_iterator it = std::find_if(
+            registry.begin(), registry.end(),
+            [&metaType](const QProtobufSerializerPrivate::ProtobufSerializationHandler &handler) {
+                return handler.metaType == metaType;
+            });
+    if (it == registry.end())
+        return std::nullopt;
+    return { *it };
+}
+
+std::optional<QProtobufSerializerPrivate::ProtobufSerializationHandler>
+findIntegratedTypeHandler(QMetaType metaType, bool nonPacked)
+{
+    if (nonPacked)
+        return findIntegratedTypeHandlerImpl(metaType, IntegratedNonPackedSerializers);
+
+    return findIntegratedTypeHandlerImpl(metaType, IntegratedTypesSerializers);
+}
+} // namespace
+
+//  from ../qtgrpc/src/protobuf/qprotobufserializerbase.cpp, line 21, as _ZN23QProtobufSerializerBase16serializeMessageEPK16QProtobufMessage
+inline void QProtobufSerializerBase::serializeMessage(const QProtobufMessage *message)
+{
+    Q_ASSERT(message != nullptr);
+
+    const auto *ordering = message->propertyOrdering();
+    Q_ASSERT(ordering != nullptr);
+
+    for (int index = 0; index < ordering->fieldCount(); ++index) {
+        int fieldNumber = ordering->fieldNumber(index);
+        Q_ASSERT_X(fieldNumber <= ProtobufFieldNumMax && fieldNumber >= ProtobufFieldNumMin, "",
+                   "Protobuf field number is out of range");
+        QtProtobufPrivate::QProtobufFieldInfo fieldInfo(*ordering, index);
+        QVariant value = QtProtobufSerializerHelpers::messageProperty(message, fieldInfo);
+        QMetaType metaType = value.metaType();
+
+        // Empty value
+        if (metaType.id() == QMetaType::UnknownType || value.isNull())
+            continue;
+
+        if (metaType.flags().testFlag(QMetaType::IsPointer)) {
+            serializeMessageField(value.value<QProtobufMessage *>(), fieldInfo);
+            continue;
+        }
+
+        if (value.canView(QMetaType::fromType<QProtobufRepeatedIterator>())) {
+            QProtobufRepeatedIterator propertyIt = value.view<QProtobufRepeatedIterator>();
+            while (propertyIt.hasNext())
+                serializeMessageField(propertyIt.next(), fieldInfo);
+            continue;
+        }
+
+        QtProtobufPrivate::FieldFlags flags = fieldInfo.fieldFlags();
+        // Convert enums to something known by scalar type serializers
+        if (flags.testFlag(QtProtobufPrivate::FieldFlag::Enum)) {
+            if (!serializeEnum(value, fieldInfo))
+                qProtoWarning() << metaType << " is not registered as protobuf enum";
+            continue;
+        }
+
+        if (serializeScalarField(value, fieldInfo))
+            continue;
+
+        auto handler = QtProtobufPrivate::findHandler(metaType);
+        if (!handler.serializer) {
+            qProtoWarning("No serializer found for type %s", value.typeName());
+            continue;
+        }
+
+        handler.serializer([this](const QProtobufMessage *message,
+                                  const QtProtobufPrivate::QProtobufFieldInfo
+                                      &fieldInfo) { serializeMessageField(message, fieldInfo); },
+                           value.constData(), fieldInfo);
+    }
+}
+
+//  from ../qtgrpc/src/protobuf/qprotobufserializer.cpp, line 176, as _ZN23QProtobufSerializerImplC1EP26QProtobufSerializerPrivate
+inline QProtobufSerializerImpl::QProtobufSerializerImpl(QProtobufSerializerPrivate *parent) : m_parent(parent)
+{
+
+}
+
+//  from ../qtgrpc/src/protobuf/qprotobufserializer.cpp, line 200, as _ZN23QProtobufSerializerImpl13serializeEnumER8QVariantRKN17QtProtobufPrivate18QProtobufFieldInfoE
+inline bool QProtobufSerializerImpl::serializeEnum(QVariant &value,
+                                            const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)
+{
+    const auto fieldFlags = fieldInfo.fieldFlags();
+    if (fieldFlags.testFlag(QtProtobufPrivate::FieldFlag::Repeated)) {
+        if (!value.canConvert<QList<QtProtobuf::int64>>())
+            return false;
+        QList<QtProtobuf::int64> listValue = value.value<QList<QtProtobuf::int64>>();
+        if (listValue.isEmpty())
+            return true;
+
+        if (fieldFlags.testFlag(QtProtobufPrivate::FieldFlag::NonPacked)) {
+            const auto header = encodeHeader(fieldInfo.fieldNumber(),
+                                             QtProtobuf::WireTypes::Varint);
+            m_result.append(serializeNonPackedList<QtProtobuf::int64>(listValue, header));
+        } else {
+            m_result.append(encodeHeader(fieldInfo.fieldNumber(),
+                                         QtProtobuf::WireTypes::LengthDelimited));
+            m_result.append(serializeListType<QtProtobuf::int64>(listValue));
+        }
+    } else {
+        if (!value.canConvert<QtProtobuf::int64>())
+            return false;
+
+        if (!ProtobufFieldPresenceChecker::isPresent<QtProtobuf::int64>(value)
+            && !isOneofOrOptionalField(fieldInfo.fieldFlags())) {
+            return true;
+        }
+
+        m_result.append(encodeHeader(fieldInfo.fieldNumber(), QtProtobuf::WireTypes::Varint));
+        m_result.append(serializeBasic<QtProtobuf::int64>(value.value<QtProtobuf::int64>()));
+    }
+    return true;
+}
+
+//  from ../qtgrpc/src/protobuf/qprotobufserializer.cpp, line 235, as _ZN23QProtobufSerializerImpl20serializeScalarFieldERK8QVariantRKN17QtProtobufPrivate18QProtobufFieldInfoE
+inline bool QProtobufSerializerImpl::serializeScalarField(const QVariant &value,
+                                                   const QProtobufFieldInfo &fieldInfo)
+{
+    const QtProtobufPrivate::FieldFlags flags = fieldInfo.fieldFlags();
+    const bool isPacked = flags.testFlag(QtProtobufPrivate::FieldFlag::NonPacked);
+    auto basicHandler = findIntegratedTypeHandler(value.metaType(), isPacked);
+    // Is not a protobuf scalar value type
+    if (!basicHandler)
+        return false;
+
+    // Field is empty
+    if (!basicHandler->isPresent(value) && !isOneofOrOptionalField(flags))
+        return true;
+
+    const QByteArray header = encodeHeader(fieldInfo.fieldNumber(), basicHandler->wireType);
+    m_result.append(basicHandler->serializer(value, header));
+    return true;
+}
+
+//  from ../qtgrpc/src/protobuf/qprotobufserializer.cpp, line 260, as _ZN23QProtobufSerializerImpl24serializeMessageFieldEndEPK16QProtobufMessageRKN17QtProtobufPrivate18QProtobufFieldInfoE
+inline void QProtobufSerializerImpl::serializeMessageFieldEnd(const QProtobufMessage *message,
+                                                       const QProtobufFieldInfo &fieldInfo)
+{
+    Q_ASSERT(!m_state.isEmpty());
+
+    serializeUnknownFields(message);
+
+    QByteArray last = m_state.takeLast();
+    last.append(encodeHeader(fieldInfo.fieldNumber(), QtProtobuf::WireTypes::LengthDelimited));
+    last.append(serializeVarintCommon<uint32_t>(m_result.size()));
+    last.append(m_result);
+    m_result = std::move(last);
+}
+
+//  from ../qtgrpc/src/protobuf/qprotobufserializer.cpp, line 274, as _ZN23QProtobufSerializerImpl12encodeHeaderEiN10QtProtobuf9WireTypesE
+inline QByteArray QProtobufSerializerImpl::encodeHeader(int fieldNumber, QtProtobuf::WireTypes wireType)
+{
+    // Encodes a property field number and its type into output bytes.
+
+    // Header byte
+    // Meaning    |  Field number |  Type
+    // ---------- | ------------- | --------
+    // bit number | 7  6  5  4  3 | 2  1  0
+
+    // fieldNumber: The index of a property in parent object
+    // wireType:    Serialization type used for the property with fieldNumber
+
+    // Returns a varint-encoded fieldIndex and wireType
+    [[maybe_unused]] static constexpr int32_t MaxFieldNumber =
+        std::numeric_limits<uint32_t>::max() >> 3u;
+    Q_ASSERT(fieldNumber >= 1 && fieldNumber <= MaxFieldNumber
+             && (fieldNumber < 19000 || fieldNumber > 19999));
+    uint32_t header = (uint(fieldNumber) << 3u) | uint32_t(wireType);
+    return serializeVarintCommon<uint32_t>(header);
+}
+
+//  -----------------------------------------------------------------------
+
+//  QProtobufSerializerImpl::QProtobufSerializerImpl(
+//      QProtobufSerializerPrivate *parent)
+extern "C" Q_DECL_EXPORT
+QProtobufSerializerImpl *ritual_ZN23QProtobufSerializerImplC1EP26QProtobufSerializerPrivate(
+    QProtobufSerializerPrivate *parent) {
+  return new QProtobufSerializerImpl(parent);
 }

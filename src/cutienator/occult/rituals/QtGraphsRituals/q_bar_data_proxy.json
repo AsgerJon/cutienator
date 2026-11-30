@@ -76,6 +76,12 @@
     "ritual_ZN13QBarDataProxyC1ER20QBarDataProxyPrivateP7QObject": [
       "address", "address", "address"
     ],
-    "ritual_take_QBarDataProxy": ["bool", "address", "chars", "address"]
+    "ritual_take_QBarDataProxy": ["bool", "address", "chars", "address"],
+    "ritual_ZN13QBarDataProxy15rowCountChangedEx": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_ZN13QBarDataProxy15colCountChangedEx": [
+      "nothing", "address", "long long"
+    ]
   }
 }

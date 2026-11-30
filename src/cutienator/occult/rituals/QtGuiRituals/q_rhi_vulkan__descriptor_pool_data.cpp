@@ -33,7 +33,7 @@ void ritual_ZN10QRhiVulkan18DescriptorPoolDataD1Ev(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#if QT_CONFIG(vulkan)
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
 
 //  QRhiVulkan::DescriptorPoolData::DescriptorPoolData(const
 //      QRhiVulkan::DescriptorPoolData &other)
@@ -91,4 +91,4 @@ void ritual_set_10QRhiVulkan18DescriptorPoolData15allocedDescSets(
   self->allocedDescSets = value;
 }
 
-#endif  // QT_CONFIG(vulkan)
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)

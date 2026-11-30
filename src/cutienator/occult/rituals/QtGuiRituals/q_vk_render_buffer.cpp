@@ -314,7 +314,7 @@ QRhiTexture::Format ritual_own_ZNK15QVkRenderBuffer13backingFormatEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#if QT_CONFIG(vulkan)
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
 
 //  reads the data member VkDeviceMemory QVkRenderBuffer::memory
 extern "C" Q_DECL_EXPORT
@@ -402,4 +402,4 @@ void ritual_set_15QVkRenderBuffer10generation(
   self->generation = value;
 }
 
-#endif  // QT_CONFIG(vulkan)
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)

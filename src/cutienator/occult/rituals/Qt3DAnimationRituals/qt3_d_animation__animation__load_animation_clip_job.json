@@ -19,6 +19,9 @@
     ],
     "ritual_set_13Qt3DAnimation9Animation20LoadAnimationClipJob9m_handler": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation20LoadAnimationClipJob24clearDirtyAnimationClipsEv": [
+      "nothing", "address"
     ]
   }
 }

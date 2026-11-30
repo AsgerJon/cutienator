@@ -1,14 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DExtras/6.12.0/Qt3DExtras/private/distancefieldtextrenderer_p.h, Qt
-//  6.12.0.
-//  Edited by hand on 2026-11-26: moc's output for
+//  6.12.0. Edited by hand on 2026-11-26: moc's output for
 //  'Qt3DExtras::DistanceFieldTextRenderer' is pasted in, cut from what the
 //  moc of Qt 6.12.0 writes for its header: Qt's library keeps it to itself;
 //  added are 2 rituals that lean on what moc writes for a class of the part
 //  Qt keeps to itself, whose ritual file carries moc's output, drafted by a
 //  copy of the generator that lets those names through. A copy of a meta-
 //  object is a second one: 'qobject_cast' between it and Qt's own does not
-//  match. Kept as it is when the generator runs again.
+//  match. Edited by hand on 2026-11-30: Qt's destructor of QText2DMaterial
+//  is taken from qtext2dmaterial.cpp too, as the Windows linker found it in
+//  no library. Kept as it is when the generator runs again.
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #include <Qt3DExtras/Qt3DExtras>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -390,6 +391,15 @@ inline void DistanceFieldTextRenderer::setColor(const QColor &color)
 {
     Q_D(DistanceFieldTextRenderer);
     d->m_material->setColor(color);
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/qtext2dmaterial.cpp, line 135, taken by hand
+//  (each file whose code needs it carries its own: the ritual file of
+//  QText2DMaterial makes it inline, and the compiler gives it to no other)
+namespace Qt3DExtras {
+inline QText2DMaterial::~QText2DMaterial()
+{
 }
 }  // namespace Qt3DExtras
 //  -----------------------------------------------------------------------

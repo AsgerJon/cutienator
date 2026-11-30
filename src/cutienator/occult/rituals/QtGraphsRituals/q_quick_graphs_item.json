@@ -1709,6 +1709,173 @@
     "ritual_get_16QQuickGraphsItem13m_activeTheme": ["address", "address"],
     "ritual_set_16QQuickGraphsItem13m_activeTheme": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN16QQuickGraphsItemC1EP10QQuickItem": ["address", "address"],
+    "ritual_ZN16QQuickGraphsItem20selectionModeChangedE6QFlagsIN10QtGraphs3D13SelectionFlagEE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN16QQuickGraphsItem20shadowQualityChangedEN10QtGraphs3D13ShadowQualityE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN16QQuickGraphsItem23shadowsSupportedChangedEb": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_ZN16QQuickGraphsItem18msaaSamplesChangedEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN16QQuickGraphsItem12themeChangedEP12QGraphsTheme": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN16QQuickGraphsItem20renderingModeChangedEN10QtGraphs3D13RenderingModeE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN16QQuickGraphsItem28transparencyTechniqueChangedEN10QtGraphs3D21TransparencyTechniqueE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN16QQuickGraphsItem17measureFpsChangedEb": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_ZN16QQuickGraphsItem17currentFpsChangedEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN16QQuickGraphsItem22selectedElementChangedEN10QtGraphs3D11ElementTypeE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN16QQuickGraphsItem22orthoProjectionChangedEb": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_ZN16QQuickGraphsItem18aspectRatioChangedEd": [
+      "nothing", "address", "double"
+    ],
+    "ritual_ZN16QQuickGraphsItem23optimizationHintChangedEN10QtGraphs3D16OptimizationHintE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN16QQuickGraphsItem12polarChangedEb": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_ZN16QQuickGraphsItem18labelMarginChangedEf": [
+      "nothing", "address", "float"
+    ],
+    "ritual_ZN16QQuickGraphsItem24radialLabelOffsetChangedEf": [
+      "nothing", "address", "float"
+    ],
+    "ritual_ZN16QQuickGraphsItem28horizontalAspectRatioChangedEd": [
+      "nothing", "address", "double"
+    ],
+    "ritual_ZN16QQuickGraphsItem13localeChangedERK7QLocale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN16QQuickGraphsItem27queriedGraphPositionChangedE9QVector3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN16QQuickGraphsItem13marginChangedEd": [
+      "nothing", "address", "double"
+    ],
+    "ritual_ZN16QQuickGraphsItem19cutoffMarginChangedEd": [
+      "nothing", "address", "double"
+    ],
+    "ritual_ZN16QQuickGraphsItem19cameraPresetChangedEN10QtGraphs3D12CameraPresetE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN16QQuickGraphsItem22cameraXRotationChangedEf": [
+      "nothing", "address", "float"
+    ],
+    "ritual_ZN16QQuickGraphsItem22cameraYRotationChangedEf": [
+      "nothing", "address", "float"
+    ],
+    "ritual_ZN16QQuickGraphsItem22cameraZoomLevelChangedEf": [
+      "nothing", "address", "float"
+    ],
+    "ritual_ZN16QQuickGraphsItem27cameraTargetPositionChangedE9QVector3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN16QQuickGraphsItem25minCameraZoomLevelChangedEf": [
+      "nothing", "address", "float"
+    ],
+    "ritual_ZN16QQuickGraphsItem25maxCameraZoomLevelChangedEf": [
+      "nothing", "address", "float"
+    ],
+    "ritual_ZN16QQuickGraphsItem25minCameraXRotationChangedEf": [
+      "nothing", "address", "float"
+    ],
+    "ritual_ZN16QQuickGraphsItem25minCameraYRotationChangedEf": [
+      "nothing", "address", "float"
+    ],
+    "ritual_ZN16QQuickGraphsItem25maxCameraXRotationChangedEf": [
+      "nothing", "address", "float"
+    ],
+    "ritual_ZN16QQuickGraphsItem25maxCameraYRotationChangedEf": [
+      "nothing", "address", "float"
+    ],
+    "ritual_ZN16QQuickGraphsItem26wrapCameraXRotationChangedEb": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_ZN16QQuickGraphsItem26wrapCameraYRotationChangedEb": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_ZN16QQuickGraphsItem10needRenderEv": ["nothing", "address"],
+    "ritual_ZN16QQuickGraphsItem16themeTypeChangedEv": ["nothing", "address"],
+    "ritual_ZN16QQuickGraphsItem12axisXChangedEP15QAbstract3DAxis": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN16QQuickGraphsItem12axisYChangedEP15QAbstract3DAxis": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN16QQuickGraphsItem12axisZChangedEP15QAbstract3DAxis": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN16QQuickGraphsItem18activeThemeChangedEP12QGraphsTheme": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN16QQuickGraphsItem6tappedE11QEventPointN2Qt11MouseButtonE": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_ZN16QQuickGraphsItem12doubleTappedE11QEventPointN2Qt11MouseButtonE": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_ZN16QQuickGraphsItem11longPressedEv": ["nothing", "address"],
+    "ritual_ZN16QQuickGraphsItem7draggedE9QVector2D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN16QQuickGraphsItem5wheelEP16QQuickWheelEvent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN16QQuickGraphsItem5pinchEd": ["nothing", "address", "double"],
+    "ritual_ZN16QQuickGraphsItem9mouseMoveE6QPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN16QQuickGraphsItem18zoomEnabledChangedEb": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_ZN16QQuickGraphsItem26zoomAtTargetEnabledChangedEb": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_ZN16QQuickGraphsItem22rotationEnabledChangedEb": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_ZN16QQuickGraphsItem17panEnabledChangedEb": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_ZN16QQuickGraphsItem15dragModeChangedEN10QtGraphs3D8DragModeE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN16QQuickGraphsItem23selectionEnabledChangedEb": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_ZN16QQuickGraphsItem27ambientLightStrengthChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN16QQuickGraphsItem20lightStrengthChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN16QQuickGraphsItem21shadowStrengthChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN16QQuickGraphsItem17lightColorChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN16QQuickGraphsItem19gridLineTypeChangedEv": [
+      "nothing", "address"
     ]
   }
 }

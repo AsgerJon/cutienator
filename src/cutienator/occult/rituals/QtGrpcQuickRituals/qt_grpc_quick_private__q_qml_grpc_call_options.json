@@ -20,6 +20,30 @@
     ],
     "ritual_take_QtGrpcQuickPrivate_QQmlGrpcCallOptions": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN18QtGrpcQuickPrivate19QQmlGrpcCallOptionsC1EP7QObject": [
+      "address", "address"
+    ],
+    "ritual_ZNKR18QtGrpcQuickPrivate19QQmlGrpcCallOptions7optionsEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK18QtGrpcQuickPrivate19QQmlGrpcCallOptions15deadlineTimeoutEv": [
+      "long long", "address"
+    ],
+    "ritual_ZN18QtGrpcQuickPrivate19QQmlGrpcCallOptions18setDeadlineTimeoutEx": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_ZNK18QtGrpcQuickPrivate19QQmlGrpcCallOptions8metadataEv": [
+      "address", "address"
+    ],
+    "ritual_ZN18QtGrpcQuickPrivate19QQmlGrpcCallOptions11setMetadataEP16QQmlGrpcMetadata": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN18QtGrpcQuickPrivate19QQmlGrpcCallOptions22deadlineTimeoutChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN18QtGrpcQuickPrivate19QQmlGrpcCallOptions15metadataChangedEv": [
+      "nothing", "address"
     ]
   }
 }

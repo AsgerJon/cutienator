@@ -16,6 +16,9 @@
     "ritual_ZNK10Qt3DRender10QDithering6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QDithering": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN10Qt3DRender10QDitheringC1EPN8Qt3DCore5QNodeE": [
+      "address", "address"
     ]
   }
 }

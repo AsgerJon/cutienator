@@ -44,6 +44,9 @@
     "ritual_ZeqRK16QProtobufMessageS1_": ["bool", "address", "address"],
     "ritual_ZneRK16QProtobufMessageS1_": ["bool", "address", "address"],
     "ritual_ZN16QProtobufMessage6d_funcEv": ["address", "address"],
-    "ritual_ZNK16QProtobufMessage6d_funcEv": ["address", "address"]
+    "ritual_ZNK16QProtobufMessage6d_funcEv": ["address", "address"],
+    "ritual_ZNK16QProtobufMessage19unknownFieldNumbersEv": [
+      "address", "address"
+    ]
   }
 }

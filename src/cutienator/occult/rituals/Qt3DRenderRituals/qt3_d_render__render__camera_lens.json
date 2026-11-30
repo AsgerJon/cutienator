@@ -46,6 +46,31 @@
     ],
     "ritual_set_10Qt3DRender6Render10CameraLens10m_exposure": [
       "nothing", "address", "float"
+    ],
+    "ritual_ZN10Qt3DRender6Render10CameraLensC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender6Render10CameraLens7cleanupEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render10CameraLens15setRenderAspectEPNS_13QRenderAspectE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render10CameraLens10viewMatrixERK10QMatrix4x4": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render10CameraLens13setProjectionERK10QMatrix4x4": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render10CameraLens11setExposureEf": [
+      "nothing", "address", "float"
+    ],
+    "ritual_ZN10Qt3DRender6Render10CameraLens16syncFromFrontEndEPKN8Qt3DCore5QNodeEb": [
+      "nothing", "address", "address", "bool"
+    ],
+    "ritual_ZN10Qt3DRender6Render10CameraLens20processViewAllResultEPN8Qt3DCore14QAspectManagerERKNS0_6SphereENS2_7QNodeIdE": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render10CameraLens26computeSceneBoundingVolumeEN8Qt3DCore7QNodeIdES3_S3_": [
+      "nothing", "address", "address", "address", "address"
     ]
   }
 }

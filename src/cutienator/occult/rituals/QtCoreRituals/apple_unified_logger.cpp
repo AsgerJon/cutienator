@@ -1,6 +1,9 @@
 //  Written by hand on 2026-11-25 from
 //  QtCore/6.12.0/QtCore/private/qcore_mac_p.h, Qt 6.12.0, as the Qt of
-//  macOS installs it. Kept as it is when the generator runs again.
+//  macOS installs it. Edited by hand on 2026-11-30: the ritual of
+//  'cachedLog' is taken out, with its row: Qt declares it in
+//  qcore_mac_p.h and defines it nowhere in its source (Apple's linker
+//  refused it). Kept as it is when the generator runs again.
 //  An 'os_log_t' is passed as an address.
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
@@ -42,15 +45,6 @@ extern "C" Q_DECL_EXPORT
 os_log_type_t ritual_ZN18AppleUnifiedLogger21logTypeForMessageTypeE9QtMsgType(
     QtMsgType msgType) {
   return AppleUnifiedLogger::logTypeForMessageType(msgType);
-}
-
-//  os_log_t AppleUnifiedLogger::cachedLog(const QString &subsystem, const
-//      QString &category)
-extern "C" Q_DECL_EXPORT
-os_log_t ritual_ZN18AppleUnifiedLogger9cachedLogERK7QStringS2_(
-    const QString *subsystem,
-    const QString *category) {
-  return AppleUnifiedLogger::cachedLog(*subsystem, *category);
 }
 
 //  AppleUnifiedLogger::~AppleUnifiedLogger()

@@ -125,6 +125,10 @@
     "ritual_get_13PointRenderer12m_tapHandler": ["address", "address"],
     "ritual_set_13PointRenderer12m_tapHandler": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN13PointRenderer13paintSnapshotERK5QListINS_14PointPaintDataEEP14QCanvasPainter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK13PointRenderer13paintSnapshotEv": ["address", "address"]
   }
 }

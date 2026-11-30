@@ -560,3 +560,17 @@ void ritual_set_9Qt3DInput5Input21KeyboardDeviceFunctor9m_handler(
     Qt3DInput::Input::InputHandler *value) {
   self->m_handler = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  Qt3DCore::QBackendNode
+//      *Qt3DInput::Input::KeyboardDeviceFunctor::create(Qt3DCore::QNodeId
+//      id) const
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QBackendNode *ritual_own_ZNK9Qt3DInput5Input21KeyboardDeviceFunctor6createEN8Qt3DCore7QNodeIdE(
+    const Qt3DInput::Input::KeyboardDeviceFunctor *self,
+    const Qt3DCore::QNodeId *id) {
+  return self->Qt3DInput::Input::KeyboardDeviceFunctor::create(*id);
+}

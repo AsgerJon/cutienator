@@ -23,6 +23,10 @@
     "ritual_get_4QQC218QStyleOptionButton8iconSize": ["address", "address"],
     "ritual_set_4QQC218QStyleOptionButton8iconSize": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN4QQC218QStyleOptionButtonC1Ev": ["address"],
+    "ritual_ZN4QQC218QStyleOptionButtonC1ERKS0_": ["address", "address"],
+    "ritual_ZN4QQC218QStyleOptionButtonC1Ei": ["address", "int"],
+    "ritual_ZN4QQC218QStyleOptionButtonD1Ev": ["nothing", "address"]
   }
 }

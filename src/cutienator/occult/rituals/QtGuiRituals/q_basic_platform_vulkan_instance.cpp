@@ -287,7 +287,7 @@ bool ritual_own_ZNK28QBasicPlatformVulkanInstance7isValidEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#if QT_CONFIG(vulkan)
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
 
 //  reads the data member VkInstance QBasicPlatformVulkanInstance::m_vkInst
 extern "C" Q_DECL_EXPORT
@@ -533,4 +533,20 @@ void ritual_set_28QBasicPlatformVulkanInstance33m_vkDestroyDebugUtilsMessengerEX
 }
 #endif  // defined(VK_EXT_debug_utils)
 
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+#if QT_CONFIG(vulkan)
+
+//  QBasicPlatformVulkanInstance::QBasicPlatformVulkanInstance()
+extern "C" Q_DECL_EXPORT
+QBasicPlatformVulkanInstance *ritual_ZN28QBasicPlatformVulkanInstanceC1Ev() {
+  return new CuteQBasicPlatformVulkanInstance();
+}
+
 #endif  // QT_CONFIG(vulkan)
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)

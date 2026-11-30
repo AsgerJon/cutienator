@@ -235,3 +235,14 @@ void ritual_set_19QPlaceResultPrivate9sponsored(
     bool value) {
   self->sponsored = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  QPlaceSearchResultPrivate *QPlaceResultPrivate::clone() const
+extern "C" Q_DECL_EXPORT
+QPlaceSearchResultPrivate *ritual_own_ZNK19QPlaceResultPrivate5cloneEv(
+    const QPlaceResultPrivate *self) {
+  return self->QPlaceResultPrivate::clone();
+}

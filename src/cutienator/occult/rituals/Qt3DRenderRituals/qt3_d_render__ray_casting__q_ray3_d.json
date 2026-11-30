@@ -57,6 +57,28 @@
     ],
     "ritual_set_10Qt3DRender10RayCasting6QRay3D10m_distance": [
       "nothing", "address", "float"
+    ],
+    "ritual_ZN10Qt3DRender10RayCasting6QRay3DD1Ev": ["nothing", "address"],
+    "ritual_ZNK10Qt3DRender10RayCasting6QRay3D8distanceEv": [
+      "float", "address"
+    ],
+    "ritual_ZN10Qt3DRender10RayCasting6QRay3D11setDistanceEf": [
+      "nothing", "address", "float"
+    ],
+    "ritual_ZNK10Qt3DRender10RayCasting6QRay3D8containsERK9QVector3D": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZNK10Qt3DRender10RayCasting6QRay3D8containsERKS1_": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZNK10Qt3DRender10RayCasting6QRay3D17projectedDistanceERK9QVector3D": [
+      "float", "address", "address"
+    ],
+    "ritual_ZNK10Qt3DRender10RayCasting6QRay3D7projectERK9QVector3D": [
+      "address", "address", "address"
+    ],
+    "ritual_ZNK10Qt3DRender10RayCasting6QRay3D8distanceERK9QVector3D": [
+      "float", "address", "address"
     ]
   }
 }

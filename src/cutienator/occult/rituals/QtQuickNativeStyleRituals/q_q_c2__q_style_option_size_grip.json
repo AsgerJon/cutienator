@@ -9,6 +9,10 @@
     "ritual_get_4QQC220QStyleOptionSizeGrip6corner": ["int", "address"],
     "ritual_set_4QQC220QStyleOptionSizeGrip6corner": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_ZN4QQC220QStyleOptionSizeGripC1Ev": ["address"],
+    "ritual_ZN4QQC220QStyleOptionSizeGripC1ERKS0_": ["address", "address"],
+    "ritual_ZN4QQC220QStyleOptionSizeGripC1Ei": ["address", "int"],
+    "ritual_ZN4QQC220QStyleOptionSizeGripD1Ev": ["nothing", "address"]
   }
 }

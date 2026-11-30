@@ -7,6 +7,8 @@
     "ritual_get_4QQC217QStyleOptionTabV48tabIndex": ["int", "address"],
     "ritual_set_4QQC217QStyleOptionTabV48tabIndex": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_ZN4QQC217QStyleOptionTabV4C1Ev": ["address"],
+    "ritual_ZN4QQC217QStyleOptionTabV4D1Ev": ["nothing", "address"]
   }
 }

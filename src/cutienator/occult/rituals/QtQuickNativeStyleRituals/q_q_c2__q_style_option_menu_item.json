@@ -51,6 +51,10 @@
     "ritual_get_4QQC220QStyleOptionMenuItem4font": ["address", "address"],
     "ritual_set_4QQC220QStyleOptionMenuItem4font": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN4QQC220QStyleOptionMenuItemC1Ev": ["address"],
+    "ritual_ZN4QQC220QStyleOptionMenuItemC1ERKS0_": ["address", "address"],
+    "ritual_ZN4QQC220QStyleOptionMenuItemC1Ei": ["address", "int"],
+    "ritual_ZN4QQC220QStyleOptionMenuItemD1Ev": ["nothing", "address"]
   }
 }

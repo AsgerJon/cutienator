@@ -685,3 +685,44 @@ void ritual_set_25QScxmlStateMachinePrivate17m_infoSignalProxy(
     QScxmlInternal::StateMachineInfoProxy *value) {
   self->m_infoSignalProxy = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  size_t QScxmlStateMachinePrivate::_qt_property_m_isInitialized_offset()
+extern "C" Q_DECL_EXPORT
+size_t ritual_ZN25QScxmlStateMachinePrivate35_qt_property_m_isInitialized_offsetEv() {
+  return QScxmlStateMachinePrivate::_qt_property_m_isInitialized_offset();
+}
+
+//  size_t QScxmlStateMachinePrivate::_qt_property_m_initialValues_offset()
+extern "C" Q_DECL_EXPORT
+size_t ritual_ZN25QScxmlStateMachinePrivate35_qt_property_m_initialValues_offsetEv() {
+  return QScxmlStateMachinePrivate::_qt_property_m_initialValues_offset();
+}
+
+//  size_t QScxmlStateMachinePrivate::_qt_property_m_loader_offset()
+extern "C" Q_DECL_EXPORT
+size_t ritual_ZN25QScxmlStateMachinePrivate28_qt_property_m_loader_offsetEv() {
+  return QScxmlStateMachinePrivate::_qt_property_m_loader_offset();
+}
+
+//  size_t QScxmlStateMachinePrivate::_qt_property_m_dataModel_offset()
+extern "C" Q_DECL_EXPORT
+size_t ritual_ZN25QScxmlStateMachinePrivate31_qt_property_m_dataModel_offsetEv() {
+  return QScxmlStateMachinePrivate::_qt_property_m_dataModel_offset();
+}
+
+//  size_t QScxmlStateMachinePrivate::_qt_property_m_tableData_offset()
+extern "C" Q_DECL_EXPORT
+size_t ritual_ZN25QScxmlStateMachinePrivate31_qt_property_m_tableData_offsetEv() {
+  return QScxmlStateMachinePrivate::_qt_property_m_tableData_offset();
+}
+
+//  size_t QScxmlStateMachinePrivate::_qt_property_m_invokedServicesComputedP
+//      roperty_offset()
+extern "C" Q_DECL_EXPORT
+size_t ritual_ZN25QScxmlStateMachinePrivate53_qt_property_m_invokedServicesComputedProperty_offsetEv() {
+  return QScxmlStateMachinePrivate::_qt_property_m_invokedServicesComputedProperty_offset();
+}

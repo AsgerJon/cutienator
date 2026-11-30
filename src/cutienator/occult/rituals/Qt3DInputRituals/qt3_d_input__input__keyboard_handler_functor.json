@@ -34,6 +34,9 @@
     ],
     "ritual_set_9Qt3DInput5Input22KeyboardHandlerFunctor9m_handler": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK9Qt3DInput5Input22KeyboardHandlerFunctor6createEN8Qt3DCore7QNodeIdE": [
+      "address", "address", "address"
     ]
   }
 }

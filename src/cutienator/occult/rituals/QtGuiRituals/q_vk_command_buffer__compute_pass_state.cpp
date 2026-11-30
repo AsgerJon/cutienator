@@ -34,7 +34,7 @@ void ritual_ZN16QVkCommandBuffer16ComputePassStateD1Ev(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#if QT_CONFIG(vulkan)
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
 
 //  QVkCommandBuffer::ComputePassState::ComputePassState()
 extern "C" Q_DECL_EXPORT
@@ -50,4 +50,4 @@ QVkCommandBuffer::ComputePassState *ritual_ZN16QVkCommandBuffer16ComputePassStat
   return new QVkCommandBuffer::ComputePassState(*other);
 }
 
-#endif  // QT_CONFIG(vulkan)
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)

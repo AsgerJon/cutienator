@@ -17,6 +17,9 @@
     ],
     "ritual_set_4QQC219QStyleOptionComplex17activeSubControls": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_ZN4QQC219QStyleOptionComplexC1Eii": ["address", "int", "int"],
+    "ritual_ZN4QQC219QStyleOptionComplexC1ERKS0_": ["address", "address"],
+    "ritual_ZN4QQC219QStyleOptionComplexD1Ev": ["nothing", "address"]
   }
 }

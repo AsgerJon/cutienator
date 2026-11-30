@@ -7,9 +7,6 @@
   "sigils": {
     "ritual_ZN20QWindowsFontDatabaseC1Ev": ["address"],
     "ritual_ZN20QWindowsFontDatabaseD1Ev": ["nothing", "address"],
-    "ritual_ZN20QWindowsFontDatabase21ensureFamilyPopulatedERK7QString": [
-      "nothing", "address", "text"
-    ],
     "ritual_ZN20QWindowsFontDatabase22removeApplicationFontsEv": [
       "nothing", "address"
     ],

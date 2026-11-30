@@ -439,3 +439,55 @@ void ritual_own_ZN17QtVirtualKeyboard17DesktopInputPanel11destroyViewEv(
 }
 
 #endif  // QT_CONFIG(vkb_desktop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(vkb_desktop)
+
+//  void QtVirtualKeyboard::DesktopInputPanel::show()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QtVirtualKeyboard17DesktopInputPanel4showEv(
+    QtVirtualKeyboard::DesktopInputPanel *self) {
+  self->show();
+}
+
+//  void QtVirtualKeyboard::DesktopInputPanel::hide()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QtVirtualKeyboard17DesktopInputPanel4hideEv(
+    QtVirtualKeyboard::DesktopInputPanel *self) {
+  self->hide();
+}
+
+//  bool QtVirtualKeyboard::DesktopInputPanel::isVisible() const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK17QtVirtualKeyboard17DesktopInputPanel9isVisibleEv(
+    const QtVirtualKeyboard::DesktopInputPanel *self) {
+  return self->isVisible();
+}
+
+//  void QtVirtualKeyboard::DesktopInputPanel::setInputRect(const QRect
+//      &inputRect)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QtVirtualKeyboard17DesktopInputPanel12setInputRectERK5QRect(
+    QtVirtualKeyboard::DesktopInputPanel *self,
+    const QRect *inputRect) {
+  self->setInputRect(*inputRect);
+}
+
+//  void QtVirtualKeyboard::DesktopInputPanel::createView()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QtVirtualKeyboard17DesktopInputPanel10createViewEv(
+    QtVirtualKeyboard::DesktopInputPanel *self) {
+  self->createView();
+}
+
+//  void QtVirtualKeyboard::DesktopInputPanel::destroyView()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QtVirtualKeyboard17DesktopInputPanel11destroyViewEv(
+    QtVirtualKeyboard::DesktopInputPanel *self) {
+  self->destroyView();
+}
+
+#endif  // QT_CONFIG(vkb_desktop)

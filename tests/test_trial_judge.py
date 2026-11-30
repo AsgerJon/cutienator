@@ -282,7 +282,8 @@ class TestTrialJudge(BaseTest):
     with mock.patch(_RUN, return_value=_Done(0)) as run:
       Judge()._compile(self._trial(), 'in.cpp', 'out')
     command = run.call_args[0][0]
-    self.assertEqual(command[:3], ('clang++', '-std=c++17', '-O2'))
+    self.assertEqual(command[:4], (
+        'clang++', '-std=gnu++17', '-O2', '-DQT_NO_DEBUG'))
     self.assertIn('-I%s' % self.headers, command)
     self.assertEqual(command[-4:], ('in.cpp', '-o', 'out', self.core))
 

@@ -40,6 +40,7 @@
 //  'inline' put before it where Qt did not write it.
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 16, as _ZN4QQC212QStyleOptionC2Eii
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleOption::QStyleOption(int version, int type)
     : version(version), type(type), state(QStyle::State_None),
@@ -48,15 +49,19 @@ inline QStyleOption::QStyleOption(int version, int type)
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 27, as _ZN4QQC212QStyleOptionD2Ev
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleOption::~QStyleOption()
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 47, as _ZN4QQC212QStyleOptionaSERKS0_
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleOption &QStyleOption::operator=(const QStyleOption &other)
 {
@@ -71,22 +76,27 @@ inline QStyleOption &QStyleOption::operator=(const QStyleOption &other)
     return *this;
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 472, as _ZN4QQC222QStyleOptionTabBarBaseC1Ev
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleOptionTabBarBase::QStyleOptionTabBarBase()
     : QStyleOption(Version, SO_TabBarBase), documentMode(false), shape(QStyleOptionTab::RoundedNorth)
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 477, as _ZN4QQC222QStyleOptionTabBarBaseC1Ei
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleOptionTabBarBase::QStyleOptionTabBarBase(int versionIn)
     : QStyleOption(versionIn, SO_TabBarBase), documentMode(false)
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  -----------------------------------------------------------------------
 
@@ -160,6 +170,42 @@ void ritual_set_4QQC222QStyleOptionTabBarBase5shape(
     QQC2::QStyleOptionTabBarBase *self,
     QQC2::QStyleOptionTab::Shape value) {
   self->shape = value;
+}
+
+#endif  // defined(Q_OS_MACOS) || defined(Q_OS_WIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
+
+//  QQC2::QStyleOptionTabBarBase::QStyleOptionTabBarBase()
+extern "C" Q_DECL_EXPORT
+QQC2::QStyleOptionTabBarBase *ritual_ZN4QQC222QStyleOptionTabBarBaseC1Ev() {
+  return new QQC2::QStyleOptionTabBarBase();
+}
+
+//  QQC2::QStyleOptionTabBarBase::QStyleOptionTabBarBase(const
+//      QStyleOptionTabBarBase &other)
+extern "C" Q_DECL_EXPORT
+QQC2::QStyleOptionTabBarBase *ritual_ZN4QQC222QStyleOptionTabBarBaseC1ERKS0_(
+    const QQC2::QStyleOptionTabBarBase *other) {
+  return new QQC2::QStyleOptionTabBarBase(*other);
+}
+
+//  QQC2::QStyleOptionTabBarBase::QStyleOptionTabBarBase(int version)
+extern "C" Q_DECL_EXPORT
+QQC2::QStyleOptionTabBarBase *ritual_ZN4QQC222QStyleOptionTabBarBaseC1Ei(
+    int version) {
+  return new QQC2::QStyleOptionTabBarBase(version);
+}
+
+//  QQC2::QStyleOptionTabBarBase::~QStyleOptionTabBarBase()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN4QQC222QStyleOptionTabBarBaseD1Ev(
+    QQC2::QStyleOptionTabBarBase *self) {
+  delete self;
 }
 
 #endif  // defined(Q_OS_MACOS) || defined(Q_OS_WIN)

@@ -199,6 +199,21 @@
     ],
     "ritual_set_17QWebSocketPrivate19m_outgoingFrameSize": [
       "nothing", "address", "unsigned long long"
+    ],
+    "ritual_ZN17QWebSocketPrivate4pingERK10QByteArray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN17QWebSocketPrivate16processHandshakeEP10QTcpSocket": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN17QWebSocketPrivate13doWriteFramesERK10QByteArrayb": [
+      "long long", "address", "address", "bool"
+    ],
+    "ritual_ZN17QWebSocketPrivate18releaseConnectionsEPK10QTcpSocket": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN17QWebSocketPrivate14getFrameHeaderEN18QWebSocketProtocol6OpCodeEyjb": [
+      "address", "address", "int", "unsigned long long", "unsigned int", "bool"
     ]
   }
 }

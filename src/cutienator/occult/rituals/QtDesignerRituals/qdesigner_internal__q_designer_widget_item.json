@@ -52,6 +52,51 @@
     ],
     "ritual_set_18qdesigner_internal19QDesignerWidgetItem24m_cachedContainingLayout": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal19QDesignerWidgetItemC1EPK7QLayoutP7QWidget6QFlagsIN2Qt11OrientationEE": [
+      "address", "address", "address", "int"
+    ],
+    "ritual_ZNK18qdesigner_internal19QDesignerWidgetItem16containingLayoutEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK18qdesigner_internal19QDesignerWidgetItem11minimumSizeEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK18qdesigner_internal19QDesignerWidgetItem8sizeHintEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK18qdesigner_internal19QDesignerWidgetItem17nonLaidOutMinSizeEv": [
+      "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal19QDesignerWidgetItem20setNonLaidOutMinSizeERK5QSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK18qdesigner_internal19QDesignerWidgetItem18nonLaidOutSizeHintEv": [
+      "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal19QDesignerWidgetItem21setNonLaidOutSizeHintERK5QSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal19QDesignerWidgetItem7installEv": [
+      "nothing"
+    ],
+    "ritual_ZN18qdesigner_internal19QDesignerWidgetItem9deinstallEv": [
+      "nothing"
+    ],
+    "ritual_ZN18qdesigner_internal19QDesignerWidgetItem11isContainerEPK28QDesignerFormEditorInterfaceP7QWidget": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal19QDesignerWidgetItem16subjectToStretchEPK7QLayoutP7QWidget": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal19QDesignerWidgetItem11eventFilterEP7QObjectP6QEvent": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal19QDesignerWidgetItem13layoutChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZNK18qdesigner_internal19QDesignerWidgetItem6expandEP5QSize": [
+      "nothing", "address", "address"
     ]
   }
 }

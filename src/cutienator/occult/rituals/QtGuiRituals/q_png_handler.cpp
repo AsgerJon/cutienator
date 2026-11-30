@@ -375,3 +375,667 @@ void ritual_set_11QPngHandler1d(
 
 #endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
 #endif  // QT_CONFIG(png)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(png)
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+using namespace Qt::StringLiterals;
+
+//  from src/gui/image/qpnghandler.cpp, line 52, as local:qpnghandler.cpp:FAST_SCAN_LINE
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+#define FAST_SCAN_LINE(data, bpl, y) (data + (y) * bpl)
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+
+//  from src/gui/image/qpnghandler.cpp, line 60, as local:qpnghandler.cpp:QPngHandlerPrivate
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+class QPngHandlerPrivate
+{
+public:
+    enum State {
+        Ready,
+        ReadHeader,
+        ReadingEnd,
+        Error
+    };
+    // Defines the order of how the various ways of setting colorspace overrides each other:
+    enum ColorSpaceState {
+        Undefined = 0,
+        GammaChrm = 1, // gAMA+cHRM chunks
+        Srgb = 2,      // sRGB chunk
+        Icc = 3        // iCCP chunk
+    };
+
+    QPngHandlerPrivate(QPngHandler *qq)
+        : gamma(0.0), fileGamma(0.0), quality(50), compression(50), colorSpaceState(Undefined),
+          png_ptr(nullptr), info_ptr(nullptr), end_info(nullptr), row_pointers(nullptr), state(Ready), q(qq)
+    { }
+
+    float gamma;
+    float fileGamma;
+    int quality; // quality is used for backward compatibility, maps to compression
+    int compression;
+    QString description;
+    QStringList readTexts;
+    QColorSpace colorSpace;
+    ColorSpaceState colorSpaceState;
+
+    png_struct *png_ptr;
+    png_info *info_ptr;
+    png_info *end_info;
+    png_byte **row_pointers;
+
+    bool readPngHeader();
+    bool readPngImage(QImage *image);
+    void readPngTexts(png_info *info);
+
+    QImage::Format readImageFormat();
+
+    State state;
+
+    QPngHandler *q;
+};
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+
+//  from src/gui/image/qpnghandler.cpp, line 108, as local:qpnghandler.cpp:QPNGImageWriter
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+class QPNGImageWriter {
+public:
+    explicit QPNGImageWriter(QIODevice*);
+    ~QPNGImageWriter();
+
+    enum DisposalMethod { Unspecified, NoDisposal, RestoreBackground, RestoreImage };
+    void setDisposalMethod(DisposalMethod);
+    void setLooping(int loops=0); // 0 == infinity
+    void setFrameDelay(int msecs);
+    void setGamma(float);
+
+    bool writeImage(const QImage& img, int x, int y);
+    bool writeImage(const QImage& img, int compression_in, const QString &description, int x, int y);
+    bool writeImage(const QImage& img)
+        { return writeImage(img, 0, 0); }
+    bool writeImage(const QImage& img, int compression, const QString &description)
+        { return writeImage(img, compression, description, 0, 0); }
+
+    QIODevice* device() { return dev; }
+
+private:
+    QIODevice* dev;
+    int frames_written;
+    DisposalMethod disposal;
+    int looping;
+    int ms_delay;
+    float gamma;
+};
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+
+//  from src/gui/image/qpnghandler.cpp, line 184, as local:qpnghandler.cpp:setup_qt
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+static
+bool setup_qt(QImage& image, png_structp png_ptr, png_infop info_ptr)
+{
+    png_uint_32 width = 0;
+    png_uint_32 height = 0;
+    int bit_depth = 0;
+    int color_type = 0;
+    png_bytep trans_alpha = nullptr;
+    png_color_16p trans_color_p = nullptr;
+    int num_trans;
+    png_colorp palette = nullptr;
+    int num_palette;
+    png_get_IHDR(png_ptr, info_ptr, &width, &height, &bit_depth, &color_type, nullptr, nullptr, nullptr);
+    QSize size(width, height);
+    png_set_interlace_handling(png_ptr);
+
+    if (color_type == PNG_COLOR_TYPE_GRAY) {
+        // Black & White or grayscale
+        if (bit_depth == 1 && png_get_channels(png_ptr, info_ptr) == 1) {
+            png_set_invert_mono(png_ptr);
+            png_read_update_info(png_ptr, info_ptr);
+            if (!QImageIOHandler::allocateImage(size, QImage::Format_Mono, &image))
+                return false;
+            image.setColorCount(2);
+            image.setColor(1, qRgb(0,0,0));
+            image.setColor(0, qRgb(255,255,255));
+            if (png_get_tRNS(png_ptr, info_ptr, &trans_alpha, &num_trans, &trans_color_p) && trans_color_p) {
+                const int g = trans_color_p->gray;
+                // the image has white in the first position of the color table,
+                // black in the second. g is 0 for black, 1 for white.
+                if (g == 0)
+                    image.setColor(1, qRgba(0, 0, 0, 0));
+                else if (g == 1)
+                    image.setColor(0, qRgba(255, 255, 255, 0));
+            }
+        } else if (bit_depth == 16
+                   && png_get_channels(png_ptr, info_ptr) == 1
+                   && !png_get_valid(png_ptr, info_ptr, PNG_INFO_tRNS)) {
+            if (!QImageIOHandler::allocateImage(size, QImage::Format_Grayscale16, &image))
+                return false;
+            png_read_update_info(png_ptr, info_ptr);
+            if (QSysInfo::ByteOrder == QSysInfo::LittleEndian)
+                png_set_swap(png_ptr);
+        } else if (bit_depth == 16) {
+            bool hasMask = png_get_valid(png_ptr, info_ptr, PNG_INFO_tRNS);
+            if (!hasMask)
+                png_set_filler(png_ptr, 0xffff, PNG_FILLER_AFTER);
+            else
+                png_set_expand(png_ptr);
+            png_set_gray_to_rgb(png_ptr);
+            QImage::Format format = hasMask ? QImage::Format_RGBA64 : QImage::Format_RGBX64;
+            if (!QImageIOHandler::allocateImage(size, format, &image))
+                return false;
+            png_read_update_info(png_ptr, info_ptr);
+            if (QSysInfo::ByteOrder == QSysInfo::LittleEndian)
+                png_set_swap(png_ptr);
+        } else if (bit_depth == 8 && !png_get_valid(png_ptr, info_ptr, PNG_INFO_tRNS)) {
+            png_set_expand(png_ptr);
+            if (!QImageIOHandler::allocateImage(size, QImage::Format_Grayscale8, &image))
+                return false;
+            png_read_update_info(png_ptr, info_ptr);
+        } else {
+            if (bit_depth < 8)
+                png_set_packing(png_ptr);
+            int ncols = bit_depth < 8 ? 1 << bit_depth : 256;
+            png_read_update_info(png_ptr, info_ptr);
+            if (!QImageIOHandler::allocateImage(size, QImage::Format_Indexed8, &image))
+                return false;
+            image.setColorCount(ncols);
+            for (int i=0; i<ncols; i++) {
+                int c = i*255/(ncols-1);
+                image.setColor(i, qRgba(c,c,c,0xff));
+            }
+            if (png_get_tRNS(png_ptr, info_ptr, &trans_alpha, &num_trans, &trans_color_p) && trans_color_p) {
+                const int g = trans_color_p->gray;
+                if (g < ncols) {
+                    image.setColor(g, 0);
+                }
+            }
+        }
+    } else if (color_type == PNG_COLOR_TYPE_PALETTE
+               && png_get_PLTE(png_ptr, info_ptr, &palette, &num_palette)
+               && num_palette <= 256)
+    {
+        // 1-bit and 8-bit color
+        if (bit_depth != 1)
+            png_set_packing(png_ptr);
+        png_read_update_info(png_ptr, info_ptr);
+        png_get_IHDR(png_ptr, info_ptr, &width, &height, &bit_depth, &color_type, nullptr, nullptr, nullptr);
+        size = QSize(width, height);
+        QImage::Format format = bit_depth == 1 ? QImage::Format_Mono : QImage::Format_Indexed8;
+        if (!QImageIOHandler::allocateImage(size, format, &image))
+            return false;
+        png_get_PLTE(png_ptr, info_ptr, &palette, &num_palette);
+        image.setColorCount((format == QImage::Format_Mono) ? 2 : num_palette);
+        int i = 0;
+        if (png_get_tRNS(png_ptr, info_ptr, &trans_alpha, &num_trans, &trans_color_p) && trans_alpha) {
+            while (i < num_trans) {
+                image.setColor(i, qRgba(
+                    palette[i].red,
+                    palette[i].green,
+                    palette[i].blue,
+                    trans_alpha[i]
+                   )
+               );
+                i++;
+            }
+        }
+        while (i < num_palette) {
+            image.setColor(i, qRgba(
+                palette[i].red,
+                palette[i].green,
+                palette[i].blue,
+                0xff
+               )
+           );
+            i++;
+        }
+        // Qt==ARGB==Big(ARGB)==Little(BGRA)
+        if (QSysInfo::ByteOrder == QSysInfo::LittleEndian) {
+            png_set_bgr(png_ptr);
+        }
+    } else if (bit_depth == 16 && !(color_type & PNG_COLOR_MASK_PALETTE)) {
+        QImage::Format format = QImage::Format_RGBA64;
+        if (!(color_type & PNG_COLOR_MASK_ALPHA) && !png_get_valid(png_ptr, info_ptr, PNG_INFO_tRNS)) {
+            png_set_filler(png_ptr, 0xffff, PNG_FILLER_AFTER);
+            format = QImage::Format_RGBX64;
+        }
+        if (!(color_type & PNG_COLOR_MASK_COLOR))
+            png_set_gray_to_rgb(png_ptr);
+        if (!QImageIOHandler::allocateImage(size, format, &image))
+            return false;
+        png_read_update_info(png_ptr, info_ptr);
+        if (QSysInfo::ByteOrder == QSysInfo::LittleEndian)
+            png_set_swap(png_ptr);
+    } else {
+        // 32-bit
+        if (bit_depth == 16)
+            png_set_strip_16(png_ptr);
+
+        png_set_expand(png_ptr);
+
+        if (color_type == PNG_COLOR_TYPE_GRAY_ALPHA)
+            png_set_gray_to_rgb(png_ptr);
+
+        QImage::Format format = QImage::Format_ARGB32;
+        // Only add filler if no alpha, or we can get 5 channel data.
+        if (!(color_type & PNG_COLOR_MASK_ALPHA)
+            && !png_get_valid(png_ptr, info_ptr, PNG_INFO_tRNS)) {
+            png_set_filler(png_ptr, 0xff, QSysInfo::ByteOrder == QSysInfo::BigEndian ?
+                           PNG_FILLER_BEFORE : PNG_FILLER_AFTER);
+            // We want 4 bytes, but it isn't an alpha channel
+            format = QImage::Format_RGB32;
+        }
+        if (!QImageIOHandler::allocateImage(size, format, &image))
+            return false;
+
+        if (QSysInfo::ByteOrder == QSysInfo::BigEndian)
+            png_set_swap_alpha(png_ptr);
+
+        // Qt==ARGB==Big(ARGB)==Little(BGRA)
+        if (QSysInfo::ByteOrder == QSysInfo::LittleEndian) {
+            png_set_bgr(png_ptr);
+        }
+
+        png_read_update_info(png_ptr, info_ptr);
+    }
+    return true;
+}
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+
+//  from src/gui/image/qpnghandler.cpp, line 363, as local:qpnghandler.cpp:QPngHandlerPrivate::readPngTexts
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+inline void QPngHandlerPrivate::readPngTexts(png_info *info)
+{
+#ifndef QT_NO_IMAGEIO_TEXT_LOADING
+    png_textp text_ptr;
+    int num_text=0;
+    png_get_text(png_ptr, info, &text_ptr, &num_text);
+
+    while (num_text--) {
+        QString key, value;
+        key = QString::fromLatin1(text_ptr->key);
+#if defined(PNG_iTXt_SUPPORTED)
+        if (text_ptr->itxt_length) {
+            value = QString::fromUtf8(text_ptr->text, int(text_ptr->itxt_length));
+        } else
+#endif
+        {
+            value = QString::fromLatin1(text_ptr->text, int(text_ptr->text_length));
+        }
+        if (!description.isEmpty())
+            description += "\n\n"_L1;
+        description += key + ": "_L1 + value.simplified();
+        readTexts.append(key);
+        readTexts.append(value);
+        text_ptr++;
+    }
+#else
+    Q_UNUSED(info);
+#endif
+}
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+
+//  from src/gui/image/qpnghandler.cpp, line 497, as local:qpnghandler.cpp:QPngHandlerPrivate::readPngImage
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+inline bool QPngHandlerPrivate::readPngImage(QImage *outImage)
+{
+    if (state == Error)
+        return false;
+
+    if (state == Ready && !readPngHeader()) {
+        state = Error;
+        return false;
+    }
+
+    row_pointers = nullptr;
+    if (setjmp(png_jmpbuf(png_ptr))) {
+        png_destroy_read_struct(&png_ptr, &info_ptr, &end_info);
+        png_ptr = nullptr;
+        delete[] row_pointers;
+        state = Error;
+        return false;
+    }
+
+    if (gamma != 0.0 && fileGamma != 0.0) {
+        // This configuration forces gamma correction and
+        // thus changes the output colorspace
+        png_set_gamma(png_ptr, 1.0f / gamma, fileGamma);
+        colorSpace.setTransferFunction(QColorSpace::TransferFunction::Gamma, 1.0f / gamma);
+        colorSpaceState = GammaChrm;
+    }
+
+    if (!setup_qt(*outImage, png_ptr, info_ptr)) {
+        png_destroy_read_struct(&png_ptr, &info_ptr, &end_info);
+        png_ptr = nullptr;
+        delete[] row_pointers;
+        state = Error;
+        return false;
+    }
+
+    png_uint_32 width = 0;
+    png_uint_32 height = 0;
+    png_int_32 offset_x = 0;
+    png_int_32 offset_y = 0;
+
+    int bit_depth = 0;
+    int color_type = 0;
+    int unit_type = PNG_OFFSET_PIXEL;
+    png_get_IHDR(png_ptr, info_ptr, &width, &height, &bit_depth, &color_type, nullptr, nullptr, nullptr);
+    png_get_oFFs(png_ptr, info_ptr, &offset_x, &offset_y, &unit_type);
+    uchar *data = outImage->bits();
+    qsizetype bpl = outImage->bytesPerLine();
+    row_pointers = new png_bytep[height];
+
+    for (uint y = 0; y < height; y++)
+        row_pointers[y] = data + y * bpl;
+
+    png_read_image(png_ptr, row_pointers);
+
+    outImage->setDotsPerMeterX(png_get_x_pixels_per_meter(png_ptr,info_ptr));
+    outImage->setDotsPerMeterY(png_get_y_pixels_per_meter(png_ptr,info_ptr));
+
+    if (unit_type == PNG_OFFSET_PIXEL)
+        outImage->setOffset(QPoint(offset_x, offset_y));
+
+           // sanity check palette entries
+    if (color_type == PNG_COLOR_TYPE_PALETTE && outImage->format() == QImage::Format_Indexed8) {
+        int color_table_size = outImage->colorCount();
+        for (int y=0; y<(int)height; ++y) {
+            uchar *p = FAST_SCAN_LINE(data, bpl, y);
+            uchar *end = p + width;
+            while (p < end) {
+                if (*p >= color_table_size)
+                    *p = 0;
+                ++p;
+            }
+        }
+    }
+
+    state = ReadingEnd;
+    png_read_end(png_ptr, end_info);
+
+    readPngTexts(end_info);
+    for (int i = 0; i < readTexts.size()-1; i+=2)
+        outImage->setText(readTexts.at(i), readTexts.at(i+1));
+
+    png_destroy_read_struct(&png_ptr, &info_ptr, &end_info);
+    png_ptr = nullptr;
+    delete[] row_pointers;
+    row_pointers = nullptr;
+    state = Ready;
+
+    if (colorSpaceState > Undefined)
+        outImage->setColorSpace(colorSpace);
+
+    return true;
+}
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+
+//  from src/gui/image/qpnghandler.cpp, line 590, as local:qpnghandler.cpp:QPngHandlerPrivate::readImageFormat
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+inline QImage::Format QPngHandlerPrivate::readImageFormat()
+{
+        QImage::Format format = QImage::Format_Invalid;
+        png_uint_32 width = 0, height = 0;
+        int bit_depth = 0, color_type = 0;
+        png_colorp palette;
+        int num_palette;
+        png_get_IHDR(png_ptr, info_ptr, &width, &height, &bit_depth, &color_type, nullptr, nullptr, nullptr);
+        if (color_type == PNG_COLOR_TYPE_GRAY) {
+            // Black & White or grayscale
+            if (bit_depth == 1 && png_get_channels(png_ptr, info_ptr) == 1) {
+                format = QImage::Format_Mono;
+            } else if (bit_depth == 16) {
+                format = png_get_valid(png_ptr, info_ptr, PNG_INFO_tRNS) ? QImage::Format_RGBA64 : QImage::Format_Grayscale16;
+            } else if (bit_depth == 8 && !png_get_valid(png_ptr, info_ptr, PNG_INFO_tRNS)) {
+                format = QImage::Format_Grayscale8;
+            } else {
+                format = QImage::Format_Indexed8;
+            }
+        } else if (color_type == PNG_COLOR_TYPE_PALETTE
+                   && png_get_PLTE(png_ptr, info_ptr, &palette, &num_palette)
+                   && num_palette <= 256)
+        {
+            // 1-bit and 8-bit color
+            format = bit_depth == 1 ? QImage::Format_Mono : QImage::Format_Indexed8;
+        } else if (bit_depth == 16 && !(color_type & PNG_COLOR_MASK_PALETTE)) {
+            format = QImage::Format_RGBA64;
+            if (!(color_type & PNG_COLOR_MASK_ALPHA) && !png_get_valid(png_ptr, info_ptr, PNG_INFO_tRNS))
+                format = QImage::Format_RGBX64;
+        } else {
+            // 32-bit
+            format = QImage::Format_ARGB32;
+            // Only add filler if no alpha, or we can get 5 channel data.
+            if (!(color_type & PNG_COLOR_MASK_ALPHA)
+                && !png_get_valid(png_ptr, info_ptr, PNG_INFO_tRNS)) {
+                // We want 4 bytes, but it isn't an alpha channel
+                format = QImage::Format_RGB32;
+            }
+        }
+
+        return format;
+}
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+
+//  from src/gui/image/qpnghandler.cpp, line 633, as local:qpnghandler.cpp:QPNGImageWriter::QPNGImageWriter
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+inline QPNGImageWriter::QPNGImageWriter(QIODevice* iod) :
+    dev(iod),
+    frames_written(0),
+    disposal(Unspecified),
+    looping(-1),
+    ms_delay(-1),
+    gamma(0.0)
+{
+}
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+
+//  from src/gui/image/qpnghandler.cpp, line 643, as local:qpnghandler.cpp:QPNGImageWriter::~QPNGImageWriter
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+inline QPNGImageWriter::~QPNGImageWriter()
+{
+}
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+
+//  from src/gui/image/qpnghandler.cpp, line 647, as local:qpnghandler.cpp:QPNGImageWriter::setDisposalMethod
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+inline void QPNGImageWriter::setDisposalMethod(DisposalMethod dm)
+{
+    disposal = dm;
+}
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+
+//  from src/gui/image/qpnghandler.cpp, line 652, as local:qpnghandler.cpp:QPNGImageWriter::setLooping
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+inline void QPNGImageWriter::setLooping(int loops)
+{
+    looping = loops;
+}
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+
+//  from src/gui/image/qpnghandler.cpp, line 657, as local:qpnghandler.cpp:QPNGImageWriter::setFrameDelay
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+inline void QPNGImageWriter::setFrameDelay(int msecs)
+{
+    ms_delay = msecs;
+}
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+
+//  from src/gui/image/qpnghandler.cpp, line 662, as local:qpnghandler.cpp:QPNGImageWriter::setGamma
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+inline void QPNGImageWriter::setGamma(float g)
+{
+    gamma = g;
+}
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+
+//  from src/gui/image/qpnghandler.cpp, line 725, as local:qpnghandler.cpp:QPNGImageWriter::writeImage
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+inline bool QPNGImageWriter::writeImage(const QImage& image, int off_x, int off_y)
+{
+    return writeImage(image, -1, QString(), off_x, off_y);
+}
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+
+//  from src/gui/image/qpnghandler.cpp, line 1011, as local:qpnghandler.cpp:write_png_image
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+static bool write_png_image(const QImage &image, QIODevice *device,
+                            int compression, int quality, float gamma, const QString &description)
+{
+    // quality is used for backward compatibility, maps to compression
+
+    QPNGImageWriter writer(device);
+    if (compression >= 0)
+        compression = qMin(compression, 100);
+    else if (quality >= 0)
+        compression = 100 - qMin(quality, 100);
+
+    if (compression >= 0)
+        compression = (compression * 9) / 91; // map [0,100] -> [0,9]
+
+    writer.setGamma(gamma);
+    return writer.writeImage(image, compression, description);
+}
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+
+//  from src/gui/image/qpnghandler.cpp, line 1109, as _ZN11QPngHandler9setOptionEN15QImageIOHandler11ImageOptionERK8QVariant
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+inline void QPngHandler::setOption(ImageOption option, const QVariant &value)
+{
+    if (option == Gamma)
+        d->gamma = value.toFloat();
+    else if (option == Quality)
+        d->quality = value.toInt();
+    else if (option == CompressionRatio)
+        d->compression = value.toInt();
+    else if (option == Description)
+        d->description = value.toString();
+}
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+
+//  from src/gui/image/qpnghandler.cpp, line 1041, as _ZNK11QPngHandler7canReadEv
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+inline bool QPngHandler::canRead() const
+{
+    if (d->state == QPngHandlerPrivate::Ready && !canRead(device()))
+        return false;
+
+    if (d->state != QPngHandlerPrivate::Error) {
+        setFormat("png");
+        return true;
+    }
+
+    return false;
+}
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+
+//  from src/gui/image/qimageiohandler.cpp, line 238, as _Z9lcImageIov
+inline const QLoggingCategory &lcImageIo()
+{
+    static const QLoggingCategory category("qt.gui.imageio");
+    return category;
+}
+
+//  from src/gui/image/qpnghandler.cpp, line 1034, as _ZN11QPngHandlerD1Ev
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+inline QPngHandler::~QPngHandler()
+{
+    if (d->png_ptr)
+        png_destroy_read_struct(&d->png_ptr, &d->info_ptr, &d->end_info);
+    delete d;
+}
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+
+//  from src/gui/image/qpnghandler.cpp, line 1054, as _ZN11QPngHandler7canReadEP9QIODevice
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+inline bool QPngHandler::canRead(QIODevice *device)
+{
+    if (!device) {
+        qCWarning(lcImageIo, "QPngHandler::canRead() called with no device");
+        return false;
+    }
+
+    return device->peek(8) == "\x89\x50\x4E\x47\x0D\x0A\x1A\x0A";
+}
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+
+//  -----------------------------------------------------------------------
+
+//  bool QPngHandler::canRead() const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK11QPngHandler7canReadEv(const QPngHandler *self) {
+  return self->canRead();
+}
+
+//  bool QPngHandler::read(QImage *image)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN11QPngHandler4readEP6QImage(QPngHandler *self, QImage *image) {
+  return self->read(image);
+}
+
+//  bool QPngHandler::write(const QImage &image)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN11QPngHandler5writeERK6QImage(
+    QPngHandler *self,
+    const QImage *image) {
+  return self->write(*image);
+}
+
+//  QVariant QPngHandler::option(ImageOption option) const
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_ZNK11QPngHandler6optionEN15QImageIOHandler11ImageOptionE(
+    const QPngHandler *self,
+    QImageIOHandler::ImageOption option) {
+  return new QVariant(self->option(option));
+}
+
+//  void QPngHandler::setOption(ImageOption option, const QVariant &value)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QPngHandler9setOptionEN15QImageIOHandler11ImageOptionERK8QVariant(
+    QPngHandler *self,
+    QImageIOHandler::ImageOption option,
+    const QVariant *value) {
+  self->setOption(option, *value);
+}
+
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+//  bool QPngHandler::canRead(QIODevice *device)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN11QPngHandler7canReadEP9QIODevice(QIODevice *device) {
+  return QPngHandler::canRead(device);
+}
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+//  bool QPngHandler::canRead() const
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK11QPngHandler7canReadEv(const QPngHandler *self) {
+  return self->QPngHandler::canRead();
+}
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+//  void QPngHandler::setOption(ImageOption option, const QVariant &value)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN11QPngHandler9setOptionEN15QImageIOHandler11ImageOptionERK8QVariant(
+    QPngHandler *self,
+    QImageIOHandler::ImageOption option,
+    const QVariant *value) {
+  self->QPngHandler::setOption(option, *value);
+}
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+#endif  // QT_CONFIG(png)

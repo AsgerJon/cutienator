@@ -22,6 +22,15 @@
     ],
     "ritual_take_Qt3DRender_QPickLineEvent": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZNK10Qt3DRender14QPickLineEvent9edgeIndexEv": [
+      "unsigned int", "address"
+    ],
+    "ritual_ZNK10Qt3DRender14QPickLineEvent12vertex1IndexEv": [
+      "unsigned int", "address"
+    ],
+    "ritual_ZNK10Qt3DRender14QPickLineEvent12vertex2IndexEv": [
+      "unsigned int", "address"
     ]
   }
 }

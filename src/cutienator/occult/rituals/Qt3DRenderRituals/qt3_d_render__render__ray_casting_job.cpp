@@ -155,3 +155,20 @@ void ritual_set_10Qt3DRender6Render13RayCastingJob19m_oneEnabledAtLeast(
     bool value) {
   self->m_oneEnabledAtLeast = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#include <Qt3DRender/qraycasterhit.h>
+#include <QtCore/qlist.h>
+
+//  QAbstractRayCaster::Hits
+//      Qt3DRender::Render::RayCastingJob::pick(QAbstractRayCaster
+//      *rayCaster)
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QRayCasterHit> *ritual_ZN10Qt3DRender6Render13RayCastingJob4pickEPNS_18QAbstractRayCasterE(
+    Qt3DRender::Render::RayCastingJob *self,
+    Qt3DRender::QAbstractRayCaster *rayCaster) {
+  return new QList<Qt3DRender::QRayCasterHit>(self->pick(rayCaster));
+}

@@ -28,7 +28,7 @@ void ritual_ZN16QVkCommandBuffer16ComputePassState19AccessFlagsAndIsNewD1Ev(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#if QT_CONFIG(vulkan)
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
 
 //  QVkCommandBuffer::ComputePassState::AccessFlagsAndIsNew::AccessFlagsAndIs
 //      New()
@@ -80,4 +80,4 @@ void ritual_set_16QVkCommandBuffer16ComputePassState19AccessFlagsAndIsNew5isNew(
   self->isNew = value;
 }
 
-#endif  // QT_CONFIG(vulkan)
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)

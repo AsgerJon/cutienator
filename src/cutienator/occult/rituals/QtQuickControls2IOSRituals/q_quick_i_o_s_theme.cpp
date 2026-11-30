@@ -26,6 +26,7 @@ void ritual_ZN14QQuickIOSTheme10initializeEP11QQuickTheme(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
+#if QT_CONFIG(quickcontrols2_ios)
 #include <QtQuickControls2IOS/QtQuickControls2IOS>
 
 //  QQuickIOSTheme::QQuickIOSTheme()
@@ -40,3 +41,19 @@ QQuickIOSTheme *ritual_ZN14QQuickIOSThemeC1ERKS_(
     const QQuickIOSTheme *other) {
   return new QQuickIOSTheme(*other);
 }
+
+#endif  // QT_CONFIG(quickcontrols2_ios)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(quickcontrols2_ios)
+
+//  QQuickIOSTheme::~QQuickIOSTheme()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN14QQuickIOSThemeD1Ev(QQuickIOSTheme *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(quickcontrols2_ios)

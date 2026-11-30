@@ -18,6 +18,7 @@
     "ritual_get_10QVkSampler10generation": ["unsigned int", "address"],
     "ritual_set_10QVkSampler10generation": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_ZN10QVkSampler6createEv": ["bool", "address"]
   }
 }

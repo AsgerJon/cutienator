@@ -997,3 +997,68 @@ void ritual_own_ZN17QQuickVectorImage17componentCompleteEv(
     QQuickVectorImage *self) {
   self->QQuickVectorImage::componentComplete();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  void QQuickVectorImage::sourceChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QQuickVectorImage13sourceChangedEv(QQuickVectorImage *self) {
+  self->sourceChanged();
+}
+
+//  void QQuickVectorImage::fillModeChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QQuickVectorImage15fillModeChangedEv(
+    QQuickVectorImage *self) {
+  self->fillModeChanged();
+}
+
+//  void QQuickVectorImage::preferredRendererTypeChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QQuickVectorImage28preferredRendererTypeChangedEv(
+    QQuickVectorImage *self) {
+  self->preferredRendererTypeChanged();
+}
+
+//  void QQuickVectorImage::asynchronousShapesChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QQuickVectorImage25asynchronousShapesChangedEv(
+    QQuickVectorImage *self) {
+  self->asynchronousShapesChanged();
+}
+
+//  void QQuickVectorImage::assumeTrustedSourceChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QQuickVectorImage26assumeTrustedSourceChangedEv(
+    QQuickVectorImage *self) {
+  self->assumeTrustedSourceChanged();
+}
+
+//  void QQuickVectorImage::asynchronousChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QQuickVectorImage19asynchronousChangedEv(
+    QQuickVectorImage *self) {
+  self->asynchronousChanged();
+}
+
+//  void QQuickVectorImage::statusChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QQuickVectorImage13statusChangedEv(QQuickVectorImage *self) {
+  self->statusChanged();
+}
+
+//  void QQuickVectorImage::retainWhileLoadingChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QQuickVectorImage25retainWhileLoadingChangedEv(
+    QQuickVectorImage *self) {
+  self->retainWhileLoadingChanged();
+}
+
+//  void QQuickVectorImage::generatedItemChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QQuickVectorImage20generatedItemChangedEv(
+    QQuickVectorImage *self) {
+  self->generatedItemChanged();
+}

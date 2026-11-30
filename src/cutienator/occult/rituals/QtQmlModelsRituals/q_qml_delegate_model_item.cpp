@@ -1038,3 +1038,69 @@ void ritual_set_21QQmlDelegateModelItem17m_persistentIndex(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by hand on 2026-11-30: the rituals of QHash<int,
+//  QQmlDelegateModelItem::ObjectReference *>, which the cute class calls;
+//  written as the generator writes those of other maps.
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<int, QQmlDelegateModelItem::ObjectReference *>: QHash<int, QQmlDelegateModelItem::ObjectReference *>()
+extern "C" Q_DECL_EXPORT
+QHash<int, QQmlDelegateModelItem::ObjectReference *> *ritual_map_make_QHash_int_QQmlDelegateModelItem_ptr() {
+  return new QHash<int, QQmlDelegateModelItem::ObjectReference *>();
+}
+
+//  QHash<int, QQmlDelegateModelItem::ObjectReference *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_int_QQmlDelegateModelItem_ptr(
+    QHash<int, QQmlDelegateModelItem::ObjectReference *> *self,
+    int key,
+    QQmlDelegateModelItem::ObjectReference *value) {
+  self->insert(key, value);
+}
+
+//  QHash<int, QQmlDelegateModelItem::ObjectReference *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_int_QQmlDelegateModelItem_ptr(
+    const QHash<int, QQmlDelegateModelItem::ObjectReference *> *self) {
+  return self->size();
+}
+
+//  QHash<int, QQmlDelegateModelItem::ObjectReference *>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QHash_int_QQmlDelegateModelItem_ptr(
+    const QHash<int, QQmlDelegateModelItem::ObjectReference *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<int, QQmlDelegateModelItem::ObjectReference *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QQmlDelegateModelItem::ObjectReference *ritual_map_value_QHash_int_QQmlDelegateModelItem_ptr(
+    const QHash<int, QQmlDelegateModelItem::ObjectReference *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<int, QQmlDelegateModelItem::ObjectReference *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_int_QQmlDelegateModelItem_ptr(
+    const QHash<int, QQmlDelegateModelItem::ObjectReference *> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QHash<int, QQmlDelegateModelItem::ObjectReference *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QQmlDelegateModelItem::ObjectReference *ritual_map_get_QHash_int_QQmlDelegateModelItem_ptr(
+    const QHash<int, QQmlDelegateModelItem::ObjectReference *> *self,
+    int key) {
+  return self->value(key);
+}
+
+//  QHash<int, QQmlDelegateModelItem::ObjectReference *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_int_QQmlDelegateModelItem_ptr(QHash<int, QQmlDelegateModelItem::ObjectReference *> *self) {
+  delete self;
+}

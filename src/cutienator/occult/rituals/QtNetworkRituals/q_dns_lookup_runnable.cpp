@@ -1,7 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtNetwork/6.12.0/QtNetwork/private/qdnslookup_p.h, Qt 6.12.0. Edited by
 //  hand on 2026-11-25: added by hand, instances of templates of the class:
-//  2. Kept as it is when the generator runs again.
+//  2. Edited by hand on 2026-11-30: the getter of 'requestName' gives a copy
+//  the caller owns, as the cute class takes it, not the member's address; on
+//  Windows the QString in UTF-8. Kept as it is when the generator runs
+//  again.
 #include <QtNetwork/qtnetworkglobal.h>
 #include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
 #if QT_CONFIG(dnslookup)
@@ -114,10 +117,21 @@ QString *ritual_ZN18QDnsLookupRunnable11decodeLabelI13QLatin1StringEE7QStringT_(
 #include <QtNetwork/qhostaddress.h>
 
 //  reads the data member EncodedLabel QDnsLookupRunnable::requestName
+//  Edited by hand on 2026-11-30: a copy the caller owns, as the cute
+//  class takes it ('_cuteOwning'), not the member's own address; on
+//  Windows, where 'EncodedLabel' is a QString, the copy is its UTF-8, as
+//  the setter reads one.
 extern "C" Q_DECL_EXPORT
 QByteArray *ritual_get_18QDnsLookupRunnable11requestName(
     QDnsLookupRunnable *self) {
-  return &self->requestName;
+  return new QByteArray([](const auto &member) -> QByteArray {
+    if constexpr (std::is_same_v<
+        std::decay_t<decltype(member)>, QString>) {
+      return member.toUtf8();
+    } else {
+      return member;
+    }
+  }(self->requestName));
 }
 
 //  writes the data member EncodedLabel QDnsLookupRunnable::requestName

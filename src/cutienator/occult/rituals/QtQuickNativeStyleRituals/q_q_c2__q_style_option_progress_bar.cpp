@@ -40,6 +40,7 @@
 //  'inline' put before it where Qt did not write it.
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 16, as _ZN4QQC212QStyleOptionC2Eii
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleOption::QStyleOption(int version, int type)
     : version(version), type(type), state(QStyle::State_None),
@@ -48,15 +49,19 @@ inline QStyleOption::QStyleOption(int version, int type)
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 27, as _ZN4QQC212QStyleOptionD2Ev
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleOption::~QStyleOption()
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 47, as _ZN4QQC212QStyleOptionaSERKS0_
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleOption &QStyleOption::operator=(const QStyleOption &other)
 {
@@ -71,8 +76,10 @@ inline QStyleOption &QStyleOption::operator=(const QStyleOption &other)
     return *this;
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 223, as _ZN4QQC223QStyleOptionProgressBarC1Ev
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleOptionProgressBar::QStyleOptionProgressBar()
     : QStyleOption(QStyleOptionProgressBar::Version, SO_ProgressBar),
@@ -81,8 +88,10 @@ inline QStyleOptionProgressBar::QStyleOptionProgressBar()
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 230, as _ZN4QQC223QStyleOptionProgressBarC1Ei
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleOptionProgressBar::QStyleOptionProgressBar(int versionIn)
     : QStyleOption(versionIn, SO_ProgressBar),
@@ -91,6 +100,7 @@ inline QStyleOptionProgressBar::QStyleOptionProgressBar(int versionIn)
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  -----------------------------------------------------------------------
 
@@ -225,6 +235,42 @@ void ritual_set_4QQC223QStyleOptionProgressBar11bottomToTop(
     QQC2::QStyleOptionProgressBar *self,
     bool value) {
   self->bottomToTop = value;
+}
+
+#endif  // defined(Q_OS_MACOS) || defined(Q_OS_WIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
+
+//  QQC2::QStyleOptionProgressBar::QStyleOptionProgressBar()
+extern "C" Q_DECL_EXPORT
+QQC2::QStyleOptionProgressBar *ritual_ZN4QQC223QStyleOptionProgressBarC1Ev() {
+  return new QQC2::QStyleOptionProgressBar();
+}
+
+//  QQC2::QStyleOptionProgressBar::QStyleOptionProgressBar(const
+//      QStyleOptionProgressBar &other)
+extern "C" Q_DECL_EXPORT
+QQC2::QStyleOptionProgressBar *ritual_ZN4QQC223QStyleOptionProgressBarC1ERKS0_(
+    const QQC2::QStyleOptionProgressBar *other) {
+  return new QQC2::QStyleOptionProgressBar(*other);
+}
+
+//  QQC2::QStyleOptionProgressBar::QStyleOptionProgressBar(int version)
+extern "C" Q_DECL_EXPORT
+QQC2::QStyleOptionProgressBar *ritual_ZN4QQC223QStyleOptionProgressBarC1Ei(
+    int version) {
+  return new QQC2::QStyleOptionProgressBar(version);
+}
+
+//  QQC2::QStyleOptionProgressBar::~QStyleOptionProgressBar()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN4QQC223QStyleOptionProgressBarD1Ev(
+    QQC2::QStyleOptionProgressBar *self) {
+  delete self;
 }
 
 #endif  // defined(Q_OS_MACOS) || defined(Q_OS_WIN)

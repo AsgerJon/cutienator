@@ -281,3 +281,69 @@ bool ritual_take_QTextObject(
     void *call) {
   return static_cast<CuteQTextObject *>(self)->take(key, call);
 }
+
+//  Added by hand on 2026-11-30: the rituals of QMap<int, QTextObject *>,
+//  which the cute class calls; written as the generator writes those of
+//  other maps.
+#include <QtCore/qmap.h>
+#include <iterator>
+
+//  QMap<int, QTextObject *>: QMap<int, QTextObject *>()
+extern "C" Q_DECL_EXPORT
+QMap<int, QTextObject *> *ritual_map_make_QMap_int_QTextObject_ptr() {
+  return new QMap<int, QTextObject *>();
+}
+
+//  QMap<int, QTextObject *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_int_QTextObject_ptr(
+    QMap<int, QTextObject *> *self,
+    int key,
+    QTextObject *value) {
+  self->insert(key, value);
+}
+
+//  QMap<int, QTextObject *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_int_QTextObject_ptr(
+    const QMap<int, QTextObject *> *self) {
+  return self->size();
+}
+
+//  QMap<int, QTextObject *>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QMap_int_QTextObject_ptr(
+    const QMap<int, QTextObject *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMap<int, QTextObject *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QTextObject *ritual_map_value_QMap_int_QTextObject_ptr(
+    const QMap<int, QTextObject *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMap<int, QTextObject *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_int_QTextObject_ptr(
+    const QMap<int, QTextObject *> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QMap<int, QTextObject *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QTextObject *ritual_map_get_QMap_int_QTextObject_ptr(
+    const QMap<int, QTextObject *> *self,
+    int key) {
+  return self->value(key);
+}
+
+//  QMap<int, QTextObject *>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_int_QTextObject_ptr(QMap<int, QTextObject *> *self) {
+  delete self;
+}

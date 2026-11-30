@@ -1611,3 +1611,1049 @@ void ritual_drop_QXmlStreamReaderPrivate__std_optional_qsizetype(
 
 #endif  // QT_CONFIG(xmlstreamreader)
 #endif  // QT_CONFIG(xmlstream)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#if QT_CONFIG(xmlstream)
+#endif
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+using namespace Qt::StringLiterals;
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 36, as local:qxmlstream.cpp:StreamEOF
+#if QT_CONFIG(xmlstream)
+constexpr uint StreamEOF = ~0U;
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 626, as local:qxmlstream.cpp:isDecoderForEncoding
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+static bool isDecoderForEncoding(const QStringDecoder &dec, QStringDecoder::Encoding enc)
+{
+    if (!dec.isValid())
+        return false;
+
+    const auto decName = dec.name();
+    if (!decName || !*decName) // only match when non-empty
+        return false;
+
+    const auto encName = QStringConverter::nameForEncoding(enc);
+    return encName && strcmp(decName, encName) == 0;
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 1608, as local:qxmlstream.cpp:NameChar
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+enum NameChar { NameBeginning, NameNotBeginning, NotName };
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 1610, as local:qxmlstream.cpp:Begi
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+static const char Begi = static_cast<char>(NameBeginning);
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 1611, as local:qxmlstream.cpp:NtBg
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+static const char NtBg = static_cast<char>(NameNotBeginning);
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 1612, as local:qxmlstream.cpp:NotN
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+static const char NotN = static_cast<char>(NotName);
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 1614, as local:qxmlstream.cpp:nameCharTable
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+static const char nameCharTable[128] =
+{
+// 0x00
+    NotN, NotN, NotN, NotN, NotN, NotN, NotN, NotN,
+    NotN, NotN, NotN, NotN, NotN, NotN, NotN, NotN,
+// 0x10
+    NotN, NotN, NotN, NotN, NotN, NotN, NotN, NotN,
+    NotN, NotN, NotN, NotN, NotN, NotN, NotN, NotN,
+// 0x20 (0x2D is '-', 0x2E is '.')
+    NotN, NotN, NotN, NotN, NotN, NotN, NotN, NotN,
+    NotN, NotN, NotN, NotN, NotN, NtBg, NtBg, NotN,
+// 0x30 (0x30..0x39 are '0'..'9', 0x3A is ':')
+    NtBg, NtBg, NtBg, NtBg, NtBg, NtBg, NtBg, NtBg,
+    NtBg, NtBg, Begi, NotN, NotN, NotN, NotN, NotN,
+// 0x40 (0x41..0x5A are 'A'..'Z')
+    NotN, Begi, Begi, Begi, Begi, Begi, Begi, Begi,
+    Begi, Begi, Begi, Begi, Begi, Begi, Begi, Begi,
+// 0x50 (0x5F is '_')
+    Begi, Begi, Begi, Begi, Begi, Begi, Begi, Begi,
+    Begi, Begi, Begi, NotN, NotN, NotN, NotN, Begi,
+// 0x60 (0x61..0x7A are 'a'..'z')
+    NotN, Begi, Begi, Begi, Begi, Begi, Begi, Begi,
+    Begi, Begi, Begi, Begi, Begi, Begi, Begi, Begi,
+// 0x70
+    Begi, Begi, Begi, Begi, Begi, Begi, Begi, Begi,
+    Begi, Begi, Begi, NotN, NotN, NotN, NotN, NotN
+};
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 1642, as local:qxmlstream.cpp:fastDetermineNameChar
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+static inline NameChar fastDetermineNameChar(QChar ch)
+{
+    ushort uc = ch.unicode();
+    if (!(uc & ~0x7f)) // uc < 128
+        return static_cast<NameChar>(nameCharTable[uc]);
+
+    QChar::Category cat = ch.category();
+    // ### some these categories might be slightly wrong
+    if ((cat >= QChar::Letter_Uppercase && cat <= QChar::Letter_Other)
+        || cat == QChar::Number_Letter)
+        return NameBeginning;
+    if ((cat >= QChar::Number_DecimalDigit && cat <= QChar::Number_Other)
+                || (cat >= QChar::Mark_NonSpacing && cat <= QChar::Mark_Enclosing))
+        return NameNotBeginning;
+    return NotName;
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 1833, as local:qxmlstream.cpp:AttributeName
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+struct AttributeName
+{
+    QStringView name;
+    QStringView namespaceUri;
+
+    static AttributeName fromXmlAttribute(const QXmlStreamAttribute &a, bool nsProcessing)
+    {
+        if (nsProcessing)
+            return {a.name(), a.namespaceUri()};
+        else
+            return {a.qualifiedName(), a.namespaceUri()};
+    }
+
+    friend bool operator==(const AttributeName &lhs, const AttributeName &rhs) noexcept
+    {
+        return lhs.name == rhs.name
+            && lhs.namespaceUri == rhs.namespaceUri;
+    }
+    friend size_t qHash(const AttributeName &key, size_t seed = 0) noexcept
+    {
+        return qHashMulti(seed,
+                          key.name,
+                          key.namespaceUri);
+    }
+};
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 4437, as local:qxmlstream.cpp:isTokenAllowedInContext
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+//  (for every system: its '#if' asks for the compiler, not the system)
+static constexpr bool isTokenAllowedInContext(QXmlStreamReader::TokenType type,
+                                               QXmlStreamReaderPrivate::XmlContext ctxt)
+{
+    switch (type) {
+    case QXmlStreamReader::StartDocument:
+    case QXmlStreamReader::DTD:
+        return ctxt == QXmlStreamReaderPrivate::XmlContext::Prolog;
+
+    case QXmlStreamReader::StartElement:
+    case QXmlStreamReader::EndElement:
+    case QXmlStreamReader::Characters:
+    case QXmlStreamReader::EntityReference:
+    case QXmlStreamReader::EndDocument:
+        return ctxt == QXmlStreamReaderPrivate::XmlContext::Body;
+
+    case QXmlStreamReader::Comment:
+    case QXmlStreamReader::ProcessingInstruction:
+        return true;
+
+    case QXmlStreamReader::NoToken:
+    case QXmlStreamReader::Invalid:
+        return false;
+    }
+
+    // GCC 8.x does not treat __builtin_unreachable() as constexpr
+#if !defined(Q_CC_GNU_ONLY) || (Q_CC_GNU >= 900)
+    Q_UNREACHABLE_RETURN(false);
+#else
+    return false;
+#endif
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 1008, as _ZN25QXmlStreamPrivateTagStackC2Ev
+#if QT_CONFIG(xmlstream)
+inline QXmlStreamPrivateTagStack::QXmlStreamPrivateTagStack()
+{
+    tagStack.reserve(16);
+    tagStackStringStorageSize = 0;
+    NamespaceDeclaration &namespaceDeclaration = namespaceDeclarations.push();
+    namespaceDeclaration.namespaceUri = addToStringStorage(u"http://www.w3.org/XML/1998/namespace");
+    namespaceDeclaration.prefix = addToStringStorage(u"xml");
+    initialTagStackStringStorageSize = tagStackStringStorageSize;
+    tagsDone = false;
+}
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 1021, as _ZN23QXmlStreamReaderPrivateC1EP16QXmlStreamReader
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+inline QXmlStreamReaderPrivate::QXmlStreamReaderPrivate(QXmlStreamReader *q)
+    :q_ptr(q)
+{
+    device = nullptr;
+    deleteDevice = false;
+    stack_size = 64;
+    sym_stack = nullptr;
+    state_stack = nullptr;
+    reallocateStack();
+    entityResolver = nullptr;
+    init();
+#define ADD_PREDEFINED(n, v) \
+    do { \
+        Entity e = Entity::createLiteral(n##_L1, v##_L1); \
+        entityHash.insert(qToStringViewIgnoringNull(e.name), std::move(e)); \
+    } while (false)
+    ADD_PREDEFINED("lt", "<");
+    ADD_PREDEFINED("gt", ">");
+    ADD_PREDEFINED("amp", "&");
+    ADD_PREDEFINED("apos", "'");
+    ADD_PREDEFINED("quot", "\"");
+#undef ADD_PREDEFINED
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 525, as _ZN23QXmlStreamReaderPrivate22appendDataWithEncodingERK10QByteArrayN16QStringConverter8EncodingE
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+inline void QXmlStreamReaderPrivate::appendDataWithEncoding(const QByteArray &data,
+                                                     QStringDecoder::Encoding enc)
+{
+    if (data.isEmpty())
+        return;
+    // Joining the buffers might be useful for a stateful decoder, or when
+    // e == System, meaning that we have to try to guess the decoder
+    if (!dataInfo.empty()) {
+        auto &last = dataInfo.last();
+        if (last.encoding == enc) {
+            last.buffer.append(data);
+            return;
+        }
+    }
+    dataInfo.emplace_back(data, enc);
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 4476, as _ZN23QXmlStreamReaderPrivate12isValidTokenEN16QXmlStreamReader9TokenTypeE
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+inline bool QXmlStreamReaderPrivate::isValidToken(QXmlStreamReader::TokenType type)
+{
+    // Don't change currentContext, if Invalid or NoToken occur in the prolog
+    if (type == QXmlStreamReader::Invalid || type == QXmlStreamReader::NoToken)
+        return false;
+
+    // If a token type gets rejected in the body, there is no recovery
+    const bool result = isTokenAllowedInContext(type, currentContext);
+    if (result || currentContext == XmlContext::Body)
+        return result;
+
+    // First non-Prolog token observed => switch context to body and check again.
+    currentContext = XmlContext::Body;
+    return isTokenAllowedInContext(type, currentContext);
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 2077, as _ZN23QXmlStreamReaderPrivate13startDocumentEv
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+inline void QXmlStreamReaderPrivate::startDocument()
+{
+    QString err;
+    if (documentVersion != "1.0"_L1) {
+        if (documentVersion.view().contains(u' '))
+            err = QXmlStream::tr("Invalid XML version string.");
+        else
+            err = QXmlStream::tr("Unsupported XML version.");
+    }
+    qsizetype n = attributeStack.size();
+
+    /* We use this bool to ensure that the pesudo attributes are in the
+     * proper order:
+     *
+     * [23]     XMLDecl     ::=     '<?xml' VersionInfo EncodingDecl? SDDecl? S? '?>' */
+
+    for (qsizetype i = 0; err.isNull() && i < n; ++i) {
+        Attribute &attrib = attributeStack[i];
+        XmlStringRef prefix(symPrefix(attrib.key));
+        XmlStringRef key(symString(attrib.key));
+        XmlStringRef value(symString(attrib.value));
+
+        if (prefix.isEmpty() && key == "encoding"_L1) {
+            documentEncoding = value;
+
+            if (hasStandalone)
+                err = QXmlStream::tr("The standalone pseudo attribute must appear after the encoding.");
+            if (!QXmlUtils::isEncName(value))
+                err = QXmlStream::tr("%1 is an invalid encoding name.").arg(value);
+            else {
+                QByteArray enc = value.toString().toUtf8();
+                if (!lockEncoding) {
+                    decoder = QStringDecoder(enc.constData());
+                    if (!decoder.isValid()) {
+                        // Raise an error only if the data was not already processed
+                        // by the chunk decoder. Otherwise simply fall back to
+                        // UTF-8 for backwards compatibility
+                        if (!chunkDecoder.isValid() || chunkDecoder.hasError())
+                            err = QXmlStream::tr("Encoding %1 is unsupported").arg(value);
+                        else
+                            decoder = QStringDecoder(QStringDecoder::Utf8);
+                    } else if (!rawReadBuffer.isEmpty() && nbytesread) {
+                        // Try to decode with the newly-determined encoding.
+                        // If the decoding is successful, consider it as a
+                        // better match for the decoded data.
+                        // That is only applicable if the previous chunk had
+                        // unspecified (i.e. System) encoding.
+                        QString buf = decoder(QByteArrayView(rawReadBuffer).first(nbytesread));
+                        if (!decoder.hasError())
+                            readBuffer = std::move(buf);
+                    }
+                }
+            }
+        } else if (prefix.isEmpty() && key == "standalone"_L1) {
+            hasStandalone = true;
+            if (value == "yes"_L1)
+                standalone = true;
+            else if (value == "no"_L1)
+                standalone = false;
+            else
+                err = QXmlStream::tr("Standalone accepts only yes or no.");
+        } else {
+            err = QXmlStream::tr("Invalid attribute in XML declaration: %1 = %2").arg(key).arg(value);
+        }
+    }
+
+    if (!err.isNull())
+        raiseWellFormedError(err);
+    attributeStack.clear();
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 2227, as _ZN23QXmlStreamReaderPrivate6resumeEi
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+inline void QXmlStreamReaderPrivate::resume(int rule) {
+    resumeReduction = rule;
+    if (error == QXmlStreamReader::NoError)
+        raiseError(QXmlStreamReader::PrematureEndOfDocumentError);
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 1149, as _ZN23QXmlStreamReaderPrivate20filterCarriageReturnEv
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+inline uint QXmlStreamReaderPrivate::filterCarriageReturn()
+{
+    uint peekc = peekChar();
+    if (peekc == '\n') {
+        if (putStack.size())
+            putStack.pop();
+        else
+            ++readBufferPos;
+        return peekc;
+    }
+    if (peekc == StreamEOF) {
+        putChar('\r');
+        return 0;
+    }
+    return '\n';
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 1170, as _ZN23QXmlStreamReaderPrivate7getCharEv
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+inline uint QXmlStreamReaderPrivate::getChar()
+{
+    uint c;
+    if (putStack.size()) {
+        c = atEnd ? StreamEOF : putStack.pop();
+    } else {
+        if (readBufferPos < readBuffer.size())
+            c = readBuffer.at(readBufferPos++).unicode();
+        else
+            c = getChar_helper();
+    }
+
+    return c;
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 1185, as _ZN23QXmlStreamReaderPrivate8peekCharEv
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+inline uint QXmlStreamReaderPrivate::peekChar()
+{
+    uint c;
+    if (putStack.size()) {
+        c = putStack.top();
+    } else if (readBufferPos < readBuffer.size()) {
+        c = readBuffer.at(readBufferPos).unicode();
+    } else {
+        if ((c = getChar_helper()) != StreamEOF)
+            --readBufferPos;
+    }
+
+    return c;
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 1723, as _ZN23QXmlStreamReaderPrivate14getChar_helperEv
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+inline uint QXmlStreamReaderPrivate::getChar_helper()
+{
+    constexpr qsizetype BUFFER_SIZE = 8192;
+    characterOffset += readBufferPos;
+    readBufferPos = 0;
+    if (readBuffer.size())
+        readBuffer.resize(0);
+    if (decoder.isValid())
+        nbytesread = 0;
+
+    auto tryDecodeWithGlobalDecoder = [this]() -> bool {
+        if (!decoder.isValid()) {
+            // Need 4 bytes: three for BOM (EF BB BF) plus one for the UTF-8 codec
+            if (nbytesread < 4) {
+                atEnd = true;
+                return false;
+            }
+            auto encoding = QStringDecoder::encodingForData(rawReadBuffer, u'<');
+            if (!encoding) // assume utf-8
+                encoding = QStringDecoder::Utf8;
+            decoder = QStringDecoder(*encoding);
+        }
+
+        readBuffer = decoder(QByteArrayView(rawReadBuffer).first(nbytesread));
+
+        if (lockEncoding && decoder.hasError()) {
+            readBuffer.clear();
+            return false;
+        }
+
+        return true;
+    };
+
+    if (device) {
+        rawReadBuffer.resize(BUFFER_SIZE);
+        qint64 nbytesreadOrMinus1 = device->read(rawReadBuffer.data() + nbytesread, BUFFER_SIZE - nbytesread);
+        nbytesread += qMax(nbytesreadOrMinus1, qint64{0});
+
+        if (!nbytesread) {
+            atEnd = true;
+            return StreamEOF;
+        }
+
+        if (!tryDecodeWithGlobalDecoder())
+            return StreamEOF;
+    } else if (dataInfo.empty()) {
+        atEnd = true;
+        return StreamEOF;
+    } else {
+        const BufferAndEncoding bufAndEnc = dataInfo.takeFirst();
+
+        // Use global decoder if the encoding is not set explicitly.
+        // Here we'll use rawReadBuffer to cache the data from the previous
+        // chunk with unknown encoding. We need to do it because the size
+        // of the previous chunk might be too small, and we need to wait
+        // for more data before we can determine the encoding.
+        if (bufAndEnc.encoding == QStringDecoder::System) {
+            if (nbytesread)
+                rawReadBuffer += bufAndEnc.buffer;
+            else
+                rawReadBuffer = bufAndEnc.buffer;
+            nbytesread = rawReadBuffer.size();
+
+            if (!tryDecodeWithGlobalDecoder()) {
+                // try decoding with the previous chunk decoder
+                bool hasError = true;
+                if (chunkDecoder.isValid() && !chunkDecoder.hasError()) {
+                    readBuffer = chunkDecoder(QByteArrayView(rawReadBuffer).first(nbytesread));
+                    hasError = chunkDecoder.hasError();
+                }
+                if (hasError) {
+                    raiseWellFormedError(
+                            QXmlStream::tr("Encountered incorrectly encoded content."));
+                    return StreamEOF;
+                }
+            }
+        } else {
+            if (!isDecoderForEncoding(chunkDecoder, bufAndEnc.encoding))
+                chunkDecoder = QStringDecoder(bufAndEnc.encoding);
+            readBuffer = chunkDecoder(bufAndEnc.buffer);
+        }
+    }
+
+    readBuffer.reserve(1); // keep capacity when calling resize() next time
+
+    if (readBufferPos < readBuffer.size()) {
+        ushort c = readBuffer.at(readBufferPos++).unicode();
+        return c;
+    }
+
+    atEnd = true;
+    return StreamEOF;
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 1212, as _ZN23QXmlStreamReaderPrivate9scanUntilEPKcs
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+inline bool QXmlStreamReaderPrivate::scanUntil(const char *str, short tokenToInject)
+{
+    const qsizetype pos = textBuffer.size();
+    const auto oldLineNumber = lineNumber;
+
+    uint c;
+    while ((c = getChar()) != StreamEOF) {
+        /* First, we do the validation & normalization. */
+        switch (c) {
+        case '\r':
+            if ((c = filterCarriageReturn()) == 0)
+                break;
+            Q_FALLTHROUGH();
+        case '\n':
+            ++lineNumber;
+            lastLineStart = characterOffset + readBufferPos;
+            Q_FALLTHROUGH();
+        case '\t':
+            textBuffer += QChar(c);
+            continue;
+        default:
+            if (c < 0x20 || (c > 0xFFFD && c < 0x10000) || c > QChar::LastValidCodePoint ) {
+                raiseWellFormedError(QXmlStream::tr("Invalid XML character."));
+                lineNumber = oldLineNumber;
+                return false;
+            }
+            textBuffer += QChar(c);
+        }
+
+
+        /* Second, attempt to lookup str. */
+        if (c == uint(*str)) {
+            if (!*(str + 1)) {
+                if (tokenToInject >= 0)
+                    injectToken(tokenToInject);
+                return true;
+            } else {
+                if (scanString(str + 1, tokenToInject, false))
+                    return true;
+            }
+        }
+    }
+    putString(textBuffer, pos);
+    textBuffer.resize(pos);
+    lineNumber = oldLineNumber;
+    return false;
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 1260, as _ZN23QXmlStreamReaderPrivate10scanStringEPKcsb
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+inline bool QXmlStreamReaderPrivate::scanString(const char *str, short tokenToInject, bool requireSpace)
+{
+    qsizetype n = 0;
+    while (str[n]) {
+        uint c = getChar();
+        if (c != ushort(str[n])) {
+            if (c != StreamEOF)
+                putChar(c);
+            while (n--) {
+                putChar(ushort(str[n]));
+            }
+            return false;
+        }
+        ++n;
+    }
+    textBuffer += QLatin1StringView(str, n);
+    if (requireSpace) {
+        const qsizetype s = fastScanSpace();
+        if (!s || atEnd) {
+            qsizetype pos = textBuffer.size() - n - s;
+            putString(textBuffer, pos);
+            textBuffer.resize(pos);
+            return false;
+        }
+    }
+    if (tokenToInject >= 0)
+        injectToken(tokenToInject);
+    return true;
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 1389, as _ZN23QXmlStreamReaderPrivate22fastScanLiteralContentEv
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+inline qsizetype QXmlStreamReaderPrivate::fastScanLiteralContent()
+{
+    qsizetype n = 0;
+    uint c;
+    while ((c = getChar()) != StreamEOF) {
+        switch (ushort(c)) {
+        case 0xfffe:
+        case 0xffff:
+        case 0:
+            /* The putChar() call is necessary so the parser re-gets
+             * the character from the input source, when raising an error. */
+            putChar(c);
+            return n;
+        case '\r':
+            if (filterCarriageReturn() == 0)
+                return n;
+            Q_FALLTHROUGH();
+        case '\n':
+            ++lineNumber;
+            lastLineStart = characterOffset + readBufferPos;
+            Q_FALLTHROUGH();
+        case ' ':
+        case '\t':
+            if (normalizeLiterals)
+                textBuffer += u' ';
+            else
+                textBuffer += QChar(c);
+            ++n;
+            break;
+        case '&':
+        case '<':
+        case '\"':
+        case '\'':
+            if (!(c & 0xff0000)) {
+                putChar(c);
+                return n;
+            }
+            Q_FALLTHROUGH();
+        default:
+            if (c < 0x20) {
+                putChar(c);
+                return n;
+            }
+            textBuffer += QChar(ushort(c));
+            ++n;
+        }
+    }
+    return n;
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 1439, as _ZN23QXmlStreamReaderPrivate13fastScanSpaceEv
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+inline qsizetype QXmlStreamReaderPrivate::fastScanSpace()
+{
+    qsizetype n = 0;
+    uint c;
+    while ((c = getChar()) != StreamEOF) {
+        switch (c) {
+        case '\r':
+            if ((c = filterCarriageReturn()) == 0)
+                return n;
+            Q_FALLTHROUGH();
+        case '\n':
+            ++lineNumber;
+            lastLineStart = characterOffset + readBufferPos;
+            Q_FALLTHROUGH();
+        case ' ':
+        case '\t':
+            textBuffer += QChar(c);
+            ++n;
+            break;
+        default:
+            putChar(c);
+            return n;
+        }
+    }
+    return n;
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 1472, as _ZN23QXmlStreamReaderPrivate23fastScanContentCharListEv
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+inline qsizetype QXmlStreamReaderPrivate::fastScanContentCharList()
+{
+    qsizetype n = 0;
+    uint c;
+    while ((c = getChar()) != StreamEOF) {
+        switch (ushort(c)) {
+        case 0xfffe:
+        case 0xffff:
+        case 0:
+            putChar(c);
+            return n;
+        case ']': {
+            isWhitespace = false;
+            const qsizetype pos = textBuffer.size();
+            textBuffer += QChar(ushort(c));
+            ++n;
+            while ((c = getChar()) == ']') {
+                textBuffer += QChar(ushort(c));
+                ++n;
+            }
+            if (c == StreamEOF) {
+                putString(textBuffer, pos);
+                textBuffer.resize(pos);
+            } else if (c == '>' && textBuffer.at(textBuffer.size() - 2) == u']') {
+                raiseWellFormedError(QXmlStream::tr("Sequence ']]>' not allowed in content."));
+            } else {
+                putChar(c);
+                break;
+            }
+            return n;
+        } break;
+        case '\r':
+            if ((c = filterCarriageReturn()) == 0)
+                return n;
+            Q_FALLTHROUGH();
+        case '\n':
+            ++lineNumber;
+            lastLineStart = characterOffset + readBufferPos;
+            Q_FALLTHROUGH();
+        case ' ':
+        case '\t':
+            textBuffer += QChar(ushort(c));
+            ++n;
+            break;
+        case '&':
+        case '<':
+            if (!(c & 0xff0000)) {
+                putChar(c);
+                return n;
+            }
+            Q_FALLTHROUGH();
+        default:
+            if (c < 0x20) {
+                putChar(c);
+                return n;
+            }
+            isWhitespace = false;
+            textBuffer += QChar(ushort(c));
+            ++n;
+        }
+    }
+    return n;
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 1537, as _ZN23QXmlStreamReaderPrivate12fastScanNameEPNS_5ValueE
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+inline std::optional<qsizetype> QXmlStreamReaderPrivate::fastScanName(Value *val)
+{
+    qsizetype n = 0;
+    uint c;
+    while ((c = getChar()) != StreamEOF) {
+        if (n >= 4096) {
+            // This is too long to be a sensible name, and
+            // can exhaust memory, or the range of decltype(*prefix)
+            raiseNamePrefixTooLongError();
+            return std::nullopt;
+        }
+        switch (c) {
+        case '\n':
+        case ' ':
+        case '\t':
+        case '\r':
+        case '&':
+        case '#':
+        case '\'':
+        case '\"':
+        case '<':
+        case '>':
+        case '[':
+        case ']':
+        case '=':
+        case '%':
+        case '/':
+        case ';':
+        case '?':
+        case '!':
+        case '^':
+        case '|':
+        case ',':
+        case '(':
+        case ')':
+        case '+':
+        case '*':
+            putChar(c);
+            if (val && val->prefix == n + 1) {
+                val->prefix = 0;
+                putChar(':');
+                --n;
+            }
+            return n;
+        case ':':
+            if (val) {
+                if (val->prefix == 0) {
+                    val->prefix = qint16(n + 2);
+                } else { // only one colon allowed according to the namespace spec.
+                    putChar(c);
+                    return n;
+                }
+            } else {
+                putChar(c);
+                return n;
+            }
+            Q_FALLTHROUGH();
+        default:
+            textBuffer += QChar(ushort(c));
+            ++n;
+        }
+    }
+
+    if (val)
+        val->prefix = 0;
+    qsizetype pos = textBuffer.size() - n;
+    putString(textBuffer, pos);
+    textBuffer.resize(pos);
+    return 0;
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  from src/corelib/serialization/qxmlstream.cpp, line 1659, as _ZN23QXmlStreamReaderPrivate15fastScanNMTOKENEv
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+inline qsizetype QXmlStreamReaderPrivate::fastScanNMTOKEN()
+{
+    qsizetype n = 0;
+    uint c;
+    while ((c = getChar()) != StreamEOF) {
+        if (fastDetermineNameChar(QChar(c)) == NotName) {
+            putChar(c);
+            return n;
+        } else {
+            ++n;
+            textBuffer += QChar(c);
+        }
+    }
+
+    qsizetype pos = textBuffer.size() - n;
+    putString(textBuffer, pos);
+    textBuffer.resize(pos);
+
+    return n;
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  -----------------------------------------------------------------------
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+//  QXmlStreamReaderPrivate::QXmlStreamReaderPrivate(QXmlStreamReader *q)
+extern "C" Q_DECL_EXPORT
+QXmlStreamReaderPrivate *ritual_ZN23QXmlStreamReaderPrivateC1EP16QXmlStreamReader(
+    QXmlStreamReader *q) {
+  return new QXmlStreamReaderPrivate(q);
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+//  bool QXmlStreamReaderPrivate::isValidToken(QXmlStreamReader::TokenType
+//      type)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlStreamReaderPrivate12isValidTokenEN16QXmlStreamReader9TokenTypeE(
+    QXmlStreamReaderPrivate *self,
+    QXmlStreamReader::TokenType type) {
+  return self->isValidToken(type);
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+//  void QXmlStreamReaderPrivate::startDocument()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN23QXmlStreamReaderPrivate13startDocumentEv(
+    QXmlStreamReaderPrivate *self) {
+  self->startDocument();
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+//  void QXmlStreamReaderPrivate::resume(int rule)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN23QXmlStreamReaderPrivate6resumeEi(
+    QXmlStreamReaderPrivate *self,
+    int rule) {
+  self->resume(rule);
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+//  uint QXmlStreamReaderPrivate::filterCarriageReturn()
+extern "C" Q_DECL_EXPORT
+uint ritual_ZN23QXmlStreamReaderPrivate20filterCarriageReturnEv(
+    QXmlStreamReaderPrivate *self) {
+  return self->filterCarriageReturn();
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+//  uint QXmlStreamReaderPrivate::getChar()
+extern "C" Q_DECL_EXPORT
+uint ritual_ZN23QXmlStreamReaderPrivate7getCharEv(
+    QXmlStreamReaderPrivate *self) {
+  return self->getChar();
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+//  uint QXmlStreamReaderPrivate::peekChar()
+extern "C" Q_DECL_EXPORT
+uint ritual_ZN23QXmlStreamReaderPrivate8peekCharEv(
+    QXmlStreamReaderPrivate *self) {
+  return self->peekChar();
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+//  uint QXmlStreamReaderPrivate::getChar_helper()
+extern "C" Q_DECL_EXPORT
+uint ritual_ZN23QXmlStreamReaderPrivate14getChar_helperEv(
+    QXmlStreamReaderPrivate *self) {
+  return self->getChar_helper();
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+//  bool QXmlStreamReaderPrivate::scanUntil(const char *str, short
+//      tokenToInject)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlStreamReaderPrivate9scanUntilEPKcs(
+    QXmlStreamReaderPrivate *self,
+    const char *str,
+    short tokenToInject) {
+  return self->scanUntil(str, tokenToInject);
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+//  bool QXmlStreamReaderPrivate::scanString(const char *str, short
+//      tokenToInject, bool requireSpace)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlStreamReaderPrivate10scanStringEPKcsb(
+    QXmlStreamReaderPrivate *self,
+    const char *str,
+    short tokenToInject,
+    bool requireSpace) {
+  return self->scanString(str, tokenToInject, requireSpace);
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+//  qsizetype QXmlStreamReaderPrivate::fastScanLiteralContent()
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_ZN23QXmlStreamReaderPrivate22fastScanLiteralContentEv(
+    QXmlStreamReaderPrivate *self) {
+  return self->fastScanLiteralContent();
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+//  qsizetype QXmlStreamReaderPrivate::fastScanSpace()
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_ZN23QXmlStreamReaderPrivate13fastScanSpaceEv(
+    QXmlStreamReaderPrivate *self) {
+  return self->fastScanSpace();
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+//  qsizetype QXmlStreamReaderPrivate::fastScanContentCharList()
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_ZN23QXmlStreamReaderPrivate23fastScanContentCharListEv(
+    QXmlStreamReaderPrivate *self) {
+  return self->fastScanContentCharList();
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+//  qsizetype QXmlStreamReaderPrivate::fastScanNMTOKEN()
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_ZN23QXmlStreamReaderPrivate15fastScanNMTOKENEv(
+    QXmlStreamReaderPrivate *self) {
+  return self->fastScanNMTOKEN();
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)

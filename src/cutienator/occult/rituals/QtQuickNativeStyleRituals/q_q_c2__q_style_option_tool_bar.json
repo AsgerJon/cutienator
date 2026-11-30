@@ -33,6 +33,10 @@
     "ritual_get_4QQC219QStyleOptionToolBar12midLineWidth": ["int", "address"],
     "ritual_set_4QQC219QStyleOptionToolBar12midLineWidth": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_ZN4QQC219QStyleOptionToolBarC1Ev": ["address"],
+    "ritual_ZN4QQC219QStyleOptionToolBarC1ERKS0_": ["address", "address"],
+    "ritual_ZN4QQC219QStyleOptionToolBarC1Ei": ["address", "int"],
+    "ritual_ZN4QQC219QStyleOptionToolBarD1Ev": ["nothing", "address"]
   }
 }

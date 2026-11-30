@@ -41,6 +41,7 @@
     "ritual_get_10QVkTexture10generation": ["unsigned int", "address"],
     "ritual_set_10QVkTexture10generation": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_ZN10QVkTexture6createEv": ["bool", "address"]
   }
 }

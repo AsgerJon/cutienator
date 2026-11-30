@@ -23,6 +23,10 @@
     "ritual_get_4QQC217QStyleOptionFrame10frameShape": ["int", "address"],
     "ritual_set_4QQC217QStyleOptionFrame10frameShape": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_ZN4QQC217QStyleOptionFrameC1Ev": ["address"],
+    "ritual_ZN4QQC217QStyleOptionFrameC1ERKS0_": ["address", "address"],
+    "ritual_ZN4QQC217QStyleOptionFrameC1Ei": ["address", "int"],
+    "ritual_ZN4QQC217QStyleOptionFrameD1Ev": ["nothing", "address"]
   }
 }

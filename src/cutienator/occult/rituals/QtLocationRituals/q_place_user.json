@@ -4,6 +4,14 @@
     "QtLocation/qplaceuser.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_map_make_QMap_QString_QPlaceUser": ["address"],
+    "ritual_map_put_QMap_QString_QPlaceUser": ["nothing", "address", "text", "address"],
+    "ritual_map_size_QMap_QString_QPlaceUser": ["long long", "address"],
+    "ritual_map_key_QMap_QString_QPlaceUser": ["text", "address", "long long"],
+    "ritual_map_value_QMap_QString_QPlaceUser": ["address", "address", "long long"],
+    "ritual_map_has_QMap_QString_QPlaceUser": ["bool", "address", "text"],
+    "ritual_map_get_QMap_QString_QPlaceUser": ["address", "address", "text"],
+    "ritual_map_drop_QMap_QString_QPlaceUser": ["nothing", "address"],
     "ritual_ZN10QPlaceUserC1Ev": ["address"],
     "ritual_ZN10QPlaceUserC1ERKS_": ["address", "address"],
     "ritual_ZN10QPlaceUserC1EOS_": ["address", "address"],

@@ -395,3 +395,61 @@ void ritual_set_19QLocalSocketPrivate14fullServerName(
 
 #endif  // QT_CONFIG(localserver)
 #endif  // QT_CONFIG(localserver)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(localserver)
+#if QT_CONFIG(localserver)
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+using namespace Qt::StringLiterals;
+
+//  from src/network/socket/qlocalsocket_unix.cpp, line 27, as local:qlocalsocket_unix.cpp:QT_CONNECT_TIMEOUT
+#define QT_CONNECT_TIMEOUT 30000
+
+//  from src/network/socket/qlocalsocket_unix.cpp, line 35, as local:qlocalsocket_unix.cpp:pathNameForConnection
+namespace {
+static QString pathNameForConnection(const QString &connectingName,
+                                     QLocalSocket::SocketOptions options)
+{
+    if (options.testFlag(QLocalSocket::AbstractNamespaceOption)
+        || connectingName.startsWith(u'/')) {
+        return connectingName;
+    }
+
+    return QDir::tempPath() + u'/' + connectingName;
+}
+}  // namespace
+
+//  from src/network/socket/qlocalsocket_unix.cpp, line 46, as local:qlocalsocket_unix.cpp:optionsForPlatform
+namespace {
+static QLocalSocket::SocketOptions optionsForPlatform(QLocalSocket::SocketOptions srcOptions)
+{
+    // For OS that does not support abstract namespace the AbstractNamespaceOption
+    // option is cleared.
+    if (!PlatformSupportsAbstractNamespace)
+        return QLocalSocket::NoOptions;
+    return srcOptions;
+}
+}  // namespace
+
+//  -----------------------------------------------------------------------
+
+//  size_t QLocalSocketPrivate::_qt_property_socketOptions_offset()
+extern "C" Q_DECL_EXPORT
+size_t ritual_ZN19QLocalSocketPrivate33_qt_property_socketOptions_offsetEv() {
+  return QLocalSocketPrivate::_qt_property_socketOptions_offset();
+}
+
+#endif  // QT_CONFIG(localserver)
+#endif  // QT_CONFIG(localserver)

@@ -1114,7 +1114,8 @@ class HeaderReader:
 
     Tuple[str, ...]
       One argument per entry: 'clang++', then
-      '-x c++ -std=c++17', to read C++ of the 2017 standard;
+      '-x c++ -std=gnu++17', to read C++ of the 2017 standard, with GNU's
+      additions, as Qt is built;
       '-fPIC', which Qt's headers insist on;
       '-I' with the folder of Qt's headers.
     """
@@ -1122,7 +1123,7 @@ class HeaderReader:
     if self.hasPrivate():
       private = (*('-I%s' % f for f in self.getPrivateIncludeFolders()),)
     return (
-        'clang++', '-x', 'c++', '-std=c++17', *Machine.getCompilerFlags(),
+        'clang++', '-x', 'c++', '-std=gnu++17', *Machine.getCompilerFlags(),
         '-I%s' % self.getQtHeaderFolder(), *private,
     )
 

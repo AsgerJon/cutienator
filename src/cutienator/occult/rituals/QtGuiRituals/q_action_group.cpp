@@ -397,3 +397,73 @@ bool ritual_take_QActionGroup(
 
 #endif  // QT_CONFIG(action)
 #endif  // QT_CONFIG(action)
+
+//  Added by hand on 2026-11-30: the rituals of QHash<QString, QActionGroup
+//  *>, which the cute class calls; written as the generator writes those of
+//  other maps.
+#if QT_CONFIG(action)
+#if QT_CONFIG(action)
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QString, QActionGroup *>: QHash<QString, QActionGroup *>()
+extern "C" Q_DECL_EXPORT
+QHash<QString, QActionGroup *> *ritual_map_make_QHash_QString_QActionGroup_ptr() {
+  return new QHash<QString, QActionGroup *>();
+}
+
+//  QHash<QString, QActionGroup *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QString_QActionGroup_ptr(
+    QHash<QString, QActionGroup *> *self,
+    const QString *key,
+    QActionGroup *value) {
+  self->insert(*key, value);
+}
+
+//  QHash<QString, QActionGroup *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QString_QActionGroup_ptr(
+    const QHash<QString, QActionGroup *> *self) {
+  return self->size();
+}
+
+//  QHash<QString, QActionGroup *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QString * ritual_map_key_QHash_QString_QActionGroup_ptr(
+    const QHash<QString, QActionGroup *> *self,
+    long long index) {
+  return new QString(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QString, QActionGroup *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QActionGroup *ritual_map_value_QHash_QString_QActionGroup_ptr(
+    const QHash<QString, QActionGroup *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QString, QActionGroup *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QString_QActionGroup_ptr(
+    const QHash<QString, QActionGroup *> *self,
+    const QString *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QString, QActionGroup *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QActionGroup *ritual_map_get_QHash_QString_QActionGroup_ptr(
+    const QHash<QString, QActionGroup *> *self,
+    const QString *key) {
+  return self->value(*key);
+}
+
+//  QHash<QString, QActionGroup *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QString_QActionGroup_ptr(QHash<QString, QActionGroup *> *self) {
+  delete self;
+}
+#endif  // QT_CONFIG(action)
+#endif  // QT_CONFIG(action)

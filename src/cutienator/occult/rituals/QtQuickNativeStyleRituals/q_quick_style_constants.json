@@ -13,6 +13,18 @@
     "ritual_ZN20QQuickStyleConstants22qt_qmlMarker_singletonEv": [
       "nothing",
       "address"
+    ],
+    "ritual_ZN20QQuickStyleConstants2trEPKcS1_i": [
+      "text", "chars", "chars", "int"
+    ],
+    "ritual_ZN20QQuickStyleConstants31secondarySystemFillColorChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN20QQuickStyleConstants30tertiarySystemFillColorChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_take_QQuickStyleConstants": [
+      "bool", "address", "chars", "address"
     ]
   }
 }

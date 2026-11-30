@@ -6,7 +6,10 @@
 //  '(!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))', as Qt builds that
 //  file on Unix alone. Edited by hand on 2026-11-27: code taken from Qt's
 //  source no longer stands under defined(Q_OS_LINUX), which Qt does not
-//  write there. Kept as it is when the generator runs again.
+//  write there. Edited by hand on 2026-11-30: where termios has no CMSPAR,
+//  as on macOS, Qt's writePerChar, evenParity, getTermios, setTermios and
+//  getSystemError are taken from qserialport_unix.cpp, as writeToPort calls
+//  the first there. Kept as it is when the generator runs again.
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #include <QtSerialPort/qserialport.h>
 #include <QtSerialPort/QtSerialPort>
@@ -162,6 +165,144 @@ inline void QSerialPortPrivate::handleException()
     gotException = true;
 }
 #endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX)) && !defined(CMSPAR)
+//  Taken by hand on 2026-11-30: where termios has no CMSPAR, as on
+//  macOS, writeToPort emulates mark and space parity by
+//  writePerChar, which Qt writes under the same condition, and it
+//  calls these; Qt's library there exports none of them.
+//  from ../qtserialport/src/serialport/qserialport_unix.cpp, line 937, taken by hand
+inline bool QSerialPortPrivate::setTermios(const termios *tio)
+{
+    if (::tcsetattr(descriptor, TCSANOW, tio) == -1) {
+        setError(getSystemError());
+        return false;
+    }
+    return true;
+}
+
+//  from ../qtserialport/src/serialport/qserialport_unix.cpp, line 946, taken by hand
+inline bool QSerialPortPrivate::getTermios(termios *tio)
+{
+    ::memset(tio, 0, sizeof(termios));
+    if (::tcgetattr(descriptor, tio) == -1) {
+        setError(getSystemError());
+        return false;
+    }
+    return true;
+}
+
+//  from ../qtserialport/src/serialport/qserialport_unix.cpp, line 956, taken by hand
+inline QSerialPortErrorInfo QSerialPortPrivate::getSystemError(int systemErrorCode) const
+{
+    if (systemErrorCode == -1)
+        systemErrorCode = errno;
+
+    QSerialPortErrorInfo error;
+    error.errorString = qt_error_string(systemErrorCode);
+
+    switch (systemErrorCode) {
+    case ENODEV:
+        error.errorCode = QSerialPort::DeviceNotFoundError;
+        break;
+#ifdef ENOENT
+    case ENOENT:
+        error.errorCode = QSerialPort::DeviceNotFoundError;
+        break;
+#endif
+    case EACCES:
+        error.errorCode = QSerialPort::PermissionError;
+        break;
+    case EBUSY:
+        error.errorCode = QSerialPort::PermissionError;
+        break;
+    case EAGAIN:
+        error.errorCode = QSerialPort::ResourceError;
+        break;
+    case EIO:
+        error.errorCode = QSerialPort::ResourceError;
+        break;
+    case EBADF:
+        error.errorCode = QSerialPort::ResourceError;
+        break;
+#ifdef Q_OS_MACOS
+    case ENXIO:
+        error.errorCode = QSerialPort::ResourceError;
+        break;
+#endif
+#ifdef EINVAL
+    case EINVAL:
+        error.errorCode = QSerialPort::UnsupportedOperationError;
+        break;
+#endif
+#ifdef ENOIOCTLCMD
+    case ENOIOCTLCMD:
+        error.errorCode = QSerialPort::UnsupportedOperationError;
+        break;
+#endif
+#ifdef ENOTTY
+    case ENOTTY:
+        error.errorCode = QSerialPort::UnsupportedOperationError;
+        break;
+#endif
+#ifdef EPERM
+    case EPERM:
+        error.errorCode = QSerialPort::PermissionError;
+        break;
+#endif
+    default:
+        error.errorCode = QSerialPort::UnknownError;
+        break;
+    }
+    return error;
+}
+
+//  from ../qtserialport/src/serialport/qserialport_unix.cpp, line 1112, taken by hand
+static inline bool evenParity(quint8 c)
+{
+    c ^= c >> 4;        //(c7 ^ c3)(c6 ^ c2)(c5 ^ c1)(c4 ^ c0)
+    c ^= c >> 2;        //[(c7 ^ c3)(c5 ^ c1)][(c6 ^ c2)(c4 ^ c0)]
+    c ^= c >> 1;
+    return c & 1;       //(c7 ^ c3)(c5 ^ c1)(c6 ^ c2)(c4 ^ c0)
+}
+
+//  from ../qtserialport/src/serialport/qserialport_unix.cpp, line 1120, taken by hand
+inline qint64 QSerialPortPrivate::writePerChar(const char *data, qint64 maxSize)
+{
+    termios tio;
+    if (!getTermios(&tio))
+        return -1;
+
+    qint64 ret = 0;
+    quint8 const charMask = (0xFF >> (8 - dataBits));
+
+    while (ret < maxSize) {
+
+        bool par = evenParity(*data & charMask);
+        // False if need EVEN, true if need ODD.
+        par ^= parity == QSerialPort::MarkParity;
+        if (par ^ (tio.c_cflag & PARODD)) { // Need switch parity mode?
+            tio.c_cflag ^= PARODD;
+            //force sending already buffered data, because setTermios(&tio); cleares buffers
+            if (::tcdrain(descriptor) == -1) {
+                setError(getSystemError());
+                break;
+            }
+            //todo: add receiving buffered data!!!
+            if (!setTermios(&tio))
+                break;
+        }
+
+        int r = qt_safe_write(descriptor, data, 1);
+        if (r < 0)
+            return -1;
+        if (r > 0) {
+            data += r;
+            ret += r;
+        }
+    }
+    return ret;
+}
+#endif  // !defined(CMSPAR)
 //  -----------------------------------------------------------------------
 
 //  A QSerialPortPrivate that Python can take functions over in. Every QSerialPortPrivate
@@ -656,5 +797,227 @@ void ritual_set_18QSerialPortPrivate12gotException(
     QSerialPortPrivate *self,
     bool value) {
   self->gotException = value;
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  size_t QSerialPortPrivate::_qt_property_error_offset()
+extern "C" Q_DECL_EXPORT
+size_t ritual_ZN18QSerialPortPrivate25_qt_property_error_offsetEv() {
+  return QSerialPortPrivate::_qt_property_error_offset();
+}
+
+//  size_t QSerialPortPrivate::_qt_property_dataBits_offset()
+extern "C" Q_DECL_EXPORT
+size_t ritual_ZN18QSerialPortPrivate28_qt_property_dataBits_offsetEv() {
+  return QSerialPortPrivate::_qt_property_dataBits_offset();
+}
+
+//  size_t QSerialPortPrivate::_qt_property_parity_offset()
+extern "C" Q_DECL_EXPORT
+size_t ritual_ZN18QSerialPortPrivate26_qt_property_parity_offsetEv() {
+  return QSerialPortPrivate::_qt_property_parity_offset();
+}
+
+//  size_t QSerialPortPrivate::_qt_property_stopBits_offset()
+extern "C" Q_DECL_EXPORT
+size_t ritual_ZN18QSerialPortPrivate28_qt_property_stopBits_offsetEv() {
+  return QSerialPortPrivate::_qt_property_stopBits_offset();
+}
+
+//  size_t QSerialPortPrivate::_qt_property_flowControl_offset()
+extern "C" Q_DECL_EXPORT
+size_t ritual_ZN18QSerialPortPrivate31_qt_property_flowControl_offsetEv() {
+  return QSerialPortPrivate::_qt_property_flowControl_offset();
+}
+
+//  size_t QSerialPortPrivate::_qt_property_isBreakEnabled_offset()
+extern "C" Q_DECL_EXPORT
+size_t ritual_ZN18QSerialPortPrivate34_qt_property_isBreakEnabled_offsetEv() {
+  return QSerialPortPrivate::_qt_property_isBreakEnabled_offset();
+}
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source by hand, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from src/serialport/qserialport_unix.cpp, lines 1159 to 1315, taken by
+//  hand: the map is built from the system's constants once, as Qt builds
+//  its own; this one is a second one, holding the same values.
+typedef QMap<qint32, qint32> BaudRateMap;
+
+// The OS specific defines can be found in termios.h
+
+static const BaudRateMap createStandardBaudRateMap()
+{
+    BaudRateMap baudRateMap;
+
+#ifdef B50
+    baudRateMap.insert(50, B50);
+#endif
+
+#ifdef B75
+    baudRateMap.insert(75, B75);
+#endif
+
+#ifdef B110
+    baudRateMap.insert(110, B110);
+#endif
+
+#ifdef B134
+    baudRateMap.insert(134, B134);
+#endif
+
+#ifdef B150
+    baudRateMap.insert(150, B150);
+#endif
+
+#ifdef B200
+    baudRateMap.insert(200, B200);
+#endif
+
+#ifdef B300
+    baudRateMap.insert(300, B300);
+#endif
+
+#ifdef B600
+    baudRateMap.insert(600, B600);
+#endif
+
+#ifdef B1200
+    baudRateMap.insert(1200, B1200);
+#endif
+
+#ifdef B1800
+    baudRateMap.insert(1800, B1800);
+#endif
+
+#ifdef B2400
+    baudRateMap.insert(2400, B2400);
+#endif
+
+#ifdef B4800
+    baudRateMap.insert(4800, B4800);
+#endif
+
+#ifdef B7200
+    baudRateMap.insert(7200, B7200);
+#endif
+
+#ifdef B9600
+    baudRateMap.insert(9600, B9600);
+#endif
+
+#ifdef B14400
+    baudRateMap.insert(14400, B14400);
+#endif
+
+#ifdef B19200
+    baudRateMap.insert(19200, B19200);
+#endif
+
+#ifdef B28800
+    baudRateMap.insert(28800, B28800);
+#endif
+
+#ifdef B38400
+    baudRateMap.insert(38400, B38400);
+#endif
+
+#ifdef B57600
+    baudRateMap.insert(57600, B57600);
+#endif
+
+#ifdef B76800
+    baudRateMap.insert(76800, B76800);
+#endif
+
+#ifdef B115200
+    baudRateMap.insert(115200, B115200);
+#endif
+
+#ifdef B230400
+    baudRateMap.insert(230400, B230400);
+#endif
+
+#ifdef B460800
+    baudRateMap.insert(460800, B460800);
+#endif
+
+#ifdef B500000
+    baudRateMap.insert(500000, B500000);
+#endif
+
+#ifdef B576000
+    baudRateMap.insert(576000, B576000);
+#endif
+
+#ifdef B921600
+    baudRateMap.insert(921600, B921600);
+#endif
+
+#ifdef B1000000
+    baudRateMap.insert(1000000, B1000000);
+#endif
+
+#ifdef B1152000
+    baudRateMap.insert(1152000, B1152000);
+#endif
+
+#ifdef B1500000
+    baudRateMap.insert(1500000, B1500000);
+#endif
+
+#ifdef B2000000
+    baudRateMap.insert(2000000, B2000000);
+#endif
+
+#ifdef B2500000
+    baudRateMap.insert(2500000, B2500000);
+#endif
+
+#ifdef B3000000
+    baudRateMap.insert(3000000, B3000000);
+#endif
+
+#ifdef B3500000
+    baudRateMap.insert(3500000, B3500000);
+#endif
+
+#ifdef B4000000
+    baudRateMap.insert(4000000, B4000000);
+#endif
+
+    return baudRateMap;
+}
+
+static const BaudRateMap& standardBaudRateMap()
+{
+    static const BaudRateMap baudRateMap = createStandardBaudRateMap();
+    return baudRateMap;
+}
+
+inline qint32 QSerialPortPrivate::settingFromBaudRate(qint32 baudRate)
+{
+    return standardBaudRateMap().value(baudRate);
+}
+
+//  -----------------------------------------------------------------------
+
+//  qint32 QSerialPortPrivate::settingFromBaudRate(qint32 baudRate)
+extern "C" Q_DECL_EXPORT
+qint32 ritual_ZN18QSerialPortPrivate19settingFromBaudRateEi(
+    qint32 baudRate) {
+  return QSerialPortPrivate::settingFromBaudRate(baudRate);
 }
 #endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))

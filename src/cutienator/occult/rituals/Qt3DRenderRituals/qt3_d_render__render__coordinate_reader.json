@@ -37,6 +37,12 @@
     ],
     "ritual_set_10Qt3DRender6Render16CoordinateReader12m_bufferInfo": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render16CoordinateReader11setGeometryEPKNS0_16GeometryRendererERK7QString": [
+      "bool", "address", "address", "text"
+    ],
+    "ritual_ZN10Qt3DRender6Render16CoordinateReader13getCoordinateEj": [
+      "address", "address", "unsigned int"
     ]
   }
 }

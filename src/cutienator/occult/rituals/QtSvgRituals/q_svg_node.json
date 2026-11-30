@@ -5,6 +5,14 @@
     "here are lost."
   ],
   "sigils": {
+    "ritual_map_make_QHash_QString_QSvgNode_ptr": ["address"],
+    "ritual_map_put_QHash_QString_QSvgNode_ptr": ["nothing", "address", "text", "address"],
+    "ritual_map_size_QHash_QString_QSvgNode_ptr": ["long long", "address"],
+    "ritual_map_key_QHash_QString_QSvgNode_ptr": ["text", "address", "long long"],
+    "ritual_map_value_QHash_QString_QSvgNode_ptr": ["address", "address", "long long"],
+    "ritual_map_has_QHash_QString_QSvgNode_ptr": ["bool", "address", "text"],
+    "ritual_map_get_QHash_QString_QSvgNode_ptr": ["address", "address", "text"],
+    "ritual_map_drop_QHash_QString_QSvgNode_ptr": ["nothing", "address"],
     "ritual_ZN8QSvgNodeD1Ev": ["nothing", "address"],
     "ritual_ZN8QSvgNode4drawEP8QPainterR15QSvgExtraStates": [
       "nothing", "address", "address", "address"

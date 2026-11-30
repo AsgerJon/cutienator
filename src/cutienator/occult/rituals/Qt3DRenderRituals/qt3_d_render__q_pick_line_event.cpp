@@ -256,3 +256,28 @@ bool ritual_take_Qt3DRender_QPickLineEvent(
     void *call) {
   return static_cast<CuteQt3DRender_QPickLineEvent *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  uint Qt3DRender::QPickLineEvent::edgeIndex() const
+extern "C" Q_DECL_EXPORT
+uint ritual_ZNK10Qt3DRender14QPickLineEvent9edgeIndexEv(
+    const Qt3DRender::QPickLineEvent *self) {
+  return self->edgeIndex();
+}
+
+//  uint Qt3DRender::QPickLineEvent::vertex1Index() const
+extern "C" Q_DECL_EXPORT
+uint ritual_ZNK10Qt3DRender14QPickLineEvent12vertex1IndexEv(
+    const Qt3DRender::QPickLineEvent *self) {
+  return self->vertex1Index();
+}
+
+//  uint Qt3DRender::QPickLineEvent::vertex2Index() const
+extern "C" Q_DECL_EXPORT
+uint ritual_ZNK10Qt3DRender14QPickLineEvent12vertex2IndexEv(
+    const Qt3DRender::QPickLineEvent *self) {
+  return self->vertex2Index();
+}

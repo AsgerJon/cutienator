@@ -225,3 +225,96 @@ bool ritual_take_Qt3DRender_QTextureWrapMode(
     void *call) {
   return static_cast<CuteQt3DRender_QTextureWrapMode *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  Qt3DRender::QTextureWrapMode::QTextureWrapMode(WrapMode wrapMode, QObject
+//      *parent)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureWrapMode *ritual_ZN10Qt3DRender16QTextureWrapModeC1ENS0_8WrapModeEP7QObject(
+    Qt3DRender::QTextureWrapMode::WrapMode wrapMode,
+    QObject *parent) {
+  return new CuteQt3DRender_QTextureWrapMode(wrapMode, parent);
+}
+
+//  Qt3DRender::QTextureWrapMode::QTextureWrapMode(WrapMode x, WrapMode y,
+//      WrapMode z, QObject *parent)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureWrapMode *ritual_ZN10Qt3DRender16QTextureWrapModeC1ENS0_8WrapModeES1_S1_P7QObject(
+    Qt3DRender::QTextureWrapMode::WrapMode x,
+    Qt3DRender::QTextureWrapMode::WrapMode y,
+    Qt3DRender::QTextureWrapMode::WrapMode z,
+    QObject *parent) {
+  return new CuteQt3DRender_QTextureWrapMode(x, y, z, parent);
+}
+
+//  WrapMode Qt3DRender::QTextureWrapMode::x() const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureWrapMode::WrapMode ritual_ZNK10Qt3DRender16QTextureWrapMode1xEv(
+    const Qt3DRender::QTextureWrapMode *self) {
+  return self->x();
+}
+
+//  WrapMode Qt3DRender::QTextureWrapMode::y() const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureWrapMode::WrapMode ritual_ZNK10Qt3DRender16QTextureWrapMode1yEv(
+    const Qt3DRender::QTextureWrapMode *self) {
+  return self->y();
+}
+
+//  WrapMode Qt3DRender::QTextureWrapMode::z() const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureWrapMode::WrapMode ritual_ZNK10Qt3DRender16QTextureWrapMode1zEv(
+    const Qt3DRender::QTextureWrapMode *self) {
+  return self->z();
+}
+
+//  void Qt3DRender::QTextureWrapMode::setX(WrapMode x)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender16QTextureWrapMode4setXENS0_8WrapModeE(
+    Qt3DRender::QTextureWrapMode *self,
+    Qt3DRender::QTextureWrapMode::WrapMode x) {
+  self->setX(x);
+}
+
+//  void Qt3DRender::QTextureWrapMode::setY(WrapMode y)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender16QTextureWrapMode4setYENS0_8WrapModeE(
+    Qt3DRender::QTextureWrapMode *self,
+    Qt3DRender::QTextureWrapMode::WrapMode y) {
+  self->setY(y);
+}
+
+//  void Qt3DRender::QTextureWrapMode::setZ(WrapMode z)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender16QTextureWrapMode4setZENS0_8WrapModeE(
+    Qt3DRender::QTextureWrapMode *self,
+    Qt3DRender::QTextureWrapMode::WrapMode z) {
+  self->setZ(z);
+}
+
+//  void Qt3DRender::QTextureWrapMode::xChanged(WrapMode x)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender16QTextureWrapMode8xChangedENS0_8WrapModeE(
+    Qt3DRender::QTextureWrapMode *self,
+    Qt3DRender::QTextureWrapMode::WrapMode x) {
+  self->xChanged(x);
+}
+
+//  void Qt3DRender::QTextureWrapMode::yChanged(WrapMode y)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender16QTextureWrapMode8yChangedENS0_8WrapModeE(
+    Qt3DRender::QTextureWrapMode *self,
+    Qt3DRender::QTextureWrapMode::WrapMode y) {
+  self->yChanged(y);
+}
+
+//  void Qt3DRender::QTextureWrapMode::zChanged(WrapMode z)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender16QTextureWrapMode8zChangedENS0_8WrapModeE(
+    Qt3DRender::QTextureWrapMode *self,
+    Qt3DRender::QTextureWrapMode::WrapMode z) {
+  self->zChanged(z);
+}

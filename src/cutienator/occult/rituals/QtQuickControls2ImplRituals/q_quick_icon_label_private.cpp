@@ -1341,3 +1341,15 @@ void ritual_set_22QQuickIconLabelPrivate5label(
     QQuickMnemonicLabel *value) {
   self->label = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  void QQuickIconLabelPrivate::unwatchChanges(QQuickItem *item)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN22QQuickIconLabelPrivate14unwatchChangesEP10QQuickItem(
+    QQuickIconLabelPrivate *self,
+    QQuickItem *item) {
+  self->unwatchChanges(item);
+}

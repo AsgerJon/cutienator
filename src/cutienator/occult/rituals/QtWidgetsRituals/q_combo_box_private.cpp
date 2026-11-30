@@ -13,7 +13,10 @@
 //  of virtual functions, each of which only the ritual file of
 //  QComboMenuDelegate carries; that file now carries the constructor alone;
 //  so is the copy of QComboBoxDelegate's constructor, for the same reason,
-//  its ritual file carrying it alone. Kept as it is when the generator runs
+//  its ritual file carrying it alone. Edited by hand on 2026-11-30: for
+//  macOS Qt's cleanupNativePopup is taken from qcombobox.cpp, as the
+//  destructor taken from Qt calls it there and Qt's library for macOS
+//  exports nothing of the class. Kept as it is when the generator runs
 //  again.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
@@ -140,6 +143,25 @@ inline QComboBoxPrivate::QComboBoxPrivate()
       hidingPopup(false)
 {
 }
+
+//  from src/widgets/widgets/qcombobox.cpp, line 2791, taken by hand: the
+//  destructor below calls it on macOS, where Qt's library exports
+//  nothing of this class
+#ifdef Q_OS_MACOS
+inline void QComboBoxPrivate::cleanupNativePopup()
+{
+    if (!m_platformMenu)
+        return;
+
+    m_platformMenu->setVisible(false);
+    int count = int(m_platformMenu->tag());
+    for (int i = 0; i < count; ++i)
+        m_platformMenu->menuItemAt(i)->deleteLater();
+
+    delete m_platformMenu;
+    m_platformMenu = nullptr;
+}
+#endif
 
 //  from src/widgets/widgets/qcombobox.cpp, line 215, as _ZN16QComboBoxPrivateD1Ev
 inline QComboBoxPrivate::~QComboBoxPrivate()

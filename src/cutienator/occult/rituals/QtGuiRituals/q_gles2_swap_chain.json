@@ -63,6 +63,9 @@
     ],
     "ritual_set_15QGles2SwapChain25currentTimestampPairIndex": [
       "nothing", "address", "int"
+    ],
+    "ritual_own_ZN15QGles2SwapChain33newCompatibleRenderPassDescriptorEv": [
+      "address", "address"
     ]
   }
 }

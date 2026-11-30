@@ -100,3 +100,69 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_10WanderData5y_var(WanderData *self, qreal value) {
   self->y_var = value;
 }
+
+//  Added by hand on 2026-11-30: the rituals of QHash<int, WanderData *>,
+//  which the cute class calls; written as the generator writes those of
+//  other maps.
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<int, WanderData *>: QHash<int, WanderData *>()
+extern "C" Q_DECL_EXPORT
+QHash<int, WanderData *> *ritual_map_make_QHash_int_WanderData_ptr() {
+  return new QHash<int, WanderData *>();
+}
+
+//  QHash<int, WanderData *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_int_WanderData_ptr(
+    QHash<int, WanderData *> *self,
+    int key,
+    WanderData *value) {
+  self->insert(key, value);
+}
+
+//  QHash<int, WanderData *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_int_WanderData_ptr(
+    const QHash<int, WanderData *> *self) {
+  return self->size();
+}
+
+//  QHash<int, WanderData *>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QHash_int_WanderData_ptr(
+    const QHash<int, WanderData *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<int, WanderData *>: the value at a place
+extern "C" Q_DECL_EXPORT
+WanderData *ritual_map_value_QHash_int_WanderData_ptr(
+    const QHash<int, WanderData *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<int, WanderData *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_int_WanderData_ptr(
+    const QHash<int, WanderData *> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QHash<int, WanderData *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+WanderData *ritual_map_get_QHash_int_WanderData_ptr(
+    const QHash<int, WanderData *> *self,
+    int key) {
+  return self->value(key);
+}
+
+//  QHash<int, WanderData *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_int_WanderData_ptr(QHash<int, WanderData *> *self) {
+  delete self;
+}

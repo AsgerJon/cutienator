@@ -255,3 +255,69 @@ void ritual_set_11FxTableItem4cell(FxTableItem *self, const QPoint *value) {
 }
 
 #endif  // QT_CONFIG(quick_tableview)
+
+//  Added by hand on 2026-11-30: the rituals of QHash<int, FxTableItem *>,
+//  which the cute class calls; written as the generator writes those of
+//  other maps.
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<int, FxTableItem *>: QHash<int, FxTableItem *>()
+extern "C" Q_DECL_EXPORT
+QHash<int, FxTableItem *> *ritual_map_make_QHash_int_FxTableItem_ptr() {
+  return new QHash<int, FxTableItem *>();
+}
+
+//  QHash<int, FxTableItem *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_int_FxTableItem_ptr(
+    QHash<int, FxTableItem *> *self,
+    int key,
+    FxTableItem *value) {
+  self->insert(key, value);
+}
+
+//  QHash<int, FxTableItem *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_int_FxTableItem_ptr(
+    const QHash<int, FxTableItem *> *self) {
+  return self->size();
+}
+
+//  QHash<int, FxTableItem *>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QHash_int_FxTableItem_ptr(
+    const QHash<int, FxTableItem *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<int, FxTableItem *>: the value at a place
+extern "C" Q_DECL_EXPORT
+FxTableItem *ritual_map_value_QHash_int_FxTableItem_ptr(
+    const QHash<int, FxTableItem *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<int, FxTableItem *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_int_FxTableItem_ptr(
+    const QHash<int, FxTableItem *> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QHash<int, FxTableItem *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+FxTableItem *ritual_map_get_QHash_int_FxTableItem_ptr(
+    const QHash<int, FxTableItem *> *self,
+    int key) {
+  return self->value(key);
+}
+
+//  QHash<int, FxTableItem *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_int_FxTableItem_ptr(QHash<int, FxTableItem *> *self) {
+  delete self;
+}

@@ -1,12 +1,16 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGraphs/6.12.0/QtGraphs/private/axisgrid_p.h, Qt 6.12.0.
-//  Edited by hand on 2026-11-26: moc's output for 'AxisGrid' is pasted in,
-//  cut from what the moc of Qt 6.12.0 writes for its header: Qt's library
-//  keeps it to itself; added are 20 rituals that lean on what moc writes for
-//  a class of the part Qt keeps to itself, whose ritual file carries moc's
-//  output, drafted by a copy of the generator that lets those names through.
-//  A copy of a meta-object is a second one: 'qobject_cast' between it and
-//  Qt's own does not match. Kept as it is when the generator runs again.
+//  QtGraphs/6.12.0/QtGraphs/private/axisgrid_p.h, Qt 6.12.0. Edited by hand
+//  on 2026-11-26: moc's output for 'AxisGrid' is pasted in, cut from what
+//  the moc of Qt 6.12.0 writes for its header: Qt's library keeps it to
+//  itself; added are 20 rituals that lean on what moc writes for a class of
+//  the part Qt keeps to itself, whose ritual file carries moc's output,
+//  drafted by a copy of the generator that lets those names through. A copy
+//  of a meta-object is a second one: 'qobject_cast' between it and Qt's own
+//  does not match. Edited by hand on 2026-11-30: the constructor and the
+//  destructor of AxisGrid taken from Qt are no longer 'inline': the one
+//  definition the target file has of each, which the ritual files of other
+//  classes of the part call, as Microsoft's ABI emits an 'inline' one only
+//  where it is used. Kept as it is when the generator runs again.
 #include <QtQuick/qtquickglobal.h>
 #include <QtGui/qtguiglobal.h>
 #include <QtGraphs/qgraphsglobal.h>
@@ -478,10 +482,10 @@ inline void AxisGrid::componentComplete()
 }
 
 //  from ../qtgraphs/src/graphs2d/axis/axisgrid.cpp, line 15, as _ZN8AxisGridD0Ev
-inline AxisGrid::~AxisGrid() {}
+AxisGrid::~AxisGrid() {}
 
 //  from ../qtgraphs/src/graphs2d/axis/axisgrid.cpp, line 10, as _ZN8AxisGridC1EP10QQuickItem
-inline AxisGrid::AxisGrid(QQuickItem *parent) :
+AxisGrid::AxisGrid(QQuickItem *parent) :
       QQuickShaderEffect(parent)
 {
 }

@@ -17,7 +17,6 @@
     "ritual_ZN4QQC216QMacStylePrivateC1Ev": ["address"],
     "ritual_ZN4QQC216QMacStylePrivate18comboboxEditBoundsERK6QRectFRKNS0_12CocoaControlE": ["address", "address", "address"],
     "ritual_ZNK4QQC216QMacStylePrivate15windowPanelPathERK6QRectF": ["address", "address", "address"],
-    "ritual_ZNK4QQC216QMacStylePrivate20setAutoDefaultButtonEP7QObject": ["nothing", "address", "address"],
     "ritual_ZN4QQC216QMacStylePrivate12tabDirectionENS_15QStyleOptionTab5ShapeE": ["int", "int"],
     "ritual_ZN4QQC216QMacStylePrivate12verticalTabsENS0_9DirectionE": ["bool", "int"],
     "ritual_ZN4QQC216QMacStylePrivateD1Ev": [

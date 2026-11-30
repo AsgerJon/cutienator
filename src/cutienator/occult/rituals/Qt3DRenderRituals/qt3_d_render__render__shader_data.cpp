@@ -116,3 +116,90 @@ void ritual_set_10Qt3DRender6Render10ShaderData10m_managers(
     Qt3DRender::Render::NodeManagers *value) {
   self->m_managers = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#include <QtCore/qvariant.h>
+#include <QtCore/qstring.h>
+#include <Qt3DCore/qnodeid.h>
+
+//  Qt3DRender::Render::ShaderData::ShaderData()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::ShaderData *ritual_ZN10Qt3DRender6Render10ShaderDataC1Ev() {
+  return new CuteQt3DRender_Render_ShaderData();
+}
+
+//  void Qt3DRender::Render::ShaderData::updateWorldTransform(const Matrix4x4
+//      &worldMatrix)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render10ShaderData20updateWorldTransformERK10QMatrix4x4(
+    Qt3DRender::Render::ShaderData *self,
+    const QMatrix4x4 *worldMatrix) {
+  self->updateWorldTransform(Matrix4x4(*worldMatrix));
+}
+
+//  QVariant Qt3DRender::Render::ShaderData::getTransformedProperty(const
+//      PropertyValue *v, const Matrix4x4 &viewMatrix) const
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_ZNK10Qt3DRender6Render10ShaderData22getTransformedPropertyEPKNS1_13PropertyValueERK10QMatrix4x4(
+    const Qt3DRender::Render::ShaderData *self,
+    const Qt3DRender::Render::ShaderData::PropertyValue *v,
+    const QMatrix4x4 *viewMatrix) {
+  return new QVariant(self->getTransformedProperty(v, Matrix4x4(*viewMatrix)));
+}
+
+//  TransformType Qt3DRender::Render::ShaderData::propertyTransformType(const
+//      QString &name) const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::ShaderData::TransformType ritual_ZNK10Qt3DRender6Render10ShaderData21propertyTransformTypeERK7QString(
+    const Qt3DRender::Render::ShaderData *self,
+    const QString *name) {
+  return self->propertyTransformType(*name);
+}
+
+//  void Qt3DRender::Render::ShaderData::setManagers(NodeManagers *managers)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render10ShaderData11setManagersEPNS0_12NodeManagersE(
+    Qt3DRender::Render::ShaderData *self,
+    Qt3DRender::Render::NodeManagers *managers) {
+  self->setManagers(managers);
+}
+
+//  void Qt3DRender::Render::ShaderData::syncFromFrontEnd(const
+//      Qt3DCore::QNode *frontEnd, bool firstTime)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render10ShaderData16syncFromFrontEndEPKN8Qt3DCore5QNodeEb(
+    Qt3DRender::Render::ShaderData *self,
+    const Qt3DCore::QNode *frontEnd,
+    bool firstTime) {
+  self->syncFromFrontEnd(frontEnd, firstTime);
+}
+
+//  void Qt3DRender::Render::ShaderData::generatePropertyValuesForBlockIfNeed
+//      ed(const QString &blockName)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render10ShaderData38generatePropertyValuesForBlockIfNeededERK7QString(
+    Qt3DRender::Render::ShaderData *self,
+    const QString *blockName) {
+  self->generatePropertyValuesForBlockIfNeeded(*blockName);
+}
+
+//  ShaderData *Qt3DRender::Render::ShaderData::lookupResource(NodeManagers
+//      *managers, Qt3DCore::QNodeId id)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::ShaderData *ritual_ZN10Qt3DRender6Render10ShaderData14lookupResourceEPNS0_12NodeManagersEN8Qt3DCore7QNodeIdE(
+    Qt3DRender::Render::NodeManagers *managers,
+    const Qt3DCore::QNodeId *id) {
+  return Qt3DRender::Render::ShaderData::lookupResource(managers, *id);
+}
+
+//  ShaderData
+//      *Qt3DRender::Render::ShaderData::lookupResource(Qt3DCore::QNodeId id)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::ShaderData *ritual_ZN10Qt3DRender6Render10ShaderData14lookupResourceEN8Qt3DCore7QNodeIdE(
+    Qt3DRender::Render::ShaderData *self,
+    const Qt3DCore::QNodeId *id) {
+  return self->lookupResource(*id);
+}

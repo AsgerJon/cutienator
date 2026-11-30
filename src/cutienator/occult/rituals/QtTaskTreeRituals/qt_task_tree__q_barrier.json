@@ -18,6 +18,24 @@
     ],
     "ritual_own_ZN10QtTaskTree8QBarrier5eventEP6QEvent": [
       "bool", "address", "address"
+    ],
+    "ritual_ZN10QtTaskTree8QBarrierC1EP7QObject": ["address", "address"],
+    "ritual_ZN10QtTaskTree8QBarrier8setLimitEx": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_ZNK10QtTaskTree8QBarrier5limitEv": ["long long", "address"],
+    "ritual_ZN10QtTaskTree8QBarrier5startEv": ["nothing", "address"],
+    "ritual_ZN10QtTaskTree8QBarrier7advanceEv": ["nothing", "address"],
+    "ritual_ZN10QtTaskTree8QBarrier14stopWithResultENS_10DoneResultE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK10QtTaskTree8QBarrier9isRunningEv": ["bool", "address"],
+    "ritual_ZNK10QtTaskTree8QBarrier7currentEv": ["long long", "address"],
+    "ritual_ZN10QtTaskTree8QBarrier4doneENS_10DoneResultENS0_14QPrivateSignalE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN10QtTaskTree8QBarrier5eventEP6QEvent": [
+      "bool", "address", "address"
     ]
   }
 }

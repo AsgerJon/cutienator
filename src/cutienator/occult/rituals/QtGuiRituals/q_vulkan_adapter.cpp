@@ -107,7 +107,7 @@ QRhiDriverInfo *ritual_own_ZNK14QVulkanAdapter4infoEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#if QT_CONFIG(vulkan)
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
 
 //  QVulkanAdapter::QVulkanAdapter()
 extern "C" Q_DECL_EXPORT
@@ -151,4 +151,4 @@ void ritual_set_14QVulkanAdapter11adapterInfo(
   self->adapterInfo = *value;
 }
 
-#endif  // QT_CONFIG(vulkan)
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)

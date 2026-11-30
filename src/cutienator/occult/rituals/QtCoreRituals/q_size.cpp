@@ -280,3 +280,134 @@ extern "C" Q_DECL_EXPORT
 QSize *ritual_ZN5QSizeC1ERKS_(const QSize *other) {
   return new QSize(*other);
 }
+
+//  Added by hand on 2026-11-30: the rituals of QHash<QString, QSize>, which
+//  the cute class calls; written as the generator writes those of other
+//  maps.
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QString, QSize>: QHash<QString, QSize>()
+extern "C" Q_DECL_EXPORT
+QHash<QString, QSize> *ritual_map_make_QHash_QString_QSize() {
+  return new QHash<QString, QSize>();
+}
+
+//  QHash<QString, QSize>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QString_QSize(
+    QHash<QString, QSize> *self,
+    const QString *key,
+    const QSize *value) {
+  self->insert(*key, *value);
+}
+
+//  QHash<QString, QSize>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QString_QSize(
+    const QHash<QString, QSize> *self) {
+  return self->size();
+}
+
+//  QHash<QString, QSize>: the key at a place
+extern "C" Q_DECL_EXPORT
+QString * ritual_map_key_QHash_QString_QSize(
+    const QHash<QString, QSize> *self,
+    long long index) {
+  return new QString(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QString, QSize>: the value at a place
+extern "C" Q_DECL_EXPORT
+QSize *ritual_map_value_QHash_QString_QSize(
+    const QHash<QString, QSize> *self,
+    long long index) {
+  return new QSize(*std::next(self->constBegin(), index));
+}
+
+//  QHash<QString, QSize>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QString_QSize(
+    const QHash<QString, QSize> *self,
+    const QString *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QString, QSize>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QSize *ritual_map_get_QHash_QString_QSize(
+    const QHash<QString, QSize> *self,
+    const QString *key) {
+  return new QSize(self->value(*key));
+}
+
+//  QHash<QString, QSize>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QString_QSize(QHash<QString, QSize> *self) {
+  delete self;
+}
+
+//  Added by hand on 2026-11-30: the rituals of QMap<int, QSize>, which the
+//  cute class calls; written as the generator writes those of other maps.
+#include <QtCore/qmap.h>
+#include <iterator>
+
+//  QMap<int, QSize>: QMap<int, QSize>()
+extern "C" Q_DECL_EXPORT
+QMap<int, QSize> *ritual_map_make_QMap_int_QSize() {
+  return new QMap<int, QSize>();
+}
+
+//  QMap<int, QSize>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_int_QSize(
+    QMap<int, QSize> *self,
+    int key,
+    const QSize *value) {
+  self->insert(key, *value);
+}
+
+//  QMap<int, QSize>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_int_QSize(
+    const QMap<int, QSize> *self) {
+  return self->size();
+}
+
+//  QMap<int, QSize>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QMap_int_QSize(
+    const QMap<int, QSize> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMap<int, QSize>: the value at a place
+extern "C" Q_DECL_EXPORT
+QSize *ritual_map_value_QMap_int_QSize(
+    const QMap<int, QSize> *self,
+    long long index) {
+  return new QSize(*std::next(self->constBegin(), index));
+}
+
+//  QMap<int, QSize>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_int_QSize(
+    const QMap<int, QSize> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QMap<int, QSize>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QSize *ritual_map_get_QMap_int_QSize(
+    const QMap<int, QSize> *self,
+    int key) {
+  return new QSize(self->value(key));
+}
+
+//  QMap<int, QSize>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_int_QSize(QMap<int, QSize> *self) {
+  delete self;
+}

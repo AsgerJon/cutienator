@@ -90,6 +90,11 @@ class TestOccultWindows(BaseTest):
     """The linker is told nothing beyond what every system tells it."""
     self.assertEqual(Windows().getLinkerFlags('C:\\Qt\\lib'), ())
 
+  def test_no_libraries_outside_qt(self) -> None:
+    """Qt's own build for Windows calls into none but Windows' own."""
+    self.assertEqual(
+        Windows().readOutsideLibraries('C:\\Qt\\bin\\Qt6Core.dll'), ())
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPENING  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

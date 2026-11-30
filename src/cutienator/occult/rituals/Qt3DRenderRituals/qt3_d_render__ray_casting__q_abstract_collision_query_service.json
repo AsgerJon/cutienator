@@ -28,6 +28,15 @@
     ],
     "ritual_ZNK10Qt3DRender10RayCasting30QAbstractCollisionQueryService6d_funcEv": [
       "address", "address"
+    ],
+    "ritual_ZNK10Qt3DRender10RayCasting30QAbstractCollisionQueryService15fetchAllResultsEv": [
+      "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender10RayCasting30QAbstractCollisionQueryService15setResultHandleERNS0_21QCollisionQueryResultERKi": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_ZN10Qt3DRender10RayCasting30QAbstractCollisionQueryService12addEntityHitERNS0_21QCollisionQueryResultEN8Qt3DCore7QNodeIdERK9QVector3DfS8_": [
+      "nothing", "address", "address", "address", "address", "float", "address"
     ]
   }
 }

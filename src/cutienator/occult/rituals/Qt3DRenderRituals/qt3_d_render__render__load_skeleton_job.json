@@ -10,6 +10,18 @@
     ],
     "ritual_set_10Qt3DRender6Render15LoadSkeletonJob14m_nodeManagers": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render15LoadSkeletonJob20loadSkeletonFromDataEPNS0_8SkeletonE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK10Qt3DRender6Render15LoadSkeletonJob20createFrontendJointsERKNS0_12SkeletonDataE": [
+      "address", "address", "address"
+    ],
+    "ritual_ZNK10Qt3DRender6Render15LoadSkeletonJob19createFrontendJointERK7QStringRKN8Qt3DCore3SqtERK10QMatrix4x4": [
+      "address", "address", "text", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render15LoadSkeletonJob21processJointHierarchyEN8Qt3DCore7QNodeIdEiRNS0_12SkeletonDataE": [
+      "nothing", "address", "address", "int", "address"
     ]
   }
 }

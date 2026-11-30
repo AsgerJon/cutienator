@@ -81,3 +81,20 @@ void ritual_set_10QRhiVulkan14OffscreenFrame6active(
 
 #endif  // QT_CONFIG(vulkan)
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+#if QT_CONFIG(vulkan)
+
+//  QRhiVulkan::OffscreenFrame::OffscreenFrame(QRhiImplementation *rhi)
+extern "C" Q_DECL_EXPORT
+QRhiVulkan::OffscreenFrame *ritual_ZN10QRhiVulkan14OffscreenFrameC1EP18QRhiImplementation(
+    QRhiImplementation *rhi) {
+  return new QRhiVulkan::OffscreenFrame(rhi);
+}
+
+#endif  // QT_CONFIG(vulkan)
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)

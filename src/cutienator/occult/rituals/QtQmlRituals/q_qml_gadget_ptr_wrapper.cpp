@@ -368,3 +368,69 @@ void ritual_set_20QQmlGadgetPtrWrapper11m_gadgetPtr(
     void *value) {
   self->m_gadgetPtr = value;
 }
+
+//  Added by hand on 2026-11-30: the rituals of QHash<int,
+//  QQmlGadgetPtrWrapper *>, which the cute class calls; written as the
+//  generator writes those of other maps.
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<int, QQmlGadgetPtrWrapper *>: QHash<int, QQmlGadgetPtrWrapper *>()
+extern "C" Q_DECL_EXPORT
+QHash<int, QQmlGadgetPtrWrapper *> *ritual_map_make_QHash_int_QQmlGadgetPtrWrapper_ptr() {
+  return new QHash<int, QQmlGadgetPtrWrapper *>();
+}
+
+//  QHash<int, QQmlGadgetPtrWrapper *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_int_QQmlGadgetPtrWrapper_ptr(
+    QHash<int, QQmlGadgetPtrWrapper *> *self,
+    int key,
+    QQmlGadgetPtrWrapper *value) {
+  self->insert(key, value);
+}
+
+//  QHash<int, QQmlGadgetPtrWrapper *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_int_QQmlGadgetPtrWrapper_ptr(
+    const QHash<int, QQmlGadgetPtrWrapper *> *self) {
+  return self->size();
+}
+
+//  QHash<int, QQmlGadgetPtrWrapper *>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QHash_int_QQmlGadgetPtrWrapper_ptr(
+    const QHash<int, QQmlGadgetPtrWrapper *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<int, QQmlGadgetPtrWrapper *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QQmlGadgetPtrWrapper *ritual_map_value_QHash_int_QQmlGadgetPtrWrapper_ptr(
+    const QHash<int, QQmlGadgetPtrWrapper *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<int, QQmlGadgetPtrWrapper *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_int_QQmlGadgetPtrWrapper_ptr(
+    const QHash<int, QQmlGadgetPtrWrapper *> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QHash<int, QQmlGadgetPtrWrapper *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QQmlGadgetPtrWrapper *ritual_map_get_QHash_int_QQmlGadgetPtrWrapper_ptr(
+    const QHash<int, QQmlGadgetPtrWrapper *> *self,
+    int key) {
+  return self->value(key);
+}
+
+//  QHash<int, QQmlGadgetPtrWrapper *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_int_QQmlGadgetPtrWrapper_ptr(QHash<int, QQmlGadgetPtrWrapper *> *self) {
+  delete self;
+}

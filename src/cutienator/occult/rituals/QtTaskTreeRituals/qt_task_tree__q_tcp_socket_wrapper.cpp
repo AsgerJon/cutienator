@@ -250,3 +250,82 @@ bool ritual_own_ZN10QtTaskTree17QTcpSocketWrapper5eventEP6QEvent(
 }
 
 #endif  // QT_CONFIG(network)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(network)
+#include <QtNetwork/qhostaddress.h>
+#include <QtCore/qbytearray.h>
+
+//  QtTaskTree::QTcpSocketWrapper::QTcpSocketWrapper(QObject *parent)
+extern "C" Q_DECL_EXPORT
+QtTaskTree::QTcpSocketWrapper *ritual_ZN10QtTaskTree17QTcpSocketWrapperC1EP7QObject(
+    QObject *parent) {
+  return new CuteQtTaskTree_QTcpSocketWrapper(parent);
+}
+
+//  void QtTaskTree::QTcpSocketWrapper::setAddress(const QHostAddress
+//      &address)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree17QTcpSocketWrapper10setAddressERK12QHostAddress(
+    QtTaskTree::QTcpSocketWrapper *self,
+    const QHostAddress *address) {
+  self->setAddress(*address);
+}
+
+//  void QtTaskTree::QTcpSocketWrapper::setPort(quint16 port)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree17QTcpSocketWrapper7setPortEt(
+    QtTaskTree::QTcpSocketWrapper *self,
+    quint16 port) {
+  self->setPort(port);
+}
+
+//  void QtTaskTree::QTcpSocketWrapper::setData(const QByteArray &data)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree17QTcpSocketWrapper7setDataERK10QByteArray(
+    QtTaskTree::QTcpSocketWrapper *self,
+    const QByteArray *data) {
+  self->setData(*data);
+}
+
+//  QTcpSocket *QtTaskTree::QTcpSocketWrapper::socket() const
+extern "C" Q_DECL_EXPORT
+QTcpSocket *ritual_ZNK10QtTaskTree17QTcpSocketWrapper6socketEv(
+    const QtTaskTree::QTcpSocketWrapper *self) {
+  return self->socket();
+}
+
+//  void QtTaskTree::QTcpSocketWrapper::start()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree17QTcpSocketWrapper5startEv(
+    QtTaskTree::QTcpSocketWrapper *self) {
+  self->start();
+}
+
+//  void QtTaskTree::QTcpSocketWrapper::started()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree17QTcpSocketWrapper7startedEv(
+    QtTaskTree::QTcpSocketWrapper *self) {
+  self->started();
+}
+
+//  void QtTaskTree::QTcpSocketWrapper::done(QtTaskTree::DoneResult result)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree17QTcpSocketWrapper4doneENS_10DoneResultE(
+    QtTaskTree::QTcpSocketWrapper *self,
+    QtTaskTree::DoneResult result) {
+  self->done(result);
+}
+
+//  bool QtTaskTree::QTcpSocketWrapper::event(QEvent *event)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN10QtTaskTree17QTcpSocketWrapper5eventEP6QEvent(
+    QtTaskTree::QTcpSocketWrapper *self,
+    QEvent *event) {
+  return self->event(event);
+}
+
+#endif  // QT_CONFIG(network)

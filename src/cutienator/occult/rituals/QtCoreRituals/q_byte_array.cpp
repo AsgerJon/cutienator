@@ -2217,3 +2217,69 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QByteArray__std_string(std::string *self) {
   delete self;
 }
+
+//  Added by hand on 2026-11-30: the rituals of QMap<int,
+//  QByteArray::FromBase64Result>, which the cute class calls; written as the
+//  generator writes those of other maps.
+#include <QtCore/qmap.h>
+#include <iterator>
+
+//  QMap<int, QByteArray::FromBase64Result>: QMap<int, QByteArray::FromBase64Result>()
+extern "C" Q_DECL_EXPORT
+QMap<int, QByteArray::FromBase64Result> *ritual_map_make_QMap_int_QByteArray() {
+  return new QMap<int, QByteArray::FromBase64Result>();
+}
+
+//  QMap<int, QByteArray::FromBase64Result>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_int_QByteArray(
+    QMap<int, QByteArray::FromBase64Result> *self,
+    int key,
+    const QByteArray::FromBase64Result *value) {
+  self->insert(key, *value);
+}
+
+//  QMap<int, QByteArray::FromBase64Result>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_int_QByteArray(
+    const QMap<int, QByteArray::FromBase64Result> *self) {
+  return self->size();
+}
+
+//  QMap<int, QByteArray::FromBase64Result>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QMap_int_QByteArray(
+    const QMap<int, QByteArray::FromBase64Result> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMap<int, QByteArray::FromBase64Result>: the value at a place
+extern "C" Q_DECL_EXPORT
+QByteArray::FromBase64Result *ritual_map_value_QMap_int_QByteArray(
+    const QMap<int, QByteArray::FromBase64Result> *self,
+    long long index) {
+  return new QByteArray::FromBase64Result(*std::next(self->constBegin(), index));
+}
+
+//  QMap<int, QByteArray::FromBase64Result>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_int_QByteArray(
+    const QMap<int, QByteArray::FromBase64Result> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QMap<int, QByteArray::FromBase64Result>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QByteArray::FromBase64Result *ritual_map_get_QMap_int_QByteArray(
+    const QMap<int, QByteArray::FromBase64Result> *self,
+    int key) {
+  return new QByteArray::FromBase64Result(self->value(key));
+}
+
+//  QMap<int, QByteArray::FromBase64Result>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_int_QByteArray(QMap<int, QByteArray::FromBase64Result> *self) {
+  delete self;
+}

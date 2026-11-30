@@ -3577,3 +3577,62 @@ void ritual_set_19QQuickGraphsSurface12m_grabresult(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+#include <QtGui/qimage.h>
+
+//  void QQuickGraphsSurface::axisXChanged(QValue3DAxis *axis)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QQuickGraphsSurface12axisXChangedEP12QValue3DAxis(
+    QQuickGraphsSurface *self,
+    QValue3DAxis *axis) {
+  self->axisXChanged(axis);
+}
+
+//  void QQuickGraphsSurface::axisYChanged(QValue3DAxis *axis)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QQuickGraphsSurface12axisYChangedEP12QValue3DAxis(
+    QQuickGraphsSurface *self,
+    QValue3DAxis *axis) {
+  self->axisYChanged(axis);
+}
+
+//  void QQuickGraphsSurface::axisZChanged(QValue3DAxis *axis)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QQuickGraphsSurface12axisZChangedEP12QValue3DAxis(
+    QQuickGraphsSurface *self,
+    QValue3DAxis *axis) {
+  self->axisZChanged(axis);
+}
+
+//  void QQuickGraphsSurface::selectedSeriesChanged(QSurface3DSeries *series)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QQuickGraphsSurface21selectedSeriesChangedEP16QSurface3DSeries(
+    QQuickGraphsSurface *self,
+    QSurface3DSeries *series) {
+  self->selectedSeriesChanged(series);
+}
+
+//  void QQuickGraphsSurface::flipHorizontalGridChanged(bool flip)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QQuickGraphsSurface25flipHorizontalGridChangedEb(
+    QQuickGraphsSurface *self,
+    bool flip) {
+  self->flipHorizontalGridChanged(flip);
+}
+
+//  void QQuickGraphsSurface::sliceImageChanged(const QImage &image)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QQuickGraphsSurface17sliceImageChangedERK6QImage(
+    QQuickGraphsSurface *self,
+    const QImage *image) {
+  self->sliceImageChanged(*image);
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+#endif  // (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))

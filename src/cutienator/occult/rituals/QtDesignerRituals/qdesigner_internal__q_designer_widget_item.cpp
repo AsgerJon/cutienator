@@ -154,3 +154,131 @@ void ritual_set_18qdesigner_internal19QDesignerWidgetItem24m_cachedContainingLay
     const QLayout *value) {
   self->m_cachedContainingLayout = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  qdesigner_internal::QDesignerWidgetItem::QDesignerWidgetItem(const
+//      QLayout *containingLayout, QWidget *w, Qt::Orientations o)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::QDesignerWidgetItem *ritual_ZN18qdesigner_internal19QDesignerWidgetItemC1EPK7QLayoutP7QWidget6QFlagsIN2Qt11OrientationEE(
+    const QLayout *containingLayout,
+    QWidget *w,
+    int o) {
+  return new qdesigner_internal::QDesignerWidgetItem(
+      containingLayout,
+      w,
+      QFlags<Qt::Orientation>::fromInt(o));
+}
+
+//  const QLayout
+//      *qdesigner_internal::QDesignerWidgetItem::containingLayout() const
+extern "C" Q_DECL_EXPORT
+const QLayout *ritual_ZNK18qdesigner_internal19QDesignerWidgetItem16containingLayoutEv(
+    const qdesigner_internal::QDesignerWidgetItem *self) {
+  return self->containingLayout();
+}
+
+//  QSize qdesigner_internal::QDesignerWidgetItem::minimumSize() const
+extern "C" Q_DECL_EXPORT
+QSize *ritual_ZNK18qdesigner_internal19QDesignerWidgetItem11minimumSizeEv(
+    const qdesigner_internal::QDesignerWidgetItem *self) {
+  return new QSize(self->minimumSize());
+}
+
+//  QSize qdesigner_internal::QDesignerWidgetItem::sizeHint() const
+extern "C" Q_DECL_EXPORT
+QSize *ritual_ZNK18qdesigner_internal19QDesignerWidgetItem8sizeHintEv(
+    const qdesigner_internal::QDesignerWidgetItem *self) {
+  return new QSize(self->sizeHint());
+}
+
+//  QSize qdesigner_internal::QDesignerWidgetItem::nonLaidOutMinSize() const
+extern "C" Q_DECL_EXPORT
+QSize *ritual_ZNK18qdesigner_internal19QDesignerWidgetItem17nonLaidOutMinSizeEv(
+    const qdesigner_internal::QDesignerWidgetItem *self) {
+  return new QSize(self->nonLaidOutMinSize());
+}
+
+//  void qdesigner_internal::QDesignerWidgetItem::setNonLaidOutMinSize(const
+//      QSize &s)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18qdesigner_internal19QDesignerWidgetItem20setNonLaidOutMinSizeERK5QSize(
+    qdesigner_internal::QDesignerWidgetItem *self,
+    const QSize *s) {
+  self->setNonLaidOutMinSize(*s);
+}
+
+//  QSize qdesigner_internal::QDesignerWidgetItem::nonLaidOutSizeHint() const
+extern "C" Q_DECL_EXPORT
+QSize *ritual_ZNK18qdesigner_internal19QDesignerWidgetItem18nonLaidOutSizeHintEv(
+    const qdesigner_internal::QDesignerWidgetItem *self) {
+  return new QSize(self->nonLaidOutSizeHint());
+}
+
+//  void qdesigner_internal::QDesignerWidgetItem::setNonLaidOutSizeHint(const
+//      QSize &s)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18qdesigner_internal19QDesignerWidgetItem21setNonLaidOutSizeHintERK5QSize(
+    qdesigner_internal::QDesignerWidgetItem *self,
+    const QSize *s) {
+  self->setNonLaidOutSizeHint(*s);
+}
+
+//  void qdesigner_internal::QDesignerWidgetItem::install()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18qdesigner_internal19QDesignerWidgetItem7installEv() {
+  qdesigner_internal::QDesignerWidgetItem::install();
+}
+
+//  void qdesigner_internal::QDesignerWidgetItem::deinstall()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18qdesigner_internal19QDesignerWidgetItem9deinstallEv() {
+  qdesigner_internal::QDesignerWidgetItem::deinstall();
+}
+
+//  bool qdesigner_internal::QDesignerWidgetItem::isContainer(const
+//      QDesignerFormEditorInterface *core, QWidget *w)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN18qdesigner_internal19QDesignerWidgetItem11isContainerEPK28QDesignerFormEditorInterfaceP7QWidget(
+    const QDesignerFormEditorInterface *core,
+    QWidget *w) {
+  return qdesigner_internal::QDesignerWidgetItem::isContainer(core, w);
+}
+
+//  bool qdesigner_internal::QDesignerWidgetItem::subjectToStretch(const
+//      QLayout *layout, QWidget *w)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN18qdesigner_internal19QDesignerWidgetItem16subjectToStretchEPK7QLayoutP7QWidget(
+    const QLayout *layout,
+    QWidget *w) {
+  return qdesigner_internal::QDesignerWidgetItem::subjectToStretch(
+      layout,
+      w);
+}
+
+//  bool qdesigner_internal::QDesignerWidgetItem::eventFilter(QObject
+//      *watched, QEvent *event)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN18qdesigner_internal19QDesignerWidgetItem11eventFilterEP7QObjectP6QEvent(
+    qdesigner_internal::QDesignerWidgetItem *self,
+    QObject *watched,
+    QEvent *event) {
+  return self->eventFilter(watched, event);
+}
+
+//  void qdesigner_internal::QDesignerWidgetItem::layoutChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18qdesigner_internal19QDesignerWidgetItem13layoutChangedEv(
+    qdesigner_internal::QDesignerWidgetItem *self) {
+  self->layoutChanged();
+}
+
+//  void qdesigner_internal::QDesignerWidgetItem::expand(QSize *s) const
+extern "C" Q_DECL_EXPORT
+void ritual_ZNK18qdesigner_internal19QDesignerWidgetItem6expandEP5QSize(
+    const qdesigner_internal::QDesignerWidgetItem *self,
+    QSize *s) {
+  self->expand(s);
+}

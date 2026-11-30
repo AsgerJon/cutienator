@@ -27,7 +27,7 @@ void ritual_ZN10QRhiVulkan14BufferReadbackD1Ev(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#if QT_CONFIG(vulkan)
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
 
 //  QRhiVulkan::BufferReadback::BufferReadback()
 extern "C" Q_DECL_EXPORT
@@ -120,4 +120,4 @@ void ritual_set_10QRhiVulkan14BufferReadback12stagingAlloc(
   self->stagingAlloc = value;
 }
 
-#endif  // QT_CONFIG(vulkan)
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)

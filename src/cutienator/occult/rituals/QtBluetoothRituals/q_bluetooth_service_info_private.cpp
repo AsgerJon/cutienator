@@ -273,6 +273,7 @@ bool ritual_take_QBluetoothServiceInfoPrivate(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
+#if !defined(Q_OS_MACOS)
 #include <QtBluetooth/qbluetoothdeviceinfo.h>
 #include <QtBluetooth/qbluetoothaddress.h>
 #include <QtCore/qstring.h>
@@ -391,3 +392,5 @@ void ritual_set_28QBluetoothServiceInfoPrivate10registered(
     bool value) {
   self->registered = value;
 }
+
+#endif  // !defined(Q_OS_MACOS)

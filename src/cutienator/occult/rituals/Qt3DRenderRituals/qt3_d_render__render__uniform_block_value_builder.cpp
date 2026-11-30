@@ -107,3 +107,44 @@ QMatrix4x4 *ritual_get_10Qt3DRender6Render24UniformBlockValueBuilder12m_viewMatr
     }
   }(self->m_viewMatrix));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#include <QtCore/qstring.h>
+
+//  void Qt3DRender::Render::UniformBlockValueBuilder::buildActiveUniformName
+//      ValueMapHelper(const ShaderData *currentShaderData, const QString
+//      &blockName, const int propertyInBlockNameId, const int
+//      propertyNameId, const ShaderData::PropertyValue *value)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render24UniformBlockValueBuilder36buildActiveUniformNameValueMapHelperEPKNS0_10ShaderDataERK7QStringiiPKNS2_13PropertyValueE(
+    Qt3DRender::Render::UniformBlockValueBuilder *self,
+    const Qt3DRender::Render::ShaderData *currentShaderData,
+    const QString *blockName,
+    int propertyInBlockNameId,
+    int propertyNameId,
+    const Qt3DRender::Render::ShaderData::PropertyValue *value) {
+  self->buildActiveUniformNameValueMapHelper(
+      currentShaderData,
+      *blockName,
+      propertyInBlockNameId,
+      propertyNameId,
+      value);
+}
+
+//  void Qt3DRender::Render::UniformBlockValueBuilder::buildActiveUniformName
+//      ValueMapStructHelper(ShaderData *rShaderData, const QString
+//      &blockName, const QString &qmlPropertyName)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render24UniformBlockValueBuilder42buildActiveUniformNameValueMapStructHelperEPNS0_10ShaderDataERK7QStringS6_(
+    Qt3DRender::Render::UniformBlockValueBuilder *self,
+    Qt3DRender::Render::ShaderData *rShaderData,
+    const QString *blockName,
+    const QString *qmlPropertyName) {
+  self->buildActiveUniformNameValueMapStructHelper(
+      rShaderData,
+      *blockName,
+      *qmlPropertyName);
+}

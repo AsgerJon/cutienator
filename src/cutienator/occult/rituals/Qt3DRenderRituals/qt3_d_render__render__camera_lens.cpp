@@ -160,3 +160,99 @@ void ritual_set_10Qt3DRender6Render10CameraLens10m_exposure(
     float value) {
   self->m_exposure = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#include <Qt3DRender/6.12.0/Qt3DRender/private/sphere_p.h>
+#include <Qt3DCore/qnodeid.h>
+
+//  Qt3DRender::Render::CameraLens::CameraLens()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::CameraLens *ritual_ZN10Qt3DRender6Render10CameraLensC1Ev() {
+  return new CuteQt3DRender_Render_CameraLens();
+}
+
+//  void Qt3DRender::Render::CameraLens::cleanup()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render10CameraLens7cleanupEv(
+    Qt3DRender::Render::CameraLens *self) {
+  self->cleanup();
+}
+
+//  void Qt3DRender::Render::CameraLens::setRenderAspect(QRenderAspect
+//      *renderAspect)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render10CameraLens15setRenderAspectEPNS_13QRenderAspectE(
+    Qt3DRender::Render::CameraLens *self,
+    Qt3DRender::QRenderAspect *renderAspect) {
+  self->setRenderAspect(renderAspect);
+}
+
+//  Matrix4x4 Qt3DRender::Render::CameraLens::viewMatrix(const Matrix4x4
+//      &worldTransform)
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_ZN10Qt3DRender6Render10CameraLens10viewMatrixERK10QMatrix4x4(
+    Qt3DRender::Render::CameraLens *self,
+    const QMatrix4x4 *worldTransform) {
+  return new QMatrix4x4([](const auto &value) -> QMatrix4x4 {
+    if constexpr (std::is_same_v<
+        std::decay_t<decltype(value)>, QMatrix4x4>) {
+      return value;
+    } else {
+      return value.toQMatrix4x4();
+    }
+  }(self->viewMatrix(Matrix4x4(*worldTransform))));
+}
+
+//  void Qt3DRender::Render::CameraLens::setProjection(const Matrix4x4
+//      &projection)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render10CameraLens13setProjectionERK10QMatrix4x4(
+    Qt3DRender::Render::CameraLens *self,
+    const QMatrix4x4 *projection) {
+  self->setProjection(Matrix4x4(*projection));
+}
+
+//  void Qt3DRender::Render::CameraLens::setExposure(float exposure)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render10CameraLens11setExposureEf(
+    Qt3DRender::Render::CameraLens *self,
+    float exposure) {
+  self->setExposure(exposure);
+}
+
+//  void Qt3DRender::Render::CameraLens::syncFromFrontEnd(const
+//      Qt3DCore::QNode *frontEnd, bool firstTime)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render10CameraLens16syncFromFrontEndEPKN8Qt3DCore5QNodeEb(
+    Qt3DRender::Render::CameraLens *self,
+    const Qt3DCore::QNode *frontEnd,
+    bool firstTime) {
+  self->syncFromFrontEnd(frontEnd, firstTime);
+}
+
+//  void Qt3DRender::Render::CameraLens::processViewAllResult(Qt3DCore::QAspe
+//      ctManager *aspectManager, const Sphere &sphere, Qt3DCore::QNodeId
+//      commandId)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render10CameraLens20processViewAllResultEPN8Qt3DCore14QAspectManagerERKNS0_6SphereENS2_7QNodeIdE(
+    Qt3DRender::Render::CameraLens *self,
+    Qt3DCore::QAspectManager *aspectManager,
+    const Qt3DRender::Render::Sphere *sphere,
+    const Qt3DCore::QNodeId *commandId) {
+  self->processViewAllResult(aspectManager, *sphere, *commandId);
+}
+
+//  void Qt3DRender::Render::CameraLens::computeSceneBoundingVolume(Qt3DCore:
+//      :QNodeId entityId, Qt3DCore::QNodeId cameraId, Qt3DCore::QNodeId
+//      requestId)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render10CameraLens26computeSceneBoundingVolumeEN8Qt3DCore7QNodeIdES3_S3_(
+    Qt3DRender::Render::CameraLens *self,
+    const Qt3DCore::QNodeId *entityId,
+    const Qt3DCore::QNodeId *cameraId,
+    const Qt3DCore::QNodeId *requestId) {
+  self->computeSceneBoundingVolume(*entityId, *cameraId, *requestId);
+}

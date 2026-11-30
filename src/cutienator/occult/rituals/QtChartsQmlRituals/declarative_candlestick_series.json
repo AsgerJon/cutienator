@@ -89,6 +89,54 @@
     ],
     "ritual_get_28DeclarativeCandlestickSeries12m_brushImage": [
       "address", "address"
+    ],
+    "ritual_ZN28DeclarativeCandlestickSeries12axisXChangedEP13QAbstractAxis": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN28DeclarativeCandlestickSeries12axisYChangedEP13QAbstractAxis": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN28DeclarativeCandlestickSeries15axisXTopChangedEP13QAbstractAxis": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN28DeclarativeCandlestickSeries17axisYRightChangedEP13QAbstractAxis": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN28DeclarativeCandlestickSeries7clickedEP25DeclarativeCandlestickSet": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN28DeclarativeCandlestickSeries7hoveredEbP25DeclarativeCandlestickSet": [
+      "nothing", "address", "bool", "address"
+    ],
+    "ritual_ZN28DeclarativeCandlestickSeries7pressedEP25DeclarativeCandlestickSet": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN28DeclarativeCandlestickSeries8releasedEP25DeclarativeCandlestickSet": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN28DeclarativeCandlestickSeries13doubleClickedEP25DeclarativeCandlestickSet": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN28DeclarativeCandlestickSeries20brushFilenameChangedERK7QString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_ZN28DeclarativeCandlestickSeries9onClickedEP15QCandlestickSet": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN28DeclarativeCandlestickSeries9onHoveredEbP15QCandlestickSet": [
+      "nothing", "address", "bool", "address"
+    ],
+    "ritual_ZN28DeclarativeCandlestickSeries9onPressedEP15QCandlestickSet": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN28DeclarativeCandlestickSeries10onReleasedEP15QCandlestickSet": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN28DeclarativeCandlestickSeries15onDoubleClickedEP15QCandlestickSet": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN28DeclarativeCandlestickSeries18handleBrushChangedEv": [
+      "nothing", "address"
     ]
   }
 }

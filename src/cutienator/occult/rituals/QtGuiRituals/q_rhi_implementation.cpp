@@ -2797,3 +2797,88 @@ void ritual_set_18QRhiImplementation31accumulatedPipelineCreationTime(
     qint64 value) {
   self->accumulatedPipelineCreationTime = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from src/gui/rhi/qrhi.cpp, line 8567, as local:qrhi.cpp:resourceTypeStr
+static const char *resourceTypeStr(const QRhiResource *res)
+{
+    switch (res->resourceType()) {
+    case QRhiResource::Buffer:
+        return "Buffer";
+    case QRhiResource::Texture:
+        return "Texture";
+    case QRhiResource::Sampler:
+        return "Sampler";
+    case QRhiResource::RenderBuffer:
+        return "RenderBuffer";
+    case QRhiResource::RenderPassDescriptor:
+        return "RenderPassDescriptor";
+    case QRhiResource::SwapChainRenderTarget:
+        return "SwapChainRenderTarget";
+    case QRhiResource::TextureRenderTarget:
+        return "TextureRenderTarget";
+    case QRhiResource::ShaderResourceBindings:
+        return "ShaderResourceBindings";
+    case QRhiResource::GraphicsPipeline:
+        return "GraphicsPipeline";
+    case QRhiResource::SwapChain:
+        return "SwapChain";
+    case QRhiResource::ComputePipeline:
+        return "ComputePipeline";
+    case QRhiResource::CommandBuffer:
+        return "CommandBuffer";
+    case QRhiResource::ShadingRateMap:
+        return "ShadingRateMap";
+    }
+
+    Q_UNREACHABLE_RETURN("");
+}
+
+//  from src/gui/rhi/qrhi.cpp, line 9025, as _ZN18QRhiImplementation28sanityCheckResourceOwnershipEP12QRhiResource
+inline bool QRhiImplementation::sanityCheckResourceOwnership(QRhiResource *maybeResource)
+{
+    if (maybeResource == nullptr || maybeResource->m_rhi == nullptr)
+        return true;
+
+    if (maybeResource->m_rhi->q != q) {
+        qWarning("%s %p (%s) belongs to QRhi %p, but client code attempted to use it with QRhi %p. This is wrong.",
+                  resourceTypeStr(maybeResource),
+                  maybeResource,
+                  maybeResource->m_objectName.constData(),
+                  maybeResource->m_rhi->q,
+                  q);
+        return false;
+    }
+
+    return true;
+}
+
+//  -----------------------------------------------------------------------
+
+//  QList<int> QRhiImplementation::supportedSampleCounts() const
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_ZNK18QRhiImplementation21supportedSampleCountsEv(
+    const QRhiImplementation *self) {
+  return new QList<int>(self->supportedSampleCounts());
+}
+
+//  bool QRhiImplementation::sanityCheckResourceOwnership(QRhiResource
+//      *maybeResource)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN18QRhiImplementation28sanityCheckResourceOwnershipEP12QRhiResource(
+    QRhiImplementation *self,
+    QRhiResource *maybeResource) {
+  return self->sanityCheckResourceOwnership(maybeResource);
+}

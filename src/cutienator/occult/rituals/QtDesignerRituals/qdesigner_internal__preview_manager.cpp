@@ -304,3 +304,187 @@ QWidget *ritual_own_ZNK18qdesigner_internal14PreviewManager25createDeviceSkinCon
   return self->qdesigner_internal::PreviewManager::createDeviceSkinContainer(
       a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#include <QtGui/qpixmap.h>
+
+//  qdesigner_internal::PreviewManager::PreviewManager(PreviewMode mode,
+//      QObject *parent)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::PreviewManager *ritual_ZN18qdesigner_internal14PreviewManagerC1ENS0_11PreviewModeEP7QObject(
+    qdesigner_internal::PreviewManager::PreviewMode mode,
+    QObject *parent) {
+  return new Cuteqdesigner_internal_PreviewManager(mode, parent);
+}
+
+//  QWidget *qdesigner_internal::PreviewManager::showPreview(const
+//      QDesignerFormWindowInterface *a0, const PreviewConfiguration &pc, int
+//      deviceProfileIndex, QString *errorMessage)
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_ZN18qdesigner_internal14PreviewManager11showPreviewEPK28QDesignerFormWindowInterfaceRKNS_20PreviewConfigurationEiP7QString(
+    qdesigner_internal::PreviewManager *self,
+    const QDesignerFormWindowInterface *a0,
+    const qdesigner_internal::PreviewConfiguration *pc,
+    int deviceProfileIndex,
+    QString *errorMessage) {
+  return self->showPreview(a0, *pc, deviceProfileIndex, errorMessage);
+}
+
+//  QWidget *qdesigner_internal::PreviewManager::showPreview(const
+//      QDesignerFormWindowInterface *a0, const QString &style, int
+//      deviceProfileIndex, QString *errorMessage)
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_ZN18qdesigner_internal14PreviewManager11showPreviewEPK28QDesignerFormWindowInterfaceRK7QStringiPS4_(
+    qdesigner_internal::PreviewManager *self,
+    const QDesignerFormWindowInterface *a0,
+    const QString *style,
+    int deviceProfileIndex,
+    QString *errorMessage) {
+  return self->showPreview(a0, *style, deviceProfileIndex, errorMessage);
+}
+
+//  QWidget *qdesigner_internal::PreviewManager::showPreview(const
+//      QDesignerFormWindowInterface *a0, const QString &style, QString
+//      *errorMessage)
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_ZN18qdesigner_internal14PreviewManager11showPreviewEPK28QDesignerFormWindowInterfaceRK7QStringPS4_(
+    qdesigner_internal::PreviewManager *self,
+    const QDesignerFormWindowInterface *a0,
+    const QString *style,
+    QString *errorMessage) {
+  return self->showPreview(a0, *style, errorMessage);
+}
+
+//  int qdesigner_internal::PreviewManager::previewCount() const
+extern "C" Q_DECL_EXPORT
+int ritual_ZNK18qdesigner_internal14PreviewManager12previewCountEv(
+    const qdesigner_internal::PreviewManager *self) {
+  return self->previewCount();
+}
+
+//  QPixmap qdesigner_internal::PreviewManager::createPreviewPixmap(const
+//      QDesignerFormWindowInterface *fw, const PreviewConfiguration &pc, int
+//      deviceProfileIndex, QString *errorMessage)
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_ZN18qdesigner_internal14PreviewManager19createPreviewPixmapEPK28QDesignerFormWindowInterfaceRKNS_20PreviewConfigurationEiP7QString(
+    qdesigner_internal::PreviewManager *self,
+    const QDesignerFormWindowInterface *fw,
+    const qdesigner_internal::PreviewConfiguration *pc,
+    int deviceProfileIndex,
+    QString *errorMessage) {
+  return new QPixmap(
+      self->createPreviewPixmap(
+          fw,
+          *pc,
+          deviceProfileIndex,
+          errorMessage));
+}
+
+//  QPixmap qdesigner_internal::PreviewManager::createPreviewPixmap(const
+//      QDesignerFormWindowInterface *fw, const QString &style, int
+//      deviceProfileIndex, QString *errorMessage)
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_ZN18qdesigner_internal14PreviewManager19createPreviewPixmapEPK28QDesignerFormWindowInterfaceRK7QStringiPS4_(
+    qdesigner_internal::PreviewManager *self,
+    const QDesignerFormWindowInterface *fw,
+    const QString *style,
+    int deviceProfileIndex,
+    QString *errorMessage) {
+  return new QPixmap(
+      self->createPreviewPixmap(
+          fw,
+          *style,
+          deviceProfileIndex,
+          errorMessage));
+}
+
+//  QPixmap qdesigner_internal::PreviewManager::createPreviewPixmap(const
+//      QDesignerFormWindowInterface *fw, const QString &style, QString
+//      *errorMessage)
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_ZN18qdesigner_internal14PreviewManager19createPreviewPixmapEPK28QDesignerFormWindowInterfaceRK7QStringPS4_(
+    qdesigner_internal::PreviewManager *self,
+    const QDesignerFormWindowInterface *fw,
+    const QString *style,
+    QString *errorMessage) {
+  return new QPixmap(self->createPreviewPixmap(fw, *style, errorMessage));
+}
+
+//  bool qdesigner_internal::PreviewManager::eventFilter(QObject *watched,
+//      QEvent *event)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN18qdesigner_internal14PreviewManager11eventFilterEP7QObjectP6QEvent(
+    qdesigner_internal::PreviewManager *self,
+    QObject *watched,
+    QEvent *event) {
+  return self->eventFilter(watched, event);
+}
+
+//  void qdesigner_internal::PreviewManager::closeAllPreviews()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18qdesigner_internal14PreviewManager16closeAllPreviewsEv(
+    qdesigner_internal::PreviewManager *self) {
+  self->closeAllPreviews();
+}
+
+//  void qdesigner_internal::PreviewManager::firstPreviewOpened()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18qdesigner_internal14PreviewManager18firstPreviewOpenedEv(
+    qdesigner_internal::PreviewManager *self) {
+  self->firstPreviewOpened();
+}
+
+//  void qdesigner_internal::PreviewManager::lastPreviewClosed()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18qdesigner_internal14PreviewManager17lastPreviewClosedEv(
+    qdesigner_internal::PreviewManager *self) {
+  self->lastPreviewClosed();
+}
+
+//  void qdesigner_internal::PreviewManager::slotZoomChanged(int a0)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18qdesigner_internal14PreviewManager15slotZoomChangedEi(
+    qdesigner_internal::PreviewManager *self,
+    int a0) {
+  self->slotZoomChanged(a0);
+}
+
+//  QWidget *qdesigner_internal::PreviewManager::raise(const
+//      QDesignerFormWindowInterface *a0, const PreviewConfiguration &pc)
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_ZN18qdesigner_internal14PreviewManager5raiseEPK28QDesignerFormWindowInterfaceRKNS_20PreviewConfigurationE(
+    qdesigner_internal::PreviewManager *self,
+    const QDesignerFormWindowInterface *a0,
+    const qdesigner_internal::PreviewConfiguration *pc) {
+  return self->raise(a0, *pc);
+}
+
+//  QWidget *qdesigner_internal::PreviewManager::createPreview(const
+//      QDesignerFormWindowInterface *a0, const PreviewConfiguration &pc, int
+//      deviceProfileIndex, QString *errorMessage, int initialZoom)
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_ZN18qdesigner_internal14PreviewManager13createPreviewEPK28QDesignerFormWindowInterfaceRKNS_20PreviewConfigurationEiP7QStringi(
+    qdesigner_internal::PreviewManager *self,
+    const QDesignerFormWindowInterface *a0,
+    const qdesigner_internal::PreviewConfiguration *pc,
+    int deviceProfileIndex,
+    QString *errorMessage,
+    int initialZoom) {
+  return self->createPreview(
+      a0,
+      *pc,
+      deviceProfileIndex,
+      errorMessage,
+      initialZoom);
+}
+
+//  void qdesigner_internal::PreviewManager::updatePreviewClosed(QWidget *w)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18qdesigner_internal14PreviewManager19updatePreviewClosedEP7QWidget(
+    qdesigner_internal::PreviewManager *self,
+    QWidget *w) {
+  self->updatePreviewClosed(w);
+}

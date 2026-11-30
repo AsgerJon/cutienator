@@ -37,6 +37,10 @@
     "ritual_get_4QQC220QStyleOptionComboBox8iconSize": ["address", "address"],
     "ritual_set_4QQC220QStyleOptionComboBox8iconSize": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN4QQC220QStyleOptionComboBoxC1Ev": ["address"],
+    "ritual_ZN4QQC220QStyleOptionComboBoxC1ERKS0_": ["address", "address"],
+    "ritual_ZN4QQC220QStyleOptionComboBoxC1Ei": ["address", "int"],
+    "ritual_ZN4QQC220QStyleOptionComboBoxD1Ev": ["nothing", "address"]
   }
 }

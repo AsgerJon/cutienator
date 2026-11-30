@@ -1,11 +1,14 @@
 //  Written by hand on 2026-11-25 from
-//  QtBluetooth/6.12.0/QtBluetooth/private/btraii_p.h, Qt 6.12.0, from
-//  Qt's source. Kept as it is when the generator runs again. Objective-C++:
-//  Qt writes these functions only in 'btraii.mm', and Qt's library has no
-//  name for them, so their code is copied here, which only a compiler of
-//  Objective-C++ on Apple's systems reads; 'summon' builds this file there
-//  only. The rituals the generator writes for the class are in
-//  'darwin_bluetooth__strong_reference.cpp'.
+//  QtBluetooth/6.12.0/QtBluetooth/private/btraii_p.h, Qt 6.12.0, from Qt's
+//  source. Edited by hand on 2026-11-30: the functions taken from btraii.mm
+//  are no longer 'inline': the one definition the target file has of each,
+//  which other ritual files of the part call (Apple's linker found no
+//  destructor of StrongReference for UpdateRequest). Kept as it is when the
+//  generator runs again. Objective-C++: Qt writes these functions only in
+//  'btraii.mm', and Qt's library has no name for them, so their code is
+//  copied here, which only a compiler of Objective-C++ on Apple's systems
+//  reads; 'summon' builds this file there only. The rituals the generator
+//  writes for the class are in 'darwin_bluetooth__strong_reference.cpp'.
 #include <QtBluetooth/qtbluetoothglobal.h>
 #include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
 #if __has_include(<QtBluetooth/6.12.0/QtBluetooth/private/btraii_p.h>)
@@ -27,30 +30,30 @@ QT_BEGIN_NAMESPACE
 
 namespace DarwinBluetooth {
 
-inline StrongReference::StrongReference(void *object, RetainPolicy policy)
+StrongReference::StrongReference(void *object, RetainPolicy policy)
     : objCInstance(object)
 {
     if (objCInstance && policy == RetainPolicy::doInitialRetain)
         objCInstance = [getAs<NSObject>() retain];
 }
 
-inline StrongReference::StrongReference(const StrongReference &other)
+StrongReference::StrongReference(const StrongReference &other)
 {
     if ((objCInstance = other.getAs<NSObject>()))
         objCInstance = [other.getAs<NSObject>() retain];
 }
 
-inline StrongReference::StrongReference(StrongReference &&other)
+StrongReference::StrongReference(StrongReference &&other)
 {
     std::swap(objCInstance, other.objCInstance);
 }
 
-inline StrongReference::~StrongReference()
+StrongReference::~StrongReference()
 {
     [getAs<NSObject>() release];
 }
 
-inline StrongReference &StrongReference::operator = (const StrongReference &other) noexcept
+StrongReference &StrongReference::operator = (const StrongReference &other) noexcept
 {
     if (this != &other) {
         [getAs<NSObject>() release];
@@ -60,14 +63,14 @@ inline StrongReference &StrongReference::operator = (const StrongReference &othe
     return *this;
 }
 
-inline StrongReference &StrongReference::operator = (StrongReference &&other) noexcept
+StrongReference &StrongReference::operator = (StrongReference &&other) noexcept
 {
     swap(other);
 
     return *this;
 }
 
-inline void *StrongReference::release()
+void *StrongReference::release()
 {
     void *released = objCInstance;
     objCInstance = nullptr;
@@ -75,13 +78,13 @@ inline void *StrongReference::release()
     return released;
 }
 
-inline void StrongReference::reset()
+void StrongReference::reset()
 {
     [getAs<NSObject>() release];
     objCInstance = nullptr;
 }
 
-inline void StrongReference::reset(void *obj, RetainPolicy policy)
+void StrongReference::reset(void *obj, RetainPolicy policy)
 {
     [getAs<NSObject>() release];
     objCInstance = obj;

@@ -31,6 +31,11 @@
     ],
     "ritual_own_ZN10QQuickFlow24reportConflictingAnchorsEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN10QQuickFlow11flowChangedEv": ["nothing", "address"],
+    "ritual_ZN10QQuickFlow22layoutDirectionChangedEv": ["nothing", "address"],
+    "ritual_ZN10QQuickFlow31effectiveLayoutDirectionChangedEv": [
+      "nothing", "address"
     ]
   }
 }

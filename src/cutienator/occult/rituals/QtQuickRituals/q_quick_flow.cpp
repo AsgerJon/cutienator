@@ -135,3 +135,32 @@ void ritual_own_ZN10QQuickFlow24reportConflictingAnchorsEv(
 
 #endif  // QT_CONFIG(quick_positioners)
 #endif  // QT_CONFIG(quick_positioners)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(quick_positioners)
+#if QT_CONFIG(quick_positioners)
+
+//  void QQuickFlow::flowChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QQuickFlow11flowChangedEv(QQuickFlow *self) {
+  self->flowChanged();
+}
+
+//  void QQuickFlow::layoutDirectionChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QQuickFlow22layoutDirectionChangedEv(QQuickFlow *self) {
+  self->layoutDirectionChanged();
+}
+
+//  void QQuickFlow::effectiveLayoutDirectionChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QQuickFlow31effectiveLayoutDirectionChangedEv(
+    QQuickFlow *self) {
+  self->effectiveLayoutDirectionChanged();
+}
+
+#endif  // QT_CONFIG(quick_positioners)
+#endif  // QT_CONFIG(quick_positioners)

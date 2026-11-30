@@ -66,6 +66,16 @@
     ],
     "ritual_set_29QQuick3DXrInputManagerPrivate13m_initialized": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN29QQuick3DXrInputManagerPrivateC1ER22QQuick3DXrInputManager": [
+      "address", "address"
+    ],
+    "ritual_ZN29QQuick3DXrInputManagerPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN29QQuick3DXrInputManagerPrivate8teardownEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN29QQuick3DXrInputManagerPrivate14setupHandModelEP19QQuick3DXrHandModel": [
+      "nothing", "address", "address"
     ]
   }
 }

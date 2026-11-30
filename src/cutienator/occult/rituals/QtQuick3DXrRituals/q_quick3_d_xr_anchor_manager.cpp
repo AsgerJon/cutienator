@@ -425,3 +425,318 @@ void ritual_set_23QQuick3DXrAnchorManager27m_isPlaneDetectionSupported(
 }
 
 #endif  // defined(Q_OS_VISIONOS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if defined(Q_OS_VISIONOS) || __has_include(<openxr/openxr.h>)
+#if defined(Q_OS_VISIONOS)
+#include <QtCore/qstring.h>
+#include <QtCore/quuid.h>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQuick3DXr/private/qquick3dxranchormanager_openxr_p.h>
+#include "openxr/qopenxrhelpers_p.h"
+#if defined(Q_OS_ANDROID)
+#endif
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtquick3d/src/xr/quick3dxr/openxr/qquick3dxranchormanager_openxr.cpp, line 61, as _ZN23QQuick3DXrAnchorManager8instanceEv
+inline QQuick3DXrAnchorManager *QQuick3DXrAnchorManager::instance()
+{
+    static QQuick3DXrAnchorManager instance;
+    return &instance;
+}
+
+//  from ../qtquick3d/src/xr/quick3dxr/openxr/qquick3dxranchormanager_openxr.cpp, line 224, as _ZN23QQuick3DXrAnchorManager19requestSceneCaptureEv
+inline void QQuick3DXrAnchorManager::requestSceneCapture()
+{
+    XrAsyncRequestIdFB requestId;
+    XrSceneCaptureRequestInfoFB request{};
+    request.type = XR_TYPE_SCENE_CAPTURE_REQUEST_INFO_FB;
+    request.requestByteCount = 0;
+    request.request = nullptr;
+    if (!checkXrResult(requestSceneCapture(&request, &requestId)))
+        qWarning("Failed to request scene capture");
+}
+
+//  from ../qtquick3d/src/xr/quick3dxr/openxr/qquick3dxranchormanager_openxr.cpp, line 452, as _ZN23QQuick3DXrAnchorManager15queryAllAnchorsEv
+inline bool QQuick3DXrAnchorManager::queryAllAnchors() {
+    XrSpaceQueryInfoFB queryInfo = {
+                                    XR_TYPE_SPACE_QUERY_INFO_FB,
+                                    nullptr,
+                                    XR_SPACE_QUERY_ACTION_LOAD_FB,
+                                    MAX_PERSISTENT_SPACES,
+                                    0,
+                                    nullptr,
+                                    nullptr};
+
+    XrAsyncRequestIdFB requestId;
+    return checkXrResult(querySpaces((XrSpaceQueryInfoBaseHeaderFB*)&queryInfo, &requestId));
+}
+
+//  from ../qtquick3d/src/xr/quick3dxr/openxr/qquick3dxranchormanager_openxr.cpp, line 466, as _ZNK23QQuick3DXrAnchorManager7anchorsEv
+inline const QList<QQuick3DXrSpatialAnchor *> &QQuick3DXrAnchorManager::anchors() const
+{
+    return m_anchors;
+}
+
+//  from ../qtquick3d/src/xr/quick3dxr/openxr/qquick3dxranchormanager_openxr.cpp, line 286, as _ZN23QQuick3DXrAnchorManager16getBoundingBox3DEN11QtQuick3DXr9XrSpaceIdER9QVector3DS3_
+inline bool QQuick3DXrAnchorManager::getBoundingBox3D(XrSpace space, QVector3D &offset, QVector3D &extent)
+{
+    if (isComponentEnabled(space, XR_SPACE_COMPONENT_TYPE_BOUNDED_3D_FB)) {
+        // Get the 3D bounds
+        XrRect3DfFB boundingBox3D;
+        if (!checkXrResult(getSpaceBoundingBox3D(space, &boundingBox3D))) {
+            qWarning("Failed to get bounding box 3D for space");
+            return false;
+        }
+        offset = QVector3D(boundingBox3D.offset.x, boundingBox3D.offset.y, boundingBox3D.offset.z);
+        extent = QVector3D(boundingBox3D.extent.width, boundingBox3D.extent.height, boundingBox3D.extent.depth);
+        return true;
+    }
+
+    return false;
+}
+
+//  from ../qtquick3d/src/xr/quick3dxr/openxr/qquick3dxranchormanager_openxr.cpp, line 270, as _ZN23QQuick3DXrAnchorManager16getBoundingBox2DEN11QtQuick3DXr9XrSpaceIdER9QVector2DS3_
+inline bool QQuick3DXrAnchorManager::getBoundingBox2D(XrSpace space, QVector2D &offset, QVector2D &extent)
+{
+    if (isComponentEnabled(space, XR_SPACE_COMPONENT_TYPE_BOUNDED_2D_FB)) {
+        // Get the 2D bounds
+        XrRect2Df boundingBox2D;
+        if (!checkXrResult(getSpaceBoundingBox2D(space, &boundingBox2D))) {
+            qWarning("Failed to get bounding box 2D for space");
+            return false;
+        }
+        offset = QVector2D(boundingBox2D.offset.x, boundingBox2D.offset.y);
+        extent = QVector2D(boundingBox2D.extent.width, boundingBox2D.extent.height);
+        return true;
+    }
+    return false;
+}
+
+//  from ../qtquick3d/src/xr/quick3dxr/openxr/qquick3dxranchormanager_openxr.cpp, line 303, as _ZN23QQuick3DXrAnchorManager18setupSpatialAnchorEN11QtQuick3DXr9XrSpaceIdER23QQuick3DXrSpatialAnchor
+inline bool QQuick3DXrAnchorManager::setupSpatialAnchor(XrSpace space, QQuick3DXrSpatialAnchor &anchor)
+{
+    QVector2D extent2D;
+    QVector2D offset2D;
+
+    QVector3D extent3D;
+    QVector3D offset3D;
+
+    QSSG_ASSERT(space != XR_NULL_HANDLE, return false);
+
+    const bool m_has2DBounds = getBoundingBox2D(space, offset2D, extent2D);
+    const bool m_has3DBounds = getBoundingBox3D(space, offset3D, extent3D);
+    if (isComponentSupported(space, XR_SPACE_COMPONENT_TYPE_SPACE_CONTAINER_FB) &&
+        isComponentEnabled(space, XR_SPACE_COMPONENT_TYPE_SPACE_CONTAINER_FB)) {
+        // Get the space container UUIDs
+        anchor.setSpaceContainerUuids(collectSpaceContainerUuids(space));
+    } else if (isComponentSupported(space, XR_SPACE_COMPONENT_TYPE_ROOM_LAYOUT_FB) &&
+               isComponentEnabled(space, XR_SPACE_COMPONENT_TYPE_ROOM_LAYOUT_FB)) {
+        anchor.setRoomLayoutUuids(collectRoomLayoutUuids(space));
+    }
+
+    if (m_has2DBounds)
+        anchor.setBounds2D(offset2D, extent2D);
+    if (m_has3DBounds)
+        anchor.setBounds3D(offset3D, extent3D);
+
+    auto stringLabel = getSemanticLabels(space);
+    auto semanticLable = getLabelForString(stringLabel);
+
+    anchor.setClassification(semanticLable);
+    anchor.setClassificationString(stringLabel);
+
+    return true;
+}
+
+//  -----------------------------------------------------------------------
+
+//  QString QQuick3DXrAnchorManager::tr(const char *s, const char *c, int n)
+extern "C" Q_DECL_EXPORT
+QString *ritual_ZN23QQuick3DXrAnchorManager2trEPKcS1_i(
+    const char *s,
+    const char *c,
+    int n) {
+  return new QString(QQuick3DXrAnchorManager::tr(s, c, n));
+}
+
+//  QQuick3DXrAnchorManager *QQuick3DXrAnchorManager::instance()
+extern "C" Q_DECL_EXPORT
+QQuick3DXrAnchorManager *ritual_ZN23QQuick3DXrAnchorManager8instanceEv() {
+  return QQuick3DXrAnchorManager::instance();
+}
+
+//  void QQuick3DXrAnchorManager::requestSceneCapture()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN23QQuick3DXrAnchorManager19requestSceneCaptureEv(
+    QQuick3DXrAnchorManager *self) {
+  self->requestSceneCapture();
+}
+
+//  bool QQuick3DXrAnchorManager::queryAllAnchors()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QQuick3DXrAnchorManager15queryAllAnchorsEv(
+    QQuick3DXrAnchorManager *self) {
+  return self->queryAllAnchors();
+}
+
+//  QList<QQuick3DXrSpatialAnchor *> QQuick3DXrAnchorManager::anchors() const
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DXrSpatialAnchor *> *ritual_ZNK23QQuick3DXrAnchorManager7anchorsEv(
+    const QQuick3DXrAnchorManager *self) {
+  return new QList<QQuick3DXrSpatialAnchor *>(self->anchors());
+}
+
+//  bool QQuick3DXrAnchorManager::getBoundingBox3D(QtQuick3DXr::XrSpaceId
+//      space, QVector3D &offset, QVector3D &extent)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QQuick3DXrAnchorManager16getBoundingBox3DEN11QtQuick3DXr9XrSpaceIdER9QVector3DS3_(
+    QQuick3DXrAnchorManager *self,
+    QtQuick3DXr::XrSpaceId space,
+    QVector3D *offset,
+    QVector3D *extent) {
+  return self->getBoundingBox3D(space, *offset, *extent);
+}
+
+//  bool QQuick3DXrAnchorManager::getBoundingBox2D(QtQuick3DXr::XrSpaceId
+//      space, QVector2D &offset, QVector2D &extent)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QQuick3DXrAnchorManager16getBoundingBox2DEN11QtQuick3DXr9XrSpaceIdER9QVector2DS3_(
+    QQuick3DXrAnchorManager *self,
+    QtQuick3DXr::XrSpaceId space,
+    QVector2D *offset,
+    QVector2D *extent) {
+  return self->getBoundingBox2D(space, *offset, *extent);
+}
+
+//  bool QQuick3DXrAnchorManager::setupSpatialAnchor(QtQuick3DXr::XrSpaceId
+//      space, QQuick3DXrSpatialAnchor &anchor)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QQuick3DXrAnchorManager18setupSpatialAnchorEN11QtQuick3DXr9XrSpaceIdER23QQuick3DXrSpatialAnchor(
+    QQuick3DXrAnchorManager *self,
+    QtQuick3DXr::XrSpaceId space,
+    QQuick3DXrSpatialAnchor *anchor) {
+  return self->setupSpatialAnchor(space, *anchor);
+}
+
+//  void QQuick3DXrAnchorManager::anchorAdded(QQuick3DXrSpatialAnchor
+//      *anchor)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN23QQuick3DXrAnchorManager11anchorAddedEP23QQuick3DXrSpatialAnchor(
+    QQuick3DXrAnchorManager *self,
+    QQuick3DXrSpatialAnchor *anchor) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "QQuick3DXrAnchorManager")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "anchorAdded(QQuick3DXrSpatialAnchor *)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "anchorAdded(QQuick3DXrSpatialAnchor *)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(&anchor)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void QQuick3DXrAnchorManager::anchorRemoved(QUuid uuid)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN23QQuick3DXrAnchorManager13anchorRemovedE5QUuid(
+    QQuick3DXrAnchorManager *self,
+    const QUuid *uuid) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "QQuick3DXrAnchorManager")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "anchorRemoved(QUuid)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "anchorRemoved(QUuid)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(uuid)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void QQuick3DXrAnchorManager::anchorUpdated(QQuick3DXrSpatialAnchor
+//      *anchor)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN23QQuick3DXrAnchorManager13anchorUpdatedEP23QQuick3DXrSpatialAnchor(
+    QQuick3DXrAnchorManager *self,
+    QQuick3DXrSpatialAnchor *anchor) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "QQuick3DXrAnchorManager")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "anchorUpdated(QQuick3DXrSpatialAnchor *)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "anchorUpdated(QQuick3DXrSpatialAnchor *)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(&anchor)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void QQuick3DXrAnchorManager::sceneCaptureCompleted()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN23QQuick3DXrAnchorManager21sceneCaptureCompletedEv(
+    QQuick3DXrAnchorManager *self) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "QQuick3DXrAnchorManager")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "sceneCaptureCompleted()").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "sceneCaptureCompleted()");
+  void *arguments[] = {
+      nullptr,
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+#endif  // defined(Q_OS_VISIONOS)
+#endif  // defined(Q_OS_VISIONOS) || __has_include(<openxr/openxr.h>)

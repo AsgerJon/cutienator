@@ -230,7 +230,7 @@ bool ritual_take_QWaylandBufferMaterial(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#if QT_CONFIG(wayland_compositor_quick)
+#if QT_CONFIG(wayland_compositor_quick) && __has_include(<wayland-server-core.h>)
 #if QT_CONFIG(opengl)
 
 //  reads the data member const QWaylandBufferRef::BufferFormatEgl
@@ -259,4 +259,23 @@ void ritual_set_22QWaylandBufferMaterial11m_bufferRef(
 }
 
 #endif  // QT_CONFIG(opengl)
+#endif  // QT_CONFIG(wayland_compositor_quick) && __has_include(<wayland-server-core.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(wayland_compositor_quick) && __has_include(<wayland-server-core.h>)
+#if QT_CONFIG(wayland_compositor_quick)
+#if QT_CONFIG(opengl)
+
+//  QSGMaterialType *QWaylandBufferMaterial::type() const
+extern "C" Q_DECL_EXPORT
+QSGMaterialType *ritual_ZNK22QWaylandBufferMaterial4typeEv(
+    const QWaylandBufferMaterial *self) {
+  return self->type();
+}
+
+#endif  // QT_CONFIG(opengl)
 #endif  // QT_CONFIG(wayland_compositor_quick)
+#endif  // QT_CONFIG(wayland_compositor_quick) && __has_include(<wayland-server-core.h>)

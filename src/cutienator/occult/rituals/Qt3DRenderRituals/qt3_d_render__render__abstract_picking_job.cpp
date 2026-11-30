@@ -174,3 +174,117 @@ void ritual_set_10Qt3DRender6Render18AbstractPickingJob19m_oneEnabledAtLeast(
     bool value) {
   self->m_oneEnabledAtLeast = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#include <QtCore/qpoint.h>
+#include <QtGui/qmatrix4x4.h>
+#include <QtCore/qrect.h>
+#include <Qt3DRender/6.12.0/Qt3DRender/private/qray3d_p.h>
+#include <QtCore/qsize.h>
+#include <Qt3DRender/6.12.0/Qt3DRender/private/pickboundingvolumeutils_p.h>
+
+//  Qt3DRender::Render::AbstractPickingJob::AbstractPickingJob()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::AbstractPickingJob *ritual_ZN10Qt3DRender6Render18AbstractPickingJobC1Ev() {
+  return new CuteQt3DRender_Render_AbstractPickingJob();
+}
+
+//  void Qt3DRender::Render::AbstractPickingJob::setRoot(Entity *root)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render18AbstractPickingJob7setRootEPNS0_6EntityE(
+    Qt3DRender::Render::AbstractPickingJob *self,
+    Qt3DRender::Render::Entity *root) {
+  self->setRoot(root);
+}
+
+//  void
+//      Qt3DRender::Render::AbstractPickingJob::setFrameGraphRoot(FrameGraphN
+//      ode *frameGraphRoot)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render18AbstractPickingJob17setFrameGraphRootEPNS0_14FrameGraphNodeE(
+    Qt3DRender::Render::AbstractPickingJob *self,
+    Qt3DRender::Render::FrameGraphNode *frameGraphRoot) {
+  self->setFrameGraphRoot(frameGraphRoot);
+}
+
+//  void
+//      Qt3DRender::Render::AbstractPickingJob::setRenderSettings(RenderSetti
+//      ngs *settings)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render18AbstractPickingJob17setRenderSettingsEPNS0_14RenderSettingsE(
+    Qt3DRender::Render::AbstractPickingJob *self,
+    Qt3DRender::Render::RenderSettings *settings) {
+  self->setRenderSettings(settings);
+}
+
+//  void Qt3DRender::Render::AbstractPickingJob::setManagers(NodeManagers
+//      *manager)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render18AbstractPickingJob11setManagersEPNS0_12NodeManagersE(
+    Qt3DRender::Render::AbstractPickingJob *self,
+    Qt3DRender::Render::NodeManagers *manager) {
+  self->setManagers(manager);
+}
+
+//  RayCasting::QRay3D
+//      Qt3DRender::Render::AbstractPickingJob::intersectionRay(const QPoint
+//      &pos, const Matrix4x4 &viewMatrix, const Matrix4x4 &projectionMatrix,
+//      const QRect &viewport)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::RayCasting::QRay3D *ritual_ZN10Qt3DRender6Render18AbstractPickingJob15intersectionRayERK6QPointRK10QMatrix4x4S7_RK5QRect(
+    const QPoint *pos,
+    const QMatrix4x4 *viewMatrix,
+    const QMatrix4x4 *projectionMatrix,
+    const QRect *viewport) {
+  return new Qt3DRender::RayCasting::QRay3D(
+      Qt3DRender::Render::AbstractPickingJob::intersectionRay(
+          *pos,
+          Matrix4x4(*viewMatrix),
+          Matrix4x4(*projectionMatrix),
+          *viewport));
+}
+
+//  Qt3DRender::Render::AbstractPickingJob::AbstractPickingJob(Qt3DCore::QAsp
+//      ectJobPrivate &dd)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::AbstractPickingJob *ritual_ZN10Qt3DRender6Render18AbstractPickingJobC1ERN8Qt3DCore17QAspectJobPrivateE(
+    Qt3DCore::QAspectJobPrivate *dd) {
+  return new CuteQt3DRender_Render_AbstractPickingJob(*dd);
+}
+
+//  void Qt3DRender::Render::AbstractPickingJob::run()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render18AbstractPickingJob3runEv(
+    Qt3DRender::Render::AbstractPickingJob *self) {
+  self->run();
+}
+
+//  QRect Qt3DRender::Render::AbstractPickingJob::windowViewport(const QSize
+//      &area, const QRectF &relativeViewport) const
+extern "C" Q_DECL_EXPORT
+QRect *ritual_ZNK10Qt3DRender6Render18AbstractPickingJob14windowViewportERK5QSizeRK6QRectF(
+    const Qt3DRender::Render::AbstractPickingJob *self,
+    const QSize *area,
+    const QRectF *relativeViewport) {
+  return new QRect(self->windowViewport(*area, *relativeViewport));
+}
+
+//  RayCasting::QRay3D
+//      Qt3DRender::Render::AbstractPickingJob::rayForViewportAndCamera(const
+//      PickingUtils::ViewportCameraAreaDetails &vca, QObject *eventSource,
+//      const QPoint &pos) const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::RayCasting::QRay3D *ritual_ZNK10Qt3DRender6Render18AbstractPickingJob23rayForViewportAndCameraERKNS0_12PickingUtils25ViewportCameraAreaDetailsEP7QObjectRK6QPoint(
+    const Qt3DRender::Render::AbstractPickingJob *self,
+    const Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails *vca,
+    QObject *eventSource,
+    const QPoint *pos) {
+  return new Qt3DRender::RayCasting::QRay3D(
+      self->rayForViewportAndCamera(
+          *vca,
+          eventSource,
+          *pos));
+}

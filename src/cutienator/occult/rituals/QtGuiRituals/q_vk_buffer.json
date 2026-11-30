@@ -17,6 +17,10 @@
     "ritual_get_9QVkBuffer10generation": ["unsigned int", "address"],
     "ritual_set_9QVkBuffer10generation": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_ZN9QVkBuffer6createEv": ["bool", "address"],
+    "ritual_ZN9QVkBuffer41endFullDynamicBufferUpdateForCurrentFrameEv": [
+      "nothing", "address"
     ]
   }
 }

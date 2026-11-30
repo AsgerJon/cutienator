@@ -2853,3 +2853,73 @@ void ritual_list_drop_QGraphicsItem_ptr(QList<QGraphicsItem *> *self) {
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by hand on 2026-11-30: the rituals of QMap<int, QGraphicsItem *>,
+//  which the cute class calls; written as the generator writes those of
+//  other maps.
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+#include <QtCore/qmap.h>
+#include <iterator>
+
+//  QMap<int, QGraphicsItem *>: QMap<int, QGraphicsItem *>()
+extern "C" Q_DECL_EXPORT
+QMap<int, QGraphicsItem *> *ritual_map_make_QMap_int_QGraphicsItem_ptr() {
+  return new QMap<int, QGraphicsItem *>();
+}
+
+//  QMap<int, QGraphicsItem *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_int_QGraphicsItem_ptr(
+    QMap<int, QGraphicsItem *> *self,
+    int key,
+    QGraphicsItem *value) {
+  self->insert(key, value);
+}
+
+//  QMap<int, QGraphicsItem *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_int_QGraphicsItem_ptr(
+    const QMap<int, QGraphicsItem *> *self) {
+  return self->size();
+}
+
+//  QMap<int, QGraphicsItem *>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QMap_int_QGraphicsItem_ptr(
+    const QMap<int, QGraphicsItem *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMap<int, QGraphicsItem *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QGraphicsItem *ritual_map_value_QMap_int_QGraphicsItem_ptr(
+    const QMap<int, QGraphicsItem *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMap<int, QGraphicsItem *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_int_QGraphicsItem_ptr(
+    const QMap<int, QGraphicsItem *> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QMap<int, QGraphicsItem *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QGraphicsItem *ritual_map_get_QMap_int_QGraphicsItem_ptr(
+    const QMap<int, QGraphicsItem *> *self,
+    int key) {
+  return self->value(key);
+}
+
+//  QMap<int, QGraphicsItem *>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_int_QGraphicsItem_ptr(QMap<int, QGraphicsItem *> *self) {
+  delete self;
+}
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

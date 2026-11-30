@@ -1,9 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtBluetooth/qbluetoothuuid.h, Qt 6.12.0. Edited by hand on 2026-11-25:
 //  the ritual of toUInt128(QSysInfo::Endian) is taken out, as Qt declares it
-//  but its library does not define it where Qt has QT_SUPPORTS_INT128. Kept
-//  as it is when the generator runs again. Also added by hand on 2026-11-25,
-//  instances of templates of the class: 2.
+//  but its library does not define it where Qt has QT_SUPPORTS_INT128.
+//  Edited by hand on 2026-11-30: the ritual of toUInt128(QSysInfo::Endian)
+//  is back at the end, with Qt's code for it taken from qbluetoothuuid.cpp:
+//  the rituals are compiled without QT_SUPPORTS_INT128 (-std=c++17 with
+//  libstdc++). Kept as it is when the generator runs again. Also added by
+//  hand on 2026-11-25, instances of templates of the class: 2.
 #include <QtBluetooth/qbluetoothuuid.h>
 #include <QtCore/quuid.h>
 #include <QtCore/qdebug.h>
@@ -218,3 +221,43 @@ QBluetoothUuid * ritual_ZN14QBluetoothUuidCI25QUuidEjtthhhhhhhh(
     uchar b8) {
   return new QBluetoothUuid(l, w1, w2, b1, b2, b3, b4, b5, b6, b7, b8);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if defined(Q_QDOC) || !defined(QT_SUPPORTS_INT128)
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source by hand, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from src/bluetooth/qbluetoothuuid.cpp, line 543, taken by hand: Qt
+//  defines it where it has no QT_SUPPORTS_INT128, as its header declares
+//  it; the rituals are compiled with -std=c++17, under which Qt's
+//  headers take 128-bit numbers away with libstdc++, while Qt's library
+//  for Linux has them, and so has no such function.
+inline quint128 QBluetoothUuid::toUInt128(QSysInfo::Endian order) const noexcept
+{
+    quint128 r;
+    const auto bytes = toBytes(order);
+    static_assert(sizeof(quint128) == sizeof(decltype(bytes)));
+    memcpy(&r, bytes.data, sizeof(quint128));
+    return r;
+}
+
+//  -----------------------------------------------------------------------
+
+//  quint128 QBluetoothUuid::toUInt128(QSysInfo::Endian order) const
+extern "C" Q_DECL_EXPORT
+quint128 *ritual_ZNK14QBluetoothUuid9toUInt128EN8QSysInfo6EndianE(
+    const QBluetoothUuid *self,
+    QSysInfo::Endian order) {
+  return new quint128(self->toUInt128(order));
+}
+#endif  // defined(Q_QDOC) || !defined(QT_SUPPORTS_INT128)

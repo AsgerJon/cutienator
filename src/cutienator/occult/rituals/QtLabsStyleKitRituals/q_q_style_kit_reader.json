@@ -14,6 +14,7 @@
     ],
     "ritual_ZN16QQStyleKitReaderC1EP7QObject": ["address", "address"],
     "ritual_ZN16QQStyleKitReaderD1Ev": ["nothing", "address"],
+    "ritual_ZNK16QQStyleKitReader17typeAsControlTypeEv": ["int", "address"],
     "ritual_ZNK16QQStyleKitReader11controlTypeEv": [
       "unsigned int", "address"
     ],
@@ -188,6 +189,26 @@
     "ritual_get_16QQStyleKitReader18m_trackedDelegates": ["int", "address"],
     "ritual_set_16QQStyleKitReader18m_trackedDelegates": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_ZN16QQStyleKitReader18controlTypeChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN16QQStyleKitReader17customTypeChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN16QQStyleKitReader17propertiesChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN16QQStyleKitReader14enabledChangedEv": ["nothing", "address"],
+    "ritual_ZN16QQStyleKitReader14focusedChangedEv": ["nothing", "address"],
+    "ritual_ZN16QQStyleKitReader14checkedChangedEv": ["nothing", "address"],
+    "ritual_ZN16QQStyleKitReader14hoveredChangedEv": ["nothing", "address"],
+    "ritual_ZN16QQStyleKitReader14pressedChangedEv": ["nothing", "address"],
+    "ritual_ZN16QQStyleKitReader14paletteChangedEv": ["nothing", "address"],
+    "ritual_ZN16QQStyleKitReader15verticalChangedEv": ["nothing", "address"],
+    "ritual_ZN16QQStyleKitReader18highlightedChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN16QQStyleKitReader11fontChangedEv": ["nothing", "address"]
   }
 }

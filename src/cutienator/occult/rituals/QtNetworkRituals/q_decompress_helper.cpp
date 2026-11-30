@@ -481,3 +481,420 @@ void ritual_set_17QDecompressHelper22brotliUnconsumedAmount(
 #endif  // QT_CONFIG(brotli)
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(http)
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <zlib.h>
+#if QT_CONFIG(brotli)
+#    include <brotli/decode.h>
+#endif
+#if QT_CONFIG(zstd)
+#    include <zstd.h>
+#endif
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+using namespace Qt::StringLiterals;
+
+//  from src/network/access/qdecompresshelper.cpp, line 54, as local:qdecompresshelper.cpp:toZlibPointer
+namespace {
+inline z_stream *toZlibPointer(void *ptr)
+{
+    return static_cast<z_stream_s *>(ptr);
+}
+}  // namespace
+
+//  from src/network/access/qdecompresshelper.cpp, line 60, as local:qdecompresshelper.cpp:toBrotliPointer
+#if QT_CONFIG(brotli)
+namespace {
+inline BrotliDecoderState *toBrotliPointer(void *ptr)
+{
+    return static_cast<BrotliDecoderState *>(ptr);
+}
+}  // namespace
+#endif  // QT_CONFIG(brotli)
+
+//  from src/network/access/qdecompresshelper.cpp, line 67, as local:qdecompresshelper.cpp:toZstandardPointer
+#if QT_CONFIG(zstd)
+namespace {
+inline ZSTD_DStream *toZstandardPointer(void *ptr)
+{
+    return static_cast<ZSTD_DStream *>(ptr);
+}
+}  // namespace
+#endif  // QT_CONFIG(zstd)
+
+//  from src/network/access/qdecompresshelper.cpp, line 295, as _ZN17QDecompressHelper13countInternalEv
+inline bool QDecompressHelper::countInternal()
+{
+    Q_ASSERT(countDecompressed);
+    while (hasDataInternal()
+           && decompressedDataBuffer.byteAmount() < MaxDecompressedDataBufferSize) {
+        const qsizetype toRead = 256 * 1024;
+        QByteArray buffer(toRead, Qt::Uninitialized);
+        qsizetype bytesRead = readInternal(buffer.data(), buffer.size());
+        if (bytesRead == -1)
+            return false;
+        buffer.truncate(bytesRead);
+        decompressedDataBuffer.append(std::move(buffer));
+    }
+    if (!hasDataInternal())
+        return true; // handled all the data so far, just return
+
+    while (countHelper->hasData()) {
+        std::array<char, 1024> temp;
+        qsizetype bytesRead = countHelper->read(temp.data(), temp.size());
+        if (bytesRead == -1)
+            return false;
+    }
+    return true;
+}
+
+//  from src/network/access/qdecompresshelper.cpp, line 324, as _ZN17QDecompressHelper13countInternalERK10QByteArray
+inline bool QDecompressHelper::countInternal(const QByteArray &data)
+{
+    if (countDecompressed) {
+        if (!countHelper) {
+            countHelper = std::make_unique<QDecompressHelper>();
+            countHelper->setDecompressedSafetyCheckThreshold(archiveBombCheckThreshold);
+            countHelper->setEncoding(contentEncoding);
+        }
+        countHelper->feed(data);
+        return countInternal();
+    }
+    return true;
+}
+
+//  from src/network/access/qdecompresshelper.cpp, line 342, as _ZN17QDecompressHelper13countInternalERK15QByteDataBuffer
+inline bool QDecompressHelper::countInternal(const QByteDataBuffer &buffer)
+{
+    if (countDecompressed) {
+        if (!countHelper) {
+            countHelper = std::make_unique<QDecompressHelper>();
+            countHelper->setDecompressedSafetyCheckThreshold(archiveBombCheckThreshold);
+            countHelper->setEncoding(contentEncoding);
+        }
+        countHelper->feed(buffer);
+        return countInternal();
+    }
+    return true;
+}
+
+//  from src/network/access/qdecompresshelper.cpp, line 112, as _ZN17QDecompressHelper11setEncodingENS_15ContentEncodingE
+inline bool QDecompressHelper::setEncoding(ContentEncoding ce)
+{
+    Q_ASSERT(contentEncoding == None);
+    contentEncoding = ce;
+    switch (contentEncoding) {
+    case None:
+        Q_UNREACHABLE();
+        break;
+    case Deflate:
+    case GZip: {
+        z_stream *inflateStream = new z_stream;
+        memset(inflateStream, 0, sizeof(z_stream));
+        // "windowBits can also be greater than 15 for optional gzip decoding.
+        // Add 32 to windowBits to enable zlib and gzip decoding with automatic header detection"
+        // http://www.zlib.net/manual.html
+        if (inflateInit2(inflateStream, MAX_WBITS + 32) != Z_OK) {
+            delete inflateStream;
+            inflateStream = nullptr;
+        }
+        decoderPointer = inflateStream;
+        break;
+    }
+    case Brotli:
+#if QT_CONFIG(brotli)
+        decoderPointer = BrotliDecoderCreateInstance(nullptr, nullptr, nullptr);
+#else
+        Q_UNREACHABLE();
+#endif
+        break;
+    case Zstandard:
+#if QT_CONFIG(zstd)
+        decoderPointer = ZSTD_createDStream();
+#else
+        Q_UNREACHABLE();
+#endif
+        break;
+    }
+    if (!decoderPointer) {
+        errorStr = QCoreApplication::translate("QHttp",
+                                               "Failed to initialize the compression decoder.");
+        contentEncoding = QDecompressHelper::None;
+        return false;
+    }
+    return true;
+}
+
+//  from src/network/access/qdecompresshelper.cpp, line 570, as _ZN17QDecompressHelper8readZLibEPcx
+inline qsizetype QDecompressHelper::readZLib(char *data, const qsizetype maxSize)
+{
+    bool triedRawDeflate = false;
+
+    z_stream *inflateStream = toZlibPointer(decoderPointer);
+    static const size_t zlibMaxSize =
+            size_t(std::numeric_limits<decltype(inflateStream->avail_in)>::max());
+
+    QByteArrayView input = compressedDataBuffer.readPointer();
+    if (size_t(input.size()) > zlibMaxSize)
+        input = input.sliced(zlibMaxSize);
+
+    inflateStream->avail_in = input.size();
+    inflateStream->next_in = reinterpret_cast<Bytef *>(const_cast<char *>(input.data()));
+
+    bool bigMaxSize = (zlibMaxSize < size_t(maxSize));
+    qsizetype adjustedAvailableOut = bigMaxSize ? qsizetype(zlibMaxSize) : maxSize;
+    inflateStream->avail_out = adjustedAvailableOut;
+    inflateStream->next_out = reinterpret_cast<Bytef *>(data);
+
+    qsizetype bytesDecoded = 0;
+    do {
+        auto previous_avail_out = inflateStream->avail_out;
+        int ret = inflate(inflateStream, Z_NO_FLUSH);
+        // All negative return codes are errors, in the context of HTTP compression, Z_NEED_DICT is
+        // also an error.
+        // in the case where we get Z_DATA_ERROR this could be because we received raw deflate
+        // compressed data.
+        if (ret == Z_DATA_ERROR && !triedRawDeflate) { Q_UNLIKELY_BRANCH
+            inflateEnd(inflateStream);
+            triedRawDeflate = true;
+            inflateStream->zalloc = Z_NULL;
+            inflateStream->zfree = Z_NULL;
+            inflateStream->opaque = Z_NULL;
+            inflateStream->avail_in = 0;
+            inflateStream->next_in = Z_NULL;
+            int ret = inflateInit2(inflateStream, -MAX_WBITS);
+            if (ret != Z_OK) {
+                return -1;
+            } else {
+                inflateStream->avail_in = input.size();
+                inflateStream->next_in =
+                        reinterpret_cast<Bytef *>(const_cast<char *>(input.data()));
+                continue;
+            }
+        } else if (ret < 0 || ret == Z_NEED_DICT) {
+            return -1;
+        }
+        bytesDecoded += qsizetype(previous_avail_out - inflateStream->avail_out);
+        if (ret == Z_STREAM_END) {
+
+            // If there's more data after the stream then this is probably composed of multiple
+            // streams.
+            if (inflateStream->avail_in != 0) {
+                inflateEnd(inflateStream);
+                Bytef *next_in = inflateStream->next_in;
+                uInt avail_in = inflateStream->avail_in;
+                inflateStream->zalloc = Z_NULL;
+                inflateStream->zfree = Z_NULL;
+                inflateStream->opaque = Z_NULL;
+                if (inflateInit2(inflateStream, MAX_WBITS + 32) != Z_OK) {
+                    delete inflateStream;
+                    decoderPointer = nullptr;
+                    // Failed to reinitialize, so we'll just return what we have
+                    compressedDataBuffer.advanceReadPointer(input.size() - avail_in);
+                    return bytesDecoded;
+                } else {
+                    inflateStream->next_in = next_in;
+                    inflateStream->avail_in = avail_in;
+                    // Keep going to handle the other cases below
+                }
+            } else {
+                // No extra data, stream is at the end. We're done.
+                compressedDataBuffer.advanceReadPointer(input.size());
+                return bytesDecoded;
+            }
+        }
+
+        if (bigMaxSize && inflateStream->avail_out == 0) {
+            // Need to adjust the next_out and avail_out parameters since we reached the end
+            // of the current range
+            bigMaxSize = (zlibMaxSize < size_t(maxSize - bytesDecoded));
+            inflateStream->avail_out = bigMaxSize ? qsizetype(zlibMaxSize) : maxSize - bytesDecoded;
+            inflateStream->next_out = reinterpret_cast<Bytef *>(data + bytesDecoded);
+        }
+
+        if (inflateStream->avail_in == 0 && inflateStream->avail_out > 0) {
+            // Grab the next input!
+            compressedDataBuffer.advanceReadPointer(input.size());
+            input = compressedDataBuffer.readPointer();
+            if (size_t(input.size()) > zlibMaxSize)
+                input = input.sliced(zlibMaxSize);
+            inflateStream->avail_in = input.size();
+            inflateStream->next_in =
+                    reinterpret_cast<Bytef *>(const_cast<char *>(input.data()));
+        }
+    } while (inflateStream->avail_out > 0 && inflateStream->avail_in > 0);
+
+    compressedDataBuffer.advanceReadPointer(input.size() - inflateStream->avail_in);
+
+    return bytesDecoded;
+}
+
+//  from src/network/access/qdecompresshelper.cpp, line 673, as _ZN17QDecompressHelper10readBrotliEPcx
+inline qsizetype QDecompressHelper::readBrotli(char *data, const qsizetype maxSize)
+{
+#if !QT_CONFIG(brotli)
+    Q_UNUSED(data);
+    Q_UNUSED(maxSize);
+    Q_UNREACHABLE();
+#else
+    qint64 bytesDecoded = 0;
+
+    BrotliDecoderState *brotliDecoderState = toBrotliPointer(decoderPointer);
+
+    while (decoderHasData && bytesDecoded < maxSize) {
+        Q_ASSERT(brotliUnconsumedDataPtr || BrotliDecoderHasMoreOutput(brotliDecoderState));
+        if (brotliUnconsumedDataPtr) {
+            Q_ASSERT(brotliUnconsumedAmount);
+            size_t toRead = std::min(size_t(maxSize - bytesDecoded), brotliUnconsumedAmount);
+            memcpy(data + bytesDecoded, brotliUnconsumedDataPtr, toRead);
+            bytesDecoded += toRead;
+            brotliUnconsumedAmount -= toRead;
+            brotliUnconsumedDataPtr += toRead;
+            if (brotliUnconsumedAmount == 0) {
+                brotliUnconsumedDataPtr = nullptr;
+                decoderHasData = false;
+            }
+        }
+        if (BrotliDecoderHasMoreOutput(brotliDecoderState) == BROTLI_TRUE) {
+            brotliUnconsumedDataPtr =
+                    BrotliDecoderTakeOutput(brotliDecoderState, &brotliUnconsumedAmount);
+            decoderHasData = true;
+        }
+    }
+    if (bytesDecoded == maxSize)
+        return bytesDecoded;
+    Q_ASSERT(bytesDecoded < maxSize);
+
+    QByteArrayView input = compressedDataBuffer.readPointer();
+    const uint8_t *encodedPtr = reinterpret_cast<const uint8_t *>(input.data());
+    size_t encodedBytesRemaining = input.size();
+
+    uint8_t *decodedPtr = reinterpret_cast<uint8_t *>(data + bytesDecoded);
+    size_t unusedDecodedSize = size_t(maxSize - bytesDecoded);
+    while (unusedDecodedSize > 0) {
+        auto previousUnusedDecodedSize = unusedDecodedSize;
+        BrotliDecoderResult result = BrotliDecoderDecompressStream(
+                brotliDecoderState, &encodedBytesRemaining, &encodedPtr, &unusedDecodedSize,
+                &decodedPtr, nullptr);
+        bytesDecoded += previousUnusedDecodedSize - unusedDecodedSize;
+
+        switch (result) {
+        Q_UNLIKELY_BRANCH
+        case BROTLI_DECODER_RESULT_ERROR:
+            //: Brotli (compression algorithm) decoding error, e.g. corrupted input or memory allocation problem.
+            errorStr = QCoreApplication::translate("QHttp", "Brotli error: %1")
+                           .arg(QUtf8StringView{BrotliDecoderErrorString(
+                               BrotliDecoderGetErrorCode(brotliDecoderState))});
+            return -1;
+        case BROTLI_DECODER_RESULT_SUCCESS:
+            BrotliDecoderDestroyInstance(brotliDecoderState);
+            decoderPointer = nullptr;
+            compressedDataBuffer.clear();
+            return bytesDecoded;
+        case BROTLI_DECODER_RESULT_NEEDS_MORE_INPUT:
+            compressedDataBuffer.advanceReadPointer(input.size());
+            input = compressedDataBuffer.readPointer();
+            if (!input.isEmpty()) {
+                encodedPtr = reinterpret_cast<const uint8_t *>(input.constData());
+                encodedBytesRemaining = input.size();
+                break;
+            }
+            return bytesDecoded;
+        case BROTLI_DECODER_RESULT_NEEDS_MORE_OUTPUT:
+            // Some data is leftover inside the brotli decoder, remember for next time
+            decoderHasData = BrotliDecoderHasMoreOutput(brotliDecoderState);
+            Q_ASSERT(unusedDecodedSize == 0);
+            break;
+        }
+    }
+    compressedDataBuffer.advanceReadPointer(input.size() - encodedBytesRemaining);
+    return bytesDecoded;
+#endif
+}
+
+//  from src/network/access/qdecompresshelper.cpp, line 755, as _ZN17QDecompressHelper13readZstandardEPcx
+inline qsizetype QDecompressHelper::readZstandard(char *data, const qsizetype maxSize)
+{
+#if !QT_CONFIG(zstd)
+    Q_UNUSED(data);
+    Q_UNUSED(maxSize);
+    Q_UNREACHABLE();
+#else
+    ZSTD_DStream *zstdStream = toZstandardPointer(decoderPointer);
+
+    QByteArrayView input = compressedDataBuffer.readPointer();
+    ZSTD_inBuffer inBuf { input.data(), size_t(input.size()), 0 };
+
+    ZSTD_outBuffer outBuf { data, size_t(maxSize), 0 };
+
+    qsizetype bytesDecoded = 0;
+    while (outBuf.pos < outBuf.size && (inBuf.pos < inBuf.size || decoderHasData)) {
+        size_t retValue = ZSTD_decompressStream(zstdStream, &outBuf, &inBuf);
+        if (ZSTD_isError(retValue)) { Q_UNLIKELY_BRANCH
+            errorStr = QCoreApplication::translate("QHttp", "ZStandard error: %1")
+                            .arg(QUtf8StringView{ZSTD_getErrorName(retValue)});
+                return -1;
+        }
+        decoderHasData = false;
+        bytesDecoded = outBuf.pos;
+        // if pos == size then there may be data left over in internal buffers
+        if (outBuf.pos == outBuf.size) {
+            decoderHasData = true;
+        } else if (inBuf.pos == inBuf.size) {
+            compressedDataBuffer.advanceReadPointer(input.size());
+            input = compressedDataBuffer.readPointer();
+            inBuf = { input.constData(), size_t(input.size()), 0 };
+        }
+    }
+    compressedDataBuffer.advanceReadPointer(inBuf.pos);
+    return bytesDecoded;
+#endif
+}
+
+//  -----------------------------------------------------------------------
+
+//  bool QDecompressHelper::countInternal()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN17QDecompressHelper13countInternalEv(QDecompressHelper *self) {
+  return self->countInternal();
+}
+
+//  bool QDecompressHelper::countInternal(const QByteArray &data)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN17QDecompressHelper13countInternalERK10QByteArray(
+    QDecompressHelper *self,
+    const QByteArray *data) {
+  return self->countInternal(*data);
+}
+
+//  bool QDecompressHelper::countInternal(const QByteDataBuffer &buffer)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN17QDecompressHelper13countInternalERK15QByteDataBuffer(
+    QDecompressHelper *self,
+    const QByteDataBuffer *buffer) {
+  return self->countInternal(*buffer);
+}
+
+//  bool QDecompressHelper::setEncoding(ContentEncoding ce)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN17QDecompressHelper11setEncodingENS_15ContentEncodingE(
+    QDecompressHelper *self,
+    QDecompressHelper::ContentEncoding ce) {
+  return self->setEncoding(ce);
+}
+
+#endif  // QT_CONFIG(http)

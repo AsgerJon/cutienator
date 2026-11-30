@@ -210,3 +210,15 @@ void ritual_set_33QPlaceProposedSearchResultPrivate13searchRequest(
     const QPlaceSearchRequest *value) {
   self->searchRequest = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  QPlaceSearchResultPrivate *QPlaceProposedSearchResultPrivate::clone()
+//      const
+extern "C" Q_DECL_EXPORT
+QPlaceSearchResultPrivate *ritual_own_ZNK33QPlaceProposedSearchResultPrivate5cloneEv(
+    const QPlaceProposedSearchResultPrivate *self) {
+  return self->QPlaceProposedSearchResultPrivate::clone();
+}

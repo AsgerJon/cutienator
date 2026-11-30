@@ -24,6 +24,45 @@
     ],
     "ritual_own_ZN10QtTaskTree20QNetworkReplyWrapper5eventEP6QEvent": [
       "bool", "address", "address"
+    ],
+    "ritual_ZN10QtTaskTree20QNetworkReplyWrapperC1EP7QObject": [
+      "address", "address"
+    ],
+    "ritual_ZN10QtTaskTree20QNetworkReplyWrapper10setRequestERK15QNetworkRequest": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10QtTaskTree20QNetworkReplyWrapper12setOperationEN21QNetworkAccessManager9OperationE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN10QtTaskTree20QNetworkReplyWrapper7setVerbERK10QByteArray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10QtTaskTree20QNetworkReplyWrapper7setDataERK10QByteArray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10QtTaskTree20QNetworkReplyWrapper23setNetworkAccessManagerEP21QNetworkAccessManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK10QtTaskTree20QNetworkReplyWrapper5replyEv": [
+      "address", "address"
+    ],
+    "ritual_ZN10QtTaskTree20QNetworkReplyWrapper5startEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN10QtTaskTree20QNetworkReplyWrapper7startedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN10QtTaskTree20QNetworkReplyWrapper16downloadProgressExx": [
+      "nothing", "address", "long long", "long long"
+    ],
+    "ritual_ZN10QtTaskTree20QNetworkReplyWrapper9sslErrorsERK5QListI9QSslErrorE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10QtTaskTree20QNetworkReplyWrapper4doneENS_10DoneResultE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN10QtTaskTree20QNetworkReplyWrapper5eventEP6QEvent": [
+      "bool", "address", "address"
     ]
   }
 }

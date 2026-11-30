@@ -368,3 +368,453 @@ QImage *ritual_get_28DeclarativeCandlestickSeries12m_brushImage(
 }
 
 #endif  // QT_CONFIG(charts_candlestick_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(charts_candlestick_chart)
+
+//  void DeclarativeCandlestickSeries::axisXChanged(QAbstractAxis *axis)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28DeclarativeCandlestickSeries12axisXChangedEP13QAbstractAxis(
+    DeclarativeCandlestickSeries *self,
+    QAbstractAxis *axis) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "DeclarativeCandlestickSeries")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "axisXChanged(QAbstractAxis *)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "axisXChanged(QAbstractAxis *)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(&axis)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void DeclarativeCandlestickSeries::axisYChanged(QAbstractAxis *axis)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28DeclarativeCandlestickSeries12axisYChangedEP13QAbstractAxis(
+    DeclarativeCandlestickSeries *self,
+    QAbstractAxis *axis) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "DeclarativeCandlestickSeries")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "axisYChanged(QAbstractAxis *)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "axisYChanged(QAbstractAxis *)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(&axis)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void DeclarativeCandlestickSeries::axisXTopChanged(QAbstractAxis *axis)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28DeclarativeCandlestickSeries15axisXTopChangedEP13QAbstractAxis(
+    DeclarativeCandlestickSeries *self,
+    QAbstractAxis *axis) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "DeclarativeCandlestickSeries")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "axisXTopChanged(QAbstractAxis *)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "axisXTopChanged(QAbstractAxis *)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(&axis)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void DeclarativeCandlestickSeries::axisYRightChanged(QAbstractAxis *axis)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28DeclarativeCandlestickSeries17axisYRightChangedEP13QAbstractAxis(
+    DeclarativeCandlestickSeries *self,
+    QAbstractAxis *axis) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "DeclarativeCandlestickSeries")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "axisYRightChanged(QAbstractAxis *)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "axisYRightChanged(QAbstractAxis *)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(&axis)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void DeclarativeCandlestickSeries::clicked(DeclarativeCandlestickSet
+//      *set)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28DeclarativeCandlestickSeries7clickedEP25DeclarativeCandlestickSet(
+    DeclarativeCandlestickSeries *self,
+    DeclarativeCandlestickSet *set) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "DeclarativeCandlestickSeries")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "clicked(DeclarativeCandlestickSet *)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "clicked(DeclarativeCandlestickSet *)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(&set)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void DeclarativeCandlestickSeries::hovered(bool status,
+//      DeclarativeCandlestickSet *set)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28DeclarativeCandlestickSeries7hoveredEbP25DeclarativeCandlestickSet(
+    DeclarativeCandlestickSeries *self,
+    bool status,
+    DeclarativeCandlestickSet *set) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "DeclarativeCandlestickSeries")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "hovered(bool,DeclarativeCandlestickSet *)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "hovered(bool,DeclarativeCandlestickSet *)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(&status)),
+      const_cast<void *>(static_cast<const void *>(&set)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void DeclarativeCandlestickSeries::pressed(DeclarativeCandlestickSet
+//      *set)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28DeclarativeCandlestickSeries7pressedEP25DeclarativeCandlestickSet(
+    DeclarativeCandlestickSeries *self,
+    DeclarativeCandlestickSet *set) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "DeclarativeCandlestickSeries")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "pressed(DeclarativeCandlestickSet *)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "pressed(DeclarativeCandlestickSet *)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(&set)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void DeclarativeCandlestickSeries::released(DeclarativeCandlestickSet
+//      *set)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28DeclarativeCandlestickSeries8releasedEP25DeclarativeCandlestickSet(
+    DeclarativeCandlestickSeries *self,
+    DeclarativeCandlestickSet *set) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "DeclarativeCandlestickSeries")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "released(DeclarativeCandlestickSet *)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "released(DeclarativeCandlestickSet *)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(&set)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void
+//      DeclarativeCandlestickSeries::doubleClicked(DeclarativeCandlestickSet
+//      *set)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28DeclarativeCandlestickSeries13doubleClickedEP25DeclarativeCandlestickSet(
+    DeclarativeCandlestickSeries *self,
+    DeclarativeCandlestickSet *set) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "DeclarativeCandlestickSeries")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "doubleClicked(DeclarativeCandlestickSet *)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "doubleClicked(DeclarativeCandlestickSet *)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(&set)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void DeclarativeCandlestickSeries::brushFilenameChanged(const QString
+//      &brushFilename)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28DeclarativeCandlestickSeries20brushFilenameChangedERK7QString(
+    DeclarativeCandlestickSeries *self,
+    const QString *brushFilename) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "DeclarativeCandlestickSeries")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "brushFilenameChanged(const QString &)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "brushFilenameChanged(const QString &)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(brushFilename)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void DeclarativeCandlestickSeries::onClicked(QCandlestickSet *set)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28DeclarativeCandlestickSeries9onClickedEP15QCandlestickSet(
+    DeclarativeCandlestickSeries *self,
+    QCandlestickSet *set) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "DeclarativeCandlestickSeries")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "onClicked(QCandlestickSet *)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "onClicked(QCandlestickSet *)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(&set)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void DeclarativeCandlestickSeries::onHovered(bool status, QCandlestickSet
+//      *set)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28DeclarativeCandlestickSeries9onHoveredEbP15QCandlestickSet(
+    DeclarativeCandlestickSeries *self,
+    bool status,
+    QCandlestickSet *set) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "DeclarativeCandlestickSeries")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "onHovered(bool,QCandlestickSet *)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "onHovered(bool,QCandlestickSet *)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(&status)),
+      const_cast<void *>(static_cast<const void *>(&set)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void DeclarativeCandlestickSeries::onPressed(QCandlestickSet *set)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28DeclarativeCandlestickSeries9onPressedEP15QCandlestickSet(
+    DeclarativeCandlestickSeries *self,
+    QCandlestickSet *set) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "DeclarativeCandlestickSeries")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "onPressed(QCandlestickSet *)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "onPressed(QCandlestickSet *)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(&set)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void DeclarativeCandlestickSeries::onReleased(QCandlestickSet *set)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28DeclarativeCandlestickSeries10onReleasedEP15QCandlestickSet(
+    DeclarativeCandlestickSeries *self,
+    QCandlestickSet *set) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "DeclarativeCandlestickSeries")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "onReleased(QCandlestickSet *)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "onReleased(QCandlestickSet *)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(&set)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void DeclarativeCandlestickSeries::onDoubleClicked(QCandlestickSet *set)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28DeclarativeCandlestickSeries15onDoubleClickedEP15QCandlestickSet(
+    DeclarativeCandlestickSeries *self,
+    QCandlestickSet *set) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "DeclarativeCandlestickSeries")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "onDoubleClicked(QCandlestickSet *)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "onDoubleClicked(QCandlestickSet *)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(&set)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void DeclarativeCandlestickSeries::handleBrushChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28DeclarativeCandlestickSeries18handleBrushChangedEv(
+    DeclarativeCandlestickSeries *self) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "DeclarativeCandlestickSeries")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "handleBrushChanged()").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "handleBrushChanged()");
+  void *arguments[] = {
+      nullptr,
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+#endif  // QT_CONFIG(charts_candlestick_chart)

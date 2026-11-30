@@ -10,6 +10,9 @@
     "ritual_get_10QRhiVulkan14OffscreenFrame6active": ["bool", "address"],
     "ritual_set_10QRhiVulkan14OffscreenFrame6active": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN10QRhiVulkan14OffscreenFrameC1EP18QRhiImplementation": [
+      "address", "address"
     ]
   }
 }

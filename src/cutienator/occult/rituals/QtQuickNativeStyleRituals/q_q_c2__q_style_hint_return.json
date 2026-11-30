@@ -12,6 +12,8 @@
       "nothing", "address", "int"
     ],
     "ritual_get_4QQC216QStyleHintReturn4type": ["int", "address"],
-    "ritual_set_4QQC216QStyleHintReturn4type": ["nothing", "address", "int"]
+    "ritual_set_4QQC216QStyleHintReturn4type": ["nothing", "address", "int"],
+    "ritual_ZN4QQC216QStyleHintReturnC1Eii": ["address", "int", "int"],
+    "ritual_ZN4QQC216QStyleHintReturnD1Ev": ["nothing", "address"]
   }
 }

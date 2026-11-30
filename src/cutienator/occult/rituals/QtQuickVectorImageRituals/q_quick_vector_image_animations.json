@@ -33,6 +33,15 @@
     "ritual_get_27QQuickVectorImageAnimations8m_paused": ["bool", "address"],
     "ritual_set_27QQuickVectorImageAnimations8m_paused": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN27QQuickVectorImageAnimations12loopsChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN27QQuickVectorImageAnimations14enabledChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN27QQuickVectorImageAnimations13pausedChangedEv": [
+      "nothing", "address"
     ]
   }
 }

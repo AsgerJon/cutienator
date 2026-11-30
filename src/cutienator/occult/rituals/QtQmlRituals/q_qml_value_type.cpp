@@ -239,3 +239,69 @@ void ritual_set_13QQmlValueType19m_dynamicMetaObject(
     QMetaObject *value) {
   self->m_dynamicMetaObject = value;
 }
+
+//  Added by hand on 2026-11-30: the rituals of QHash<int, QQmlValueType *>,
+//  which the cute class calls; written as the generator writes those of
+//  other maps.
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<int, QQmlValueType *>: QHash<int, QQmlValueType *>()
+extern "C" Q_DECL_EXPORT
+QHash<int, QQmlValueType *> *ritual_map_make_QHash_int_QQmlValueType_ptr() {
+  return new QHash<int, QQmlValueType *>();
+}
+
+//  QHash<int, QQmlValueType *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_int_QQmlValueType_ptr(
+    QHash<int, QQmlValueType *> *self,
+    int key,
+    QQmlValueType *value) {
+  self->insert(key, value);
+}
+
+//  QHash<int, QQmlValueType *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_int_QQmlValueType_ptr(
+    const QHash<int, QQmlValueType *> *self) {
+  return self->size();
+}
+
+//  QHash<int, QQmlValueType *>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QHash_int_QQmlValueType_ptr(
+    const QHash<int, QQmlValueType *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<int, QQmlValueType *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QQmlValueType *ritual_map_value_QHash_int_QQmlValueType_ptr(
+    const QHash<int, QQmlValueType *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<int, QQmlValueType *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_int_QQmlValueType_ptr(
+    const QHash<int, QQmlValueType *> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QHash<int, QQmlValueType *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QQmlValueType *ritual_map_get_QHash_int_QQmlValueType_ptr(
+    const QHash<int, QQmlValueType *> *self,
+    int key) {
+  return self->value(key);
+}
+
+//  QHash<int, QQmlValueType *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_int_QQmlValueType_ptr(QHash<int, QQmlValueType *> *self) {
+  delete self;
+}

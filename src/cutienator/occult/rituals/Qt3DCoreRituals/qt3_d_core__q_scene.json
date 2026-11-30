@@ -47,6 +47,12 @@
     "ritual_take_Qt3DCore_QScene": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK8Qt3DCore6QScene10lookupNodeENS_7QNodeIdE": [
       "address", "address", "address"
+    ],
+    "ritual_ZNK8Qt3DCore6QScene11lookupNodesERK5QListINS_7QNodeIdEE": [
+      "address", "address", "address"
+    ],
+    "ritual_ZNK8Qt3DCore6QScene20entitiesForComponentENS_7QNodeIdE": [
+      "address", "address", "address"
     ]
   }
 }

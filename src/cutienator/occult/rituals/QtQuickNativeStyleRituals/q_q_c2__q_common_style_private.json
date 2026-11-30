@@ -42,6 +42,27 @@
     ],
     "ritual_set_4QQC219QCommonStylePrivate21tabBarcloseButtonIcon": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZNK4QQC219QCommonStylePrivate19calculateElidedTextERK7QStringRK11QTextOptionRK5QFontRK5QRect6QFlagsIN2Qt13AlignmentFlagEENSE_13TextElideModeEibP7QPointF": [
+      "text", "address", "text", "address", "address", "address", "int", "int", "int", "bool", "address"
+    ],
+    "ritual_ZNK4QQC219QCommonStylePrivate16viewItemDrawTextEP8QPainterPKNS_20QStyleOptionViewItemERK5QRect": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_ZNK4QQC219QCommonStylePrivate14viewItemLayoutEPKNS_20QStyleOptionViewItemEP5QRectS5_S5_b": [
+      "nothing", "address", "address", "address", "address", "address", "bool"
+    ],
+    "ritual_ZNK4QQC219QCommonStylePrivate12viewItemSizeEPKNS_20QStyleOptionViewItemEi": [
+      "address", "address", "address", "int"
+    ],
+    "ritual_ZNK4QQC219QCommonStylePrivate19toolButtonElideTextEPKNS_22QStyleOptionToolButtonERK5QRecti": [
+      "text", "address", "address", "address", "int"
+    ],
+    "ritual_take_QQC2_QCommonStylePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_own_ZNK4QQC219QCommonStylePrivate9tabLayoutEPKNS_15QStyleOptionTabEP5QRectS5_": [
+      "nothing", "address", "address", "address", "address"
     ]
   }
 }

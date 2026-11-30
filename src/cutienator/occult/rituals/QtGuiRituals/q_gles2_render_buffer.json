@@ -37,6 +37,7 @@
     ],
     "ritual_set_18QGles2RenderBuffer10generation": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_ZN18QGles2RenderBuffer6createEv": ["bool", "address"]
   }
 }

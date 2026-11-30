@@ -225,3 +225,69 @@ void ritual_set_17QTextEditMimeData8fragment(
 
 #endif  // QT_CONFIG(widgettextcontrol)
 #endif  // QT_CONFIG(widgettextcontrol)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(widgettextcontrol)
+#if QT_CONFIG(widgettextcontrol)
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from src/widgets/widgets/qwidgettextcontrol.cpp, line 3471, as _ZNK17QTextEditMimeData7formatsEv
+#if !defined(QT_NO_TEXTCONTROL)
+inline QStringList QTextEditMimeData::formats() const
+{
+    if (!fragment.isEmpty()) {
+        constexpr auto size = supportedMimeTypes.count();
+        QStringList ret;
+        ret.reserve(size);
+        for (int i = 0; i < size; ++i)
+            ret.emplace_back(QLatin1StringView(supportedMimeTypes.at(i)));
+
+        return ret;
+    }
+
+    return QMimeData::formats();
+}
+#endif  // !defined(QT_NO_TEXTCONTROL)
+
+//  from src/widgets/widgets/qwidgettextcontrol.cpp, line 3489, as _ZNK17QTextEditMimeData9hasFormatERK7QString
+#if !defined(QT_NO_TEXTCONTROL)
+inline bool QTextEditMimeData::hasFormat(const QString &format) const
+{
+    if (!fragment.isEmpty()) {
+        constexpr auto size = supportedMimeTypes.count();
+        for (int i = 0; i < size; ++i) {
+            if (format == QLatin1StringView(supportedMimeTypes.at(i)))
+                return true;
+        }
+        return false;
+    }
+
+    return QMimeData::hasFormat(format);
+}
+#endif  // !defined(QT_NO_TEXTCONTROL)
+
+//  -----------------------------------------------------------------------
+
+#if !defined(QT_NO_TEXTCONTROL)
+//  QTextEditMimeData::QTextEditMimeData(const QTextDocumentFragment
+//      &aFragment)
+extern "C" Q_DECL_EXPORT
+QTextEditMimeData *ritual_ZN17QTextEditMimeDataC1ERK21QTextDocumentFragment(
+    const QTextDocumentFragment *aFragment) {
+  return new QTextEditMimeData(*aFragment);
+}
+#endif  // !defined(QT_NO_TEXTCONTROL)
+
+#endif  // QT_CONFIG(widgettextcontrol)
+#endif  // QT_CONFIG(widgettextcontrol)

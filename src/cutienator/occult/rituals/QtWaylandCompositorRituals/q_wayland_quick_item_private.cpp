@@ -714,7 +714,7 @@ void ritual_own_ZN24QWaylandQuickItemPrivate5lowerEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#if QT_CONFIG(wayland_compositor_quick)
+#if QT_CONFIG(wayland_compositor_quick) && __has_include(<wayland-server-core.h>)
 #include <QtCore/qobjectdefs.h>
 #include <QtGui/qmatrix4x4.h>
 #include <QtCore/qlist.h>
@@ -981,4 +981,4 @@ void ritual_set_24QWaylandQuickItemPrivate13touchingSeats(
   self->touchingSeats = *value;
 }
 
-#endif  // QT_CONFIG(wayland_compositor_quick)
+#endif  // QT_CONFIG(wayland_compositor_quick) && __has_include(<wayland-server-core.h>)

@@ -144,3 +144,483 @@ void ritual_set_10Qt3DRender6Render16TrianglesVisitor8m_nodeId(
     const Qt3DCore::QNodeId *value) {
   self->m_nodeId = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <Qt3DRender/private/trianglesvisitor_p.h>
+#include <Qt3DCore/qentity.h>
+#include <Qt3DRender/qgeometryrenderer.h>
+#include <Qt3DRender/private/managers_p.h>
+#include <Qt3DRender/private/nodemanagers_p.h>
+#include <Qt3DRender/private/buffermanager_p.h>
+#include <Qt3DRender/private/pickingproxy_p.h>
+#include <Qt3DRender/private/geometryrenderer_p.h>
+#include <Qt3DRender/private/geometryrenderermanager_p.h>
+#include <Qt3DRender/private/geometry_p.h>
+#include <Qt3DRender/private/attribute_p.h>
+#include <Qt3DRender/private/buffer_p.h>
+#include <Qt3DRender/private/visitorutils_p.h>
+#include <Qt3DRender/private/bufferutils_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qt3d/src/render/backend/trianglesvisitor.cpp, line 30, as local:trianglesvisitor.cpp:isTriangleBased
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+namespace {
+inline bool isTriangleBased(Qt3DRender::QGeometryRenderer::PrimitiveType type) noexcept
+{
+    switch (type) {
+    case Qt3DRender::QGeometryRenderer::Triangles:
+    case Qt3DRender::QGeometryRenderer::TriangleStrip:
+    case Qt3DRender::QGeometryRenderer::TriangleFan:
+    case Qt3DRender::QGeometryRenderer::TrianglesAdjacency:
+    case Qt3DRender::QGeometryRenderer::TriangleStripAdjacency:
+        return true;
+    default:
+        return false;
+    }
+}
+}  // namespace
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/backend/trianglesvisitor.cpp, line 48, as local:trianglesvisitor.cpp:traverseTrianglesIndexed
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+namespace {
+inline template<typename index, typename vertex>
+void traverseTrianglesIndexed(index *indices,
+                              vertex *vertices,
+                              const BufferInfo &indexInfo,
+                              const BufferInfo &vertexInfo,
+                              TrianglesVisitor* visitor)
+{
+    uint i = 0;
+    const uint maxVerticesDataSize = qMin(vertexInfo.dataSize, 3U);
+    const uint verticesStride = vertexInfo.byteStride ? vertexInfo.byteStride / sizeof(vertex) : maxVerticesDataSize;
+
+    uint ndx[3];
+    Vector3D abc[3];
+    while (i < indexInfo.count) {
+        for (uint u = 0; u < 3; ++u) {
+            ndx[u] = indices[i + u];
+            uint idx = ndx[u] * verticesStride;
+            for (uint j = 0; j < maxVerticesDataSize; ++j) {
+                abc[u][j] = vertices[idx + j];
+            }
+        }
+        visitor->visit(ndx[2], abc[2], ndx[1], abc[1], ndx[0], abc[0]);
+        i += 3;
+    }
+}
+}  // namespace
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/backend/trianglesvisitor.cpp, line 75, as local:trianglesvisitor.cpp:traverseTriangles
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+namespace {
+inline template<typename vertex>
+void traverseTriangles(vertex *vertices,
+                       const BufferInfo &vertexInfo,
+                       TrianglesVisitor* visitor)
+{
+    uint i = 0;
+
+    const uint maxVerticesDataSize = qMin(vertexInfo.dataSize, 3U);
+    const uint verticesStride = vertexInfo.byteStride ? vertexInfo.byteStride / sizeof(vertex) : maxVerticesDataSize;
+
+    uint ndx[3];
+    Vector3D abc[3];
+    while (i < vertexInfo.count) {
+        for (uint u = 0; u < 3; ++u) {
+            ndx[u] = (i + u);
+            uint idx = ndx[u] * verticesStride;
+            for (uint j = 0; j < maxVerticesDataSize; ++j) {
+                abc[u][j] = vertices[idx + j];
+            }
+        }
+        visitor->visit(ndx[2], abc[2], ndx[1], abc[1], ndx[0], abc[0]);
+        i += 3;
+    }
+}
+}  // namespace
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/backend/trianglesvisitor.cpp, line 100, as local:trianglesvisitor.cpp:checkDegenerate
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+namespace {
+static inline bool checkDegenerate(const uint ndx[3], const uint idx, const uint u)
+{
+    for (uint j = 0; j < u; ++j) {
+        if (idx == ndx[j])
+            return true;
+    }
+    return false;
+}
+}  // namespace
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/backend/trianglesvisitor.cpp, line 110, as local:trianglesvisitor.cpp:traverseTriangleStripIndexed
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+namespace {
+inline template<typename index, typename vertex>
+void traverseTriangleStripIndexed(index *indices,
+                                  vertex *vertices,
+                                  const BufferInfo &indexInfo,
+                                  const BufferInfo &vertexInfo,
+                                  TrianglesVisitor* visitor)
+{
+    uint i = 0;
+    const uint maxVerticesDataSize = qMin(vertexInfo.dataSize, 3U);
+    const uint verticesStride = vertexInfo.byteStride ? vertexInfo.byteStride / sizeof(vertex) : maxVerticesDataSize;
+
+    uint ndx[3];
+    Vector3D abc[3];
+    while (i < indexInfo.count - 2) {
+        if (indexInfo.restartEnabled && indexInfo.restartIndexValue == static_cast<int>(indices[i + 2])) {
+            i += 3;
+            continue;
+        }
+        bool degenerate = false;
+        for (uint u = 0; u < 3; ++u) {
+            ndx[u] = indices[i + u];
+            if (checkDegenerate(ndx, ndx[u], u)) {
+                degenerate = true;
+                break;
+            }
+            uint idx = ndx[u] * verticesStride;
+            for (uint j = 0; j < maxVerticesDataSize; ++j)
+                abc[u][j] = vertices[idx + j];
+        }
+        if (!degenerate)
+            visitor->visit(ndx[2], abc[2], ndx[1], abc[1], ndx[0], abc[0]);
+        ++i;
+    }
+}
+}  // namespace
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/backend/trianglesvisitor.cpp, line 146, as local:trianglesvisitor.cpp:traverseTriangleStrip
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+namespace {
+inline template<typename vertex>
+void traverseTriangleStrip(vertex *vertices,
+                           const BufferInfo &vertexInfo,
+                           TrianglesVisitor* visitor)
+{
+    uint i = 0;
+
+    const uint maxVerticesDataSize = qMin(vertexInfo.dataSize, 3U);
+    const uint verticesStride = vertexInfo.byteStride ? vertexInfo.byteStride / sizeof(vertex) : maxVerticesDataSize;
+
+    uint ndx[3];
+    Vector3D abc[3];
+    while (i < vertexInfo.count - 2) {
+        for (uint u = 0; u < 3; ++u) {
+            ndx[u] = (i + u);
+            uint idx = ndx[u] * verticesStride;
+            for (uint j = 0; j < maxVerticesDataSize; ++j) {
+                abc[u][j] = vertices[idx + j];
+            }
+        }
+        visitor->visit(ndx[2], abc[2], ndx[1], abc[1], ndx[0], abc[0]);
+        ++i;
+    }
+}
+}  // namespace
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/backend/trianglesvisitor.cpp, line 172, as local:trianglesvisitor.cpp:traverseTriangleFanIndexed
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+namespace {
+inline template<typename index, typename vertex>
+void traverseTriangleFanIndexed(index *indices,
+                                vertex *vertices,
+                                const BufferInfo &indexInfo,
+                                const BufferInfo &vertexInfo,
+                                TrianglesVisitor* visitor)
+{
+    const uint maxVerticesDataSize = qMin(vertexInfo.dataSize, 3U);
+    const uint verticesStride = vertexInfo.byteStride ? vertexInfo.byteStride / sizeof(vertex) : maxVerticesDataSize;
+
+    uint ndx[3];
+    Vector3D abc[3];
+
+    for (uint j = 0; j < maxVerticesDataSize; ++j) {
+        abc[0][j] = vertices[static_cast<int>(indices[0]) * verticesStride + j];
+    }
+    ndx[0] = indices[0];
+    uint i = 1;
+    while (i < indexInfo.count - 1) {
+        if (indexInfo.restartEnabled && indexInfo.restartIndexValue == static_cast<int>(indices[i + 1])) {
+            ndx[0] = indices[i + 2];
+            i += 3;
+            continue;
+        }
+        for (uint u = 0; u < 2; ++u) {
+            ndx[u + 1] = indices[i + u];
+            uint idx = ndx[u + 1] * verticesStride;
+            for (uint j = 0; j < maxVerticesDataSize; ++j) {
+                abc[u + 1][j] = vertices[idx + j];
+            }
+        }
+        visitor->visit(ndx[2], abc[2], ndx[1], abc[1], ndx[0], abc[0]);
+        ++i;
+    }
+}
+}  // namespace
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/backend/trianglesvisitor.cpp, line 209, as local:trianglesvisitor.cpp:traverseTriangleFan
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+namespace {
+inline template<typename vertex>
+void traverseTriangleFan(vertex *vertices,
+                         const BufferInfo &vertexInfo,
+                         TrianglesVisitor* visitor)
+{
+    const uint maxVerticesDataSize = qMin(vertexInfo.dataSize, 3U);
+    const uint verticesStride = vertexInfo.byteStride ? vertexInfo.byteStride / sizeof(vertex) : maxVerticesDataSize;
+
+    uint ndx[3];
+    Vector3D abc[3];
+
+    for (uint j = 0; j < maxVerticesDataSize; ++j) {
+        abc[0][j] = vertices[j];
+    }
+    ndx[0] = 0;
+
+    uint i = 1;
+    while (i < vertexInfo.count - 1) {
+        for (uint u = 0; u < 2; ++u) {
+            ndx[u + 1] = (i + u);
+            uint idx = ndx[u + 1] * verticesStride;
+            for (uint j = 0; j < maxVerticesDataSize; ++j) {
+                abc[u + 1][j] = vertices[idx + j];
+            }
+        }
+        visitor->visit(ndx[2], abc[2], ndx[1], abc[1], ndx[0], abc[0]);
+        i += 1;
+    }
+}
+}  // namespace
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/backend/trianglesvisitor.cpp, line 240, as local:trianglesvisitor.cpp:traverseTriangleAdjacencyIndexed
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+namespace {
+inline template<typename index, typename vertex>
+void traverseTriangleAdjacencyIndexed(index *indices,
+                                      vertex *vertices,
+                                      const BufferInfo &indexInfo,
+                                      const BufferInfo &vertexInfo,
+                                      TrianglesVisitor* visitor)
+{
+    uint i = 0;
+    const uint maxVerticesDataSize = qMin(vertexInfo.dataSize, 3U);
+    const uint verticesStride = vertexInfo.byteStride ? vertexInfo.byteStride / sizeof(vertex) : maxVerticesDataSize;
+
+    uint ndx[3];
+    Vector3D abc[3];
+    while (i < indexInfo.count) {
+        for (uint u = 0; u < 6; u += 2) {
+            ndx[u / 2] = indices[i + u];
+            uint idx = ndx[u / 2] * verticesStride;
+            for (uint j = 0; j < maxVerticesDataSize; ++j) {
+                abc[u / 2][j] = vertices[idx + j];
+            }
+        }
+        visitor->visit(ndx[2], abc[2], ndx[1], abc[1], ndx[0], abc[0]);
+        i += 6;
+    }
+}
+}  // namespace
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/backend/trianglesvisitor.cpp, line 267, as local:trianglesvisitor.cpp:traverseTriangleAdjacency
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+namespace {
+inline template<typename Vertex>
+void traverseTriangleAdjacency(Vertex *vertices,
+                               const BufferInfo &vertexInfo,
+                               TrianglesVisitor* visitor)
+{
+    uint i = 0;
+
+    const uint maxVerticesDataSize = qMin(vertexInfo.dataSize, 3U);
+    const uint verticesStride = vertexInfo.byteStride ? vertexInfo.byteStride / sizeof(Vertex) : maxVerticesDataSize;
+
+    uint ndx[3];
+    Vector3D abc[3];
+    while (i < vertexInfo.count) {
+        for (uint u = 0; u < 6; u += 2) {
+            ndx[u / 2] = (i + u);
+            uint idx = ndx[u / 2] * verticesStride;
+            for (uint j = 0; j < maxVerticesDataSize; ++j) {
+                abc[u / 2][j] = vertices[idx + j];
+            }
+        }
+        visitor->visit(ndx[2], abc[2], ndx[1], abc[1], ndx[0], abc[0]);
+        i += 6;
+    }
+}
+}  // namespace
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/backend/trianglesvisitor.cpp, line 345, as local:trianglesvisitor.cpp:IndexedVertexExecutor
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+namespace {
+template<typename Index, typename Visitor>
+struct IndexedVertexExecutor
+{
+    template<typename Vertex>
+    void operator ()(const BufferInfo &vertexInfo, Vertex * vertices)
+    {
+        switch (m_primitiveType) {
+        case Qt3DRender::QGeometryRenderer::Triangles:
+            traverseTrianglesIndexed(m_indices, vertices, m_indexBufferInfo, vertexInfo, m_visitor);
+            return;
+        case Qt3DRender::QGeometryRenderer::TriangleStrip:
+            traverseTriangleStripIndexed(m_indices, vertices, m_indexBufferInfo, vertexInfo, m_visitor);
+            return;
+        case Qt3DRender::QGeometryRenderer::TriangleFan:
+            traverseTriangleFanIndexed(m_indices, vertices, m_indexBufferInfo, vertexInfo, m_visitor);
+            return;
+        case Qt3DRender::QGeometryRenderer::TrianglesAdjacency:
+            traverseTriangleAdjacencyIndexed(m_indices, vertices, m_indexBufferInfo, vertexInfo, m_visitor);
+            return;
+        case Qt3DRender::QGeometryRenderer::TriangleStripAdjacency: // fall through
+        default:
+            return;
+        }
+    }
+
+    BufferInfo m_indexBufferInfo;
+    Index *m_indices;
+    Qt3DRender::QGeometryRenderer::PrimitiveType m_primitiveType;
+    Visitor* m_visitor;
+};
+}  // namespace
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/backend/trianglesvisitor.cpp, line 376, as local:trianglesvisitor.cpp:IndexExecutor
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+namespace {
+template<typename Visitor>
+struct IndexExecutor
+{
+    template<typename Index>
+    void operator ()( const BufferInfo &indexInfo, Index *indices)
+    {
+        IndexedVertexExecutor<Index, Visitor> exec;
+        exec.m_primitiveType = m_primitiveType;
+        exec.m_indices = indices;
+        exec.m_indexBufferInfo = indexInfo;
+        exec.m_visitor = m_visitor;
+        Qt3DRender::Render::Visitor::processBuffer(m_vertexBufferInfo, exec);
+    }
+
+    BufferInfo m_vertexBufferInfo;
+    Qt3DRender::QGeometryRenderer::PrimitiveType m_primitiveType;
+    Visitor* m_visitor;
+};
+}  // namespace
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/backend/trianglesvisitor.cpp, line 395, as local:trianglesvisitor.cpp:VertexExecutor
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+namespace {
+template<typename Visitor>
+struct VertexExecutor
+{
+    template<typename Vertex>
+    void operator ()(const BufferInfo &vertexInfo, Vertex *vertices)
+    {
+        switch (m_primitiveType) {
+        case Qt3DRender::QGeometryRenderer::Triangles:
+            traverseTriangles(vertices, vertexInfo, m_visitor);
+            return;
+        case Qt3DRender::QGeometryRenderer::TriangleStrip:
+            traverseTriangleStrip(vertices, vertexInfo, m_visitor);
+            return;
+        case Qt3DRender::QGeometryRenderer::TriangleFan:
+            traverseTriangleFan(vertices, vertexInfo, m_visitor);
+            return;
+        case Qt3DRender::QGeometryRenderer::TrianglesAdjacency:
+            traverseTriangleAdjacency(vertices, vertexInfo, m_visitor);
+            return;
+        case Qt3DRender::QGeometryRenderer::TriangleStripAdjacency:     // fall through
+        default:
+            return;
+        }
+    }
+
+    Qt3DRender::QGeometryRenderer::PrimitiveType m_primitiveType;
+    Visitor* m_visitor;
+};
+}  // namespace
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/backend/trianglesvisitor.cpp, line 427, as _ZN10Qt3DRender6Render16TrianglesVisitorD2Ev
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+inline TrianglesVisitor::~TrianglesVisitor()
+{
+
+}
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/backend/trianglesvisitor.cpp, line 432, as _ZN10Qt3DRender6Render16TrianglesVisitor5applyEPKN8Qt3DCore7QEntityE
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+inline void TrianglesVisitor::apply(const Qt3DCore::QEntity *entity)
+{
+    GeometryRenderer *renderer = m_manager->geometryRendererManager()->lookupResource(entity->id());
+    apply(renderer, entity->id());
+}
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/backend/trianglesvisitor.cpp, line 438, as _ZN10Qt3DRender6Render16TrianglesVisitor5applyEPKNS0_16GeometryRendererEN8Qt3DCore7QNodeIdE
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+inline void TrianglesVisitor::apply(const GeometryRenderer *renderer, const Qt3DCore::QNodeId id)
+{
+    m_nodeId = id;
+    if (renderer && renderer->instanceCount() == 1 && isTriangleBased(renderer->primitiveType())) {
+        Visitor::visitPrimitives<GeometryRenderer, VertexExecutor<TrianglesVisitor>,
+                IndexExecutor<TrianglesVisitor>, TrianglesVisitor>(m_manager, renderer, this);
+    }
+}
+}  // namespace Qt3DRender::Render
+
+//  -----------------------------------------------------------------------
+
+//  Qt3DRender::Render::TrianglesVisitor::TrianglesVisitor(NodeManagers
+//      *manager)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::TrianglesVisitor *ritual_ZN10Qt3DRender6Render16TrianglesVisitorC1EPNS0_12NodeManagersE(
+    Qt3DRender::Render::NodeManagers *manager) {
+  return new CuteQt3DRender_Render_TrianglesVisitor(manager);
+}

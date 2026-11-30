@@ -97,6 +97,7 @@ void ritual_ZN23QBluetoothServerPrivate16_q_newConnectionEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
+#if QT_CONFIG(bluez)
 //  QBluetoothServerPrivate::QBluetoothServerPrivate(const
 //      QBluetoothServerPrivate &other)
 extern "C" Q_DECL_EXPORT
@@ -220,4 +221,6 @@ void ritual_set_23QBluetoothServerPrivate14socketNotifier(
     QSocketNotifier *value) {
   self->socketNotifier = value;
 }
+#endif  // QT_CONFIG(bluez)
+
 #endif  // QT_CONFIG(bluez)

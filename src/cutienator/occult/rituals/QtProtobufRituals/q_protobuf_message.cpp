@@ -168,3 +168,14 @@ const QProtobufMessagePrivate *ritual_ZNK16QProtobufMessage6d_funcEv(
     const QProtobufMessage *self) {
   return self->d_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  QList<qint32> QProtobufMessage::unknownFieldNumbers() const
+extern "C" Q_DECL_EXPORT
+QList<qint32> *ritual_ZNK16QProtobufMessage19unknownFieldNumbersEv(
+    const QProtobufMessage *self) {
+  return new QList<qint32>(self->unknownFieldNumbers());
+}

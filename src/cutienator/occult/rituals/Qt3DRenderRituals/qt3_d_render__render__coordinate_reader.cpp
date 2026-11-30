@@ -103,3 +103,36 @@ void ritual_set_10Qt3DRender6Render16CoordinateReader12m_bufferInfo(
     const Qt3DRender::Render::BufferInfo *value) {
   self->m_bufferInfo = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#include <QtCore/qstring.h>
+#include <QtGui/qvectornd.h>
+
+//  bool Qt3DRender::Render::CoordinateReader::setGeometry(const
+//      GeometryRenderer *renderer, const QString &attributeName)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN10Qt3DRender6Render16CoordinateReader11setGeometryEPKNS0_16GeometryRendererERK7QString(
+    Qt3DRender::Render::CoordinateReader *self,
+    const Qt3DRender::Render::GeometryRenderer *renderer,
+    const QString *attributeName) {
+  return self->setGeometry(renderer, *attributeName);
+}
+
+//  Vector4D Qt3DRender::Render::CoordinateReader::getCoordinate(uint
+//      vertexIndex)
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_ZN10Qt3DRender6Render16CoordinateReader13getCoordinateEj(
+    Qt3DRender::Render::CoordinateReader *self,
+    uint vertexIndex) {
+  return new QVector4D([](const auto &value) -> QVector4D {
+    if constexpr (std::is_same_v<
+        std::decay_t<decltype(value)>, QVector4D>) {
+      return value;
+    } else {
+      return value.toQVector4D();
+    }
+  }(self->getCoordinate(vertexIndex)));
+}

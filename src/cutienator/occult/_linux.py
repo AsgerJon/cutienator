@@ -5,13 +5,14 @@ from __future__ import annotations
 
 import ctypes
 import os
+import struct
 
 from typing import TYPE_CHECKING
 
 from . import System
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Tuple
+  from typing import Dict, Optional, Tuple
 
   Paths = Tuple[str, ...]
 
@@ -37,6 +38,95 @@ class Linux(System):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def readDynamicNames(path: str) -> Tuple[Paths, Optional[str]]:
+    """
+    Reads the names a shared object gives in its dynamic section: the
+    name of each shared object it needs, as 'libzstd.so.1', in the order
+    it lists them, and its own name, as the loader knows it, for
+    'libzstd.so.1.5.7' 'libzstd.so.1'. This is what 'readelf -d' shows
+    as 'NEEDED' and 'SONAME', read here in Python, since 'readelf' is
+    not on every machine.
+
+    Parameters
+    ----------
+
+    path : str
+      The shared object.
+
+    Returns
+    -------
+
+    Tuple[Paths, Optional[str]]
+      The names it needs, and its own name, or None when it gives none.
+
+    Raises
+    ------
+
+    ValueError
+      The file is no ELF file, or has no dynamic section.
+    """
+    with open(path, 'rb') as file:
+      ident = file.read(16)
+      if len(ident) < 16 or ident[:4] != b'\x7fELF':
+        raise ValueError("'%s' is no ELF file" % path)
+      order = '<' if ident[5] == 1 else '>'
+      #  64 bits or 32: the layout of the header, of a segment's entry
+      #  and of an entry of the dynamic section, and where in a segment's
+      #  entry its kind, offset, address and size in the file stand.
+      if ident[4] == 2:
+        header, segment, entry = 'HHIQQQIHHHHHH', 'IIQQQQQQ', 'qQ'
+        places = (0, 2, 3, 5)
+      else:
+        header, segment, entry = 'HHIIIIIHHHHHH', 'IIIIIIII', 'iI'
+        places = (0, 1, 2, 4)
+      fields = struct.unpack(order + header,
+                             file.read(struct.calcsize(order + header)))
+      tableOffset, segmentSize = fields[4], fields[8]
+      segmentCount = fields[9]
+      loads, dynamic = [], None
+      for index in range(segmentCount):
+        file.seek(tableOffset + index * segmentSize)
+        raw = file.read(struct.calcsize(order + segment))
+        values = struct.unpack(order + segment, raw)
+        kind, offset, address, size = (values[place] for place in places)
+        if kind == 1:
+          loads.append((address, offset, size))
+        elif kind == 2:
+          dynamic = (offset, size)
+      if dynamic is None:
+        raise ValueError("'%s' has no dynamic section" % path)
+      entrySize = struct.calcsize(order + entry)
+      file.seek(dynamic[0])
+      body = file.read(dynamic[1])
+      needed, ownName, strings = [], None, None
+      for start in range(0, len(body) - entrySize + 1, entrySize):
+        tag, value = struct.unpack(order + entry,
+                                   body[start:start + entrySize])
+        if tag == 0:
+          break
+        if tag == 1:
+          needed.append(value)
+        elif tag == 14:
+          ownName = value
+        elif tag == 5:
+          strings = value
+      if strings is None:
+        raise ValueError("'%s' has no table of names" % path)
+      #  The table is given by its address once loaded; the segment
+      #  loaded there says where in the file it lies.
+      for address, offset, size in loads:
+        if address <= strings < address + size:
+          strings = strings - address + offset
+          break
+
+      def readName(index: int) -> str:
+        file.seek(strings + index)
+        return file.read(4096).split(b'\0', 1)[0].decode()
+
+      names = (*(readName(index) for index in needed),)
+      return names, None if ownName is None else readName(ownName)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -44,6 +134,13 @@ class Linux(System):
   #  Class Variables
   #  What 'sys.platform' is on Linux.
   __platform_name__ = 'linux'
+  #  The runtime of C and C++, which 'clang++' joins a target file to by
+  #  itself, from its own folders: 'readOutsideLibraries' leaves out a
+  #  library whose name starts so.
+  __runtime_names__ = (
+      'libc.so.', 'libm.so.', 'libstdc++.so.', 'libgcc_s.so.', 'ld-linux',
+      'libc++.so.', 'libc++abi.so.', 'libunwind.so.', 'libpthread.so.',
+      'libdl.so.', 'librt.so.')
 
   #  Fallback Variables
 
@@ -166,6 +263,64 @@ class Linux(System):
         '-Wl,--no-undefined', '-Wl,-rpath,%s' % qtFolder,
         '-Wl,--version-script=%s' % offers, '-Wl,--as-needed',
     )
+
+  def readOutsideLibraries(self, qtFile: str) -> Paths:
+    """
+    Gives the shared objects outside Qt that one Qt shared object needs,
+    as its dynamic section names them, but the runtime of C and C++,
+    which 'clang++' joins to by itself, by the full path the loader of
+    this machine finds each at. The Qt shared object is opened for it,
+    and the loader finds them as it would for a program: by the folders
+    the Qt shared object names, where Qt's own installer puts ICU beside
+    Qt, then by the folders of the machine. Each is then found among the
+    files this process has open, by the name it gives itself.
+
+    A full path, and not a '-l' flag, since the linker looks only in its
+    own folders, which need not be those of the loader. Each is handed
+    to the linker after '-Wl,--as-needed', so the target file names only
+    those it calls into.
+
+    Raises
+    ------
+
+    OSError
+      The Qt shared object cannot be opened here.
+
+    LookupError
+      A shared object it needs is open under no file of that name.
+    """
+    needed, _ = self.readDynamicNames(qtFile)
+    outside = [
+        name for name in needed if not name.startswith(
+            ('libQt6', *self.__runtime_names__))]
+    if not outside:
+      return ()
+    ctypes.CDLL(qtFile)
+    found = {}  # type: Dict[str, str]
+    seen = set()
+    with open('/proc/self/maps') as file:
+      for line in file:
+        #  A file is mapped in several pieces, one line each.
+        fields = line.split(None, 5)
+        path = fields[5].strip() if len(fields) == 6 else ''
+        if not path.startswith('/') or path in seen:
+          continue
+        seen.add(path)
+        try:
+          _, ownName = self.readDynamicNames(path)
+        except (OSError, ValueError, struct.error):
+          #  This branch is reached by the following:
+          #  - A file this process has open that is no shared object, as a
+          #    file of the locale, or one gone since it was opened
+          continue
+        if ownName in outside and ownName not in found:
+          found[ownName] = path
+    for name in outside:
+      if name not in found:
+        infoSpec = """'%s' needs '%s', which this process has open under
+        no file of that name."""
+        raise LookupError(' '.join((infoSpec % (qtFile, name)).split()))
+    return (*(found[name] for name in outside),)
 
   def prepareOpening(self, *qtFiles: str) -> None:
     """

@@ -39,6 +39,9 @@
     ],
     "ritual_set_26QOpenGLEngineSharedShaders14cachedPrograms": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN26QOpenGLEngineSharedShaders14snippetNameStrENS_11SnippetNameE": [
+      "address", "int"
     ]
   }
 }

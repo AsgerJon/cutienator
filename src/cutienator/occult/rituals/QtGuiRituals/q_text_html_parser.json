@@ -29,6 +29,8 @@
     "ritual_ZN15QTextHtmlParser13lookupElementE14QAnyStringView": [
       "int", "text"
     ],
+    "ritual_ZN15QTextHtmlParser11parseEntityEv": ["text", "address"],
+    "ritual_ZN15QTextHtmlParser9parseWordEv": ["text", "address"],
     "ritual_ZN15QTextHtmlParser11parseEntityE11QStringView": [
       "text", "text"
     ],
@@ -61,6 +63,26 @@
     "ritual_get_15QTextHtmlParser16resourceProvider": ["address", "address"],
     "ritual_set_15QTextHtmlParser16resourceProvider": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZNK15QTextHtmlParser10leftMarginEi": ["int", "address", "int"],
+    "ritual_ZNK15QTextHtmlParser11rightMarginEi": ["int", "address", "int"],
+    "ritual_ZN15QTextHtmlParser8dumpHtmlEv": ["nothing", "address"],
+    "ritual_ZN15QTextHtmlParser13parseCloseTagEv": ["nothing", "address"],
+    "ritual_ZN15QTextHtmlParser19parseExclamationTagEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN15QTextHtmlParser13resolveParentEv": ["address", "address"],
+    "ritual_ZN15QTextHtmlParser11resolveNodeEv": ["nothing", "address"],
+    "ritual_ZN15QTextHtmlParser15parseAttributesEv": ["address", "address"],
+    "ritual_ZNK15QTextHtmlParser6marginEii": ["int", "address", "int", "int"],
+    "ritual_ZNK15QTextHtmlParser19declarationsForNodeEi": [
+      "address", "address", "int"
+    ],
+    "ritual_ZN15QTextHtmlParser24resolveStyleSheetImportsERKN4QCss10StyleSheetE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN15QTextHtmlParser16importStyleSheetERK7QString": [
+      "nothing", "address", "text"
     ]
   }
 }

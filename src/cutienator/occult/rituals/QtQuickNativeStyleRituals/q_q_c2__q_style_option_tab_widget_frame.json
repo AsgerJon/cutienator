@@ -51,6 +51,12 @@
     ],
     "ritual_set_4QQC226QStyleOptionTabWidgetFrame15selectedTabRect": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN4QQC226QStyleOptionTabWidgetFrameC1Ev": ["address"],
+    "ritual_ZN4QQC226QStyleOptionTabWidgetFrameC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_ZN4QQC226QStyleOptionTabWidgetFrameC1Ei": ["address", "int"],
+    "ritual_ZN4QQC226QStyleOptionTabWidgetFrameD1Ev": ["nothing", "address"]
   }
 }

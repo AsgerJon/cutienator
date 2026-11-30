@@ -228,3 +228,14 @@ void ritual_set_10Qt3DRender6Render21PickBoundingVolumeJob17m_currentViewport(
     const Qt3DCore::QNodeId *value) {
   self->m_currentViewport = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  bool Qt3DRender::Render::PickBoundingVolumeJob::runHelper()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN10Qt3DRender6Render21PickBoundingVolumeJob9runHelperEv(
+    Qt3DRender::Render::PickBoundingVolumeJob *self) {
+  return self->runHelper();
+}

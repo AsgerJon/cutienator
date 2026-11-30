@@ -46,6 +46,21 @@
     ],
     "ritual_set_4QQC220QWindowsStylePrivate28inactiveGradientCaptionColor": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN4QQC220QWindowsStylePrivateC1Ev": ["address"],
+    "ritual_ZN4QQC220QWindowsStylePrivate23pixelMetricFromSystemDpENS_6QStyle11PixelMetricEPKNS_12QStyleOptionE": [
+      "int", "int", "address"
+    ],
+    "ritual_ZN4QQC220QWindowsStylePrivate16fixedPixelMetricENS_6QStyle11PixelMetricE": [
+      "int", "int"
+    ],
+    "ritual_ZN4QQC220QWindowsStylePrivate23nativeMetricScaleFactorEPKNS_12QStyleOptionE": [
+      "double", "address"
+    ],
+    "ritual_ZN4QQC220QWindowsStylePrivate23nativeMetricScaleFactorEPK7QWindow": [
+      "double", "address"
+    ],
+    "ritual_ZN4QQC220QWindowsStylePrivate10isDarkModeEv": ["bool"],
+    "ritual_ZN4QQC220QWindowsStylePrivate19appDevicePixelRatioEv": ["double"]
   }
 }

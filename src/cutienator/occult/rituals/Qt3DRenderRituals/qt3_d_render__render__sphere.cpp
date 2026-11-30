@@ -169,3 +169,46 @@ void ritual_set_10Qt3DRender6Render6Sphere4m_id(
     const Qt3DCore::QNodeId *value) {
   self->m_id = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  void Qt3DRender::Render::Sphere::expandToContain(const Vector3D &point)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render6Sphere15expandToContainERK9QVector3D(
+    Qt3DRender::Render::Sphere *self,
+    const QVector3D *point) {
+  self->expandToContain(Vector3D(*point));
+}
+
+//  void Qt3DRender::Render::Sphere::expandToContain(const Sphere &sphere)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render6Sphere15expandToContainERKS1_(
+    Qt3DRender::Render::Sphere *self,
+    const Qt3DRender::Render::Sphere *sphere) {
+  self->expandToContain(*sphere);
+}
+
+//  Sphere Qt3DRender::Render::Sphere::transformed(const Matrix4x4 &mat)
+//      const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::Sphere *ritual_ZNK10Qt3DRender6Render6Sphere11transformedERK10QMatrix4x4(
+    const Qt3DRender::Render::Sphere *self,
+    const QMatrix4x4 *mat) {
+  return new Qt3DRender::Render::Sphere(self->transformed(Matrix4x4(*mat)));
+}
+
+//  Qt3DCore::QNodeId Qt3DRender::Render::Sphere::id() const
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_ZNK10Qt3DRender6Render6Sphere2idEv(
+    const Qt3DRender::Render::Sphere *self) {
+  return new Qt3DCore::QNodeId(self->id());
+}
+
+//  Type Qt3DRender::Render::Sphere::type() const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::RayCasting::QBoundingVolume::Type ritual_ZNK10Qt3DRender6Render6Sphere4typeEv(
+    const Qt3DRender::Render::Sphere *self) {
+  return self->type();
+}

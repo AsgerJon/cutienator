@@ -1416,3 +1416,69 @@ void ritual_set_22QDBusConnectionPrivate15isAuthenticated(
 
 #endif  // !defined(QT_BOOTSTRAPPED)
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by hand on 2026-11-30: the rituals of QHash<QString,
+//  QDBusConnectionPrivate::ArgMatchRules *>, which the cute class calls;
+//  written as the generator writes those of other maps.
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QString, QDBusConnectionPrivate::ArgMatchRules *>: QHash<QString, QDBusConnectionPrivate::ArgMatchRules *>()
+extern "C" Q_DECL_EXPORT
+QHash<QString, QDBusConnectionPrivate::ArgMatchRules *> *ritual_map_make_QHash_QString_QDBusConnectionPrivate_ptr() {
+  return new QHash<QString, QDBusConnectionPrivate::ArgMatchRules *>();
+}
+
+//  QHash<QString, QDBusConnectionPrivate::ArgMatchRules *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QString_QDBusConnectionPrivate_ptr(
+    QHash<QString, QDBusConnectionPrivate::ArgMatchRules *> *self,
+    const QString *key,
+    QDBusConnectionPrivate::ArgMatchRules *value) {
+  self->insert(*key, value);
+}
+
+//  QHash<QString, QDBusConnectionPrivate::ArgMatchRules *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QString_QDBusConnectionPrivate_ptr(
+    const QHash<QString, QDBusConnectionPrivate::ArgMatchRules *> *self) {
+  return self->size();
+}
+
+//  QHash<QString, QDBusConnectionPrivate::ArgMatchRules *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QString * ritual_map_key_QHash_QString_QDBusConnectionPrivate_ptr(
+    const QHash<QString, QDBusConnectionPrivate::ArgMatchRules *> *self,
+    long long index) {
+  return new QString(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QString, QDBusConnectionPrivate::ArgMatchRules *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QDBusConnectionPrivate::ArgMatchRules *ritual_map_value_QHash_QString_QDBusConnectionPrivate_ptr(
+    const QHash<QString, QDBusConnectionPrivate::ArgMatchRules *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QString, QDBusConnectionPrivate::ArgMatchRules *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QString_QDBusConnectionPrivate_ptr(
+    const QHash<QString, QDBusConnectionPrivate::ArgMatchRules *> *self,
+    const QString *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QString, QDBusConnectionPrivate::ArgMatchRules *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QDBusConnectionPrivate::ArgMatchRules *ritual_map_get_QHash_QString_QDBusConnectionPrivate_ptr(
+    const QHash<QString, QDBusConnectionPrivate::ArgMatchRules *> *self,
+    const QString *key) {
+  return self->value(*key);
+}
+
+//  QHash<QString, QDBusConnectionPrivate::ArgMatchRules *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QString_QDBusConnectionPrivate_ptr(QHash<QString, QDBusConnectionPrivate::ArgMatchRules *> *self) {
+  delete self;
+}

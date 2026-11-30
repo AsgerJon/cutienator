@@ -19,6 +19,15 @@
     ],
     "ritual_set_4QQC224QStyleOptionGraphicsItem13levelOfDetail": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_ZN4QQC224QStyleOptionGraphicsItemC1Ev": ["address"],
+    "ritual_ZN4QQC224QStyleOptionGraphicsItemC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_ZN4QQC224QStyleOptionGraphicsItem26levelOfDetailFromTransformERK10QTransform": [
+      "double", "address"
+    ],
+    "ritual_ZN4QQC224QStyleOptionGraphicsItemC1Ei": ["address", "int"],
+    "ritual_ZN4QQC224QStyleOptionGraphicsItemD1Ev": ["nothing", "address"]
   }
 }

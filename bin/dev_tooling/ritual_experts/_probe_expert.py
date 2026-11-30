@@ -233,7 +233,7 @@ class ProbeExpert(RitualExpert):
     are those of the part of that name, or of the first part of the
     tree for ''; see '_getPrivateArguments'."""
     return (
-        'clang++', '-std=c++17', *Machine.getCompilerFlags(), '-O0',
+        'clang++', '-std=gnu++17', *Machine.getCompilerFlags(), '-O0',
         #  No warning, but a function of the file's own used and defined
         #  nowhere is refused: a library holding it would not load.
         '-Wno-everything', '-Werror=undefined-internal',

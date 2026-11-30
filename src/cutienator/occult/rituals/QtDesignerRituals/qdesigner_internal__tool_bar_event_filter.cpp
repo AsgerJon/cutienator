@@ -115,3 +115,210 @@ void ritual_set_18qdesigner_internal18ToolBarEventFilter15m_startPosition(
     const QPoint *value) {
   self->m_startPosition = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#include <QtCore/qrect.h>
+#include <QtGui/qaction.h>
+#include <QtCore/qlist.h>
+
+//  void qdesigner_internal::ToolBarEventFilter::install(QToolBar *tb)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18qdesigner_internal18ToolBarEventFilter7installEP8QToolBar(
+    QToolBar *tb) {
+  qdesigner_internal::ToolBarEventFilter::install(tb);
+}
+
+//  QAction *qdesigner_internal::ToolBarEventFilter::actionAt(const QToolBar
+//      *tb, const QPoint &pos)
+extern "C" Q_DECL_EXPORT
+QAction *ritual_ZN18qdesigner_internal18ToolBarEventFilter8actionAtEPK8QToolBarRK6QPoint(
+    const QToolBar *tb,
+    const QPoint *pos) {
+  return qdesigner_internal::ToolBarEventFilter::actionAt(tb, *pos);
+}
+
+//  bool qdesigner_internal::ToolBarEventFilter::withinHandleArea(const
+//      QToolBar *tb, const QPoint &pos)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN18qdesigner_internal18ToolBarEventFilter16withinHandleAreaEPK8QToolBarRK6QPoint(
+    const QToolBar *tb,
+    const QPoint *pos) {
+  return qdesigner_internal::ToolBarEventFilter::withinHandleArea(tb, *pos);
+}
+
+//  QRect qdesigner_internal::ToolBarEventFilter::handleArea(const QToolBar
+//      *tb)
+extern "C" Q_DECL_EXPORT
+QRect *ritual_ZN18qdesigner_internal18ToolBarEventFilter10handleAreaEPK8QToolBar(
+    const QToolBar *tb) {
+  return new QRect(qdesigner_internal::ToolBarEventFilter::handleArea(tb));
+}
+
+//  QRect qdesigner_internal::ToolBarEventFilter::freeArea(const QToolBar
+//      *tb)
+extern "C" Q_DECL_EXPORT
+QRect *ritual_ZN18qdesigner_internal18ToolBarEventFilter8freeAreaEPK8QToolBar(
+    const QToolBar *tb) {
+  return new QRect(qdesigner_internal::ToolBarEventFilter::freeArea(tb));
+}
+
+//  bool qdesigner_internal::ToolBarEventFilter::eventFilter(QObject
+//      *watched, QEvent *event)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN18qdesigner_internal18ToolBarEventFilter11eventFilterEP7QObjectP6QEvent(
+    qdesigner_internal::ToolBarEventFilter *self,
+    QObject *watched,
+    QEvent *event) {
+  return self->eventFilter(watched, event);
+}
+
+//  QList<QAction *>
+//      qdesigner_internal::ToolBarEventFilter::contextMenuActions(const
+//      QPoint &globalPos)
+extern "C" Q_DECL_EXPORT
+QList<QAction *> *ritual_ZN18qdesigner_internal18ToolBarEventFilter18contextMenuActionsERK6QPoint(
+    qdesigner_internal::ToolBarEventFilter *self,
+    const QPoint *globalPos) {
+  return new QList<QAction *>(self->contextMenuActions(*globalPos));
+}
+
+//  ToolBarEventFilter
+//      *qdesigner_internal::ToolBarEventFilter::eventFilterOf(const QToolBar
+//      *tb)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ToolBarEventFilter *ritual_ZN18qdesigner_internal18ToolBarEventFilter13eventFilterOfEPK8QToolBar(
+    const QToolBar *tb) {
+  return qdesigner_internal::ToolBarEventFilter::eventFilterOf(tb);
+}
+
+//  void qdesigner_internal::ToolBarEventFilter::slotRemoveSelectedAction()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18qdesigner_internal18ToolBarEventFilter24slotRemoveSelectedActionEv(
+    qdesigner_internal::ToolBarEventFilter *self) {
+  self->slotRemoveSelectedAction();
+}
+
+//  void qdesigner_internal::ToolBarEventFilter::slotRemoveToolBar()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18qdesigner_internal18ToolBarEventFilter17slotRemoveToolBarEv(
+    qdesigner_internal::ToolBarEventFilter *self) {
+  self->slotRemoveToolBar();
+}
+
+//  void qdesigner_internal::ToolBarEventFilter::slotInsertSeparator()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18qdesigner_internal18ToolBarEventFilter19slotInsertSeparatorEv(
+    qdesigner_internal::ToolBarEventFilter *self) {
+  self->slotInsertSeparator();
+}
+
+//  qdesigner_internal::ToolBarEventFilter::ToolBarEventFilter(QToolBar *tb)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ToolBarEventFilter *ritual_ZN18qdesigner_internal18ToolBarEventFilterC1EP8QToolBar(
+    QToolBar *tb) {
+  return new qdesigner_internal::ToolBarEventFilter(tb);
+}
+
+//  bool qdesigner_internal::ToolBarEventFilter::handleContextMenuEvent(QCont
+//      extMenuEvent *event)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN18qdesigner_internal18ToolBarEventFilter22handleContextMenuEventEP17QContextMenuEvent(
+    qdesigner_internal::ToolBarEventFilter *self,
+    QContextMenuEvent *event) {
+  return self->handleContextMenuEvent(event);
+}
+
+//  bool qdesigner_internal::ToolBarEventFilter::handleDragEnterMoveEvent(QDr
+//      agMoveEvent *event)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN18qdesigner_internal18ToolBarEventFilter24handleDragEnterMoveEventEP14QDragMoveEvent(
+    qdesigner_internal::ToolBarEventFilter *self,
+    QDragMoveEvent *event) {
+  return self->handleDragEnterMoveEvent(event);
+}
+
+//  bool qdesigner_internal::ToolBarEventFilter::handleDragLeaveEvent(QDragLe
+//      aveEvent *a0)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN18qdesigner_internal18ToolBarEventFilter20handleDragLeaveEventEP15QDragLeaveEvent(
+    qdesigner_internal::ToolBarEventFilter *self,
+    QDragLeaveEvent *a0) {
+  return self->handleDragLeaveEvent(a0);
+}
+
+//  bool qdesigner_internal::ToolBarEventFilter::handleDropEvent(QDropEvent
+//      *event)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN18qdesigner_internal18ToolBarEventFilter15handleDropEventEP10QDropEvent(
+    qdesigner_internal::ToolBarEventFilter *self,
+    QDropEvent *event) {
+  return self->handleDropEvent(event);
+}
+
+//  bool
+//      qdesigner_internal::ToolBarEventFilter::handleMousePressEvent(QMouseE
+//      vent *event)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN18qdesigner_internal18ToolBarEventFilter21handleMousePressEventEP11QMouseEvent(
+    qdesigner_internal::ToolBarEventFilter *self,
+    QMouseEvent *event) {
+  return self->handleMousePressEvent(event);
+}
+
+//  bool qdesigner_internal::ToolBarEventFilter::handleMouseReleaseEvent(QMou
+//      seEvent *event)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN18qdesigner_internal18ToolBarEventFilter23handleMouseReleaseEventEP11QMouseEvent(
+    qdesigner_internal::ToolBarEventFilter *self,
+    QMouseEvent *event) {
+  return self->handleMouseReleaseEvent(event);
+}
+
+//  bool
+//      qdesigner_internal::ToolBarEventFilter::handleMouseMoveEvent(QMouseEv
+//      ent *event)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN18qdesigner_internal18ToolBarEventFilter20handleMouseMoveEventEP11QMouseEvent(
+    qdesigner_internal::ToolBarEventFilter *self,
+    QMouseEvent *event) {
+  return self->handleMouseMoveEvent(event);
+}
+
+//  QDesignerFormWindowInterface
+//      *qdesigner_internal::ToolBarEventFilter::formWindow() const
+extern "C" Q_DECL_EXPORT
+QDesignerFormWindowInterface *ritual_ZNK18qdesigner_internal18ToolBarEventFilter10formWindowEv(
+    const qdesigner_internal::ToolBarEventFilter *self) {
+  return self->formWindow();
+}
+
+//  void qdesigner_internal::ToolBarEventFilter::adjustDragIndicator(const
+//      QPoint &pos)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18qdesigner_internal18ToolBarEventFilter19adjustDragIndicatorERK6QPoint(
+    qdesigner_internal::ToolBarEventFilter *self,
+    const QPoint *pos) {
+  self->adjustDragIndicator(*pos);
+}
+
+//  void qdesigner_internal::ToolBarEventFilter::hideDragIndicator()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18qdesigner_internal18ToolBarEventFilter17hideDragIndicatorEv(
+    qdesigner_internal::ToolBarEventFilter *self) {
+  self->hideDragIndicator();
+}
+
+//  bool qdesigner_internal::ToolBarEventFilter::startDrag(const QPoint &pos,
+//      Qt::KeyboardModifiers modifiers)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN18qdesigner_internal18ToolBarEventFilter9startDragERK6QPoint6QFlagsIN2Qt16KeyboardModifierEE(
+    qdesigner_internal::ToolBarEventFilter *self,
+    const QPoint *pos,
+    int modifiers) {
+  return self->startDrag(
+      *pos,
+      QFlags<Qt::KeyboardModifier>::fromInt(modifiers));
+}

@@ -12,6 +12,8 @@
     ],
     "ritual_set_4QQC223QStyleHintReturnVariant7variant": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN4QQC223QStyleHintReturnVariantC1Ev": ["address"],
+    "ritual_ZN4QQC223QStyleHintReturnVariantD1Ev": ["nothing", "address"]
   }
 }

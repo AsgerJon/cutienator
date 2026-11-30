@@ -18,6 +18,21 @@
     ],
     "ritual_set_9Qt3DInput5Input18LoadProxyDeviceJob9m_proxies": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN9Qt3DInput5Input18LoadProxyDeviceJob16setProxiesToLoadERK5QListIN8Qt3DCore7QNodeIdEE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN9Qt3DInput5Input18LoadProxyDeviceJob15setInputHandlerEPNS0_12InputHandlerE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK9Qt3DInput5Input18LoadProxyDeviceJob12inputHandlerEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK9Qt3DInput5Input18LoadProxyDeviceJob7proxiesEv": [
+      "address", "address"
+    ],
+    "ritual_take_Qt3DInput_Input_LoadProxyDeviceJob": [
+      "bool", "address", "chars", "address"
     ]
   }
 }

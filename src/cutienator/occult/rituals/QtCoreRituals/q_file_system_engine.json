@@ -23,6 +23,12 @@
     ],
     "ritual_ZN17QFileSystemEngineD1Ev": ["nothing", "address"],
     "ritual_ZN17QFileSystemEngineC1Ev": ["address"],
-    "ritual_ZN17QFileSystemEngineC1ERKS_": ["address", "address"]
+    "ritual_ZN17QFileSystemEngineC1ERKS_": ["address", "address"],
+    "ritual_ZN17QFileSystemEngine17getJunctionTargetERK16QFileSystemEntryR19QFileSystemMetaData": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN17QFileSystemEngine14setPermissionsEi6QFlagsIN11QFileDevice10PermissionEER12QSystemError": [
+      "bool", "int", "int", "address"
+    ]
   }
 }

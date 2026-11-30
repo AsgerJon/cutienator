@@ -5,6 +5,14 @@
     "lost."
   ],
   "sigils": {
+    "ritual_map_make_QMap_QString_QPlaceSupplier": ["address"],
+    "ritual_map_put_QMap_QString_QPlaceSupplier": ["nothing", "address", "text", "address"],
+    "ritual_map_size_QMap_QString_QPlaceSupplier": ["long long", "address"],
+    "ritual_map_key_QMap_QString_QPlaceSupplier": ["text", "address", "long long"],
+    "ritual_map_value_QMap_QString_QPlaceSupplier": ["address", "address", "long long"],
+    "ritual_map_has_QMap_QString_QPlaceSupplier": ["bool", "address", "text"],
+    "ritual_map_get_QMap_QString_QPlaceSupplier": ["address", "address", "text"],
+    "ritual_map_drop_QMap_QString_QPlaceSupplier": ["nothing", "address"],
     "ritual_ZN14QPlaceSupplierC1Ev": ["address"],
     "ritual_ZN14QPlaceSupplierC1ERKS_": ["address", "address"],
     "ritual_ZN14QPlaceSupplierC1EOS_": ["address", "address"],

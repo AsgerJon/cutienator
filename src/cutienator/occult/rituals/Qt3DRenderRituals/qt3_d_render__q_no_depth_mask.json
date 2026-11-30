@@ -16,6 +16,9 @@
     "ritual_ZNK10Qt3DRender12QNoDepthMask6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QNoDepthMask": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN10Qt3DRender12QNoDepthMaskC1EPN8Qt3DCore5QNodeE": [
+      "address", "address"
     ]
   }
 }

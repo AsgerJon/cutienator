@@ -10,6 +10,7 @@ import os
 import re
 import stat
 import tempfile
+import tokenize
 from collections import Counter
 from typing import TYPE_CHECKING
 
@@ -28,6 +29,7 @@ from ._code_style import CodeStyle
 from ._completion_source import CompletionSource
 from ._edit_actions import EditActions
 from ._fold_ranges import FoldRanges
+from ._line_regions import LineRegions
 from ._git_changes import GitChanges
 from ._ide_settings import IdeSettings
 from ._line_gutter import LineGutter
@@ -207,6 +209,10 @@ class CodeEditor(QPlainTextEdit):
   __sticky_key__ = None
   __sticky_lines__ = None
   __sticky_rows__ = None
+  #  The kind of each line, for its background, and the revision of the
+  #  text it was read at; see 'findRegions'.
+  __region_kinds__ = None
+  __region_revision__ = None
   __zoom_action__ = None
   __breakpoint_action__ = None
   __editor_breakpoints__ = None
@@ -351,6 +357,24 @@ class CodeEditor(QPlainTextEdit):
     if self.__editor_path__ is None:
       return False
     return self.readStamp(self.__editor_path__) != self.__disk_stamp__
+
+  def findRegions(self) -> Optional[List[str]]:
+    """Gives the kind of each line, as 'class' or 'docstring', for the
+    background the color scheme gives it, read again when the text
+    changed; see 'LineRegions'. None when the scheme gives no kind a
+    background, or for a file not of Python. While Python cannot read
+    the text, as with a bracket not yet closed, the kinds read last
+    stay."""
+    if not self.isPython() or not CodeStyle.hasRegions():
+      return None
+    revision = self.document().revision()
+    if revision != self.__region_revision__:
+      self.__region_revision__ = revision
+      try:
+        self.__region_kinds__ = LineRegions.findKinds(self.toPlainText())
+      except (tokenize.TokenError, SyntaxError):
+        pass
+    return self.__region_kinds__
 
   def findStickyLines(self) -> List[int]:
     """Gives the numbers, from 0, of the lines drawn at the top of the
@@ -550,6 +574,22 @@ class CodeEditor(QPlainTextEdit):
       self.__change_marks__ = marks
       self.getGutter().update()
 
+  def applyColors(self) -> None:
+    """Takes the colors of the scheme of 'CodeStyle': the ground, the
+    text and the selection, and the code highlighted again."""
+    palette = self.palette()
+    for role, name in ((QPalette.ColorRole.Base, 'background'),
+                       (QPalette.ColorRole.Text, 'text'),
+                       (QPalette.ColorRole.Highlight, 'selection'),
+                       (QPalette.ColorRole.HighlightedText,
+                        'selected text')):
+      palette.setColor(role, CodeStyle.getColor(name))
+    self.setPalette(palette)
+    if self.__editor_highlighter__ is not None:
+      self.__editor_highlighter__.rehighlight()
+    self.viewport().update()
+    self.getGutter().update()
+
   def applyStyle(self) -> None:
     """Takes the font of 'CodeStyle', as after a zoom."""
     self.setFont(CodeStyle.getFont())
@@ -623,14 +663,22 @@ class CodeEditor(QPlainTextEdit):
     gutter.setGeometry(QRect(rect.left(), rect.top(), width, rect.height()))
 
   def _drawUnder(self, painter: QPainter, lines: List[Line]) -> None:
-    """Draws what lies under the text: the line of the cursor, the
-    guides, the places of the name, what was found, the brackets and
-    the margin."""
+    """Draws what lies under the text: the background of the kind of
+    each line, see 'findRegions', the line of the cursor, the guides,
+    the places of the name, what was found, the brackets and the
+    margin."""
     width = self.viewport().width()
     height = self.getLineHeight()
     left = self._getLeft()
     advance = CodeStyle.getAdvance()
     cursor = self.textCursor()
+    kinds = self.findRegions()
+    if kinds:
+      for block, top, line, text in lines:
+        kind = kinds[line] if line < len(kinds) else 'code'
+        color = CodeStyle.getRegionColor(kind)
+        if color is not None:
+          painter.fillRect(QRectF(0, top, width, height), color)
     if not cursor.hasSelection():
       number = cursor.blockNumber()
       for block, top, line, text in lines:
@@ -1082,8 +1130,13 @@ class CodeEditor(QPlainTextEdit):
       painter.fillRect(QRectF(0, 0, width, bottom),
                        CodeStyle.getColor('gutter'))
       document = self.document()
+      kinds = self.findRegions() or []
       for row, number in enumerate(numbers):
         top = row * height
+        if number < len(kinds):
+          color = CodeStyle.getRegionColor(kinds[number])
+          if color is not None:
+            painter.fillRect(QRectF(0, top, width, height), color)
         layout = document.findBlockByNumber(number).layout()
         layout.draw(painter, QPointF(x, top), [])
         rows.append((top, top + height, number))

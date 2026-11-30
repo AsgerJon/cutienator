@@ -24,6 +24,10 @@
     "ritual_get_16QLockFilePrivate9lockError": ["int", "address"],
     "ritual_set_16QLockFilePrivate9lockError": ["nothing", "address", "int"],
     "ritual_get_16QLockFilePrivate8isLocked": ["bool", "address"],
-    "ritual_set_16QLockFilePrivate8isLocked": ["nothing", "address", "bool"]
+    "ritual_set_16QLockFilePrivate8isLocked": ["nothing", "address", "bool"],
+    "ritual_ZN16QLockFilePrivateD1Ev": ["nothing", "address"],
+    "ritual_ZNK16QLockFilePrivate16lockFileContentsEv": [
+      "address", "address"
+    ]
   }
 }

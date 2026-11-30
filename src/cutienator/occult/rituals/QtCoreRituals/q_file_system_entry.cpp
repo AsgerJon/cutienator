@@ -4,9 +4,12 @@
 //  defined(Q_OS_LINUX), which Qt does not write there; its rituals no longer
 //  stand under defined(Q_OS_LINUX), as the code taken from Qt they call no
 //  longer does; for Windows, Qt's helpers isUncRoot and
-//  fixIfRelativeUncPath are taken under its own '#ifdef Q_OS_WIN', and the
-//  ritual of nativeFilePath, whose NativePath is a QString there, stands
-//  under !defined(Q_OS_WIN). Kept as it is when the generator runs again.
+//  fixIfRelativeUncPath are taken under its own '#ifdef Q_OS_WIN'.
+//  Edited by hand on 2026-11-30: for Windows, Qt's isRelative is taken
+//  too (resolveNativeFilePath calls it there), and nativeFilePath and the
+//  getter of m_nativeFilePath, whose NativePath is a QString there, give
+//  it in UTF-8, as the setter reads one. Kept as it is when the generator
+//  runs again.
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -22,6 +25,8 @@
 #include <QtCore/private/qfsfileengine_p.h>
 #ifdef Q_OS_WIN
 #include <QtCore/qstringbuilder.h>
+#include <QtCore/private/qfilesystemengine_p.h>
+#include <QtCore/qt_windows.h>
 #endif
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
@@ -60,6 +65,67 @@ static inline QString fixIfRelativeUncPath(const QString &path)
     if (currentPath.startsWith("//"_L1))
         return currentPath % QChar(u'/') % path;
     return path;
+}
+
+//  from src/corelib/io/qfilesystementry.cpp, line 218, taken by hand
+inline bool QFileSystemEntry::isRelative() const
+{
+    resolveFilePath();
+    return (m_filePath.isEmpty()
+            || (m_filePath.at(0).unicode() != '/'
+                && !(m_filePath.length() >= 2 && m_filePath.at(1).unicode() == ':')));
+}
+
+//  from src/corelib/io/qfsfileengine_win.cpp, line 41, taken by hand
+static inline bool isUncPath(const QString &path)
+{
+    // Starts with \\, but not \\.
+    return (path.startsWith("\\\\"_L1)
+            && path.size() > 2 && path.at(2) != u'.');
+}
+
+//  from src/corelib/io/qfilesystemengine_win.cpp, line 953, taken by hand,
+//  with GetFullPathNameW for GetFullPathName, the wide one Qt's own
+//  build has, as it defines UNICODE
+inline QString QFileSystemEngine::nativeAbsoluteFilePath(const QString &path)
+{
+    Q_CHECK_FILE_NAME(path, QString());
+
+    // can be //server or //server/share
+    QString absPath;
+    QVarLengthArray<wchar_t, MAX_PATH> buf(qMax(MAX_PATH, path.size() + 1));
+    wchar_t *fileName = nullptr;
+    DWORD retLen = GetFullPathNameW((wchar_t*)path.utf16(), buf.size(), buf.data(), &fileName);
+    if (retLen > (DWORD)buf.size()) {
+        buf.resize(retLen);
+        retLen = GetFullPathNameW((wchar_t*)path.utf16(), buf.size(), buf.data(), &fileName);
+    }
+    if (retLen != 0)
+        absPath = QString::fromWCharArray(buf.data(), retLen);
+
+    // This is really ugly, but GetFullPathName strips off whitespace at the end.
+    // If you for instance write ". " in the lineedit of QFileDialog,
+    // (which is an invalid filename) this function will strip the space off and viola,
+    // the file is later reported as existing. Therefore, we re-add the whitespace that
+    // was at the end of path in order to keep the filename invalid.
+    if (!path.isEmpty() && path.at(path.size() - 1) == u' ')
+        absPath.append(u' ');
+    return absPath;
+}
+
+//  from src/corelib/io/qfsfileengine_win.cpp, line 51, taken by hand
+inline QString QFSFileEnginePrivate::longFileName(const QString &path)
+{
+    if (path.startsWith("\\\\.\\"_L1))
+        return path;
+
+    QString absPath = QFileSystemEngine::nativeAbsoluteFilePath(path);
+    QString prefix = "\\\\?\\"_L1;
+    if (isUncPath(absPath)) {
+        prefix.append("UNC\\"_L1); // "\\\\?\\UNC\\"
+        absPath.remove(0, 2);
+    }
+    return prefix + absPath;
 }
 #endif
 
@@ -299,14 +365,17 @@ QString *ritual_ZNK16QFileSystemEntry4pathEv(const QFileSystemEntry *self) {
 
 //  NativePath QFileSystemEntry::nativeFilePath() const
 //  'NativePath' is a QByteArray on every system but Windows, where it
-//  is a QString, and the ritual gives a QByteArray.
-#if !defined(Q_OS_WIN)
+//  is a QString; the ritual gives a QByteArray, there the QString in
+//  UTF-8, as the setter of 'm_nativeFilePath' reads one.
 extern "C" Q_DECL_EXPORT
 QByteArray *ritual_ZNK16QFileSystemEntry14nativeFilePathEv(
     const QFileSystemEntry *self) {
+#if defined(Q_OS_WIN)
+  return new QByteArray(self->nativeFilePath().toUtf8());
+#else
   return new QByteArray(self->nativeFilePath());
+#endif  // defined(Q_OS_WIN)
 }
-#endif  // !defined(Q_OS_WIN)
 
 //  QString QFileSystemEntry::baseName() const
 extern "C" Q_DECL_EXPORT
@@ -455,6 +524,7 @@ void ritual_set_16QFileSystemEntry10m_filePath(
 }
 
 //  reads the data member NativePath QFileSystemEntry::m_nativeFilePath
+//  A QString on Windows, given in UTF-8, as the setter reads one.
 extern "C" Q_DECL_EXPORT
 QByteArray *ritual_get_16QFileSystemEntry16m_nativeFilePath(
     QFileSystemEntry *self) {
@@ -462,6 +532,9 @@ QByteArray *ritual_get_16QFileSystemEntry16m_nativeFilePath(
     if constexpr (std::is_same_v<
         std::decay_t<decltype(member)>, QByteArray>) {
       return member;
+    } else if constexpr (std::is_same_v<
+        std::decay_t<decltype(member)>, QString>) {
+      return member.toUtf8();
     } else {
       return member.toQByteArray();
     }
@@ -520,3 +593,59 @@ void ritual_set_16QFileSystemEntry19m_lastDotInFileName(
     qint16 value) {
   self->m_lastDotInFileName = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  QFileSystemEntry::QFileSystemEntry(const QString &filePath)
+extern "C" Q_DECL_EXPORT
+QFileSystemEntry *ritual_ZN16QFileSystemEntryC1ERK7QString(
+    const QString *filePath) {
+  return new QFileSystemEntry(*filePath);
+}
+
+//  QFileSystemEntry::QFileSystemEntry(const QString &filePath,
+//      FromInternalPath dummy)
+extern "C" Q_DECL_EXPORT
+QFileSystemEntry *ritual_ZN16QFileSystemEntryC1ERK7QStringNS_16FromInternalPathE(
+    const QString *filePath,
+    const QFileSystemEntry::FromInternalPath *dummy) {
+  return new QFileSystemEntry(*filePath, *dummy);
+}
+
+//  QFileSystemEntry::QFileSystemEntry(const NativePath &nativeFilePath,
+//      FromNativePath dummy)
+extern "C" Q_DECL_EXPORT
+QFileSystemEntry *ritual_ZN16QFileSystemEntryC1ERK10QByteArrayNS_14FromNativePathE(
+    const QByteArray *nativeFilePath,
+    const QFileSystemEntry::FromNativePath *dummy) {
+  return new QFileSystemEntry(*nativeFilePath, *dummy);
+}
+
+//  QFileSystemEntry::QFileSystemEntry(const QString &filePath, const
+//      NativePath &nativeFilePath)
+extern "C" Q_DECL_EXPORT
+QFileSystemEntry *ritual_ZN16QFileSystemEntryC1ERK7QStringRK10QByteArray(
+    const QString *filePath,
+    const QByteArray *nativeFilePath) {
+  return new QFileSystemEntry(*filePath, *nativeFilePath);
+}
+
+#if defined(Q_OS_LINUX)
+//  void QFileSystemEntry::findLastSeparator() const
+extern "C" Q_DECL_EXPORT
+void ritual_ZNK16QFileSystemEntry17findLastSeparatorEv(
+    const QFileSystemEntry *self) {
+  self->findLastSeparator();
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  void QFileSystemEntry::findFileNameSeparators() const
+extern "C" Q_DECL_EXPORT
+void ritual_ZNK16QFileSystemEntry22findFileNameSeparatorsEv(
+    const QFileSystemEntry *self) {
+  self->findFileNameSeparators();
+}
+#endif  // defined(Q_OS_LINUX)

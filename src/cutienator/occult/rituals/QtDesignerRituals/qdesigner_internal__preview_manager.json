@@ -31,6 +31,54 @@
     ],
     "ritual_own_ZNK18qdesigner_internal14PreviewManager25createDeviceSkinContainerEPK28QDesignerFormWindowInterface": [
       "address", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal14PreviewManagerC1ENS0_11PreviewModeEP7QObject": [
+      "address", "int", "address"
+    ],
+    "ritual_ZN18qdesigner_internal14PreviewManager11showPreviewEPK28QDesignerFormWindowInterfaceRKNS_20PreviewConfigurationEiP7QString": [
+      "address", "address", "address", "address", "int", "address"
+    ],
+    "ritual_ZN18qdesigner_internal14PreviewManager11showPreviewEPK28QDesignerFormWindowInterfaceRK7QStringiPS4_": [
+      "address", "address", "address", "text", "int", "address"
+    ],
+    "ritual_ZN18qdesigner_internal14PreviewManager11showPreviewEPK28QDesignerFormWindowInterfaceRK7QStringPS4_": [
+      "address", "address", "address", "text", "address"
+    ],
+    "ritual_ZNK18qdesigner_internal14PreviewManager12previewCountEv": [
+      "int", "address"
+    ],
+    "ritual_ZN18qdesigner_internal14PreviewManager19createPreviewPixmapEPK28QDesignerFormWindowInterfaceRKNS_20PreviewConfigurationEiP7QString": [
+      "address", "address", "address", "address", "int", "address"
+    ],
+    "ritual_ZN18qdesigner_internal14PreviewManager19createPreviewPixmapEPK28QDesignerFormWindowInterfaceRK7QStringiPS4_": [
+      "address", "address", "address", "text", "int", "address"
+    ],
+    "ritual_ZN18qdesigner_internal14PreviewManager19createPreviewPixmapEPK28QDesignerFormWindowInterfaceRK7QStringPS4_": [
+      "address", "address", "address", "text", "address"
+    ],
+    "ritual_ZN18qdesigner_internal14PreviewManager11eventFilterEP7QObjectP6QEvent": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal14PreviewManager16closeAllPreviewsEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal14PreviewManager18firstPreviewOpenedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal14PreviewManager17lastPreviewClosedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal14PreviewManager15slotZoomChangedEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN18qdesigner_internal14PreviewManager5raiseEPK28QDesignerFormWindowInterfaceRKNS_20PreviewConfigurationE": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal14PreviewManager13createPreviewEPK28QDesignerFormWindowInterfaceRKNS_20PreviewConfigurationEiP7QStringi": [
+      "address", "address", "address", "address", "int", "address", "int"
+    ],
+    "ritual_ZN18qdesigner_internal14PreviewManager19updatePreviewClosedEP7QWidget": [
+      "nothing", "address", "address"
     ]
   }
 }

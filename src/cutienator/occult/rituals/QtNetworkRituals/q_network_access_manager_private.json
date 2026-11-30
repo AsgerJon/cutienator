@@ -109,6 +109,9 @@
     ],
     "ritual_set_28QNetworkAccessManagerPrivate15transferTimeout": [
       "nothing", "address", "long long"
+    ],
+    "ritual_ZN28QNetworkAccessManagerPrivate16prepareMultipartERK15QNetworkRequestP14QHttpMultiPart": [
+      "address", "address", "address", "address"
     ]
   }
 }

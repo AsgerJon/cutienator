@@ -159,7 +159,7 @@ void ritual_own_ZN19QVkGraphicsPipeline7destroyEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#if QT_CONFIG(vulkan)
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
 
 //  reads the data member VkPipelineLayout QVkGraphicsPipeline::layout
 extern "C" Q_DECL_EXPORT
@@ -221,4 +221,20 @@ void ritual_set_19QVkGraphicsPipeline10generation(
   self->generation = value;
 }
 
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+#if QT_CONFIG(vulkan)
+
+//  bool QVkGraphicsPipeline::create()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN19QVkGraphicsPipeline6createEv(QVkGraphicsPipeline *self) {
+  return self->create();
+}
+
 #endif  // QT_CONFIG(vulkan)
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)

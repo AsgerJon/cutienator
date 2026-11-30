@@ -360,3 +360,121 @@ void ritual_set_29QQuick3DXrInputManagerPrivate13m_initialized(
 }
 
 #endif  // defined(Q_OS_VISIONOS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if defined(Q_OS_VISIONOS) || __has_include(<openxr/openxr.h>)
+#if defined(Q_OS_VISIONOS)
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include "../qquick3dxrinputmanager_p.h"
+#include <QtQuick3DXr/private/qopenxrinputmanager_p.h>
+#include "openxr/qopenxrhelpers_p.h"
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtquick3d/src/xr/quick3dxr/openxr/qopenxrinputmanager.cpp, line 24, as _ZN29QQuick3DXrInputManagerPrivateC1ER22QQuick3DXrInputManager
+inline QQuick3DXrInputManagerPrivate::QQuick3DXrInputManagerPrivate(QQuick3DXrInputManager &manager)
+    : q_ptr(&manager)
+{
+    m_handInputState[uint(Handedness::Left)] = new QQuick3DXrHandInput(this);
+    m_handInputState[uint(Handedness::Right)] = new QQuick3DXrHandInput(this);
+}
+
+//  from ../qtquick3d/src/xr/quick3dxr/openxr/qopenxrinputmanager.cpp, line 31, as _ZN29QQuick3DXrInputManagerPrivateD1Ev
+inline QQuick3DXrInputManagerPrivate::~QQuick3DXrInputManagerPrivate()
+{
+    teardown();
+    delete m_handInputState[uint(Handedness::Left)];
+    delete m_handInputState[uint(Handedness::Right)];
+
+    m_handInputState[uint(Handedness::Left)] = nullptr;
+    m_handInputState[uint(Handedness::Right)] = nullptr;
+}
+
+//  from ../qtquick3d/src/xr/quick3dxr/openxr/qopenxrinputmanager.cpp, line 442, as _ZN29QQuick3DXrInputManagerPrivate8teardownEv
+inline void QQuick3DXrInputManagerPrivate::teardown()
+{
+    if (!m_initialized)
+        return;
+
+    m_initialized = false;
+
+    xrDestroySpace(m_handGripSpace[0]);
+    xrDestroySpace(m_handGripSpace[1]);
+    xrDestroySpace(m_handAimSpace[0]);
+    xrDestroySpace(m_handAimSpace[1]);
+
+    destroyActions();
+
+    if (xrDestroyHandTrackerEXT_) {
+        xrDestroyHandTrackerEXT_(handTracker[uint(Handedness::Left)]);
+        xrDestroyHandTrackerEXT_(handTracker[uint(Handedness::Right)]);
+    }
+
+    m_instance = {XR_NULL_HANDLE};
+    m_session = {XR_NULL_HANDLE};
+}
+
+//  from ../qtquick3d/src/xr/quick3dxr/openxr/qopenxrinputmanager.cpp, line 1002, as _ZN29QQuick3DXrInputManagerPrivate14setupHandModelEP19QQuick3DXrHandModel
+inline void QQuick3DXrInputManagerPrivate::setupHandModel(QQuick3DXrHandModel *model)
+{
+    QSSG_ASSERT(model != nullptr, return);
+
+    if (model->geometry() != nullptr || model->skin() != nullptr) {
+        qWarning() << "Hand model already has geometry or skin set.";
+        return;
+    }
+
+    auto controller = static_cast<QtQuick3DXr::Controller>(model->hand());
+    if (controller == QtQuick3DXr::Controller::UnknownController)
+        qWarning() << "No matching hand tracker input found for hand model.";
+    else if (controller == QtQuick3DXr::Controller::LeftHand)
+        setupHandModelInternal(model, Handedness::Left);
+    else if (controller == QtQuick3DXr::Controller::RightHand)
+        setupHandModelInternal(model, Handedness::Right);
+}
+
+//  -----------------------------------------------------------------------
+
+//  QQuick3DXrInputManagerPrivate::QQuick3DXrInputManagerPrivate(QQuick3DXrIn
+//      putManager &manager)
+extern "C" Q_DECL_EXPORT
+QQuick3DXrInputManagerPrivate *ritual_ZN29QQuick3DXrInputManagerPrivateC1ER22QQuick3DXrInputManager(
+    QQuick3DXrInputManager *manager) {
+  return new QQuick3DXrInputManagerPrivate(*manager);
+}
+
+//  QQuick3DXrInputManagerPrivate::~QQuick3DXrInputManagerPrivate()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN29QQuick3DXrInputManagerPrivateD1Ev(
+    QQuick3DXrInputManagerPrivate *self) {
+  delete self;
+}
+
+//  void QQuick3DXrInputManagerPrivate::teardown()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN29QQuick3DXrInputManagerPrivate8teardownEv(
+    QQuick3DXrInputManagerPrivate *self) {
+  self->teardown();
+}
+
+//  void QQuick3DXrInputManagerPrivate::setupHandModel(QQuick3DXrHandModel
+//      *model)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN29QQuick3DXrInputManagerPrivate14setupHandModelEP19QQuick3DXrHandModel(
+    QQuick3DXrInputManagerPrivate *self,
+    QQuick3DXrHandModel *model) {
+  self->setupHandModel(model);
+}
+
+#endif  // defined(Q_OS_VISIONOS)
+#endif  // defined(Q_OS_VISIONOS) || __has_include(<openxr/openxr.h>)

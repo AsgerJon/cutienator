@@ -661,3 +661,69 @@ void ritual_set_23QRemoteObjectSourceBase1d(
     QRemoteObjectSourceBase::Private *value) {
   self->d = value;
 }
+
+//  Added by hand on 2026-11-30: the rituals of QMap<QString,
+//  QRemoteObjectSourceBase::Private *>, which the cute class calls; written
+//  as the generator writes those of other maps.
+#include <QtCore/qmap.h>
+#include <iterator>
+
+//  QMap<QString, QRemoteObjectSourceBase::Private *>: QMap<QString, QRemoteObjectSourceBase::Private *>()
+extern "C" Q_DECL_EXPORT
+QMap<QString, QRemoteObjectSourceBase::Private *> *ritual_map_make_QMap_QString_QRemoteObjectSourceBase_ptr() {
+  return new QMap<QString, QRemoteObjectSourceBase::Private *>();
+}
+
+//  QMap<QString, QRemoteObjectSourceBase::Private *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_QString_QRemoteObjectSourceBase_ptr(
+    QMap<QString, QRemoteObjectSourceBase::Private *> *self,
+    const QString *key,
+    QRemoteObjectSourceBase::Private *value) {
+  self->insert(*key, value);
+}
+
+//  QMap<QString, QRemoteObjectSourceBase::Private *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_QString_QRemoteObjectSourceBase_ptr(
+    const QMap<QString, QRemoteObjectSourceBase::Private *> *self) {
+  return self->size();
+}
+
+//  QMap<QString, QRemoteObjectSourceBase::Private *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QString * ritual_map_key_QMap_QString_QRemoteObjectSourceBase_ptr(
+    const QMap<QString, QRemoteObjectSourceBase::Private *> *self,
+    long long index) {
+  return new QString(*std::next(self->keyBegin(), index));
+}
+
+//  QMap<QString, QRemoteObjectSourceBase::Private *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QRemoteObjectSourceBase::Private *ritual_map_value_QMap_QString_QRemoteObjectSourceBase_ptr(
+    const QMap<QString, QRemoteObjectSourceBase::Private *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMap<QString, QRemoteObjectSourceBase::Private *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_QString_QRemoteObjectSourceBase_ptr(
+    const QMap<QString, QRemoteObjectSourceBase::Private *> *self,
+    const QString *key) {
+  return self->contains(*key);
+}
+
+//  QMap<QString, QRemoteObjectSourceBase::Private *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QRemoteObjectSourceBase::Private *ritual_map_get_QMap_QString_QRemoteObjectSourceBase_ptr(
+    const QMap<QString, QRemoteObjectSourceBase::Private *> *self,
+    const QString *key) {
+  return self->value(*key);
+}
+
+//  QMap<QString, QRemoteObjectSourceBase::Private *>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_QString_QRemoteObjectSourceBase_ptr(QMap<QString, QRemoteObjectSourceBase::Private *> *self) {
+  delete self;
+}

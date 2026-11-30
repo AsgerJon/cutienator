@@ -141,3 +141,14 @@ void ritual_set_10Qt3DRender6Render15LoadGeometryJob14m_nodeManagers(
     Qt3DRender::Render::NodeManagers *value) {
   self->m_nodeManagers = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  void Qt3DRender::Render::LoadGeometryJob::run()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render15LoadGeometryJob3runEv(
+    Qt3DRender::Render::LoadGeometryJob *self) {
+  self->run();
+}

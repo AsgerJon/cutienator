@@ -417,3 +417,69 @@ bool ritual_take_QSSGAssetImporter(
     void *call) {
   return static_cast<CuteQSSGAssetImporter *>(self)->take(key, call);
 }
+
+//  Added by hand on 2026-11-30: the rituals of QMap<QString,
+//  QSSGAssetImporter *>, which the cute class calls; written as the
+//  generator writes those of other maps.
+#include <QtCore/qmap.h>
+#include <iterator>
+
+//  QMap<QString, QSSGAssetImporter *>: QMap<QString, QSSGAssetImporter *>()
+extern "C" Q_DECL_EXPORT
+QMap<QString, QSSGAssetImporter *> *ritual_map_make_QMap_QString_QSSGAssetImporter_ptr() {
+  return new QMap<QString, QSSGAssetImporter *>();
+}
+
+//  QMap<QString, QSSGAssetImporter *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_QString_QSSGAssetImporter_ptr(
+    QMap<QString, QSSGAssetImporter *> *self,
+    const QString *key,
+    QSSGAssetImporter *value) {
+  self->insert(*key, value);
+}
+
+//  QMap<QString, QSSGAssetImporter *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_QString_QSSGAssetImporter_ptr(
+    const QMap<QString, QSSGAssetImporter *> *self) {
+  return self->size();
+}
+
+//  QMap<QString, QSSGAssetImporter *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QString * ritual_map_key_QMap_QString_QSSGAssetImporter_ptr(
+    const QMap<QString, QSSGAssetImporter *> *self,
+    long long index) {
+  return new QString(*std::next(self->keyBegin(), index));
+}
+
+//  QMap<QString, QSSGAssetImporter *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QSSGAssetImporter *ritual_map_value_QMap_QString_QSSGAssetImporter_ptr(
+    const QMap<QString, QSSGAssetImporter *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMap<QString, QSSGAssetImporter *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_QString_QSSGAssetImporter_ptr(
+    const QMap<QString, QSSGAssetImporter *> *self,
+    const QString *key) {
+  return self->contains(*key);
+}
+
+//  QMap<QString, QSSGAssetImporter *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QSSGAssetImporter *ritual_map_get_QMap_QString_QSSGAssetImporter_ptr(
+    const QMap<QString, QSSGAssetImporter *> *self,
+    const QString *key) {
+  return self->value(*key);
+}
+
+//  QMap<QString, QSSGAssetImporter *>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_QString_QSSGAssetImporter_ptr(QMap<QString, QSSGAssetImporter *> *self) {
+  delete self;
+}

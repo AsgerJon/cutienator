@@ -2614,3 +2614,764 @@ void ritual_set_12QMenuPrivate14doChildEffects(
 
 #endif  // QT_CONFIG(menu)
 #endif  // QT_CONFIG(menu)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(menu)
+#if QT_CONFIG(menu)
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from src/widgets/widgets/qmenubar.cpp, line 128, as _ZN15QMenuBarPrivate16updateGeometriesEv
+#if defined(Q_OS_LINUX)
+inline void QMenuBarPrivate::updateGeometries()
+{
+    Q_Q(QMenuBar);
+    if (!itemsDirty)
+        return;
+    int q_width = q->width()-(q->style()->pixelMetric(QStyle::PM_MenuBarPanelWidth, nullptr, q)*2);
+    int q_start = -1;
+    if (leftWidget || rightWidget) {
+        int vmargin = q->style()->pixelMetric(QStyle::PM_MenuBarVMargin, nullptr, q)
+                      + q->style()->pixelMetric(QStyle::PM_MenuBarPanelWidth, nullptr, q);
+        int hmargin = q->style()->pixelMetric(QStyle::PM_MenuBarHMargin, nullptr, q)
+                      + q->style()->pixelMetric(QStyle::PM_MenuBarPanelWidth, nullptr, q);
+        if (leftWidget && leftWidget->isVisible()) {
+            QSize sz = leftWidget->sizeHint();
+            q_width -= sz.width();
+            q_start = sz.width();
+            QPoint pos(hmargin, (q->height() - leftWidget->height()) / 2);
+            QRect vRect = QStyle::visualRect(q->layoutDirection(), q->rect(), QRect(pos, sz));
+            leftWidget->setGeometry(vRect);
+        }
+        if (rightWidget && rightWidget->isVisible()) {
+            QSize sz = rightWidget->sizeHint();
+            q_width -= sz.width();
+            QPoint pos(q->width() - sz.width() - hmargin, vmargin);
+            QRect vRect = QStyle::visualRect(q->layoutDirection(), q->rect(), QRect(pos, sz));
+            rightWidget->setGeometry(vRect);
+        }
+    }
+
+#ifdef Q_OS_MACOS
+    if (q->isNativeMenuBar()) {//nothing to see here folks, move along..
+        itemsDirty = false;
+        return;
+    }
+#endif
+    calcActionRects(q_width, q_start);
+    currentAction = nullptr;
+#ifndef QT_NO_SHORTCUT
+    if (itemsDirty) {
+        for (const auto shortcutId : std::as_const(shortcutIndexMap))
+            q->releaseShortcut(shortcutId);
+        shortcutIndexMap.clear();
+        shortcutIndexMap.reserve(actions.size());
+        for (const auto *action : std::as_const(actions))
+            shortcutIndexMap.append(q->grabShortcut(QKeySequence::mnemonic(action->text())));
+    }
+#endif
+    itemsDirty = false;
+
+    hiddenActions.clear();
+    //this is the menu rectangle without any extension
+    QRect menuRect = this->menuRect(false);
+
+    //we try to see if the actions will fit there
+    bool hasHiddenActions = false;
+    for (const auto &rect : std::as_const(actionRects)) {
+        if (rect.isValid() && !menuRect.contains(rect)) {
+            hasHiddenActions = true;
+            break;
+        }
+    }
+
+    //...and if not, determine the ones that fit on the menu with the extension visible
+    if (hasHiddenActions) {
+        menuRect = this->menuRect(true);
+        for (qsizetype i = 0; i < actions.size(); ++i) {
+            const QRect &rect = actionRects.at(i);
+            if (rect.isValid() && !menuRect.contains(rect)) {
+                hiddenActions.append(actions.at(i));
+            }
+        }
+    }
+
+    if (hiddenActions.size() > 0) {
+        QMenu *pop = extension->menu();
+        if (!pop) {
+            pop = new QMenu(q);
+            extension->setMenu(pop);
+        }
+        pop->clear();
+        pop->addActions(hiddenActions);
+
+        int vmargin = q->style()->pixelMetric(QStyle::PM_MenuBarVMargin, nullptr, q);
+        int x = q->isRightToLeft()
+                ? menuRect.left() - extension->sizeHint().width() + 1
+                : menuRect.right();
+        extension->setGeometry(x, vmargin, extension->sizeHint().width(), menuRect.height() - vmargin*2);
+        extension->show();
+    } else {
+        extension->hide();
+    }
+    q->updateGeometry();
+}
+#endif  // defined(Q_OS_LINUX)
+
+//  from src/widgets/widgets/qmenubar.cpp, line 384, as _ZNK15QMenuBarPrivate15calcActionRectsEii
+inline void QMenuBarPrivate::calcActionRects(int max_width, int start) const
+{
+    Q_Q(const QMenuBar);
+
+    if (!itemsDirty)
+        return;
+
+    //let's reinitialize the buffer
+    actionRects.resize(actions.size());
+    actionRects.fill(QRect());
+
+    const QStyle *style = q->style();
+
+    const int itemSpacing = style->pixelMetric(QStyle::PM_MenuBarItemSpacing, nullptr, q);
+    int max_item_height = 0, separator = -1, separator_start = 0, separator_len = 0;
+
+    //calculate size
+    const QFontMetrics fm = q->fontMetrics();
+    const int hmargin = style->pixelMetric(QStyle::PM_MenuBarHMargin, nullptr, q),
+              vmargin = style->pixelMetric(QStyle::PM_MenuBarVMargin, nullptr, q),
+                icone = style->pixelMetric(QStyle::PM_SmallIconSize, nullptr, q);
+    for (qsizetype i = 0; i < actions.size(); ++i) {
+        const QAction *action = actions.at(i);
+        if (!action->isVisible())
+            continue;
+
+        QSize sz;
+
+        //calc what I think the size is..
+        if (action->isSeparator()) {
+            if (style->styleHint(QStyle::SH_DrawMenuBarSeparator, nullptr, q))
+                separator = i;
+            continue; //we don't really position these!
+        } else {
+            const QString s = action->text();
+            QIcon is = action->icon();
+            // If an icon is set, only the icon is visible
+            if (!is.isNull())
+                sz = sz.expandedTo(QSize(icone, icone));
+            else if (!s.isEmpty())
+                sz = fm.size(Qt::TextShowMnemonic, s);
+        }
+
+        //let the style modify the above size..
+        QStyleOptionMenuItemV2 opt;
+        q->initStyleOption(&opt, action);
+        sz = q->style()->sizeFromContents(QStyle::CT_MenuBarItem, &opt, sz, q);
+
+        if (!sz.isEmpty()) {
+            { //update the separator state
+                int iWidth = sz.width() + itemSpacing;
+                if (separator == -1)
+                    separator_start += iWidth;
+                else
+                    separator_len += iWidth;
+            }
+            //maximum height
+            max_item_height = qMax(max_item_height, sz.height());
+            //append
+            actionRects[i] = QRect(0, 0, sz.width(), sz.height());
+        }
+    }
+
+    //calculate position
+    const int fw = q->style()->pixelMetric(QStyle::PM_MenuBarPanelWidth, nullptr, q);
+    int x = fw + ((start == -1) ? hmargin : start) + itemSpacing;
+    int y = fw + vmargin;
+    for (qsizetype i = 0; i < actionRects.size(); ++i) {
+        QRect &rect = actionRects[i];
+        if (rect.isNull())
+            continue;
+
+        //resize
+        rect.setHeight(max_item_height);
+
+        //move
+        if (separator != -1 && i >= separator) { //after the separator
+            int left = (max_width - separator_len - hmargin - itemSpacing) + (x - separator_start - hmargin);
+            if (left < separator_start) { //wrap
+                separator_start = x = hmargin;
+                y += max_item_height;
+            }
+            rect.moveLeft(left);
+        } else {
+            rect.moveLeft(x);
+        }
+        rect.moveTop(y);
+
+        //keep moving along..
+        x += rect.width() + itemSpacing;
+
+        //make sure we follow the layout direction
+        rect = QStyle::visualRect(q->layoutDirection(), q->rect(), rect);
+    }
+}
+
+//  from src/widgets/widgets/qmenubar.cpp, line 89, as _ZNK15QMenuBarPrivate8menuRectEb
+inline QRect QMenuBarPrivate::menuRect(bool extVisible) const
+{
+    Q_Q(const QMenuBar);
+
+    int hmargin = q->style()->pixelMetric(QStyle::PM_MenuBarPanelWidth, nullptr, q);
+    QRect result = q->rect();
+    result.adjust(hmargin, 0, -hmargin, 0);
+
+    if (extVisible) {
+        if (q->isRightToLeft())
+            result.setLeft(result.left() + extension->sizeHint().width());
+        else
+            result.setWidth(result.width() - extension->sizeHint().width());
+    }
+
+    if (leftWidget && leftWidget->isVisible()) {
+        QSize sz = leftWidget->sizeHint();
+        if (q->isRightToLeft())
+            result.setRight(result.right() - sz.width());
+        else
+            result.setLeft(result.left() + sz.width());
+    }
+
+    if (rightWidget && rightWidget->isVisible()) {
+        QSize sz = rightWidget->sizeHint();
+        if (q->isRightToLeft())
+            result.setLeft(result.left() + sz.width());
+        else
+            result.setRight(result.right() - sz.width());
+    }
+
+    return result;
+}
+
+//  from src/widgets/widgets/qmenu.cpp, line 685, as _ZN12QMenuPrivate20setFirstActionActiveEv
+inline void QMenuPrivate::setFirstActionActive()
+{
+    updateActionRects();
+    for(int i = 0, saccum = 0; i < actions.size(); i++) {
+        const QRect &rect = actionRects.at(i);
+        if (rect.isNull())
+            continue;
+        if (scroll && scroll->scrollFlags & QMenuScroller::ScrollUp) {
+            saccum -= rect.height();
+            if (saccum > scroll->scrollOffset - scrollerHeight())
+                continue;
+        }
+        QAction *act = actions.at(i);
+        if (considerAction(act)) {
+            setCurrentAction(act);
+            break;
+        }
+    }
+}
+
+//  from src/widgets/widgets/qmenu.cpp, line 706, as _ZN12QMenuPrivate16setCurrentActionEP7QActioniNS_15SelectionReasonENS_18SelectionDirectionEb
+inline void QMenuPrivate::setCurrentAction(QAction *action, int popup, SelectionReason reason,
+                                    SelectionDirection direction, bool activateFirst)
+{
+    Q_Q(QMenu);
+    tearoffHighlighted = 0;
+
+    if (!considerAction(action))
+        action = nullptr;
+
+    // Reselect the currently active action in case mouse moved over other menu items when
+    // moving from sub menu action to sub menu (QTBUG-20094).
+    if (reason != SelectedFromKeyboard) {
+        if (QMenu *menu = qobject_cast<QMenu*>(causedPopup.widget)) {
+            if (causedPopup.action && menu->d_func()->activeMenu == q)
+                // Reselect parent menu action only if mouse is over a menu and parent menu action is not already selected (QTBUG-47987)
+                if (hasReceievedEnter && menu->d_func()->currentAction != causedPopup.action)
+                    menu->d_func()->setCurrentAction(causedPopup.action, 0, reason, direction, false);
+        }
+    }
+
+    if (currentAction)
+        q->update(actionRect(currentAction));
+
+    QMenu *hideActiveMenu = activeMenu;
+    QAction *previousAction = currentAction;
+
+    currentAction = action;
+    if (action) {
+        if (!action->isSeparator()) {
+            activateAction(action, QAction::Hover);
+            if (popup != -1) {
+                // if the menu is visible then activate the required action,
+                // otherwise we just mark the action as currentAction
+                // and activate it when the menu will be popuped.
+                if (q->isVisible())
+                    popupAction(currentAction, popup, activateFirst);
+            }
+            q->update(actionRect(action));
+
+            if (reason == SelectedFromKeyboard) {
+                QWidget *widget = widgetItems.value(action);
+                if (widget) {
+                    if (widget->focusPolicy() != Qt::NoFocus)
+                        widget->setFocus(direction == QMenuPrivate::SelectionDirection::Up ? Qt::BacktabFocusReason : Qt::TabFocusReason);
+                } else {
+                    //when the action has no QWidget, the QMenu itself should
+                    // get the focus
+                    // Since the menu is a pop-up, it uses the popup reason.
+                    if (!q->hasFocus()) {
+                        q->setFocus(Qt::PopupFocusReason);
+                    }
+                }
+            }
+        }
+#if QT_CONFIG(statustip)
+    }  else if (previousAction) {
+        previousAction->d_func()->showStatusText(topCausedWidget(), QString());
+#endif
+    }
+    if (hideActiveMenu && previousAction != currentAction) {
+        if (popup == -1) {
+#if QT_CONFIG(effects)
+            // kill any running effect
+            qFadeEffect(nullptr);
+            qScrollEffect(nullptr);
+#endif
+            hideMenu(hideActiveMenu);
+        } else if (!currentAction || !currentAction->menu()) {
+            if (reason != SelectionReason::SelectedFromAPI)
+                sloppyState.startTimerIfNotRunning();
+        }
+    }
+}
+
+//  from src/widgets/widgets/qmenu.cpp, line 648, as _ZN12QMenuPrivate11popupActionEP7QActionib
+inline void QMenuPrivate::popupAction(QAction *action, int delay, bool activateFirst)
+{
+    Q_Q(QMenu);
+    if (action) {
+        if (action->isEnabled()) {
+            if (!delay)
+                q->internalDelayedPopup();
+            else if (action->menu() && !action->menu()->isVisible())
+                delayState.start(delay, action);
+            else if (!action->menu())
+                delayState.stop();
+            if (activateFirst && action->menu())
+                action->menu()->d_func()->setFirstActionActive();
+        }
+    } else if (QMenu *menu = activeMenu) {  //hide the current item
+        hideMenu(menu);
+    }
+}
+
+//  from src/widgets/widgets/qmenu.cpp, line 1235, as _ZN12QMenuPrivate10scrollMenuENS_13QMenuScroller14ScrollLocationEb
+inline void QMenuPrivate::scrollMenu(QMenuScroller::ScrollLocation location, bool active)
+{
+    updateActionRects();
+    if (location == QMenuScroller::ScrollBottom) {
+        for(int i = actions.size()-1; i >= 0; --i) {
+            if (actionRects.at(i).isNull())
+                continue;
+            QAction *act = actions.at(i);
+            if (considerAction(act)) {
+                if (scroll->scrollFlags & QMenuPrivate::QMenuScroller::ScrollDown)
+                    scrollMenu(act, QMenuPrivate::QMenuScroller::ScrollBottom, active);
+                else if (active)
+                    setCurrentAction(act, /*popup*/-1, QMenuPrivate::SelectedFromKeyboard, QMenuPrivate::SelectionDirection::Down);
+                break;
+            }
+        }
+    } else if (location == QMenuScroller::ScrollTop) {
+        for(int i = 0; i < actions.size(); ++i) {
+            if (actionRects.at(i).isNull())
+                continue;
+            QAction *act = actions.at(i);
+            if (considerAction(act)) {
+                if (scroll->scrollFlags & QMenuPrivate::QMenuScroller::ScrollUp)
+                    scrollMenu(act, QMenuPrivate::QMenuScroller::ScrollTop, active);
+                else if (active)
+                    setCurrentAction(act, /*popup*/-1, QMenuPrivate::SelectedFromKeyboard, QMenuPrivate::SelectionDirection::Up);
+                break;
+            }
+        }
+    }
+}
+
+//  from src/widgets/widgets/qmenu.cpp, line 1268, as _ZN12QMenuPrivate10scrollMenuENS_13QMenuScroller15ScrollDirectionEbb
+inline void QMenuPrivate::scrollMenu(QMenuScroller::ScrollDirection direction, bool page, bool active)
+{
+    Q_Q(QMenu);
+    if (!scroll || !(scroll->scrollFlags & direction)) //not really possible...
+        return;
+    updateActionRects();
+    const int topScroll = (scroll->scrollFlags & QMenuScroller::ScrollUp)   ? scrollerHeight() : 0;
+    const int botScroll = (scroll->scrollFlags & QMenuScroller::ScrollDown) ? scrollerHeight() : 0;
+    const int vmargin = q->style()->pixelMetric(QStyle::PM_MenuVMargin, nullptr, q);
+    const int fw = q->style()->pixelMetric(QStyle::PM_MenuPanelWidth, nullptr, q);
+    const int offset = topScroll ? topScroll-vmargin : 0;
+    if (direction == QMenuScroller::ScrollUp) {
+        for(int i = 0, saccum = 0; i < actions.size(); i++) {
+            saccum -= actionRects.at(i).height();
+            if (saccum <= scroll->scrollOffset-offset) {
+                scrollMenu(actions.at(i), page ? QMenuScroller::ScrollBottom : QMenuScroller::ScrollTop, active);
+                break;
+            }
+        }
+    } else if (direction == QMenuScroller::ScrollDown) {
+        bool scrolled = false;
+        for(int i = 0, saccum = 0; i < actions.size(); i++) {
+            const int iHeight = actionRects.at(i).height();
+            saccum -= iHeight;
+            if (saccum <= scroll->scrollOffset-offset) {
+                const int scrollerArea = q->height() - botScroll - fw*2;
+                int visible = (scroll->scrollOffset-offset) - saccum;
+                for(i++ ; i < actions.size(); i++) {
+                    visible += actionRects.at(i).height();
+                    if (visible > scrollerArea - topScroll) {
+                        scrolled = true;
+                        scrollMenu(actions.at(i), page ? QMenuScroller::ScrollTop : QMenuScroller::ScrollBottom, active);
+                        break;
+                    }
+                }
+                break;
+            }
+        }
+        if (!scrolled) {
+            scroll->scrollFlags &= ~QMenuScroller::ScrollDown;
+            q->update();
+        }
+    }
+}
+
+//  from src/widgets/widgets/qmenu.cpp, line 1121, as _ZN12QMenuPrivate10scrollMenuEP7QActionNS_13QMenuScroller14ScrollLocationEb
+inline void QMenuPrivate::scrollMenu(QAction *action, QMenuScroller::ScrollLocation location, bool active)
+{
+    Q_Q(QMenu);
+    if (!scroll || !scroll->scrollFlags)
+        return;
+    updateActionRects();
+    int newOffset = 0;
+    const int topScroll = (scroll->scrollFlags & QMenuScroller::ScrollUp)   ? scrollerHeight() : 0;
+    const int botScroll = (scroll->scrollFlags & QMenuScroller::ScrollDown) ? scrollerHeight() : 0;
+    const int vmargin = q->style()->pixelMetric(QStyle::PM_MenuVMargin, nullptr, q);
+    const int fw = q->style()->pixelMetric(QStyle::PM_MenuPanelWidth, nullptr, q);
+
+    if (location == QMenuScroller::ScrollTop) {
+        for(int i = 0, saccum = 0; i < actions.size(); i++) {
+            if (actions.at(i) == action) {
+                newOffset = topScroll - saccum;
+                break;
+            }
+            saccum += actionRects.at(i).height();
+        }
+    } else {
+        for(int i = 0, saccum = 0; i < actions.size(); i++) {
+            saccum += actionRects.at(i).height();
+            if (actions.at(i) == action) {
+                if (location == QMenuScroller::ScrollCenter)
+                    newOffset = ((q->height() / 2) - botScroll) - (saccum - topScroll);
+                else
+                    newOffset = (q->height() - botScroll) - saccum;
+                break;
+            }
+        }
+        if (newOffset)
+            newOffset -= fw * 2;
+    }
+
+    //figure out which scroll flags
+    uint newScrollFlags = QMenuScroller::ScrollNone;
+    if (newOffset < 0) //easy and cheap one
+        newScrollFlags |= QMenuScroller::ScrollUp;
+    int saccum = newOffset;
+    for(int i = 0; i < actionRects.size(); i++) {
+        saccum += actionRects.at(i).height();
+        if (saccum > q->height()) {
+            newScrollFlags |= QMenuScroller::ScrollDown;
+            break;
+        }
+    }
+
+    if (!(newScrollFlags & QMenuScroller::ScrollDown) && (scroll->scrollFlags & QMenuScroller::ScrollDown)) {
+        newOffset = q->height() - (saccum - newOffset) - fw*2 - vmargin - topmargin - bottommargin;    //last item at bottom
+        if (tearoff)
+            newOffset -= q->style()->pixelMetric(QStyle::PM_MenuTearoffHeight, nullptr, q);
+    }
+
+    if (!(newScrollFlags & QMenuScroller::ScrollUp) && (scroll->scrollFlags & QMenuScroller::ScrollUp)) {
+        newOffset = 0;  //first item at top
+    }
+
+    if (newScrollFlags & QMenuScroller::ScrollUp)
+        newOffset -= vmargin;
+
+    QRect screen = popupGeometry();
+    const int desktopFrame = q->style()->pixelMetric(QStyle::PM_MenuDesktopFrameWidth, nullptr, q);
+    if (q->height() < screen.height()-(desktopFrame*2)-1) {
+        QRect geom = q->geometry();
+        if (newOffset > scroll->scrollOffset && (scroll->scrollFlags & newScrollFlags & QMenuScroller::ScrollUp)) { //scroll up
+            const int newHeight = geom.height()-(newOffset-scroll->scrollOffset);
+            if (newHeight > geom.height())
+                geom.setHeight(newHeight);
+        } else if (scroll->scrollFlags & newScrollFlags & QMenuScroller::ScrollDown) {
+            int newTop = geom.top() + (newOffset-scroll->scrollOffset);
+            if (newTop < desktopFrame+screen.top())
+                newTop = desktopFrame+screen.top();
+            if (newTop < geom.top()) {
+                geom.setTop(newTop);
+                newOffset = 0;
+                newScrollFlags &= ~QMenuScroller::ScrollUp;
+            }
+        }
+        if (geom.bottom() > screen.bottom() - desktopFrame)
+            geom.setBottom(screen.bottom() - desktopFrame);
+        if (geom.top() < desktopFrame+screen.top())
+            geom.setTop(desktopFrame+screen.top());
+        if (geom != q->geometry()) {
+#if 0
+            if (newScrollFlags & QMenuScroller::ScrollDown &&
+               q->geometry().top() - geom.top() >= -newOffset)
+                newScrollFlags &= ~QMenuScroller::ScrollDown;
+#endif
+            q->setGeometry(geom);
+        }
+    }
+
+    //actually update flags
+    const int delta = qMin(0, newOffset) - scroll->scrollOffset; //make sure the new offset is always negative
+    if (!itemsDirty && delta) {
+        //we've scrolled so we need to update the action rects
+        for (int i = 0; i < actionRects.size(); ++i) {
+            QRect &current = actionRects[i];
+            current.moveTop(current.top() + delta);
+
+            //we need to update the widgets geometry
+            if (QWidget *w = widgetItems.value(actions.at(i)))
+                w->setGeometry(current);
+        }
+    }
+    scroll->scrollOffset += delta;
+    scroll->scrollFlags = newScrollFlags;
+    if (active)
+        setCurrentAction(action);
+
+    q->update();     //issue an update so we see all the new state..
+}
+
+//  from src/widgets/widgets/qmenu.cpp, line 518, as _ZN12QMenuPrivate15hideUpToMenuBarEv
+inline void QMenuPrivate::hideUpToMenuBar()
+{
+    Q_Q(QMenu);
+    bool fadeMenus = q->style()->styleHint(QStyle::SH_Menu_FadeOutOnHide, nullptr, q);
+    if (!tornoff) {
+        QWidget *caused = causedPopup.widget;
+        hideMenu(q); //hide after getting causedPopup
+        while(caused) {
+#if QT_CONFIG(menubar)
+            if (QMenuBar *mb = qobject_cast<QMenuBar*>(caused)) {
+                mb->d_func()->setCurrentAction(nullptr);
+                mb->d_func()->setKeyboardMode(false);
+                caused = nullptr;
+            } else
+#endif
+            if (QMenu *m = qobject_cast<QMenu*>(caused)) {
+                caused = m->d_func()->causedPopup.widget;
+                if (!m->d_func()->tornoff)
+                    hideMenu(m);
+                if (!fadeMenus) // Mac doesn't clear the action until after hidden.
+                    m->d_func()->setCurrentAction(nullptr);
+            } else {                caused = nullptr;
+            }
+        }
+    }
+    setCurrentAction(nullptr);
+}
+
+//  from src/widgets/widgets/qmenu.cpp, line 1445, as _ZN12QMenuPrivate14activateActionEP7QActionNS0_11ActionEventEb
+inline void QMenuPrivate::activateAction(QAction *action, QAction::ActionEvent action_e, bool self)
+{
+    Q_Q(QMenu);
+#if QT_CONFIG(whatsthis)
+    bool inWhatsThisMode = QWhatsThis::inWhatsThisMode();
+#endif
+    if (!action || !q->isEnabled()
+        || (action_e == QAction::Trigger
+#if QT_CONFIG(whatsthis)
+            && !inWhatsThisMode
+#endif
+            && (action->isSeparator() ||!action->isEnabled())))
+        return;
+
+    /* I have to save the caused stack here because it will be undone after popup execution (ie in the hide).
+       Then I iterate over the list to actually send the events. --Sam
+    */
+    const QList<QPointer<QWidget>> causedStack = calcCausedStack();
+    if (action_e == QAction::Trigger) {
+#if QT_CONFIG(whatsthis)
+        if (!inWhatsThisMode)
+            actionAboutToTrigger = action;
+#endif
+
+        if (q->testAttribute(Qt::WA_DontShowOnScreen)) {
+            hideUpToMenuBar();
+        } else {
+            for(QWidget *widget = QApplication::activePopupWidget(); widget; ) {
+                if (QMenu *qmenu = qobject_cast<QMenu*>(widget)) {
+                    if (qmenu == q)
+                        hideUpToMenuBar();
+                    widget = qmenu->d_func()->causedPopup.widget;
+                } else {
+                    break;
+                }
+            }
+        }
+
+#if QT_CONFIG(whatsthis)
+        if (inWhatsThisMode) {
+            QString s = action->whatsThis();
+            if (s.isEmpty())
+                s = whatsThis;
+            QWhatsThis::showText(q->mapToGlobal(actionRect(action).center()), s, q);
+            return;
+        }
+#endif
+    }
+
+    QPointer<QMenu> thisGuard(q);
+    activateCausedStack(causedStack, action, action_e, self);
+    if (!thisGuard)
+        return;
+
+    if (action_e == QAction::Hover) {
+#if QT_CONFIG(accessibility)
+        if (QAccessible::isActive()) {
+            int actionIndex = indexOf(action);
+            QAccessibleEvent focusEvent(q, QAccessible::Focus);
+            focusEvent.setChild(actionIndex);
+            QAccessible::updateAccessibility(&focusEvent);
+        }
+#endif
+        action->showStatusText(topCausedWidget());
+    } else {
+        actionAboutToTrigger = nullptr;
+    }
+}
+
+//  from src/widgets/widgets/qmenu.cpp, line 1514, as _ZN12QMenuPrivate18_q_actionTriggeredEv
+inline void QMenuPrivate::_q_actionTriggered()
+{
+    Q_Q(QMenu);
+    if (QAction *action = qobject_cast<QAction *>(q->sender())) {
+        QPointer<QAction> actionGuard = action;
+        if (platformMenu && widgetItems.value(action))
+            platformMenu->dismiss();
+        emit q->triggered(action);
+        if (!activationRecursionGuard && actionGuard) {
+            //in case the action has not been activated by the mouse
+            //we check the parent hierarchy
+            QList<QPointer<QWidget>> list;
+            for(QWidget *widget = q->parentWidget(); widget; ) {
+                if (qobject_cast<QMenu*>(widget)
+#if QT_CONFIG(menubar)
+                    || qobject_cast<QMenuBar*>(widget)
+#endif
+                    ) {
+                    list.append(widget);
+                    widget = widget->parentWidget();
+                } else {
+                    break;
+                }
+            }
+            activateCausedStack(list, action, QAction::Trigger, false);
+            // if a widget action fires, we need to hide the menu explicitly
+            if (qobject_cast<QWidgetAction*>(action)) {
+                // make sure QMenu::exec returns the triggered widget action
+                currentAction = action;
+                setSyncAction();
+                hideUpToMenuBar();
+            }
+        }
+    }
+}
+
+//  -----------------------------------------------------------------------
+
+#if defined(Q_OS_LINUX)
+//  void QMenuPrivate::setFirstActionActive()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN12QMenuPrivate20setFirstActionActiveEv(QMenuPrivate *self) {
+  self->setFirstActionActive();
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  void QMenuPrivate::setCurrentAction(QAction *a0, int popup,
+//      SelectionReason reason, SelectionDirection direction, bool
+//      activateFirst)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN12QMenuPrivate16setCurrentActionEP7QActioniNS_15SelectionReasonENS_18SelectionDirectionEb(
+    QMenuPrivate *self,
+    QAction *a0,
+    int popup,
+    QMenuPrivate::SelectionReason reason,
+    QMenuPrivate::SelectionDirection direction,
+    bool activateFirst) {
+  self->setCurrentAction(a0, popup, reason, direction, activateFirst);
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  void QMenuPrivate::popupAction(QAction *a0, int a1, bool a2)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN12QMenuPrivate11popupActionEP7QActionib(
+    QMenuPrivate *self,
+    QAction *a0,
+    int a1,
+    bool a2) {
+  self->popupAction(a0, a1, a2);
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  void QMenuPrivate::hideUpToMenuBar()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN12QMenuPrivate15hideUpToMenuBarEv(QMenuPrivate *self) {
+  self->hideUpToMenuBar();
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  void QMenuPrivate::activateAction(QAction *a0, QAction::ActionEvent a1,
+//      bool self_)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN12QMenuPrivate14activateActionEP7QActionNS0_11ActionEventEb(
+    QMenuPrivate *self,
+    QAction *a0,
+    QAction::ActionEvent a1,
+    bool self_) {
+  self->activateAction(a0, a1, self_);
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  void QMenuPrivate::_q_actionTriggered()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN12QMenuPrivate18_q_actionTriggeredEv(QMenuPrivate *self) {
+  self->_q_actionTriggered();
+}
+#endif  // defined(Q_OS_LINUX)
+
+#endif  // QT_CONFIG(menu)
+#endif  // QT_CONFIG(menu)

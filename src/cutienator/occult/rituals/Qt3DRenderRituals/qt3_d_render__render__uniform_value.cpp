@@ -300,3 +300,19 @@ void ritual_set_10Qt3DRender6Render12UniformValue17m_elementByteSize(
     int value) {
   self->m_elementByteSize = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#include <QtCore/qvariant.h>
+
+//  UniformValue Qt3DRender::Render::UniformValue::fromVariant(const QVariant
+//      &variant)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::UniformValue *ritual_ZN10Qt3DRender6Render12UniformValue11fromVariantERK8QVariant(
+    const QVariant *variant) {
+  return new Qt3DRender::Render::UniformValue(
+      Qt3DRender::Render::UniformValue::fromVariant(
+          *variant));
+}

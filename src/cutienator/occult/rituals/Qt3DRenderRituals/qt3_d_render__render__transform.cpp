@@ -146,3 +146,72 @@ void ritual_set_10Qt3DRender6Render9Transform13m_translation(
     const QVector3D *value) {
   self->m_translation = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  Qt3DRender::Render::Transform::Transform()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::Transform *ritual_ZN10Qt3DRender6Render9TransformC1Ev() {
+  return new Qt3DRender::Render::Transform();
+}
+
+//  void Qt3DRender::Render::Transform::cleanup()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render9Transform7cleanupEv(
+    Qt3DRender::Render::Transform *self) {
+  self->cleanup();
+}
+
+//  Matrix4x4 Qt3DRender::Render::Transform::transformMatrix() const
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_ZNK10Qt3DRender6Render9Transform15transformMatrixEv(
+    const Qt3DRender::Render::Transform *self) {
+  return new QMatrix4x4([](const auto &value) -> QMatrix4x4 {
+    if constexpr (std::is_same_v<
+        std::decay_t<decltype(value)>, QMatrix4x4>) {
+      return value;
+    } else {
+      return value.toQMatrix4x4();
+    }
+  }(self->transformMatrix()));
+}
+
+//  QVector3D Qt3DRender::Render::Transform::scale() const
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_ZNK10Qt3DRender6Render9Transform5scaleEv(
+    const Qt3DRender::Render::Transform *self) {
+  return new QVector3D(self->scale());
+}
+
+//  QQuaternion Qt3DRender::Render::Transform::rotation() const
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_ZNK10Qt3DRender6Render9Transform8rotationEv(
+    const Qt3DRender::Render::Transform *self) {
+  return new QQuaternion(self->rotation());
+}
+
+//  QVector3D Qt3DRender::Render::Transform::translation() const
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_ZNK10Qt3DRender6Render9Transform11translationEv(
+    const Qt3DRender::Render::Transform *self) {
+  return new QVector3D(self->translation());
+}
+
+//  void Qt3DRender::Render::Transform::syncFromFrontEnd(const
+//      Qt3DCore::QNode *frontEnd, bool firstTime)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render9Transform16syncFromFrontEndEPKN8Qt3DCore5QNodeEb(
+    Qt3DRender::Render::Transform *self,
+    const Qt3DCore::QNode *frontEnd,
+    bool firstTime) {
+  self->syncFromFrontEnd(frontEnd, firstTime);
+}
+
+//  void Qt3DRender::Render::Transform::updateMatrix()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render9Transform12updateMatrixEv(
+    Qt3DRender::Render::Transform *self) {
+  self->updateMatrix();
+}

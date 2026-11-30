@@ -413,3 +413,27 @@ bool ritual_take_QSurfaceDataProxy(
 }
 
 #endif  // (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+
+//  void QSurfaceDataProxy::rowCountChanged(qsizetype count)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QSurfaceDataProxy15rowCountChangedEx(
+    QSurfaceDataProxy *self,
+    qsizetype count) {
+  self->rowCountChanged(count);
+}
+
+//  void QSurfaceDataProxy::columnCountChanged(qsizetype count)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QSurfaceDataProxy18columnCountChangedEx(
+    QSurfaceDataProxy *self,
+    qsizetype count) {
+  self->columnCountChanged(count);
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))

@@ -3660,3 +3660,69 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_7QWidget4data(QWidget *self, QWidgetData *value) {
   self->data = value;
 }
+
+//  Added by hand on 2026-11-30: the rituals of QMap<int, QWidget *>, which
+//  the cute class calls; written as the generator writes those of other
+//  maps.
+#include <QtCore/qmap.h>
+#include <iterator>
+
+//  QMap<int, QWidget *>: QMap<int, QWidget *>()
+extern "C" Q_DECL_EXPORT
+QMap<int, QWidget *> *ritual_map_make_QMap_int_QWidget_ptr() {
+  return new QMap<int, QWidget *>();
+}
+
+//  QMap<int, QWidget *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_int_QWidget_ptr(
+    QMap<int, QWidget *> *self,
+    int key,
+    QWidget *value) {
+  self->insert(key, value);
+}
+
+//  QMap<int, QWidget *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_int_QWidget_ptr(
+    const QMap<int, QWidget *> *self) {
+  return self->size();
+}
+
+//  QMap<int, QWidget *>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QMap_int_QWidget_ptr(
+    const QMap<int, QWidget *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMap<int, QWidget *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_map_value_QMap_int_QWidget_ptr(
+    const QMap<int, QWidget *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMap<int, QWidget *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_int_QWidget_ptr(
+    const QMap<int, QWidget *> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QMap<int, QWidget *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_map_get_QMap_int_QWidget_ptr(
+    const QMap<int, QWidget *> *self,
+    int key) {
+  return self->value(key);
+}
+
+//  QMap<int, QWidget *>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_int_QWidget_ptr(QMap<int, QWidget *> *self) {
+  delete self;
+}

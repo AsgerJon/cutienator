@@ -82,6 +82,9 @@
     "ritual_get_10Qt3DRender17MeshLoaderFunctor8m_status": ["int", "address"],
     "ritual_set_10Qt3DRender17MeshLoaderFunctor8m_status": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN10Qt3DRender17MeshLoaderFunctorC1EPNS_5QMeshERK10QByteArray": [
+      "address", "address", "address"
     ]
   }
 }

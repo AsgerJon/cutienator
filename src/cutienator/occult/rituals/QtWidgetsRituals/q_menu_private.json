@@ -193,6 +193,18 @@
     "ritual_get_12QMenuPrivate14doChildEffects": ["bool", "address"],
     "ritual_set_12QMenuPrivate14doChildEffects": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_ZN12QMenuPrivate20setFirstActionActiveEv": ["nothing", "address"],
+    "ritual_ZN12QMenuPrivate16setCurrentActionEP7QActioniNS_15SelectionReasonENS_18SelectionDirectionEb": [
+      "nothing", "address", "address", "int", "int", "int", "bool"
+    ],
+    "ritual_ZN12QMenuPrivate11popupActionEP7QActionib": [
+      "nothing", "address", "address", "int", "bool"
+    ],
+    "ritual_ZN12QMenuPrivate15hideUpToMenuBarEv": ["nothing", "address"],
+    "ritual_ZN12QMenuPrivate14activateActionEP7QActionNS0_11ActionEventEb": [
+      "nothing", "address", "address", "int", "bool"
+    ],
+    "ritual_ZN12QMenuPrivate18_q_actionTriggeredEv": ["nothing", "address"]
   }
 }

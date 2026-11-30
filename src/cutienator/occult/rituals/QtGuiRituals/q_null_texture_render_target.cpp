@@ -392,3 +392,15 @@ void ritual_set_24QNullTextureRenderTarget1d(
     const QNullRenderTargetData *value) {
   self->d = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  QRhiRenderPassDescriptor
+//      *QNullTextureRenderTarget::newCompatibleRenderPassDescriptor()
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_own_ZN24QNullTextureRenderTarget33newCompatibleRenderPassDescriptorEv(
+    QNullTextureRenderTarget *self) {
+  return self->QNullTextureRenderTarget::newCompatibleRenderPassDescriptor();
+}

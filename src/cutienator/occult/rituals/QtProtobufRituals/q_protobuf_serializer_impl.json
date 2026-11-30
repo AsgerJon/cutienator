@@ -25,6 +25,9 @@
     "ritual_get_23QProtobufSerializerImpl7m_state": ["address", "address"],
     "ritual_set_23QProtobufSerializerImpl7m_state": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN23QProtobufSerializerImplC1EP26QProtobufSerializerPrivate": [
+      "address", "address"
     ]
   }
 }

@@ -312,3 +312,100 @@ void ritual_set_27QCanvasGradientBrushPrivate9textureId(
     int value) {
   self->textureId = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtcanvaspainter/src/canvaspainter/qcanvasgradient.cpp, line 585, as local:qcanvasgradient.cpp:gradientColorSpan
+static void gradientColorSpan(quint32 *data, QRgb color1, QRgb color2, float offset1, float offset2) noexcept
+{
+    int s = offset1 * QCPAINTER_GRADIENT_SIZE;
+    int e = offset2 * QCPAINTER_GRADIENT_SIZE;
+    int d = e - s;
+    if (d < 1)
+        return;
+    constexpr float m = 1.0f / 256;
+    float a = qAlpha(color1) * m;
+    float r = qRed(color1) * m;
+    float g = qGreen(color1) * m;
+    float b = qBlue(color1) * m;
+    float da = (qAlpha(color2) * m - a) / d;
+    float dr = (qRed(color2) * m - r) / d;
+    float dg = (qGreen(color2) * m - g) / d;
+    float db = (qBlue(color2) * m - b) / d;
+    for (int i = 0; i < d; i++) {
+        QRgb rgba = qRgba((r + i * dr) * 256,
+                          (g + i * dg) * 256,
+                          (b + i * db) * 256,
+                          (a + i * da) * 256);
+        data[s + i] = ARGB2RGBA(rgba);
+    }
+}
+
+//  from ../qtcanvaspainter/src/canvaspainter/qcanvasgradient.cpp, line 549, as _ZN27QCanvasGradientBrushPrivateC1EN12QCanvasBrush9BrushTypeE
+inline QCanvasGradientBrushPrivate::QCanvasGradientBrushPrivate(QCanvasBrush::BrushType type)
+    : QCanvasBrushPrivate(type)
+    , imageId(0)
+    , imageY(0.5)
+    , dirty(DirtyFlag::All)
+    , textureId(0)
+{
+}
+
+//  from ../qtcanvaspainter/src/canvaspainter/qcanvasgradient.cpp, line 610, as _ZN27QCanvasGradientBrushPrivate21updateGradientTextureEP14QCanvasPainter
+inline void QCanvasGradientBrushPrivate::updateGradientTexture(QCanvasPainter *painter)
+{
+    // If stops haven't changed, texture doesn't need changes
+    if (!(dirty & QCanvasGradientBrushPrivate::DirtyFlag::Stops))
+        return;
+
+    const qint64 key = generateGradientKey();
+    auto *painterPriv = QCanvasPainterPrivate::get(painter);
+    if (painterPriv->m_imageTracker.contains(key)) {
+        // Texture for the current stops is available in the cache
+        textureId = painterPriv->m_imageTracker.image(key).id();
+    } else {
+        const int gradStops = gradientStops.size();
+        Q_ASSERT(gradStops >= 3); // Only gets called for gradients with more stops
+        quint32 data[QCPAINTER_GRADIENT_SIZE];
+        for (int i = 0; i < (gradStops - 1); i++)
+        {
+            const auto &grad1 = gradientStops[i];
+            const auto &grad2 = gradientStops[i + 1];
+            // Premultipled alpha
+            QRgb c1 = qPremultiply(grad1.color.rgba());
+            QRgb c2 = qPremultiply(grad2.color.rgba());
+            const float o1 = float(std::clamp(grad1.position, 0.0, 1.0));
+            const float o2 = float(std::clamp(grad2.position, 0.0, 1.0));
+            gradientColorSpan(data, c1, c2, o1, o2);
+        }
+        // Make the first & last pixels to contain the colors
+        // of the first & last stops
+        data[0] = ARGB2RGBA(qPremultiply(gradientStops.constFirst().color.rgba()));
+        data[QCPAINTER_GRADIENT_SIZE - 1] = ARGB2RGBA(qPremultiply(gradientStops.constLast().color.rgba()));
+
+        // Create image texture
+        QImage gradientTexture = QImage((uchar*)data, QCPAINTER_GRADIENT_SIZE, 1, QImage::Format_RGBA8888_Premultiplied);
+        QCanvasPainter::ImageFlags flags = {QCanvasPainter::ImageFlag::Premultiplied};
+        textureId = painterPriv->getQCanvasImage(gradientTexture, flags, key).id();
+    }
+}
+
+//  -----------------------------------------------------------------------
+
+//  QCanvasGradientBrushPrivate::QCanvasGradientBrushPrivate(QCanvasBrush::Br
+//      ushType type)
+extern "C" Q_DECL_EXPORT
+QCanvasGradientBrushPrivate *ritual_ZN27QCanvasGradientBrushPrivateC1EN12QCanvasBrush9BrushTypeE(
+    QCanvasBrush::BrushType type) {
+  return new CuteQCanvasGradientBrushPrivate(type);
+}

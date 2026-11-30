@@ -9,6 +9,10 @@
     "ritual_ZN9QIcuCodecD1Ev": ["nothing", "address"],
     "ritual_own_ZNK9QIcuCodec4nameEv": ["address", "address"],
     "ritual_get_9QIcuCodec6m_name": ["chars", "address"],
-    "ritual_set_9QIcuCodec6m_name": ["nothing", "address", "chars"]
+    "ritual_set_9QIcuCodec6m_name": ["nothing", "address", "chars"],
+    "ritual_ZN9QIcuCodec15availableCodecsEv": ["address"],
+    "ritual_ZNK9QIcuCodec7aliasesEv": ["address", "address"],
+    "ritual_ZNK9QIcuCodec7mibEnumEv": ["int", "address"],
+    "ritual_ZN9QIcuCodecC1EPKc": ["address", "chars"]
   }
 }

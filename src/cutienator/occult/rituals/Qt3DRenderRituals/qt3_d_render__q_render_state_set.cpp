@@ -220,3 +220,40 @@ bool ritual_take_Qt3DRender_QRenderStateSet(
     void *call) {
   return static_cast<CuteQt3DRender_QRenderStateSet *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#include <Qt3DRender/qrenderstate.h>
+#include <QtCore/qlist.h>
+
+//  Qt3DRender::QRenderStateSet::QRenderStateSet(Qt3DCore::QNode *parent)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderStateSet *ritual_ZN10Qt3DRender15QRenderStateSetC1EPN8Qt3DCore5QNodeE(
+    Qt3DCore::QNode *parent) {
+  return new CuteQt3DRender_QRenderStateSet(parent);
+}
+
+//  void Qt3DRender::QRenderStateSet::addRenderState(QRenderState *state)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender15QRenderStateSet14addRenderStateEPNS_12QRenderStateE(
+    Qt3DRender::QRenderStateSet *self,
+    Qt3DRender::QRenderState *state) {
+  self->addRenderState(state);
+}
+
+//  void Qt3DRender::QRenderStateSet::removeRenderState(QRenderState *state)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender15QRenderStateSet17removeRenderStateEPNS_12QRenderStateE(
+    Qt3DRender::QRenderStateSet *self,
+    Qt3DRender::QRenderState *state) {
+  self->removeRenderState(state);
+}
+
+//  QList<QRenderState *> Qt3DRender::QRenderStateSet::renderStates() const
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QRenderState *> *ritual_ZNK10Qt3DRender15QRenderStateSet12renderStatesEv(
+    const Qt3DRender::QRenderStateSet *self) {
+  return new QList<Qt3DRender::QRenderState *>(self->renderStates());
+}

@@ -5,6 +5,14 @@
     "lost."
   ],
   "sigils": {
+    "ritual_map_make_QHash_int_QItemEditorCreatorBase_ptr": ["address"],
+    "ritual_map_put_QHash_int_QItemEditorCreatorBase_ptr": ["nothing", "address", "int", "address"],
+    "ritual_map_size_QHash_int_QItemEditorCreatorBase_ptr": ["long long", "address"],
+    "ritual_map_key_QHash_int_QItemEditorCreatorBase_ptr": ["int", "address", "long long"],
+    "ritual_map_value_QHash_int_QItemEditorCreatorBase_ptr": ["address", "address", "long long"],
+    "ritual_map_has_QHash_int_QItemEditorCreatorBase_ptr": ["bool", "address", "int"],
+    "ritual_map_get_QHash_int_QItemEditorCreatorBase_ptr": ["address", "address", "int"],
+    "ritual_map_drop_QHash_int_QItemEditorCreatorBase_ptr": ["nothing", "address"],
     "ritual_ZN22QItemEditorCreatorBaseD1Ev": ["nothing", "address"],
     "ritual_ZNK22QItemEditorCreatorBase12createWidgetEP7QWidget": [
       "address", "address", "address"

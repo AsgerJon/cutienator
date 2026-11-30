@@ -350,3 +350,122 @@ qint64 ritual_ZNK28QBluetoothSocketPrivateBluez12bytesToWriteEv(
 }
 
 #endif  // QT_CONFIG(bluez)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(bluez)
+#include <QtBluetooth/6.12.0/QtBluetooth/private/bluez_data_p.h>
+#include <QtCore/qstring.h>
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtconnectivity/src/bluetooth/qbluetoothsocket_bluez.cpp, line 387, as _ZNK28QBluetoothSocketPrivateBluez9localNameEv
+inline QString QBluetoothSocketPrivateBluez::localName() const
+{
+    const QBluetoothAddress address = localAddress();
+    if (address.isNull())
+        return QString();
+
+    QBluetoothLocalDevice device(address);
+    return device.name();
+}
+
+//  from ../qtconnectivity/src/bluetooth/qbluetoothsocket_bluez.cpp, line 397, as _ZNK28QBluetoothSocketPrivateBluez12localAddressEv
+inline QBluetoothAddress QBluetoothSocketPrivateBluez::localAddress() const
+{
+    if (socketType == QBluetoothServiceInfo::RfcommProtocol) {
+        sockaddr_rc addr;
+        socklen_t addrLength = sizeof(addr);
+
+        if (::getsockname(socket, reinterpret_cast<sockaddr *>(&addr), &addrLength) == 0)
+            return QBluetoothAddress(convertAddress(addr.rc_bdaddr.b));
+    } else if (socketType == QBluetoothServiceInfo::L2capProtocol) {
+        sockaddr_l2 addr;
+        socklen_t addrLength = sizeof(addr);
+
+        if (::getsockname(socket, reinterpret_cast<sockaddr *>(&addr), &addrLength) == 0)
+            return QBluetoothAddress(convertAddress(addr.l2_bdaddr.b));
+    }
+
+    return QBluetoothAddress();
+}
+
+//  from ../qtconnectivity/src/bluetooth/qbluetoothsocket_bluez.cpp, line 416, as _ZNK28QBluetoothSocketPrivateBluez9localPortEv
+inline quint16 QBluetoothSocketPrivateBluez::localPort() const
+{
+    if (socketType == QBluetoothServiceInfo::RfcommProtocol) {
+        sockaddr_rc addr;
+        socklen_t addrLength = sizeof(addr);
+
+        if (::getsockname(socket, reinterpret_cast<sockaddr *>(&addr), &addrLength) == 0)
+            return addr.rc_channel;
+    } else if (socketType == QBluetoothServiceInfo::L2capProtocol) {
+        sockaddr_l2 addr;
+        socklen_t addrLength = sizeof(addr);
+
+        if (::getsockname(socket, reinterpret_cast<sockaddr *>(&addr), &addrLength) == 0)
+            return addr.l2_psm;
+    }
+
+    return 0;
+}
+
+//  from ../qtconnectivity/src/bluetooth/qbluetoothsocket_bluez.cpp, line 489, as _ZNK28QBluetoothSocketPrivateBluez11peerAddressEv
+inline QBluetoothAddress QBluetoothSocketPrivateBluez::peerAddress() const
+{
+    if (socketType == QBluetoothServiceInfo::RfcommProtocol) {
+        sockaddr_rc addr;
+        socklen_t addrLength = sizeof(addr);
+
+        if (::getpeername(socket, reinterpret_cast<sockaddr *>(&addr), &addrLength) == 0)
+            return QBluetoothAddress(convertAddress(addr.rc_bdaddr.b));
+    } else if (socketType == QBluetoothServiceInfo::L2capProtocol) {
+        sockaddr_l2 addr;
+        socklen_t addrLength = sizeof(addr);
+
+        if (::getpeername(socket, reinterpret_cast<sockaddr *>(&addr), &addrLength) == 0)
+            return QBluetoothAddress(convertAddress(addr.l2_bdaddr.b));
+    }
+
+    return QBluetoothAddress();
+}
+
+//  from ../qtconnectivity/src/bluetooth/qbluetoothsocket_bluez.cpp, line 508, as _ZNK28QBluetoothSocketPrivateBluez8peerPortEv
+inline quint16 QBluetoothSocketPrivateBluez::peerPort() const
+{
+    if (socketType == QBluetoothServiceInfo::RfcommProtocol) {
+        sockaddr_rc addr;
+        socklen_t addrLength = sizeof(addr);
+
+        if (::getpeername(socket, reinterpret_cast<sockaddr *>(&addr), &addrLength) == 0)
+            return addr.rc_channel;
+    } else if (socketType == QBluetoothServiceInfo::L2capProtocol) {
+        sockaddr_l2 addr;
+        socklen_t addrLength = sizeof(addr);
+
+        if (::getpeername(socket, reinterpret_cast<sockaddr *>(&addr), &addrLength) == 0)
+            return addr.l2_psm;
+    }
+
+    return 0;
+}
+
+//  -----------------------------------------------------------------------
+
+//  QString QBluetoothSocketPrivateBluez::localName() const
+extern "C" Q_DECL_EXPORT
+QString *ritual_ZNK28QBluetoothSocketPrivateBluez9localNameEv(
+    const QBluetoothSocketPrivateBluez *self) {
+  return new QString(self->localName());
+}
+
+#endif  // QT_CONFIG(bluez)

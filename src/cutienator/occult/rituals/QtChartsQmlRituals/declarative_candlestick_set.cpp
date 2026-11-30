@@ -115,3 +115,20 @@ void ritual_set_25DeclarativeCandlestickSet12m_brushImage(
 }
 
 #endif  // QT_CONFIG(charts_candlestick_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(charts_candlestick_chart)
+
+//  void DeclarativeCandlestickSet::brushFilenameChanged(const QString
+//      &brushFilename)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN25DeclarativeCandlestickSet20brushFilenameChangedERK7QString(
+    DeclarativeCandlestickSet *self,
+    const QString *brushFilename) {
+  self->brushFilenameChanged(*brushFilename);
+}
+
+#endif  // QT_CONFIG(charts_candlestick_chart)

@@ -700,3 +700,69 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QMetaObject(QList<QMetaObject> *self) {
   delete self;
 }
+
+//  Added by hand on 2026-11-30: the rituals of QHash<QString,
+//  QMetaObject::Connection *>, which the cute class calls; written as the
+//  generator writes those of other maps.
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QString, QMetaObject::Connection *>: QHash<QString, QMetaObject::Connection *>()
+extern "C" Q_DECL_EXPORT
+QHash<QString, QMetaObject::Connection *> *ritual_map_make_QHash_QString_QMetaObject_ptr() {
+  return new QHash<QString, QMetaObject::Connection *>();
+}
+
+//  QHash<QString, QMetaObject::Connection *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QString_QMetaObject_ptr(
+    QHash<QString, QMetaObject::Connection *> *self,
+    const QString *key,
+    QMetaObject::Connection *value) {
+  self->insert(*key, value);
+}
+
+//  QHash<QString, QMetaObject::Connection *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QString_QMetaObject_ptr(
+    const QHash<QString, QMetaObject::Connection *> *self) {
+  return self->size();
+}
+
+//  QHash<QString, QMetaObject::Connection *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QString * ritual_map_key_QHash_QString_QMetaObject_ptr(
+    const QHash<QString, QMetaObject::Connection *> *self,
+    long long index) {
+  return new QString(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QString, QMetaObject::Connection *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_map_value_QHash_QString_QMetaObject_ptr(
+    const QHash<QString, QMetaObject::Connection *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QString, QMetaObject::Connection *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QString_QMetaObject_ptr(
+    const QHash<QString, QMetaObject::Connection *> *self,
+    const QString *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QString, QMetaObject::Connection *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_map_get_QHash_QString_QMetaObject_ptr(
+    const QHash<QString, QMetaObject::Connection *> *self,
+    const QString *key) {
+  return self->value(*key);
+}
+
+//  QHash<QString, QMetaObject::Connection *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QString_QMetaObject_ptr(QHash<QString, QMetaObject::Connection *> *self) {
+  delete self;
+}

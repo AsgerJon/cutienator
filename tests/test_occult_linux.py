@@ -9,6 +9,7 @@ from __future__ import annotations
 import ctypes
 import io
 import os
+import struct
 import tempfile
 from typing import TYPE_CHECKING
 from unittest import mock
@@ -18,7 +19,7 @@ from worktoy.work_test import BaseTest
 from cutienator.occult import Linux, System
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any
+  from typing import Any, Optional, Sequence
 
 
 class TestOccultLinux(BaseTest):
@@ -52,6 +53,70 @@ class TestOccultLinux(BaseTest):
       return realOpen(path, *args, **kwargs)
 
     return fakeOpen
+
+  @staticmethod
+  def _writeElf(
+      path: str,
+      needed: Sequence[str],
+      ownName: Optional[str] = None,
+      wide: bool = True,
+      order: str = '<',
+      **kwargs: Any,
+  ) -> None:
+    """
+    Writes a shared object of ELF as small as 'readDynamicNames' reads:
+    the header, a segment loaded at 0x1000 holding the whole file, the
+    dynamic segment, the table of names and the dynamic section, naming
+    'needed' and 'ownName'. 'wide' gives 64 bits, else 32; 'order' is
+    the byte order. Keywords leave out a piece, each 'False': 'load'
+    the loaded segment, the table then given by its place in the file;
+    'dynamic' the dynamic segment; 'table' the entry giving the table;
+    'end' the entry ending the section.
+    """
+    header = order + ('HHIQQQIHHHHHH' if wide else 'HHIIIIIHHHHHH')
+    segment = order + ('IIQQQQQQ' if wide else 'IIIIIIII')
+    entry = order + ('qQ' if wide else 'iI')
+    names = [*needed, *([] if ownName is None else [ownName])]
+    table, indexes = b'\0', []
+    for name in names:
+      indexes.append(len(table))
+      table += name.encode() + b'\0'
+    load = kwargs.get('load', True)
+    dynamic = kwargs.get('dynamic', True)
+    count = int(load) + int(dynamic)
+    first = 16 + struct.calcsize(header)
+    tableAt = first + count * struct.calcsize(segment)
+    base = 0x1000 if load else 0
+    entries = [(1, index) for index in indexes[:len(needed)]]
+    if ownName is not None:
+      entries.append((14, indexes[-1]))
+    if kwargs.get('table', True):
+      entries.append((5, base + tableAt))
+    if kwargs.get('end', True):
+      entries.append((0, 0))
+    body = b''.join(struct.pack(entry, *pair) for pair in entries)
+    dynamicAt = tableAt + len(table)
+    total = dynamicAt + len(body)
+
+    def pack(kind: int, offset: int, address: int, size: int) -> bytes:
+      if wide:
+        return struct.pack(segment, kind, 4, offset, address, address,
+                           size, size, 0x1000)
+      return struct.pack(segment, kind, offset, address, address, size,
+                         size, 4, 0x1000)
+
+    segments = b''
+    if load:
+      segments += pack(1, 0, base, total)
+    if dynamic:
+      segments += pack(2, dynamicAt, base + dynamicAt, len(body))
+    ident = b'\x7fELF' + bytes((2 if wide else 1,
+                                 1 if order == '<' else 2, 1)) + bytes(9)
+    head = struct.pack(header, 3, 62, 1, 0, 16 + struct.calcsize(header),
+                       0, 0, first, struct.calcsize(segment), count, 0, 0,
+                       0)
+    with open(path, 'wb') as file:
+      file.write(ident + head + segments + table + body)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMES AND FLAGS  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -182,3 +247,108 @@ class TestOccultLinux(BaseTest):
         Linux, '_findInstallerFolders', return_value=()), \
         mock.patch.object(ctypes, 'CDLL', side_effect=OSError('no')):
       self.assertEqual(Linux().getUsualQtFolders(), ())
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  LIBRARIES OUTSIDE QT   # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def test_the_names_of_a_shared_object_of_64_bits(self) -> None:
+    """What it needs, in its order, and its own name."""
+    with tempfile.TemporaryDirectory() as root:
+      path = os.path.join(root, 'libQt6Network.so.6')
+      self._writeElf(path, ('libzstd.so.1', 'libQt6Core.so.6'),
+                     'libQt6Network.so.6')
+      self.assertEqual(Linux.readDynamicNames(path), (
+          ('libzstd.so.1', 'libQt6Core.so.6'), 'libQt6Network.so.6'))
+
+  def test_the_names_of_a_shared_object_of_32_bits(self) -> None:
+    """In the other byte order and with no loaded segment, the table
+    is where its address says; with no own name and no end, None."""
+    with tempfile.TemporaryDirectory() as root:
+      path = os.path.join(root, 'libold.so')
+      self._writeElf(path, ('libbrotlidec.so.1',), wide=False, order='>',
+                     load=False, end=False)
+      self.assertEqual(Linux.readDynamicNames(path),
+                       (('libbrotlidec.so.1',), None))
+
+  def test_what_is_no_shared_object_is_refused(self) -> None:
+    """A file that is no ELF file, a short one, one with no dynamic
+    segment and one with no table of names raise 'ValueError'."""
+    with tempfile.TemporaryDirectory() as root:
+      text = os.path.join(root, 'text')
+      with open(text, 'w') as file:
+        file.write('no ELF at all, but long enough')
+      short = os.path.join(root, 'short')
+      with open(short, 'wb') as file:
+        file.write(b'\x7fELF')
+      static = os.path.join(root, 'static')
+      self._writeElf(static, ('libz.so.1',), dynamic=False)
+      bare = os.path.join(root, 'bare')
+      self._writeElf(bare, ('libz.so.1',), table=False)
+      for path, said in ((text, 'no ELF'), (short, 'no ELF'),
+                         (static, 'no dynamic'), (bare, 'no table')):
+        with self.subTest(path=path):
+          with self.assertRaises(ValueError) as caught:
+            Linux.readDynamicNames(path)
+          self.assertIn(said, str(caught.exception))
+
+  def test_only_qt_and_the_runtime_need_nothing_opened(self) -> None:
+    """A Qt shared object needing only Qt and the runtime of C and
+    C++ gives nothing, and is not opened."""
+    with tempfile.TemporaryDirectory() as root:
+      path = os.path.join(root, 'libQt6Gui.so.6')
+      self._writeElf(path, ('libQt6Core.so.6', 'libstdc++.so.6',
+                            'libc.so.6', 'ld-linux-x86-64.so.2'))
+      with mock.patch.object(ctypes, 'CDLL') as opened:
+        self.assertEqual(Linux().readOutsideLibraries(path), ())
+    opened.assert_not_called()
+
+  def test_the_libraries_outside_qt_by_their_full_path(self) -> None:
+    """The Qt shared object is opened, and each library it needs is
+    found among the open files by its own name, in the order it needs
+    them; anonymous lines, files that are no shared object, files gone,
+    files read twice and libraries not needed are passed by."""
+    with tempfile.TemporaryDirectory() as root:
+      qtFile = os.path.join(root, 'libQt6Network.so.6')
+      self._writeElf(qtFile, ('libzstd.so.1', 'libQt6Core.so.6',
+                              'libbrotlidec.so.1', 'libc.so.6'))
+      zstd = os.path.join(root, 'libzstd.so.1.5.7')
+      self._writeElf(zstd, (), 'libzstd.so.1')
+      brotli = os.path.join(root, 'libbrotlidec.so.1.1.0')
+      self._writeElf(brotli, (), 'libbrotlidec.so.1')
+      other = os.path.join(root, 'libother.so.2')
+      self._writeElf(other, (), 'libother.so.2')
+      text = os.path.join(root, 'locale-archive')
+      with open(text, 'w') as file:
+        file.write('no shared object here at all')
+      truncated = os.path.join(root, 'libcut.so')
+      with open(truncated, 'wb') as file:
+        file.write(b'\x7fELF' + bytes((2, 1, 1)) + bytes(9) + b'\0' * 4)
+      lines = [
+          '7f00-7f10 rw-p 0 00:00 0',
+          '7f10-7f20 rw-p 0 00:00 0 [heap]',
+          '7f20-7f30 r--p 0 08:01 1 %s' % brotli,
+          '7f30-7f40 r-xp 0 08:01 1 %s' % brotli,
+          '7f40-7f50 r--p 0 08:01 2 %s' % text,
+          '7f50-7f60 r--p 0 08:01 3 %s' % os.path.join(root, 'gone.so'),
+          '7f60-7f70 r--p 0 08:01 4 %s' % truncated,
+          '7f70-7f80 r--p 0 08:01 5 %s' % other,
+          '7f80-7f90 r--p 0 08:01 6 %s' % zstd,
+      ]
+      with mock.patch.object(ctypes, 'CDLL') as opened, \
+          mock.patch('builtins.open', self._maps(*lines)):
+        found = Linux().readOutsideLibraries(qtFile)
+    opened.assert_called_once_with(qtFile)
+    self.assertEqual(found, (zstd, brotli))
+
+  def test_a_library_open_under_no_name_is_refused(self) -> None:
+    """A library needed that no open file names itself raises
+    'LookupError', naming it."""
+    with tempfile.TemporaryDirectory() as root:
+      qtFile = os.path.join(root, 'libQt6Core5Compat.so.6')
+      self._writeElf(qtFile, ('libicuuc.so.78',))
+      with mock.patch.object(ctypes, 'CDLL'), \
+          mock.patch('builtins.open', self._maps()):
+        with self.assertRaises(LookupError) as caught:
+          Linux().readOutsideLibraries(qtFile)
+    self.assertIn('libicuuc.so.78', str(caught.exception))

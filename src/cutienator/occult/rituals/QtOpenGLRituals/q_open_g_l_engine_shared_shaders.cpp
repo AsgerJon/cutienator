@@ -125,3 +125,58 @@ void ritual_set_26QOpenGLEngineSharedShaders14cachedPrograms(
     const QList<QOpenGLEngineShaderProg *> *value) {
   self->cachedPrograms = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if defined (QT_DEBUG)
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source by hand, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from src/opengl/qopenglengineshadermanager.cpp, line 320, taken by
+//  hand: Qt defines it in a debug build alone, as its header declares
+//  it, and the rituals are compiled with QT_DEBUG (no QT_NO_DEBUG),
+//  while Qt's library is a release build.
+inline QByteArray QOpenGLEngineSharedShaders::snippetNameStr(SnippetName name)
+{
+    QMetaEnum m = staticMetaObject.enumerator(staticMetaObject.indexOfEnumerator("SnippetName"));
+    return QByteArray(m.valueToKey(name));
+}
+
+//  On Windows the class is one Qt's library exports, so a call goes
+//  through the import of the name, which the library does not have: the
+//  same code stands behind that import here, as a function of its own.
+#if defined(Q_OS_WIN) && defined(Q_CC_MSVC)
+static QByteArray cuteSnippetNameStr(
+    QOpenGLEngineSharedShaders::SnippetName name) {
+  QMetaEnum m = QOpenGLEngineSharedShaders::staticMetaObject.enumerator(
+      QOpenGLEngineSharedShaders::staticMetaObject.indexOfEnumerator(
+          "SnippetName"));
+  return QByteArray(m.valueToKey(name));
+}
+__declspec(selectany) void *cuteImportSnippetNameStr __asm__(
+    "__imp_?snippetNameStr@QOpenGLEngineSharedShaders@@SA?AVQByteArray@@"
+    "W4SnippetName@1@@Z") =
+    reinterpret_cast<void *>(&cuteSnippetNameStr);
+#endif  // defined(Q_OS_WIN) && defined(Q_CC_MSVC)
+
+//  -----------------------------------------------------------------------
+
+//  QByteArray QOpenGLEngineSharedShaders::snippetNameStr(SnippetName
+//      snippetName)
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_ZN26QOpenGLEngineSharedShaders14snippetNameStrENS_11SnippetNameE(
+    QOpenGLEngineSharedShaders::SnippetName snippetName) {
+  return new QByteArray(
+      QOpenGLEngineSharedShaders::snippetNameStr(
+          snippetName));
+}
+#endif  // defined (QT_DEBUG)

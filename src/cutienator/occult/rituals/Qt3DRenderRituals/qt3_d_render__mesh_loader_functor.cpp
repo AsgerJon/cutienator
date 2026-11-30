@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  Qt3DRender/6.12.0/Qt3DRender/private/qmesh_p.h, Qt 6.12.0. Changes made
-//  here are lost.
+//  Qt3DRender/6.12.0/Qt3DRender/private/qmesh_p.h, Qt 6.12.0. Edited by
+//  hand on 2026-11-30: the constructor, with the code its table of
+//  virtual functions needs, is added at the end. Kept as it is when the
+//  generator runs again.
 #include <Qt3DRender/6.12.0/Qt3DRender/private/qt3drender_global_p.h>
 #include <Qt3DRender/Qt3DRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -286,4 +288,200 @@ void ritual_set_10Qt3DRender17MeshLoaderFunctor8m_status(
     Qt3DRender::MeshLoaderFunctor *self,
     Qt3DRender::QMesh::Status value) {
   self->m_status = value;
+}
+
+//  Added by hand on 2026-11-30: the constructor, and what the table of
+//  virtual functions of Qt3DRender::MeshLoaderFunctor names that this
+//  file did not have, with MeshDownloadRequest, which its call operator
+//  makes, taken from qmesh.cpp. A release Qt exports neither class
+//  ('Q_AUTOTEST_EXPORT'), so their tables are written here, from these
+//  copies made 'inline'. 'geometryLoader' is a loader of plugins of
+//  this file's own, beside Qt's: it finds the same plugins.
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it. Taken by hand.
+
+//  from ../qt3d/src/render/renderlogging.cpp, line 15, as _ZN10Qt3DRender6Render4JobsEv
+namespace Qt3DRender {
+namespace Render {
+inline Q_LOGGING_CATEGORY(Jobs, "Qt3D.Renderer.Jobs", QtWarningMsg)
+}  // namespace Render
+}  // namespace Qt3DRender
+
+//  from ../qt3d/src/render/geometry/qmesh.cpp, line 37, as local:qmesh.cpp:geometryLoader
+namespace Qt3DRender {
+Q_GLOBAL_STATIC_WITH_ARGS(QFactoryLoader, geometryLoader, (QGeometryLoaderFactory_iid, QLatin1String("/geometryloaders"), Qt::CaseInsensitive))
+}  // namespace Qt3DRender
+
+//  from ../qt3d/src/render/geometry/qmesh.cpp, line 247, as _ZN10Qt3DRender17MeshLoaderFunctorC1EPNS_5QMeshERK10QByteArray
+namespace Qt3DRender {
+using namespace Qt3DCore;
+inline MeshLoaderFunctor::MeshLoaderFunctor(QMesh *mesh, const QByteArray &sourceData)
+    : QGeometryFactory()
+    , m_mesh(mesh->id())
+    , m_sourcePath(mesh->source())
+    , m_meshName(mesh->meshName())
+    , m_sourceData(sourceData)
+    , m_nodeManagers(nullptr)
+    , m_downloaderService(nullptr)
+    , m_status(QMesh::None)
+{
+}
+}  // namespace Qt3DRender
+
+//  from ../qt3d/src/render/geometry/qmesh.cpp, line 262, as _ZN10Qt3DRender17MeshLoaderFunctorclEv
+namespace Qt3DRender {
+using namespace Qt3DCore;
+inline Qt3DCore::QGeometry *MeshLoaderFunctor::operator()()
+{
+    m_status = QMesh::Loading;
+
+    if (m_sourcePath.isEmpty()) {
+        qCWarning(Render::Jobs) << Q_FUNC_INFO << "Mesh is empty, nothing to load";
+        m_status = QMesh::Error;
+        return nullptr;
+    }
+
+    QStringList ext;
+    if (!Qt3DCore::QDownloadHelperService::isLocal(m_sourcePath)) {
+        if (m_sourceData.isEmpty()) {
+            if (m_mesh) {
+                // Output a warning in the case a user is calling the functor directly
+                // in the frontend
+                if (m_nodeManagers == nullptr || m_downloaderService == nullptr) {
+                    qWarning() << "Mesh source points to a remote URL. Remotes meshes can only be loaded if the geometry is processed by the Qt3DRender backend";
+                    m_status = QMesh::Error;
+                    return nullptr;
+                }
+                Qt3DCore::QDownloadRequestPtr request(new MeshDownloadRequest(m_mesh, m_sourcePath, m_nodeManagers));
+                m_downloaderService->submitRequest(request);
+            }
+            return nullptr;
+        }
+
+#if QT_CONFIG(mimetype)
+        QMimeDatabase db;
+        QMimeType mtype = db.mimeTypeForData(m_sourceData);
+        if (mtype.isValid()) {
+            ext = mtype.suffixes();
+        }
+#endif
+        QFileInfo finfo(m_sourcePath.path());
+        ext << finfo.suffix();
+        ext.removeAll(QLatin1String(""));
+        if (!ext.contains(QLatin1String("obj")))
+            ext << QLatin1String("obj");
+    } else {
+        QString filePath = Qt3DCore::QUrlHelper::urlToLocalFileOrQrc(m_sourcePath);
+        QFileInfo finfo(filePath);
+        if (finfo.suffix().isEmpty())
+            ext << QLatin1String("obj");
+        else
+            ext << finfo.suffix();
+    }
+
+    QScopedPointer<QGeometryLoaderInterface> loader;
+    for (const QString &e: std::as_const(ext)) {
+        loader.reset(qLoadPlugin<QGeometryLoaderInterface, QGeometryLoaderFactory>(geometryLoader(), e));
+        if (loader)
+            break;
+    }
+    if (!loader) {
+        qCWarning(Render::Jobs, "unsupported format encountered (%s)", qPrintable(ext.join(QLatin1String(", "))));
+        m_status = QMesh::Error;
+        return nullptr;
+    }
+
+    if (m_sourceData.isEmpty()) {
+        QString filePath = Qt3DCore::QUrlHelper::urlToLocalFileOrQrc(m_sourcePath);
+        QFile file(filePath);
+        if (!file.open(QIODevice::ReadOnly)) {
+            qCDebug(Render::Jobs) << "Could not open file" << filePath << "for reading";
+            m_status = QMesh::Error;
+            return nullptr;
+        }
+
+        if (loader->load(&file, m_meshName)) {
+            Qt3DCore::QGeometry *geometry = loader->geometry();
+            m_status = geometry != nullptr ? QMesh::Ready : QMesh::Error;
+            return geometry;
+        }
+        qCWarning(Render::Jobs) << Q_FUNC_INFO << "Mesh loading failure for:" << filePath;
+    } else {
+        QT_PREPEND_NAMESPACE(QBuffer) buffer(&m_sourceData);
+        if (!buffer.open(QIODevice::ReadOnly)) {
+            m_status = QMesh::Error;
+            return nullptr;
+        }
+
+        if (loader->load(&buffer, m_meshName)) {
+            Qt3DCore::QGeometry *geometry = loader->geometry();
+            m_status = geometry != nullptr ? QMesh::Ready : QMesh::Error;
+            return geometry;
+        }
+
+        qCWarning(Render::Jobs) << Q_FUNC_INFO << "Mesh loading failure for:" << m_sourcePath;
+    }
+
+    return nullptr;
+}
+}  // namespace Qt3DRender
+
+//  from ../qt3d/src/render/geometry/qmesh.cpp, line 374, as _ZN10Qt3DRender19MeshDownloadRequestC1EN8Qt3DCore7QNodeIdE4QUrlPNS_6Render12NodeManagersE
+namespace Qt3DRender {
+using namespace Qt3DCore;
+inline MeshDownloadRequest::MeshDownloadRequest(Qt3DCore::QNodeId mesh, QUrl source, Render::NodeManagers *managers)
+    : Qt3DCore::QDownloadRequest(source)
+    , m_mesh(mesh)
+    , m_nodeManagers(managers)
+{
+}
+}  // namespace Qt3DRender
+
+//  from ../qt3d/src/render/geometry/qmesh.cpp, line 383, as _ZN10Qt3DRender19MeshDownloadRequest11onCompletedEv
+namespace Qt3DRender {
+using namespace Qt3DCore;
+inline void MeshDownloadRequest::onCompleted()
+{
+    if (cancelled() || !succeeded())
+        return;
+
+    if (!m_nodeManagers)
+        return;
+
+    Render::GeometryRenderer *renderer = m_nodeManagers->geometryRendererManager()->lookupResource(m_mesh);
+    if (!renderer)
+        return;
+
+    QGeometryFactoryPtr geometryFactory = renderer->geometryFactory();
+    if (!geometryFactory.isNull() && geometryFactory->id() == Qt3DCore::functorTypeId<MeshLoaderFunctor>()) {
+        QSharedPointer<MeshLoaderFunctor> functor = qSharedPointerCast<MeshLoaderFunctor>(geometryFactory);
+
+        // We make sure we are setting the result for the right request
+        // (the functor for the mesh could have changed in the meantime)
+        if (m_url == functor->sourcePath()) {
+            functor->setSourceData(m_data);
+
+            // mark the component as dirty so that the functor runs again in the correct job
+            m_nodeManagers->geometryRendererManager()->addDirtyGeometryRenderer(m_mesh);
+        }
+    }
+}
+}  // namespace Qt3DRender
+
+//  -----------------------------------------------------------------------
+
+//  Qt3DRender::MeshLoaderFunctor::MeshLoaderFunctor(QMesh *mesh, const
+//      QByteArray &sourceData)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::MeshLoaderFunctor *ritual_ZN10Qt3DRender17MeshLoaderFunctorC1EPNS_5QMeshERK10QByteArray(
+    Qt3DRender::QMesh *mesh,
+    const QByteArray *sourceData) {
+  return new Qt3DRender::MeshLoaderFunctor(mesh, *sourceData);
 }

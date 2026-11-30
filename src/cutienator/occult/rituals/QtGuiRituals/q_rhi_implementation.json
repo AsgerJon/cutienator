@@ -283,6 +283,12 @@
     ],
     "ritual_set_18QRhiImplementation31accumulatedPipelineCreationTime": [
       "nothing", "address", "long long"
+    ],
+    "ritual_ZNK18QRhiImplementation21supportedSampleCountsEv": [
+      "address", "address"
+    ],
+    "ritual_ZN18QRhiImplementation28sanityCheckResourceOwnershipEP12QRhiResource": [
+      "bool", "address", "address"
     ]
   }
 }

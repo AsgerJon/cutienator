@@ -5,6 +5,14 @@
     "Changes made here are lost."
   ],
   "sigils": {
+    "ritual_map_make_QHash_int_FxTableItem_ptr": ["address"],
+    "ritual_map_put_QHash_int_FxTableItem_ptr": ["nothing", "address", "int", "address"],
+    "ritual_map_size_QHash_int_FxTableItem_ptr": ["long long", "address"],
+    "ritual_map_key_QHash_int_FxTableItem_ptr": ["int", "address", "long long"],
+    "ritual_map_value_QHash_int_FxTableItem_ptr": ["address", "address", "long long"],
+    "ritual_map_has_QHash_int_FxTableItem_ptr": ["bool", "address", "int"],
+    "ritual_map_get_QHash_int_FxTableItem_ptr": ["address", "address", "int"],
+    "ritual_map_drop_QHash_int_FxTableItem_ptr": ["nothing", "address"],
     "ritual_ZN11FxTableItemC1EP10QQuickItemP15QQuickTableViewb": [
       "address", "address", "address", "bool"
     ],

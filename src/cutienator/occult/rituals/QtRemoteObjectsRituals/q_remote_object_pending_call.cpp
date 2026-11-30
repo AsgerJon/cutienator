@@ -81,3 +81,69 @@ QRemoteObjectPendingCall *ritual_ZN24QRemoteObjectPendingCallC1EP28QRemoteObject
     QRemoteObjectPendingCallData *dd) {
   return new QRemoteObjectPendingCall(dd);
 }
+
+//  Added by hand on 2026-11-30: the rituals of QHash<int,
+//  QRemoteObjectPendingCall>, which the cute class calls; written as the
+//  generator writes those of other maps.
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<int, QRemoteObjectPendingCall>: QHash<int, QRemoteObjectPendingCall>()
+extern "C" Q_DECL_EXPORT
+QHash<int, QRemoteObjectPendingCall> *ritual_map_make_QHash_int_QRemoteObjectPendingCall() {
+  return new QHash<int, QRemoteObjectPendingCall>();
+}
+
+//  QHash<int, QRemoteObjectPendingCall>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_int_QRemoteObjectPendingCall(
+    QHash<int, QRemoteObjectPendingCall> *self,
+    int key,
+    const QRemoteObjectPendingCall *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<int, QRemoteObjectPendingCall>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_int_QRemoteObjectPendingCall(
+    const QHash<int, QRemoteObjectPendingCall> *self) {
+  return self->size();
+}
+
+//  QHash<int, QRemoteObjectPendingCall>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QHash_int_QRemoteObjectPendingCall(
+    const QHash<int, QRemoteObjectPendingCall> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<int, QRemoteObjectPendingCall>: the value at a place
+extern "C" Q_DECL_EXPORT
+QRemoteObjectPendingCall *ritual_map_value_QHash_int_QRemoteObjectPendingCall(
+    const QHash<int, QRemoteObjectPendingCall> *self,
+    long long index) {
+  return new QRemoteObjectPendingCall(*std::next(self->constBegin(), index));
+}
+
+//  QHash<int, QRemoteObjectPendingCall>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_int_QRemoteObjectPendingCall(
+    const QHash<int, QRemoteObjectPendingCall> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QHash<int, QRemoteObjectPendingCall>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QRemoteObjectPendingCall *ritual_map_get_QHash_int_QRemoteObjectPendingCall(
+    const QHash<int, QRemoteObjectPendingCall> *self,
+    int key) {
+  return new QRemoteObjectPendingCall(self->value(key));
+}
+
+//  QHash<int, QRemoteObjectPendingCall>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_int_QRemoteObjectPendingCall(QHash<int, QRemoteObjectPendingCall> *self) {
+  delete self;
+}

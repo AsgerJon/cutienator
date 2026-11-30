@@ -28,7 +28,7 @@ void ritual_ZN25QVkShaderResourceBindings22BoundStorageBufferDataD1Ev(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#if QT_CONFIG(vulkan)
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
 
 //  QVkShaderResourceBindings::BoundStorageBufferData::BoundStorageBufferData
 //      ()
@@ -79,4 +79,4 @@ void ritual_set_25QVkShaderResourceBindings22BoundStorageBufferData10generation(
   self->generation = value;
 }
 
-#endif  // QT_CONFIG(vulkan)
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)

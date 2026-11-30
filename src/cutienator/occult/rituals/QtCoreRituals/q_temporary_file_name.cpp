@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/6.12.0/QtCore/private/qtemporaryfile_p.h, Qt 6.12.0. Changes made
-//  here are lost.
+//  QtCore/6.12.0/QtCore/private/qtemporaryfile_p.h, Qt 6.12.0. Edited by
+//  hand on 2026-11-30: the getter of 'path', a QString on Windows, gives it
+//  in UTF-8 there, as the setter reads one. Kept as it is when the generator
+//  runs again.
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -28,12 +30,16 @@ QTemporaryFileName *ritual_ZN18QTemporaryFileNameC1ERKS_(
 
 //  reads the data member QFileSystemEntry::NativePath
 //      QTemporaryFileName::path
+//  A QString on Windows, given in UTF-8, as the setter reads one.
 extern "C" Q_DECL_EXPORT
 QByteArray *ritual_get_18QTemporaryFileName4path(QTemporaryFileName *self) {
   return new QByteArray([](const auto &member) -> QByteArray {
     if constexpr (std::is_same_v<
         std::decay_t<decltype(member)>, QByteArray>) {
       return member;
+    } else if constexpr (std::is_same_v<
+        std::decay_t<decltype(member)>, QString>) {
+      return member.toUtf8();
     } else {
       return member.toQByteArray();
     }

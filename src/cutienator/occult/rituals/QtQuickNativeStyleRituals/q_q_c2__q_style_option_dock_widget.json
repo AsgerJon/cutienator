@@ -29,6 +29,10 @@
     ],
     "ritual_set_4QQC222QStyleOptionDockWidget16verticalTitleBar": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_ZN4QQC222QStyleOptionDockWidgetC1Ev": ["address"],
+    "ritual_ZN4QQC222QStyleOptionDockWidgetC1ERKS0_": ["address", "address"],
+    "ritual_ZN4QQC222QStyleOptionDockWidgetC1Ei": ["address", "int"],
+    "ritual_ZN4QQC222QStyleOptionDockWidgetD1Ev": ["nothing", "address"]
   }
 }

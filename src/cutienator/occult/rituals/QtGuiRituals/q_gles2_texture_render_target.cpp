@@ -681,3 +681,150 @@ void ritual_set_25QGles2TextureRenderTarget28nonMsaaThrowawayDepthTexture(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(opengl)
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from src/gui/rhi/qrhigles2.cpp, line 674, as local:qrhigles2.cpp:currentSurfaceForCurrentContext
+static inline QSurface *currentSurfaceForCurrentContext(QOpenGLContext *ctx)
+{
+    static const bool doNotTrustCurrentContext =
+        qEnvironmentVariableIntValue("QT_GL_BROKEN_CONTEXT_TRACKING") != 0;
+    if (doNotTrustCurrentContext)
+        return nullptr; // -> makeCurrent all the time -> may have perf. implications
+
+    if (QOpenGLContext::currentContext() != ctx)
+        return nullptr;
+
+    QSurface *currentSurface = ctx->surface();
+    if (!currentSurface)
+        return nullptr;
+
+    if (currentSurface->surfaceClass() == QSurface::Window && !currentSurface->surfaceHandle())
+        return nullptr;
+
+    return currentSurface;
+}
+
+//  from src/gui/rhi/qrhigles2.cpp, line 706, as _ZNK9QRhiGles213ensureContextEP8QSurface
+inline bool QRhiGles2::ensureContext(QSurface *surface) const
+{
+    if (!surface) {
+        // null means any surface is good because not going to render
+
+        // Bail out if the makeCurrent is not necessary - important, given the
+        // frequency this is called at, and the varying implications of ending
+        // up in the EGL/GLX/etc. makeCurrent repeatedly (e.g., leading to,
+        // depending on the platform, unnecessary command stream flushes,
+        // ultimately degrading performance)
+        if (currentSurfaceForCurrentContext(ctx))
+            return true;
+
+        // if the context is not already current with a valid surface, use our
+        // fallback surface, but platform specific quirks may apply
+        surface = evaluateFallbackSurface();
+    } else if (surface->surfaceClass() == QSurface::Window && !surface->surfaceHandle()) {
+        // the window is not usable anymore (no native window underneath), behave as if offscreen
+        surface = evaluateFallbackSurface();
+    } else if (!needsMakeCurrentDueToSwap && currentSurfaceForCurrentContext(ctx) == surface) {
+        // bail out if the makeCurrent is not necessary; same perf. reason as above
+        return true;
+    }
+    needsMakeCurrentDueToSwap = false;
+
+    if (!ctx->makeCurrent(surface)) {
+        if (ctx->isValid()) {
+            qWarning("QRhiGles2: Failed to make context current. Expect bad things to happen.");
+        } else {
+            qWarning("QRhiGles2: Context is lost.");
+            contextLost = true;
+        }
+        return false;
+    }
+
+    return true;
+}
+
+//  from src/gui/rhi/qrhigles2.cpp, line 694, as _ZNK9QRhiGles223evaluateFallbackSurfaceEv
+#if defined(Q_OS_LINUX)
+inline QSurface *QRhiGles2::evaluateFallbackSurface() const
+{
+    // With Apple's deprecated OpenGL support we need to minimize the usage of
+    // QOffscreenSurface since delicate problems can pop up with
+    // NSOpenGLContext and drawables.
+#if defined(Q_OS_MACOS)
+    return maybeWindow && maybeWindow->handle() ? static_cast<QSurface *>(maybeWindow) : fallbackSurface;
+#else
+    return fallbackSurface;
+#endif
+}
+#endif  // defined(Q_OS_LINUX)
+
+//  from src/gui/rhi/qrhigles2.cpp, line 6467, as _ZN26QGles2RenderPassDescriptorD1Ev
+inline QGles2RenderPassDescriptor::~QGles2RenderPassDescriptor()
+{
+    destroy();
+}
+
+//  from src/gui/rhi/qrhigles2.cpp, line 6472, as _ZN26QGles2RenderPassDescriptor7destroyEv
+inline void QGles2RenderPassDescriptor::destroy()
+{
+    QRHI_RES_RHI(QRhiGles2);
+    if (rhiD)
+        rhiD->unregisterResource(this);
+}
+
+//  from src/gui/rhi/qrhigles2.cpp, line 6479, as _ZNK26QGles2RenderPassDescriptor12isCompatibleEPK24QRhiRenderPassDescriptor
+inline bool QGles2RenderPassDescriptor::isCompatible(const QRhiRenderPassDescriptor *other) const
+{
+    Q_UNUSED(other);
+    return true;
+}
+
+//  from src/gui/rhi/qrhigles2.cpp, line 6485, as _ZNK26QGles2RenderPassDescriptor33newCompatibleRenderPassDescriptorEv
+inline QRhiRenderPassDescriptor *QGles2RenderPassDescriptor::newCompatibleRenderPassDescriptor() const
+{
+    QGles2RenderPassDescriptor *rpD = new QGles2RenderPassDescriptor(m_rhi);
+    QRHI_RES_RHI(QRhiGles2);
+    rhiD->registerResource(rpD, false);
+    return rpD;
+}
+
+//  from src/gui/rhi/qrhigles2.cpp, line 6493, as _ZNK26QGles2RenderPassDescriptor16serializedFormatEv
+inline QVector<quint32> QGles2RenderPassDescriptor::serializedFormat() const
+{
+    return {};
+}
+
+//  from src/gui/rhi/qrhigles2.cpp, line 6529, as _ZN25QGles2TextureRenderTargetC1EP18QRhiImplementationRK34QRhiTextureRenderTargetDescription6QFlagsIN23QRhiTextureRenderTarget4FlagEE
+inline QGles2TextureRenderTarget::QGles2TextureRenderTarget(QRhiImplementation *rhi,
+                                                     const QRhiTextureRenderTargetDescription &desc,
+                                                     Flags flags)
+    : QRhiTextureRenderTarget(rhi, desc, flags),
+      d(rhi)
+{
+}
+
+//  -----------------------------------------------------------------------
+
+//  QRhiRenderPassDescriptor
+//      *QGles2TextureRenderTarget::newCompatibleRenderPassDescriptor()
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_own_ZN25QGles2TextureRenderTarget33newCompatibleRenderPassDescriptorEv(
+    QGles2TextureRenderTarget *self) {
+  return self->QGles2TextureRenderTarget::newCompatibleRenderPassDescriptor();
+}
+
+#endif  // QT_CONFIG(opengl)

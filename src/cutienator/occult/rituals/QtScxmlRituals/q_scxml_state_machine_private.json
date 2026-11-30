@@ -227,6 +227,24 @@
     ],
     "ritual_set_25QScxmlStateMachinePrivate17m_infoSignalProxy": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN25QScxmlStateMachinePrivate35_qt_property_m_isInitialized_offsetEv": [
+      "size_t"
+    ],
+    "ritual_ZN25QScxmlStateMachinePrivate35_qt_property_m_initialValues_offsetEv": [
+      "size_t"
+    ],
+    "ritual_ZN25QScxmlStateMachinePrivate28_qt_property_m_loader_offsetEv": [
+      "size_t"
+    ],
+    "ritual_ZN25QScxmlStateMachinePrivate31_qt_property_m_dataModel_offsetEv": [
+      "size_t"
+    ],
+    "ritual_ZN25QScxmlStateMachinePrivate31_qt_property_m_tableData_offsetEv": [
+      "size_t"
+    ],
+    "ritual_ZN25QScxmlStateMachinePrivate53_qt_property_m_invokedServicesComputedProperty_offsetEv": [
+      "size_t"
     ]
   }
 }

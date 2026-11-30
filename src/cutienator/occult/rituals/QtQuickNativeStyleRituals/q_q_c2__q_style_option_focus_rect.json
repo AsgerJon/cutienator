@@ -13,6 +13,10 @@
     ],
     "ritual_set_4QQC221QStyleOptionFocusRect15backgroundColor": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN4QQC221QStyleOptionFocusRectC1Ev": ["address"],
+    "ritual_ZN4QQC221QStyleOptionFocusRectC1ERKS0_": ["address", "address"],
+    "ritual_ZN4QQC221QStyleOptionFocusRectC1Ei": ["address", "int"],
+    "ritual_ZN4QQC221QStyleOptionFocusRectD1Ev": ["nothing", "address"]
   }
 }

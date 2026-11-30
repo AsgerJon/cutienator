@@ -51,6 +51,10 @@
     "ritual_get_4QQC215QStyleOptionTab8features": ["int", "address"],
     "ritual_set_4QQC215QStyleOptionTab8features": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_ZN4QQC215QStyleOptionTabC1Ev": ["address"],
+    "ritual_ZN4QQC215QStyleOptionTabC1ERKS0_": ["address", "address"],
+    "ritual_ZN4QQC215QStyleOptionTabC1Ei": ["address", "int"],
+    "ritual_ZN4QQC215QStyleOptionTabD1Ev": ["nothing", "address"]
   }
 }

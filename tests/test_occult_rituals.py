@@ -355,6 +355,29 @@ class TestOccultRituals(BaseTest):
         '-lm', '-framework', 'Metal', '-framework', 'Foo', '-lole32',
         '-framework', 'Metal'))
 
+  def test_what_a_part_takes_from_outside_qt(self) -> None:
+    """The libraries outside Qt of the part's shared object and of each
+    part it needs, each once, in that order; a static part and one this
+    machine lacks give none."""
+    self._ordered()
+    with open(os.path.join(self.modules, 'qt_lib_alpha.pri'), 'w') as f:
+      f.write('QT.alpha.name = QtAlpha\n'
+              'QT.alpha.depends = gamma eps zeta\n'
+              'QT.gamma.name = QtGamma\nQT.eps.name = QtEps\n'
+              'QT.zeta.name = QtZeta\n')
+    outside = {
+        'libQt6Alpha.so.6': ('/l/libicuuc.so.78', '/l/libzstd.so.1'),
+        'libQt6Gamma.so.6': ('/l/libzstd.so.1', '/l/libbrotlidec.so.1'),
+    }
+    with mock.patch.object(
+        Linux, 'readOutsideLibraries',
+        side_effect=lambda f: outside[os.path.basename(f)]) as read:
+      self.assertEqual(Rituals.getPartOutsideLibraries('QtAlpha'), (
+          '/l/libicuuc.so.78', '/l/libzstd.so.1', '/l/libbrotlidec.so.1'))
+    self.assertEqual(read.call_args_list, [
+        mock.call(os.path.join(self.lib, 'libQt6Alpha.so.6')),
+        mock.call(os.path.join(self.lib, 'libQt6Gamma.so.6'))])
+
   def test_the_parts_a_build_looks_in(self) -> None:
     """Itself, the parts it sees first, the parts it needs, then every
     part of Qt's header folder."""
@@ -919,9 +942,13 @@ class TestOccultRituals(BaseTest):
 
   def test_the_summon_of_a_part(self) -> None:
     """A part's build is told its ritual files, its target file, its
-    files of Qt, what static libraries need and the parts it looks in."""
+    files of Qt, what static libraries need, the libraries outside Qt
+    and the parts it looks in."""
     self._ordered()
-    build = Rituals.createPartSummon('QtAlpha')
+    with mock.patch.object(Linux, 'readOutsideLibraries',
+                           return_value=('/l/libzstd.so.1',)):
+      build = Rituals.createPartSummon('QtAlpha')
+      outside = Rituals.getPartOutsideLibraries('QtAlpha')
     self.assertEqual(build.getRitualFiles(),
                      Rituals.getPartCompiledFiles('QtAlpha'))
     self.assertEqual(build.getTargetFile(), Rituals.getTargetFile('QtAlpha'))
@@ -929,6 +956,8 @@ class TestOccultRituals(BaseTest):
                      Rituals.getPartSharedObjects('QtAlpha'))
     self.assertEqual(build.getStaticDependencies(),
                      Rituals.getPartStaticDependencies('QtAlpha'))
+    self.assertEqual(build.getOutsideLibraries(), outside)
+    self.assertEqual(outside, ('/l/libzstd.so.1',))
     self.assertEqual(build.getComponents(),
                      Rituals.getPartComponents('QtAlpha'))
 

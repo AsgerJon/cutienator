@@ -17,6 +17,9 @@
     ],
     "ritual_take_Qt3DRender_Render_Quick_Quick3DShaderDataArray": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZNK10Qt3DRender6Render5Quick22Quick3DShaderDataArray6valuesEv": [
+      "address", "address"
     ]
   }
 }

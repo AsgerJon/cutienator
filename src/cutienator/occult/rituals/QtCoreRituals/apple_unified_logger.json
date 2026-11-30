@@ -15,9 +15,6 @@
     "ritual_ZN18AppleUnifiedLogger21logTypeForMessageTypeE9QtMsgType": [
       "unsigned char", "int"
     ],
-    "ritual_ZN18AppleUnifiedLogger9cachedLogERK7QStringS2_": [
-      "address", "text", "text"
-    ],
     "ritual_ZN18AppleUnifiedLoggerD1Ev": ["nothing", "address"]
   }
 }

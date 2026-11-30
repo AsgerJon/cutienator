@@ -59,6 +59,13 @@
     ],
     "ritual_set_10Qt3DRender6Render17FrustumCullingJob8m_active": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN10Qt3DRender6Render17FrustumCullingJobC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender6Render17FrustumCullingJob10isRequiredEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render17FrustumCullingJob3runEv": [
+      "nothing", "address"
     ]
   }
 }

@@ -659,3 +659,19 @@ void ritual_set_15QGles2SwapChain25currentTimestampPairIndex(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(opengl)
+
+//  QRhiRenderPassDescriptor
+//      *QGles2SwapChain::newCompatibleRenderPassDescriptor()
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_own_ZN15QGles2SwapChain33newCompatibleRenderPassDescriptorEv(
+    QGles2SwapChain *self) {
+  return self->QGles2SwapChain::newCompatibleRenderPassDescriptor();
+}
+
+#endif  // QT_CONFIG(opengl)

@@ -727,3 +727,69 @@ void ritual_drop_QJsonObject__QtPrivate_QKeyValueRange_const_QJsonObject(
     QtPrivate::QKeyValueRange<const QJsonObject &> *self) {
   delete self;
 }
+
+//  Added by hand on 2026-11-30: the rituals of QHash<int,
+//  QJsonObject::const_iterator>, which the cute class calls; written as the
+//  generator writes those of other maps.
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<int, QJsonObject::const_iterator>: QHash<int, QJsonObject::const_iterator>()
+extern "C" Q_DECL_EXPORT
+QHash<int, QJsonObject::const_iterator> *ritual_map_make_QHash_int_QJsonObject() {
+  return new QHash<int, QJsonObject::const_iterator>();
+}
+
+//  QHash<int, QJsonObject::const_iterator>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_int_QJsonObject(
+    QHash<int, QJsonObject::const_iterator> *self,
+    int key,
+    const QJsonObject::const_iterator *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<int, QJsonObject::const_iterator>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_int_QJsonObject(
+    const QHash<int, QJsonObject::const_iterator> *self) {
+  return self->size();
+}
+
+//  QHash<int, QJsonObject::const_iterator>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QHash_int_QJsonObject(
+    const QHash<int, QJsonObject::const_iterator> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<int, QJsonObject::const_iterator>: the value at a place
+extern "C" Q_DECL_EXPORT
+QJsonObject::const_iterator *ritual_map_value_QHash_int_QJsonObject(
+    const QHash<int, QJsonObject::const_iterator> *self,
+    long long index) {
+  return new QJsonObject::const_iterator(*std::next(self->constBegin(), index));
+}
+
+//  QHash<int, QJsonObject::const_iterator>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_int_QJsonObject(
+    const QHash<int, QJsonObject::const_iterator> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QHash<int, QJsonObject::const_iterator>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QJsonObject::const_iterator *ritual_map_get_QHash_int_QJsonObject(
+    const QHash<int, QJsonObject::const_iterator> *self,
+    int key) {
+  return new QJsonObject::const_iterator(self->value(key));
+}
+
+//  QHash<int, QJsonObject::const_iterator>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_int_QJsonObject(QHash<int, QJsonObject::const_iterator> *self) {
+  delete self;
+}

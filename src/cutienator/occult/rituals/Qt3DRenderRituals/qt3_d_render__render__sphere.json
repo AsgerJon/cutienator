@@ -39,6 +39,17 @@
     "ritual_get_10Qt3DRender6Render6Sphere4m_id": ["address", "address"],
     "ritual_set_10Qt3DRender6Render6Sphere4m_id": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN10Qt3DRender6Render6Sphere15expandToContainERK9QVector3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render6Sphere15expandToContainERKS1_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK10Qt3DRender6Render6Sphere11transformedERK10QMatrix4x4": [
+      "address", "address", "address"
+    ],
+    "ritual_ZNK10Qt3DRender6Render6Sphere2idEv": ["address", "address"],
+    "ritual_ZNK10Qt3DRender6Render6Sphere4typeEv": ["int", "address"]
   }
 }

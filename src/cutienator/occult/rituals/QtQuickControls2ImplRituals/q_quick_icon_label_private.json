@@ -143,6 +143,9 @@
     "ritual_get_22QQuickIconLabelPrivate5label": ["address", "address"],
     "ritual_set_22QQuickIconLabelPrivate5label": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN22QQuickIconLabelPrivate14unwatchChangesEP10QQuickItem": [
+      "nothing", "address", "address"
     ]
   }
 }

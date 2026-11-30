@@ -24,6 +24,7 @@
     ],
     "ritual_set_22QWaylandBufferMaterial11m_bufferRef": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZNK22QWaylandBufferMaterial4typeEv": ["address", "address"]
   }
 }

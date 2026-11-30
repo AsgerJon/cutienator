@@ -37,6 +37,75 @@
     ],
     "ritual_set_18qdesigner_internal18ToolBarEventFilter15m_startPosition": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18ToolBarEventFilter7installEP8QToolBar": [
+      "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18ToolBarEventFilter8actionAtEPK8QToolBarRK6QPoint": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18ToolBarEventFilter16withinHandleAreaEPK8QToolBarRK6QPoint": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18ToolBarEventFilter10handleAreaEPK8QToolBar": [
+      "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18ToolBarEventFilter8freeAreaEPK8QToolBar": [
+      "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18ToolBarEventFilter11eventFilterEP7QObjectP6QEvent": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18ToolBarEventFilter18contextMenuActionsERK6QPoint": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18ToolBarEventFilter13eventFilterOfEPK8QToolBar": [
+      "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18ToolBarEventFilter24slotRemoveSelectedActionEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18ToolBarEventFilter17slotRemoveToolBarEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18ToolBarEventFilter19slotInsertSeparatorEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18ToolBarEventFilterC1EP8QToolBar": [
+      "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18ToolBarEventFilter22handleContextMenuEventEP17QContextMenuEvent": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18ToolBarEventFilter24handleDragEnterMoveEventEP14QDragMoveEvent": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18ToolBarEventFilter20handleDragLeaveEventEP15QDragLeaveEvent": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18ToolBarEventFilter15handleDropEventEP10QDropEvent": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18ToolBarEventFilter21handleMousePressEventEP11QMouseEvent": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18ToolBarEventFilter23handleMouseReleaseEventEP11QMouseEvent": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18ToolBarEventFilter20handleMouseMoveEventEP11QMouseEvent": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZNK18qdesigner_internal18ToolBarEventFilter10formWindowEv": [
+      "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18ToolBarEventFilter19adjustDragIndicatorERK6QPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18ToolBarEventFilter17hideDragIndicatorEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18ToolBarEventFilter9startDragERK6QPoint6QFlagsIN2Qt16KeyboardModifierEE": [
+      "bool", "address", "address", "int"
     ]
   }
 }

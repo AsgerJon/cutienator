@@ -1155,3 +1155,18 @@ bool ritual_take_QQuickHorizontalHeaderView(
 }
 
 #endif  // QT_CONFIG(quick_tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(quick_tableview)
+
+//  void QQuickHorizontalHeaderView::movableColumnsChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN26QQuickHorizontalHeaderView21movableColumnsChangedEv(
+    QQuickHorizontalHeaderView *self) {
+  self->movableColumnsChanged();
+}
+
+#endif  // QT_CONFIG(quick_tableview)

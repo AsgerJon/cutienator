@@ -177,3 +177,14 @@ void ritual_set_6QQmlJS6Engine5_code(
     const QString *value) {
   self->_code = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  QList<SourceLocation> QQmlJS::Engine::comments() const
+extern "C" Q_DECL_EXPORT
+QList<QQmlJS::SourceLocation> *ritual_ZNK6QQmlJS6Engine8commentsEv(
+    const QQmlJS::Engine *self) {
+  return new QList<QQmlJS::SourceLocation>(self->comments());
+}

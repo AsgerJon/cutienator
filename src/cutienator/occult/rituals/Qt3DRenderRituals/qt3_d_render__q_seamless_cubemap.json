@@ -20,6 +20,9 @@
     ],
     "ritual_take_Qt3DRender_QSeamlessCubemap": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN10Qt3DRender16QSeamlessCubemapC1EPN8Qt3DCore5QNodeE": [
+      "address", "address"
     ]
   }
 }

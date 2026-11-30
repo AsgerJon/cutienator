@@ -361,7 +361,7 @@ class RitualTester:
       #  files of most parts lie there.
       library = os.path.join(self.getInstalledFolder(), 'lib')
       command = (
-          'clang++', '-std=c++17', '-x', 'c++', '-E', '-P',
+          'clang++', '-std=gnu++17', '-x', 'c++', '-E', '-P',
           *System.getHere().getCompilerFlags(library),
           *('-I%s' % one for one in self.getIncludeFolders()), '-')
       returnCode, said, complained = self._run(
@@ -425,7 +425,7 @@ class RitualTester:
 
     Tuple[str, ...]
       One argument per entry: 'clang++', then
-      '-std=c++17', the standard the headers were read by;
+      '-std=gnu++17', the standard the headers were read by;
       '-shared', to make a shared object and not a program;
       '-O2', so the compiler tidies the result;
       '-fno-access-control', so the compiler lets a ritual call a
@@ -450,7 +450,7 @@ class RitualTester:
     library = os.path.join(self.getInstalledFolder(), 'lib')
     system = System.getHere()
     return (
-        'clang++', '-std=c++17', '-shared', '-O2', '-fno-access-control',
+        'clang++', '-std=gnu++17', '-shared', '-O2', '-fno-access-control',
         '-DQT_USE_QSTRINGBUILDER',
         *system.getCompilerFlags(library),
         *system.getLinkerFlags(library),

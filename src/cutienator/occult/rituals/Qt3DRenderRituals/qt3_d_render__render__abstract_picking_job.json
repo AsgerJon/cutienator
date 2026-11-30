@@ -40,6 +40,34 @@
     ],
     "ritual_set_10Qt3DRender6Render18AbstractPickingJob19m_oneEnabledAtLeast": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN10Qt3DRender6Render18AbstractPickingJobC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender6Render18AbstractPickingJob7setRootEPNS0_6EntityE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render18AbstractPickingJob17setFrameGraphRootEPNS0_14FrameGraphNodeE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render18AbstractPickingJob17setRenderSettingsEPNS0_14RenderSettingsE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render18AbstractPickingJob11setManagersEPNS0_12NodeManagersE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render18AbstractPickingJob15intersectionRayERK6QPointRK10QMatrix4x4S7_RK5QRect": [
+      "address", "address", "address", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render18AbstractPickingJobC1ERN8Qt3DCore17QAspectJobPrivateE": [
+      "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render18AbstractPickingJob3runEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZNK10Qt3DRender6Render18AbstractPickingJob14windowViewportERK5QSizeRK6QRectF": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_ZNK10Qt3DRender6Render18AbstractPickingJob23rayForViewportAndCameraERKNS0_12PickingUtils25ViewportCameraAreaDetailsEP7QObjectRK6QPoint": [
+      "address", "address", "address", "address", "address"
     ]
   }
 }

@@ -29,6 +29,22 @@
     "ritual_get_25QQuickIOSCursorFlashTimer9m_running": ["bool", "address"],
     "ritual_set_25QQuickIOSCursorFlashTimer9m_running": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZNK25QQuickIOSCursorFlashTimer7visibleEv": ["bool", "address"],
+    "ritual_ZNK25QQuickIOSCursorFlashTimer14cursorPositionEv": [
+      "int", "address"
+    ],
+    "ritual_ZNK25QQuickIOSCursorFlashTimer7runningEv": ["bool", "address"],
+    "ritual_ZN25QQuickIOSCursorFlashTimer5startEv": ["nothing", "address"],
+    "ritual_ZN25QQuickIOSCursorFlashTimer4stopEv": ["nothing", "address"],
+    "ritual_ZN25QQuickIOSCursorFlashTimer14visibleChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN25QQuickIOSCursorFlashTimer21cursorPositionChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN25QQuickIOSCursorFlashTimer14runningChangedEb": [
+      "nothing", "address", "bool"
     ]
   }
 }

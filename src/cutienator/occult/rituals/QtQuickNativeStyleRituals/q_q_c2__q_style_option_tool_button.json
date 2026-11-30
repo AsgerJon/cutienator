@@ -43,6 +43,10 @@
     "ritual_get_4QQC222QStyleOptionToolButton4font": ["address", "address"],
     "ritual_set_4QQC222QStyleOptionToolButton4font": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN4QQC222QStyleOptionToolButtonC1Ev": ["address"],
+    "ritual_ZN4QQC222QStyleOptionToolButtonC1ERKS0_": ["address", "address"],
+    "ritual_ZN4QQC222QStyleOptionToolButtonC1Ei": ["address", "int"],
+    "ritual_ZN4QQC222QStyleOptionToolButtonD1Ev": ["nothing", "address"]
   }
 }

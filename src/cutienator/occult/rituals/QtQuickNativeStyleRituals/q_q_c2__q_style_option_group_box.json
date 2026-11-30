@@ -37,6 +37,10 @@
     ],
     "ritual_set_4QQC220QStyleOptionGroupBox12midLineWidth": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_ZN4QQC220QStyleOptionGroupBoxC1Ev": ["address"],
+    "ritual_ZN4QQC220QStyleOptionGroupBoxC1ERKS0_": ["address", "address"],
+    "ritual_ZN4QQC220QStyleOptionGroupBoxC1Ei": ["address", "int"],
+    "ritual_ZN4QQC220QStyleOptionGroupBoxD1Ev": ["nothing", "address"]
   }
 }

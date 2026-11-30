@@ -22,6 +22,18 @@
     ],
     "ritual_take_Qt3DRender_QRenderStateSet": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN10Qt3DRender15QRenderStateSetC1EPN8Qt3DCore5QNodeE": [
+      "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender15QRenderStateSet14addRenderStateEPNS_12QRenderStateE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender15QRenderStateSet17removeRenderStateEPNS_12QRenderStateE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK10Qt3DRender15QRenderStateSet12renderStatesEv": [
+      "address", "address"
     ]
   }
 }

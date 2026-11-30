@@ -36,6 +36,9 @@
     ],
     "ritual_set_16QSGBatchRenderer7Updater16m_identityMatrix": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer7UpdaterC1EPNS_8RendererE": [
+      "address", "address"
     ]
   }
 }

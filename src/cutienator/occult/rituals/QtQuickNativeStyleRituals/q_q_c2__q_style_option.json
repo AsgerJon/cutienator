@@ -34,6 +34,9 @@
     "ritual_get_4QQC212QStyleOption6window": ["address", "address"],
     "ritual_set_4QQC212QStyleOption6window": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN4QQC212QStyleOptionC1Eii": ["address", "int", "int"],
+    "ritual_ZN4QQC212QStyleOptionC1ERKS0_": ["address", "address"],
+    "ritual_ZN4QQC212QStyleOptionD1Ev": ["nothing", "address"]
   }
 }

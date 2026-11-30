@@ -1006,3 +1006,71 @@ QList<QObject *> * ritual_ZNK7QObject12findChildrenIPS_EE5QListIT_ERK18QRegularE
 #endif  // QT_CONFIG(regularexpression)
 
 #endif  // !defined(QT_NO_QOBJECT)
+
+//  Added by hand on 2026-11-30: the rituals of QMap<int, QObject *>, which
+//  the cute class calls; written as the generator writes those of other
+//  maps.
+#if !defined(QT_NO_QOBJECT)
+#include <QtCore/qmap.h>
+#include <iterator>
+
+//  QMap<int, QObject *>: QMap<int, QObject *>()
+extern "C" Q_DECL_EXPORT
+QMap<int, QObject *> *ritual_map_make_QMap_int_QObject_ptr() {
+  return new QMap<int, QObject *>();
+}
+
+//  QMap<int, QObject *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_int_QObject_ptr(
+    QMap<int, QObject *> *self,
+    int key,
+    QObject *value) {
+  self->insert(key, value);
+}
+
+//  QMap<int, QObject *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_int_QObject_ptr(
+    const QMap<int, QObject *> *self) {
+  return self->size();
+}
+
+//  QMap<int, QObject *>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QMap_int_QObject_ptr(
+    const QMap<int, QObject *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMap<int, QObject *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QObject *ritual_map_value_QMap_int_QObject_ptr(
+    const QMap<int, QObject *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMap<int, QObject *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_int_QObject_ptr(
+    const QMap<int, QObject *> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QMap<int, QObject *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QObject *ritual_map_get_QMap_int_QObject_ptr(
+    const QMap<int, QObject *> *self,
+    int key) {
+  return self->value(key);
+}
+
+//  QMap<int, QObject *>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_int_QObject_ptr(QMap<int, QObject *> *self) {
+  delete self;
+}
+#endif  // !defined(QT_NO_QOBJECT)

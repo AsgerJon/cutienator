@@ -180,6 +180,38 @@
     "ritual_own_ZN4QQC26QStyle17handleThemeChangeEv": [
       "nothing",
       "address"
-    ]
+    ],
+    "ritual_ZN4QQC26QStyle10visualRectEN2Qt15LayoutDirectionERK5QRectS5_": [
+      "address", "int", "address", "address"
+    ],
+    "ritual_ZN4QQC26QStyle9visualPosEN2Qt15LayoutDirectionERK5QRectRK6QPoint": [
+      "address", "int", "address", "address"
+    ],
+    "ritual_ZN4QQC26QStyle23sliderPositionFromValueEiiiib": [
+      "int", "int", "int", "int", "int", "bool"
+    ],
+    "ritual_ZN4QQC26QStyle23sliderValueFromPositionEiiiib": [
+      "int", "int", "int", "int", "int", "bool"
+    ],
+    "ritual_ZN4QQC26QStyle15visualAlignmentEN2Qt15LayoutDirectionE6QFlagsINS1_13AlignmentFlagEE": [
+      "int", "int", "int"
+    ],
+    "ritual_ZN4QQC26QStyle11alignedRectEN2Qt15LayoutDirectionE6QFlagsINS1_13AlignmentFlagEERK5QSizeRK5QRect": [
+      "address", "int", "int", "address", "address"
+    ],
+    "ritual_take_QQC2_QStyle": ["bool", "address", "chars", "address"],
+    "ritual_own_ZNK4QQC26QStyle12itemTextRectERK12QFontMetricsRK5QRectibRK7QString": [
+      "address", "address", "address", "address", "int", "bool", "text"
+    ],
+    "ritual_own_ZNK4QQC26QStyle14itemPixmapRectERK5QRectiRK7QPixmap": [
+      "address", "address", "address", "int", "address"
+    ],
+    "ritual_own_ZNK4QQC26QStyle12drawItemTextEP8QPainterRK5QRectiRK8QPalettebRK7QStringNS6_9ColorRoleE": [
+      "nothing", "address", "address", "address", "int", "address", "bool", "text", "int"
+    ],
+    "ritual_own_ZNK4QQC26QStyle14drawItemPixmapEP8QPainterRK5QRectiRK7QPixmap": [
+      "nothing", "address", "address", "address", "int", "address"
+    ],
+    "ritual_own_ZNK4QQC26QStyle15standardPaletteEv": ["address", "address"]
   }
 }

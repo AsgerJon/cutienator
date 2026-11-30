@@ -265,6 +265,13 @@
     ],
     "ritual_set_28QNetworkReplyHttpImplPrivate15redirectRequest": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN28QNetworkReplyHttpImplPrivateC1Ev": ["address"],
+    "ritual_ZN28QNetworkReplyHttpImplPrivate16checkForRedirectEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK28QNetworkReplyHttpImplPrivate9canResumeEv": [
+      "bool", "address"
     ]
   }
 }

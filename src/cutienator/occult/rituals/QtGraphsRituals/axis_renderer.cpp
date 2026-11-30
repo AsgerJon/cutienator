@@ -10,8 +10,13 @@
 //  AxisTicker's constructor taken from Qt is taken out (1): under
 //  Microsoft's ABI it had this file write AxisTicker's whole table of
 //  virtual functions, each of which only the ritual file of AxisTicker
-//  carries; that file now carries the constructor alone. Kept as it is when
-//  the generator runs again.
+//  carries; that file now carries the constructor alone. Edited by hand on
+//  2026-11-30: the copy of AxisGrid's constructor taken from Qt is taken out
+//  too: under Microsoft's ABI it had this file write AxisGrid's whole table
+//  of virtual functions, whose destructor the Windows linker then found in
+//  no library; the ritual file of AxisGrid now carries the one definition of
+//  the constructor and the destructor. Kept as it is when the generator runs
+//  again.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
 #include <QtGraphs/qgraphsglobal.h>
@@ -193,12 +198,6 @@ inline void AxisGrid::setOrigo(int newOrigo)
         return;
     m_origo = newOrigo;
     emit origoChanged();
-}
-
-//  from ../qtgraphs/src/graphs2d/axis/axisgrid.cpp, line 10, as _ZN8AxisGridC1EP10QQuickItem
-inline AxisGrid::AxisGrid(QQuickItem *parent) :
-      QQuickShaderEffect(parent)
-{
 }
 
 //  from ../qtgraphs/src/graphs2d/axis/axisline.cpp, line 32, as _ZN8AxisLine12setupShadersEv

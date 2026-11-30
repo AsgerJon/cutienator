@@ -290,3 +290,129 @@ void ritual_set_10Qt3DRender6Render22TriangleBoundingVolume3m_c(
     const QVector3D *value) {
   self->m_c = decltype(self->m_c)(*value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#include <QtGui/qmatrix4x4.h>
+
+//  Qt3DRender::Render::TriangleBoundingVolume::TriangleBoundingVolume()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::TriangleBoundingVolume *ritual_ZN10Qt3DRender6Render22TriangleBoundingVolumeC1Ev() {
+  return new Qt3DRender::Render::TriangleBoundingVolume();
+}
+
+//  Qt3DRender::Render::TriangleBoundingVolume::TriangleBoundingVolume(Qt3DCo
+//      re::QNodeId id, const Vector3D &a, const Vector3D &b, const Vector3D
+//      &c)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::TriangleBoundingVolume *ritual_ZN10Qt3DRender6Render22TriangleBoundingVolumeC1EN8Qt3DCore7QNodeIdERK9QVector3DS6_S6_(
+    const Qt3DCore::QNodeId *id,
+    const QVector3D *a,
+    const QVector3D *b,
+    const QVector3D *c) {
+  return new Qt3DRender::Render::TriangleBoundingVolume(*id, Vector3D(*a), Vector3D(*b), Vector3D(*c));
+}
+
+//  Qt3DCore::QNodeId Qt3DRender::Render::TriangleBoundingVolume::id() const
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_ZNK10Qt3DRender6Render22TriangleBoundingVolume2idEv(
+    const Qt3DRender::Render::TriangleBoundingVolume *self) {
+  return new Qt3DCore::QNodeId(self->id());
+}
+
+//  Type Qt3DRender::Render::TriangleBoundingVolume::type() const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::RayCasting::QBoundingVolume::Type ritual_ZNK10Qt3DRender6Render22TriangleBoundingVolume4typeEv(
+    const Qt3DRender::Render::TriangleBoundingVolume *self) {
+  return self->type();
+}
+
+//  Vector3D Qt3DRender::Render::TriangleBoundingVolume::a() const
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_ZNK10Qt3DRender6Render22TriangleBoundingVolume1aEv(
+    const Qt3DRender::Render::TriangleBoundingVolume *self) {
+  return new QVector3D([](const auto &value) -> QVector3D {
+    if constexpr (std::is_same_v<
+        std::decay_t<decltype(value)>, QVector3D>) {
+      return value;
+    } else {
+      return value.toQVector3D();
+    }
+  }(self->a()));
+}
+
+//  Vector3D Qt3DRender::Render::TriangleBoundingVolume::b() const
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_ZNK10Qt3DRender6Render22TriangleBoundingVolume1bEv(
+    const Qt3DRender::Render::TriangleBoundingVolume *self) {
+  return new QVector3D([](const auto &value) -> QVector3D {
+    if constexpr (std::is_same_v<
+        std::decay_t<decltype(value)>, QVector3D>) {
+      return value;
+    } else {
+      return value.toQVector3D();
+    }
+  }(self->b()));
+}
+
+//  Vector3D Qt3DRender::Render::TriangleBoundingVolume::c() const
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_ZNK10Qt3DRender6Render22TriangleBoundingVolume1cEv(
+    const Qt3DRender::Render::TriangleBoundingVolume *self) {
+  return new QVector3D([](const auto &value) -> QVector3D {
+    if constexpr (std::is_same_v<
+        std::decay_t<decltype(value)>, QVector3D>) {
+      return value;
+    } else {
+      return value.toQVector3D();
+    }
+  }(self->c()));
+}
+
+//  void Qt3DRender::Render::TriangleBoundingVolume::setA(const Vector3D &a)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render22TriangleBoundingVolume4setAERK9QVector3D(
+    Qt3DRender::Render::TriangleBoundingVolume *self,
+    const QVector3D *a) {
+  self->setA(Vector3D(*a));
+}
+
+//  void Qt3DRender::Render::TriangleBoundingVolume::setB(const Vector3D &b)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render22TriangleBoundingVolume4setBERK9QVector3D(
+    Qt3DRender::Render::TriangleBoundingVolume *self,
+    const QVector3D *b) {
+  self->setB(Vector3D(*b));
+}
+
+//  void Qt3DRender::Render::TriangleBoundingVolume::setC(const Vector3D &c)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render22TriangleBoundingVolume4setCERK9QVector3D(
+    Qt3DRender::Render::TriangleBoundingVolume *self,
+    const QVector3D *c) {
+  self->setC(Vector3D(*c));
+}
+
+//  TriangleBoundingVolume
+//      Qt3DRender::Render::TriangleBoundingVolume::transformed(const
+//      Matrix4x4 &mat) const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::TriangleBoundingVolume *ritual_ZNK10Qt3DRender6Render22TriangleBoundingVolume11transformedERK10QMatrix4x4(
+    const Qt3DRender::Render::TriangleBoundingVolume *self,
+    const QMatrix4x4 *mat) {
+  return new Qt3DRender::Render::TriangleBoundingVolume(
+      self->transformed(
+          Matrix4x4(*mat)));
+}
+
+//  TriangleBoundingVolume
+//      &Qt3DRender::Render::TriangleBoundingVolume::transform(const
+//      Matrix4x4 &mat)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::TriangleBoundingVolume *ritual_ZN10Qt3DRender6Render22TriangleBoundingVolume9transformERK10QMatrix4x4(
+    Qt3DRender::Render::TriangleBoundingVolume *self,
+    const QMatrix4x4 *mat) {
+  return &(self->transform(Matrix4x4(*mat)));
+}

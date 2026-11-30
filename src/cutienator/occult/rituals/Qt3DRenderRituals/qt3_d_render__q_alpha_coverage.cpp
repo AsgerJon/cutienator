@@ -223,3 +223,14 @@ bool ritual_take_Qt3DRender_QAlphaCoverage(
     void *call) {
   return static_cast<CuteQt3DRender_QAlphaCoverage *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  Qt3DRender::QAlphaCoverage::QAlphaCoverage(Qt3DCore::QNode *parent)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAlphaCoverage *ritual_ZN10Qt3DRender14QAlphaCoverageC1EPN8Qt3DCore5QNodeE(
+    Qt3DCore::QNode *parent) {
+  return new CuteQt3DRender_QAlphaCoverage(parent);
+}

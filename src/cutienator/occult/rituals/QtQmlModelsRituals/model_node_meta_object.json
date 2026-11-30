@@ -29,6 +29,21 @@
     "ritual_get_19ModelNodeMetaObject13m_initialized": ["bool", "address"],
     "ritual_set_19ModelNodeMetaObject13m_initialized": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN19ModelNodeMetaObject19toDynamicMetaObjectEP7QObject": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN19ModelNodeMetaObject3getEP7QObject": ["address", "address"],
+    "ritual_ZN19ModelNodeMetaObject12updateValuesEv": ["nothing", "address"],
+    "ritual_ZN19ModelNodeMetaObject12updateValuesERK5QListIiE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN19ModelNodeMetaObject18emitDirectNotifiesEPKii": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_ZN19ModelNodeMetaObject10initializeEv": ["nothing", "address"],
+    "ritual_take_ModelNodeMetaObject": [
+      "bool", "address", "chars", "address"
     ]
   }
 }

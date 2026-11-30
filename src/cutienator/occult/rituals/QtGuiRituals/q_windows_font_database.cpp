@@ -1,6 +1,9 @@
 //  Written by hand on 2026-11-25 from
 //  QtGui/6.12.0/QtGui/private/qwindowsfontdatabase_p.h, Qt 6.12.0, as
-//  the Qt of Windows installs it. Kept as it is when the generator
+//  the Qt of Windows installs it. Edited by hand on 2026-11-30: the
+//  ritual of 'ensureFamilyPopulated' is taken out, with its row: Qt
+//  declares it and defines it nowhere in its source, so no library has
+//  it (the Windows linker refused it). Kept as it is when the generator
 //  runs again.
 //  A 'void *' is passed as an address. Not written: 'createEngine',
 //  which takes a 'QSharedPointer', and 'debugFormat', taking a
@@ -259,15 +262,6 @@ QWindowsFontDatabase *ritual_ZN20QWindowsFontDatabaseC1Ev() {
 extern "C" Q_DECL_EXPORT
 void ritual_ZN20QWindowsFontDatabaseD1Ev(QWindowsFontDatabase *self) {
   delete self;
-}
-
-//  void QWindowsFontDatabase::ensureFamilyPopulated(const QString
-//      &familyName)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QWindowsFontDatabase21ensureFamilyPopulatedERK7QString(
-    QWindowsFontDatabase *self,
-    const QString *familyName) {
-  self->ensureFamilyPopulated(*familyName);
 }
 
 //  void QWindowsFontDatabase::removeApplicationFonts()

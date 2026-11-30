@@ -287,6 +287,34 @@
     "ritual_get_8QRhiNull16currentSwapChain": ["address", "address"],
     "ritual_set_8QRhiNull16currentSwapChain": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN8QRhiNullC1EP18QRhiNullInitParams": ["address", "address"],
+    "ritual_ZNK8QRhiNull21supportedSampleCountsEv": ["address", "address"],
+    "ritual_own_ZN8QRhiNull22createGraphicsPipelineEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZN8QRhiNull21createComputePipelineEv": ["address", "address"],
+    "ritual_own_ZN8QRhiNull28createShaderResourceBindingsEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZN8QRhiNull12createBufferEN10QRhiBuffer4TypeE6QFlagsINS0_9UsageFlagEEj": [
+      "address", "address", "int", "int", "unsigned int"
+    ],
+    "ritual_own_ZN8QRhiNull18createRenderBufferEN16QRhiRenderBuffer4TypeERK5QSizei6QFlagsINS0_4FlagEEN11QRhiTexture6FormatE": [
+      "address", "address", "int", "address", "int", "int", "int"
+    ],
+    "ritual_own_ZN8QRhiNull13createTextureEN11QRhiTexture6FormatERK5QSizeiii6QFlagsINS0_4FlagEE": [
+      "address", "address", "int", "address", "int", "int", "int", "int"
+    ],
+    "ritual_own_ZN8QRhiNull13createSamplerEN11QRhiSampler6FilterES1_S1_NS0_11AddressModeES2_S2_": [
+      "address", "address", "int", "int", "int", "int", "int", "int"
+    ],
+    "ritual_own_ZN8QRhiNull25createTextureRenderTargetERK34QRhiTextureRenderTargetDescription6QFlagsIN23QRhiTextureRenderTarget4FlagEE": [
+      "address", "address", "address", "int"
+    ],
+    "ritual_own_ZN8QRhiNull15createSwapChainEv": ["address", "address"],
+    "ritual_own_ZN8QRhiNull14resourceUpdateEP17QRhiCommandBufferP23QRhiResourceUpdateBatch": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

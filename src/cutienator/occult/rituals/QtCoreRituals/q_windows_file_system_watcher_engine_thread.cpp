@@ -8,7 +8,11 @@
 //  out too, with the code taken for the constructor: Qt's library offers
 //  nothing of this class, and 'tr' needs its 'staticMetaObject', while a
 //  Cute object made by the constructor needs its table of virtual functions,
-//  Qt's 'run' among them. Kept as it is when the generator runs again.
+//  Qt's 'run' among them. Edited by hand on 2026-11-30: the copies of the
+//  destructor, stop and wakeup are taken out: the ritual file of
+//  QWindowsFileSystemWatcherEngine now carries the whole of
+//  qfilesystemwatcher_win.cpp, the one definition of each. Kept as it is
+//  when the generator runs again.
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if QT_CONFIG(filesystemwatcher) && defined(Q_OS_WIN)
@@ -43,42 +47,6 @@
 #  include <vector>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
-//  Qt's own code, from here to the line of dashes: taken from
-//  Qt's source, because Qt's library carries it under no name.
-//  Copyright (C) The Qt Company Ltd. It stays under the license
-//  of each file it comes from, as its own SPDX line has it:
-//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
-//      GPL-3.0-only
-//  Each function is as Qt wrote it, with the word
-//  'inline' put before it where Qt did not write it.
-
-//  from src/corelib/io/qfilesystemwatcher_win.cpp, line 577, as _ZN37QWindowsFileSystemWatcherEngineThreadD1Ev
-inline QWindowsFileSystemWatcherEngineThread::~QWindowsFileSystemWatcherEngineThread()
-{
-    CloseHandle(handles.at(0));
-    handles[0] = INVALID_HANDLE_VALUE;
-
-    for (HANDLE h : std::as_const(handles)) {
-        if (h == INVALID_HANDLE_VALUE)
-            continue;
-        FindCloseChangeNotification(h);
-    }
-}
-
-//  from src/corelib/io/qfilesystemwatcher_win.cpp, line 697, as _ZN37QWindowsFileSystemWatcherEngineThread4stopEv
-inline void QWindowsFileSystemWatcherEngineThread::stop()
-{
-    msg = 'q';
-    SetEvent(handles.at(0));
-}
-
-//  from src/corelib/io/qfilesystemwatcher_win.cpp, line 703, as _ZN37QWindowsFileSystemWatcherEngineThread6wakeupEv
-inline void QWindowsFileSystemWatcherEngineThread::wakeup()
-{
-    msg = '@';
-    SetEvent(handles.at(0));
-}
-//  -----------------------------------------------------------------------
 
 //  A QWindowsFileSystemWatcherEngineThread that Python can take functions over in. Every QWindowsFileSystemWatcherEngineThread
 //  Python makes is one. Each function below asks the Python
@@ -308,6 +276,91 @@ bool ritual_take_QWindowsFileSystemWatcherEngineThread(
     const char *key,
     void *call) {
   return static_cast<CuteQWindowsFileSystemWatcherEngineThread *>(self)->take(key, call);
+}
+
+
+//  Written by hand on 2026-11-30, now that the code of the class is in
+//  the target file: the constructor, tr, run as Qt's own and the two signals.
+
+//  QWindowsFileSystemWatcherEngineThread::QWindowsFileSystemWatcherEngineThread()
+extern "C" Q_DECL_EXPORT
+QWindowsFileSystemWatcherEngineThread *ritual_ZN37QWindowsFileSystemWatcherEngineThreadC1Ev() {
+  return new CuteQWindowsFileSystemWatcherEngineThread();
+}
+
+//  QString QWindowsFileSystemWatcherEngineThread::tr(const char *s, const char *c, int n)
+extern "C" Q_DECL_EXPORT
+QString *ritual_ZN37QWindowsFileSystemWatcherEngineThread2trEPKcS1_i(
+    const char *s,
+    const char *c,
+    int n) {
+  return new QString(QWindowsFileSystemWatcherEngineThread::tr(s, c, n));
+}
+
+//  void QWindowsFileSystemWatcherEngineThread::run(), as Qt's own, for a
+//      Python function taken over it
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN37QWindowsFileSystemWatcherEngineThread3runEv(
+    QWindowsFileSystemWatcherEngineThread *self) {
+  self->QWindowsFileSystemWatcherEngineThread::run();
+}
+
+//  void QWindowsFileSystemWatcherEngineThread::fileChanged(QString,bool)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN37QWindowsFileSystemWatcherEngineThread11fileChangedERK7QStringb(
+    QWindowsFileSystemWatcherEngineThread *self,
+    const QString * path,
+    bool removed) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "QWindowsFileSystemWatcherEngineThread")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "fileChanged(QString,bool)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "fileChanged(QString,bool)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(path)),
+      const_cast<void *>(static_cast<const void *>(&removed)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void QWindowsFileSystemWatcherEngineThread::directoryChanged(QString,bool)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN37QWindowsFileSystemWatcherEngineThread16directoryChangedERK7QStringb(
+    QWindowsFileSystemWatcherEngineThread *self,
+    const QString * path,
+    bool removed) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "QWindowsFileSystemWatcherEngineThread")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "directoryChanged(QString,bool)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "directoryChanged(QString,bool)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(path)),
+      const_cast<void *>(static_cast<const void *>(&removed)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
 }
 
 #endif  // QT_CONFIG(filesystemwatcher) && defined(Q_OS_WIN)

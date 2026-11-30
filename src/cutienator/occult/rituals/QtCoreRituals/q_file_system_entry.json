@@ -49,6 +49,22 @@
     ],
     "ritual_set_16QFileSystemEntry19m_lastDotInFileName": [
       "nothing", "address", "short"
+    ],
+    "ritual_ZN16QFileSystemEntryC1ERK7QString": ["address", "text"],
+    "ritual_ZN16QFileSystemEntryC1ERK7QStringNS_16FromInternalPathE": [
+      "address", "text", "address"
+    ],
+    "ritual_ZN16QFileSystemEntryC1ERK10QByteArrayNS_14FromNativePathE": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN16QFileSystemEntryC1ERK7QStringRK10QByteArray": [
+      "address", "text", "address"
+    ],
+    "ritual_ZNK16QFileSystemEntry17findLastSeparatorEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZNK16QFileSystemEntry22findFileNameSeparatorsEv": [
+      "nothing", "address"
     ]
   }
 }

@@ -336,6 +336,123 @@
     "ritual_get_9QRhiGles27frameNo": ["unsigned int", "address"],
     "ritual_set_9QRhiGles27frameNo": ["nothing", "address", "unsigned int"],
     "ritual_get_9QRhiGles212releaseQueue": ["address", "address"],
-    "ritual_set_9QRhiGles212releaseQueue": ["nothing", "address", "address"]
+    "ritual_set_9QRhiGles212releaseQueue": ["nothing", "address", "address"],
+    "ritual_ZN9QRhiGles26createE6QFlagsIN4QRhi4FlagEE": [
+      "bool", "address", "int"
+    ],
+    "ritual_ZN9QRhiGles28endFrameEP13QRhiSwapChain6QFlagsIN4QRhi12EndFrameFlagEE": [
+      "int", "address", "address", "int"
+    ],
+    "ritual_ZN9QRhiGles217endOffscreenFrameE6QFlagsIN4QRhi12EndFrameFlagEE": [
+      "int", "address", "int"
+    ],
+    "ritual_ZN9QRhiGles28dispatchEP17QRhiCommandBufferiii": [
+      "nothing", "address", "address", "int", "int", "int"
+    ],
+    "ritual_ZN9QRhiGles211endExternalEP17QRhiCommandBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK9QRhiGles221supportedSampleCountsEv": ["address", "address"],
+    "ritual_ZNK9QRhiGles224isTextureFormatSupportedEN11QRhiTexture6FormatE6QFlagsINS0_4FlagEE": [
+      "bool", "address", "int", "int"
+    ],
+    "ritual_ZN9QRhiGles217pipelineCacheDataEv": ["address", "address"],
+    "ritual_ZN9QRhiGles220setPipelineCacheDataERK10QByteArray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK9QRhiGles213ensureContextEP8QSurface": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN9QRhiGles220trackedBufferBarrierEP19QGles2CommandBufferP12QGles2BufferNS2_6AccessE": [
+      "nothing", "address", "address", "address", "int"
+    ],
+    "ritual_ZN9QRhiGles219trackedImageBarrierEP19QGles2CommandBufferP13QGles2TextureNS2_6AccessE": [
+      "nothing", "address", "address", "address", "int"
+    ],
+    "ritual_ZN9QRhiGles219enqueueSubresUploadEP13QGles2TextureP19QGles2CommandBufferiiRK39QRhiTextureSubresourceUploadDescription": [
+      "nothing", "address", "address", "address", "int", "int", "address"
+    ],
+    "ritual_ZN9QRhiGles222enqueueResourceUpdatesEP17QRhiCommandBufferP23QRhiResourceUpdateBatch": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN9QRhiGles221trackedRegisterBufferEP23QRhiPassResourceTrackerP12QGles2BufferNS0_12BufferAccessENS0_11BufferStageE": [
+      "nothing", "address", "address", "address", "int", "int"
+    ],
+    "ritual_ZN9QRhiGles222trackedRegisterTextureEP23QRhiPassResourceTrackerP13QGles2TextureNS0_13TextureAccessENS0_12TextureStageE": [
+      "nothing", "address", "address", "address", "int", "int"
+    ],
+    "ritual_ZN9QRhiGles220executeCommandBufferEP17QRhiCommandBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN9QRhiGles227executeBindGraphicsPipelineEP19QGles2CommandBufferP22QGles2GraphicsPipeline": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN9QRhiGles219bindShaderResourcesEP19QGles2CommandBufferP20QRhiGraphicsPipelineP19QRhiComputePipelineP26QRhiShaderResourceBindingsPKji": [
+      "nothing", "address", "address", "address", "address", "address", "address", "int"
+    ],
+    "ritual_ZN9QRhiGles222enqueueBindFramebufferEP16QRhiRenderTargetP19QGles2CommandBufferPbS4_": [
+      "address", "address", "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN9QRhiGles27destroyEv": ["nothing", "address"],
+    "ritual_own_ZN9QRhiGles228createShaderResourceBindingsEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZN9QRhiGles212createBufferEN10QRhiBuffer4TypeE6QFlagsINS0_9UsageFlagEEj": [
+      "address", "address", "int", "int", "unsigned int"
+    ],
+    "ritual_own_ZN9QRhiGles213createSamplerEN11QRhiSampler6FilterES1_S1_NS0_11AddressModeES2_S2_": [
+      "address", "address", "int", "int", "int", "int", "int", "int"
+    ],
+    "ritual_own_ZN9QRhiGles225createTextureRenderTargetERK34QRhiTextureRenderTargetDescription6QFlagsIN23QRhiTextureRenderTarget4FlagEE": [
+      "address", "address", "address", "int"
+    ],
+    "ritual_own_ZN9QRhiGles215createSwapChainEv": ["address", "address"],
+    "ritual_own_ZN9QRhiGles28endFrameEP13QRhiSwapChain6QFlagsIN4QRhi12EndFrameFlagEE": [
+      "int", "address", "address", "int"
+    ],
+    "ritual_own_ZN9QRhiGles217endOffscreenFrameE6QFlagsIN4QRhi12EndFrameFlagEE": [
+      "int", "address", "int"
+    ],
+    "ritual_own_ZN9QRhiGles26finishEv": ["int", "address"],
+    "ritual_own_ZN9QRhiGles214resourceUpdateEP17QRhiCommandBufferP23QRhiResourceUpdateBatch": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZN9QRhiGles29beginPassEP17QRhiCommandBufferP16QRhiRenderTargetRK6QColorRK26QRhiDepthStencilClearValueP23QRhiResourceUpdateBatch6QFlagsINS0_13BeginPassFlagEE": [
+      "nothing", "address", "address", "address", "address", "address", "address", "int"
+    ],
+    "ritual_own_ZN9QRhiGles27endPassEP17QRhiCommandBufferP23QRhiResourceUpdateBatch": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZN9QRhiGles212drawIndirectEP17QRhiCommandBufferP10QRhiBufferjjj": [
+      "nothing", "address", "address", "address", "unsigned int", "unsigned int", "unsigned int"
+    ],
+    "ritual_own_ZN9QRhiGles219drawIndexedIndirectEP17QRhiCommandBufferP10QRhiBufferjjj": [
+      "nothing", "address", "address", "address", "unsigned int", "unsigned int", "unsigned int"
+    ],
+    "ritual_own_ZN9QRhiGles216beginComputePassEP17QRhiCommandBufferP23QRhiResourceUpdateBatch6QFlagsINS0_13BeginPassFlagEE": [
+      "nothing", "address", "address", "address", "int"
+    ],
+    "ritual_own_ZN9QRhiGles214endComputePassEP17QRhiCommandBufferP23QRhiResourceUpdateBatch": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZN9QRhiGles28dispatchEP17QRhiCommandBufferiii": [
+      "nothing", "address", "address", "int", "int", "int"
+    ],
+    "ritual_own_ZN9QRhiGles213beginExternalEP17QRhiCommandBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN9QRhiGles211endExternalEP17QRhiCommandBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK9QRhiGles224isTextureFormatSupportedEN11QRhiTexture6FormatE6QFlagsINS0_4FlagEE": [
+      "bool", "address", "int", "int"
+    ],
+    "ritual_own_ZN9QRhiGles235makeThreadLocalNativeContextCurrentEv": [
+      "bool", "address"
+    ],
+    "ritual_own_ZN9QRhiGles222releaseCachedResourcesEv": [
+      "nothing", "address"
+    ],
+    "ritual_own_ZN9QRhiGles217pipelineCacheDataEv": ["address", "address"]
   }
 }

@@ -15,6 +15,15 @@
     "ritual_ZN31QQuickStyleItemScrollViewCorner17calculateGeometryEv": [
       "address", "address"
     ],
-    "ritual_ZN31QQuickStyleItemScrollViewCornerC1Ev": ["address"]
+    "ritual_ZN31QQuickStyleItemScrollViewCornerC1Ev": ["address"],
+    "ritual_ZN31QQuickStyleItemScrollViewCorner2trEPKcS1_i": [
+      "text", "chars", "chars", "int"
+    ],
+    "ritual_ZNK31QQuickStyleItemScrollViewCorner15initStyleOptionERN4QQC218QStyleOptionSliderE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK31QQuickStyleItemScrollViewCorner10paintEventEP8QPainter": [
+      "nothing", "address", "address"
+    ]
   }
 }

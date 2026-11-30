@@ -154,3 +154,26 @@ void ritual_ZN28QWaylandBufferMaterialShader22setupExternalOESShaderERK7QString(
 
 #endif  // QT_CONFIG(opengl)
 #endif  // QT_CONFIG(wayland_compositor_quick) && __has_include(<wayland-server-core.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(wayland_compositor_quick) && __has_include(<wayland-server-core.h>)
+#if QT_CONFIG(wayland_compositor_quick)
+#if QT_CONFIG(opengl)
+
+//  bool QWaylandBufferMaterialShader::updateUniformData(RenderState &state,
+//      QSGMaterial *newMaterial, QSGMaterial *oldMaterial)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN28QWaylandBufferMaterialShader17updateUniformDataERN17QSGMaterialShader11RenderStateEP11QSGMaterialS4_(
+    QWaylandBufferMaterialShader *self,
+    QSGMaterialShader::RenderState *state,
+    QSGMaterial *newMaterial,
+    QSGMaterial *oldMaterial) {
+  return self->updateUniformData(*state, newMaterial, oldMaterial);
+}
+
+#endif  // QT_CONFIG(opengl)
+#endif  // QT_CONFIG(wayland_compositor_quick)
+#endif  // QT_CONFIG(wayland_compositor_quick) && __has_include(<wayland-server-core.h>)

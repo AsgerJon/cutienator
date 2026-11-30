@@ -20,6 +20,33 @@
     ],
     "ritual_take_Qt3DRender_QTextureWrapMode": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN10Qt3DRender16QTextureWrapModeC1ENS0_8WrapModeEP7QObject": [
+      "address", "int", "address"
+    ],
+    "ritual_ZN10Qt3DRender16QTextureWrapModeC1ENS0_8WrapModeES1_S1_P7QObject": [
+      "address", "int", "int", "int", "address"
+    ],
+    "ritual_ZNK10Qt3DRender16QTextureWrapMode1xEv": ["int", "address"],
+    "ritual_ZNK10Qt3DRender16QTextureWrapMode1yEv": ["int", "address"],
+    "ritual_ZNK10Qt3DRender16QTextureWrapMode1zEv": ["int", "address"],
+    "ritual_ZN10Qt3DRender16QTextureWrapMode4setXENS0_8WrapModeE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN10Qt3DRender16QTextureWrapMode4setYENS0_8WrapModeE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN10Qt3DRender16QTextureWrapMode4setZENS0_8WrapModeE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN10Qt3DRender16QTextureWrapMode8xChangedENS0_8WrapModeE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN10Qt3DRender16QTextureWrapMode8yChangedENS0_8WrapModeE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN10Qt3DRender16QTextureWrapMode8zChangedENS0_8WrapModeE": [
+      "nothing", "address", "int"
     ]
   }
 }

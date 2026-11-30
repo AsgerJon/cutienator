@@ -156,3 +156,63 @@ void ritual_set_16QLockFilePrivate8isLocked(
     bool value) {
   self->isLocked = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#include <QtCore/qbytearray.h>
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+using namespace Qt::StringLiterals;
+
+//  from src/corelib/io/qlockfile.cpp, line 27, as local:qlockfile.cpp:machineName
+//  (for every system, as Qt has it: its '#ifdef Q_OS_WIN' is in the code)
+static QString machineName()
+{
+#ifdef Q_OS_WIN
+    // we don't use QSysInfo because it tries to do name resolution
+    return qEnvironmentVariable("COMPUTERNAME");
+#else
+    return QSysInfo::machineHostName();
+#endif
+}
+
+//  from src/corelib/io/qlockfile.cpp, line 481, as _ZN16QLockFilePrivateD1Ev
+inline QLockFilePrivate::~QLockFilePrivate()
+    = default;
+
+//  from src/corelib/io/qlockfile.cpp, line 484, as _ZNK16QLockFilePrivate16lockFileContentsEv
+inline QByteArray QLockFilePrivate::lockFileContents() const
+{
+    // Use operator% from the fast builder to avoid multiple memory allocations.
+    qint64 pid = QCoreApplication::applicationPid();
+    return QByteArray::number(pid) % '\n'
+            % processNameByPid(pid).toUtf8() % '\n'
+            % machineName().toUtf8() % '\n'
+            % QSysInfo::machineUniqueId() % '\n'
+            % QSysInfo::bootUniqueId() % '\n';
+}
+
+//  -----------------------------------------------------------------------
+
+//  QLockFilePrivate::~QLockFilePrivate()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QLockFilePrivateD1Ev(QLockFilePrivate *self) {
+  delete self;
+}
+
+//  QByteArray QLockFilePrivate::lockFileContents() const
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_ZNK16QLockFilePrivate16lockFileContentsEv(
+    const QLockFilePrivate *self) {
+  return new QByteArray(self->lockFileContents());
+}

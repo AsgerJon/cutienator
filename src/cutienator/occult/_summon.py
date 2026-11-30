@@ -64,7 +64,7 @@ class Summon:
   - 'setTargetFile': the target file to write.
   - 'setQtSharedObjects': the Qt shared objects the rituals call into.
 
-  Two more are optional:
+  Three more are optional:
 
   - 'setComponents': the parts of Qt the ritual files are of, as 'QtCore'.
     With it 'clang++' also looks in the folders of the headers Qt calls
@@ -73,6 +73,9 @@ class Summon:
   - 'setStaticDependencies': what a static library of Qt among the Qt
     shared objects needs beside it on the line that joins the target
     file, as 'System.readStaticDependencies' reads it.
+  - 'setOutsideLibraries': the libraries outside Qt that the Qt shared
+    objects call into, which code taken from Qt's source calls too, as
+    'System.readOutsideLibraries' finds them.
 
   Found for you
   -------------
@@ -134,6 +137,19 @@ class Summon:
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _getStandardFlag(standard: str) -> str:
+    """
+    Gives the '-std' that compiles by a standard of C++, as
+    '-std=gnu++17' for 'c++17': the standard, in the dialect with GNU's
+    additions, as Qt builds itself by default. With libstdc++, the
+    strict '-std=c++17' has Qt's 'qtypes.h' take the numbers of 128 bits
+    away (QT_SUPPORTS_INT128), which Qt's library for Linux has, and its
+    headers then declare other functions than the library offers, as
+    'QBluetoothUuid::toUInt128(QSysInfo::Endian)'.
+    """
+    return '-std=gnu++%s' % standard[len('c++'):]
 
   @staticmethod
   def _run(*command: str) -> str:
@@ -242,6 +258,7 @@ class Summon:
   __target_file__ = None
   __qt_shared_objects__ = None
   __static_dependencies__ = ()
+  __outside_libraries__ = ()
   __job_count__ = None
   __include_parts__ = None
   #  What 'getPrivateIncludeFolders' found, kept until 'setComponents'.
@@ -584,6 +601,12 @@ class Summon:
     static library of Qt among them. Empty when none was set."""
     return self.__static_dependencies__
 
+  def getOutsideLibraries(self) -> Paths:
+    """Gives what 'setOutsideLibraries' set: the libraries outside Qt
+    the line joining the target file takes last. Empty when none was
+    set."""
+    return self.__outside_libraries__
+
   def getObjectFolder(self) -> str:
     """
     Gives the folder the object files are kept in.
@@ -738,12 +761,21 @@ class Summon:
     Gives what the object files are made with as this build has it: the
     version of Qt, the command 'clang++' is run by for the precompiled
     header, and the one for a ritual file, with the name of the file
-    left open.
+    left open; then what the target file is joined to: the Qt shared
+    objects, the static dependencies and the libraries outside Qt. What
+    the linker refused decides what an object file holds, since the
+    object file of a ritual file is made from its copy without what was
+    dropped, so an object file made against other libraries is made
+    again.
     """
     precompile = ' '.join(self.getPrecompileCommand())
     command = ' '.join(self._getCompileCommand(
         'RITUAL_FILE', self.getObjectFile('RITUAL_FILE'), 'c++17'))
-    return 'Qt %s\n%s\n%s\n' % (self.getQtVersion(), precompile, command)
+    joined = ' '.join((*self.getQtSharedObjects(),
+                       *self.getStaticDependencies(),
+                       *self.getOutsideLibraries()))
+    return 'Qt %s\n%s\n%s\n%s\n' % (
+        self.getQtVersion(), precompile, command, joined)
 
   def getLeftOutFile(self) -> str:
     """
@@ -978,8 +1010,9 @@ class Summon:
 
     Paths
       A 'Tuple[str, ...]', one argument per entry: 'clang++', then
-      '-std=c++17', '-O2', '-fno-access-control' and
-      '-DQT_USE_QSTRINGBUILDER', as for a ritual file;
+      '-std=gnu++17', '-O2', '-fno-access-control',
+      '-DQT_USE_QSTRINGBUILDER' and '-DQT_NO_DEBUG', as for a ritual
+      file;
       what the system adds for the compiler, as for a ritual file;
       '-I' with the folder of Qt's headers;
       '-fpch-instantiate-templates', so the templates the headers use
@@ -1006,8 +1039,8 @@ class Summon:
     system = System.getHere()
     qtFolder = self.getQtSharedObjectFolder()
     return (
-        'clang++', '-std=c++17', '-O2', '-fno-access-control',
-        '-DQT_USE_QSTRINGBUILDER',
+        'clang++', self._getStandardFlag('c++17'), '-O2',
+        '-fno-access-control', '-DQT_USE_QSTRINGBUILDER', '-DQT_NO_DEBUG',
         *system.getCompilerFlags(qtFolder),
         '-I%s' % self.getQtHeaderFolder(),
         *('-I%s' % f for f in self.getPrivateIncludeFolders()),
@@ -1039,7 +1072,8 @@ class Summon:
 
     Paths
       A 'Tuple[str, ...]', one argument per entry: 'clang++', then
-      '-std=c++17', the standard the headers were read by;
+      '-std=gnu++17', the standard the headers were read by, in the
+      dialect Qt is built with; see '_getStandardFlag';
       '-O2', so the compiler tidies the result;
       '-fno-access-control', so the compiler lets a ritual call a
       function C++ marks 'private' or 'protected'. C++ means by those
@@ -1050,6 +1084,12 @@ class Summon:
       the constructor in QtQuick's 'qsgcurvestrokenode_p_p.h', which
       adds two 'QStringView's. It has to be on the command line: the
       precompiled header is read before anything a ritual file says;
+      '-DQT_NO_DEBUG', as Qt is told when it builds a release, which is
+      what Qt's installers ship. Without it Qt's headers say QT_DEBUG,
+      and some classes then hold other members than Qt's library has:
+      'QHttpServerResponder' a 'QPointer' where the library has a plain
+      address, 'QQuickTableViewPrivate' a 'QString' more, so every
+      member after them would be read at the wrong place;
       '-c', to make an object file and join nothing yet;
       what the system adds for the compiler, which on Linux is '-fPIC'
       and the two '-fvisibility' flags. 'getCompilerFlags' of 'Linux',
@@ -1104,8 +1144,9 @@ class Summon:
     else:
       precompiled = ()
     return (
-        'clang++', '-std=%s' % standard, '-O2', '-fno-access-control',
-        '-DQT_USE_QSTRINGBUILDER', '-c',
+        'clang++', self._getStandardFlag(standard), '-O2',
+        '-fno-access-control', '-DQT_USE_QSTRINGBUILDER', '-DQT_NO_DEBUG',
+        '-c',
         *system.getCompilerFlags(qtFolder),
         '-I%s' % self.getQtHeaderFolder(),
         *('-I%s' % f for f in self.getPrivateIncludeFolders()),
@@ -1133,7 +1174,9 @@ class Summon:
       '-o' with the path of the target file;
       the path of each Qt shared object the target file calls into;
       what 'setStaticDependencies' set, as '-lole32', for a static
-      library of Qt among them.
+      library of Qt among them;
+      what 'setOutsideLibraries' set, as '/usr/lib/libzstd.so.1', for
+      code taken from Qt's source.
 
     Raises
     ------
@@ -1157,7 +1200,7 @@ class Summon:
         *system.getLinkerFlags(qtFolder),
         *(self.getObjectFile(ritualFile) for ritualFile in ritualFiles),
         '-o', self.getTargetFile(), *self.getQtSharedObjects(),
-        *self.getStaticDependencies(),
+        *self.getStaticDependencies(), *self.getOutsideLibraries(),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1351,6 +1394,35 @@ class Summon:
       if not isinstance(word, str):
         raise TypeException('word', word, str)
     self.__static_dependencies__ = (*words,)
+
+  def setOutsideLibraries(self, *paths: str) -> None:
+    """
+    Tells the build which libraries outside Qt the Qt shared objects
+    call into, as 'libQt6Network.so.6' calls into zstd. A ritual file
+    carrying a copy of Qt's own code calls what that code calls, and
+    the linker refuses a name the target file takes from a library it
+    was not handed, though the Qt shared object brings that library
+    once opened.
+
+    Optional; without it the build takes none. Calling it again
+    replaces the libraries given before.
+
+    Parameters
+    ----------
+
+    *paths : str
+      The full path of each library, kept as given.
+
+    Raises
+    ------
+
+    TypeException
+      A path is not text.
+    """
+    for path in paths:
+      if not isinstance(path, str):
+        raise TypeException('path', path, str)
+    self.__outside_libraries__ = (*paths,)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

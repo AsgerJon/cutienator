@@ -25,6 +25,9 @@
     ],
     "ritual_own_ZNK24QWebEngineViewAccessible12indexOfChildEPK20QAccessibleInterface": [
       "int", "address", "address"
+    ],
+    "ritual_ZN24QWebEngineViewAccessibleC1EP14QWebEngineView": [
+      "address", "address"
     ]
   }
 }

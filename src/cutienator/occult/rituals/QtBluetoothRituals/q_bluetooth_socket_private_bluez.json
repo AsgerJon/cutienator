@@ -29,6 +29,9 @@
     ],
     "ritual_ZNK28QBluetoothSocketPrivateBluez12bytesToWriteEv": [
       "long long", "address"
+    ],
+    "ritual_ZNK28QBluetoothSocketPrivateBluez9localNameEv": [
+      "text", "address"
     ]
   }
 }

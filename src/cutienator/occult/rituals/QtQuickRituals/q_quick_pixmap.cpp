@@ -444,3 +444,69 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QQuickPixmap_ptr(QList<QQuickPixmap *> *self) {
   delete self;
 }
+
+//  Added by hand on 2026-11-30: the rituals of QMap<int, QQuickPixmap *>,
+//  which the cute class calls; written as the generator writes those of
+//  other maps.
+#include <QtCore/qmap.h>
+#include <iterator>
+
+//  QMap<int, QQuickPixmap *>: QMap<int, QQuickPixmap *>()
+extern "C" Q_DECL_EXPORT
+QMap<int, QQuickPixmap *> *ritual_map_make_QMap_int_QQuickPixmap_ptr() {
+  return new QMap<int, QQuickPixmap *>();
+}
+
+//  QMap<int, QQuickPixmap *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_int_QQuickPixmap_ptr(
+    QMap<int, QQuickPixmap *> *self,
+    int key,
+    QQuickPixmap *value) {
+  self->insert(key, value);
+}
+
+//  QMap<int, QQuickPixmap *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_int_QQuickPixmap_ptr(
+    const QMap<int, QQuickPixmap *> *self) {
+  return self->size();
+}
+
+//  QMap<int, QQuickPixmap *>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QMap_int_QQuickPixmap_ptr(
+    const QMap<int, QQuickPixmap *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMap<int, QQuickPixmap *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QQuickPixmap *ritual_map_value_QMap_int_QQuickPixmap_ptr(
+    const QMap<int, QQuickPixmap *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMap<int, QQuickPixmap *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_int_QQuickPixmap_ptr(
+    const QMap<int, QQuickPixmap *> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QMap<int, QQuickPixmap *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QQuickPixmap *ritual_map_get_QMap_int_QQuickPixmap_ptr(
+    const QMap<int, QQuickPixmap *> *self,
+    int key) {
+  return self->value(key);
+}
+
+//  QMap<int, QQuickPixmap *>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_int_QQuickPixmap_ptr(QMap<int, QQuickPixmap *> *self) {
+  delete self;
+}

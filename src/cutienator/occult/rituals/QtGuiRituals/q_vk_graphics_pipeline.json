@@ -30,6 +30,7 @@
     ],
     "ritual_set_19QVkGraphicsPipeline10generation": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_ZN19QVkGraphicsPipeline6createEv": ["bool", "address"]
   }
 }

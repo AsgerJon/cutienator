@@ -16,6 +16,21 @@
     ],
     "ritual_take_qdesigner_internal_PreviewConfigurationWidget": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN18qdesigner_internal26PreviewConfigurationWidgetC1EP28QDesignerFormEditorInterfaceP7QWidget": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal26PreviewConfigurationWidget9saveStateEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal26PreviewConfigurationWidget21slotEditAppStyleSheetEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal26PreviewConfigurationWidget19slotDeleteSkinEntryEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal26PreviewConfigurationWidget15slotSkinChangedEi": [
+      "nothing", "address", "int"
     ]
   }
 }

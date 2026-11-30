@@ -86,3 +86,30 @@ void ritual_set_3QV44Heap14StringOrSymbol10stringHash(
     uint value) {
   self->stringHash = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  void QV4::Heap::StringOrSymbol::markObjects(Heap::Base *that, MarkStack
+//      *markStack)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV44Heap14StringOrSymbol11markObjectsEPNS0_4BaseEPNS_9MarkStackE(
+    QV4::Heap::Base *that,
+    QV4::MarkStack *markStack) {
+  QV4::Heap::StringOrSymbol::markObjects(that, markStack);
+}
+
+//  void QV4::Heap::StringOrSymbol::destroy()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV44Heap14StringOrSymbol7destroyEv(
+    QV4::Heap::StringOrSymbol *self) {
+  self->destroy();
+}
+
+//  void QV4::Heap::StringOrSymbol::createHashValue() const
+extern "C" Q_DECL_EXPORT
+void ritual_ZNK3QV44Heap14StringOrSymbol15createHashValueEv(
+    const QV4::Heap::StringOrSymbol *self) {
+  self->createHashValue();
+}

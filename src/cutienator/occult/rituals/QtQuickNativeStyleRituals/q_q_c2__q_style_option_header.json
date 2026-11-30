@@ -45,6 +45,10 @@
     "ritual_get_4QQC218QStyleOptionHeader11orientation": ["int", "address"],
     "ritual_set_4QQC218QStyleOptionHeader11orientation": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_ZN4QQC218QStyleOptionHeaderC1Ev": ["address"],
+    "ritual_ZN4QQC218QStyleOptionHeaderC1ERKS0_": ["address", "address"],
+    "ritual_ZN4QQC218QStyleOptionHeaderC1Ei": ["address", "int"],
+    "ritual_ZN4QQC218QStyleOptionHeaderD1Ev": ["nothing", "address"]
   }
 }

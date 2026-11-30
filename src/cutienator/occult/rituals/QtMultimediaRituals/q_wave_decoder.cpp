@@ -800,3 +800,23 @@ void ritual_set_12QWaveDecoder10m_byteSwap(QWaveDecoder *self, bool value) {
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 11)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_DEPRECATED_SINCE(6, 11)
+
+//  void QWaveDecoder::formatKnown()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN12QWaveDecoder11formatKnownEv(QWaveDecoder *self) {
+  self->formatKnown();
+}
+
+//  void QWaveDecoder::parsingError()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN12QWaveDecoder12parsingErrorEv(QWaveDecoder *self) {
+  self->parsingError();
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 11)

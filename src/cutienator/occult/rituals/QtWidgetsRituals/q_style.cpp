@@ -1154,3 +1154,69 @@ extern "C" Q_DECL_EXPORT
 QPalette *ritual_own_ZNK6QStyle15standardPaletteEv(const QStyle *self) {
   return new QPalette(self->QStyle::standardPalette());
 }
+
+//  Added by hand on 2026-11-30: the rituals of QHash<QString, QStyle *>,
+//  which the cute class calls; written as the generator writes those of
+//  other maps.
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QString, QStyle *>: QHash<QString, QStyle *>()
+extern "C" Q_DECL_EXPORT
+QHash<QString, QStyle *> *ritual_map_make_QHash_QString_QStyle_ptr() {
+  return new QHash<QString, QStyle *>();
+}
+
+//  QHash<QString, QStyle *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QString_QStyle_ptr(
+    QHash<QString, QStyle *> *self,
+    const QString *key,
+    QStyle *value) {
+  self->insert(*key, value);
+}
+
+//  QHash<QString, QStyle *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QString_QStyle_ptr(
+    const QHash<QString, QStyle *> *self) {
+  return self->size();
+}
+
+//  QHash<QString, QStyle *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QString * ritual_map_key_QHash_QString_QStyle_ptr(
+    const QHash<QString, QStyle *> *self,
+    long long index) {
+  return new QString(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QString, QStyle *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QStyle *ritual_map_value_QHash_QString_QStyle_ptr(
+    const QHash<QString, QStyle *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QString, QStyle *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QString_QStyle_ptr(
+    const QHash<QString, QStyle *> *self,
+    const QString *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QString, QStyle *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QStyle *ritual_map_get_QHash_QString_QStyle_ptr(
+    const QHash<QString, QStyle *> *self,
+    const QString *key) {
+  return self->value(*key);
+}
+
+//  QHash<QString, QStyle *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QString_QStyle_ptr(QHash<QString, QStyle *> *self) {
+  delete self;
+}

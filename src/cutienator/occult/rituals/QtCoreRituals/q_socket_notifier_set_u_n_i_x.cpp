@@ -53,3 +53,71 @@ QSocketNotifierSetUNIX *ritual_ZN22QSocketNotifierSetUNIXC1ERKS_(
 }
 
 #endif  // defined(Q_OS_UNIX) && !defined(Q_OS_WASM)
+
+//  Added by hand on 2026-11-30: the rituals of QHash<int,
+//  QSocketNotifierSetUNIX>, which the cute class calls; written as the
+//  generator writes those of other maps.
+#if defined(Q_OS_UNIX) && !defined(Q_OS_WASM)
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<int, QSocketNotifierSetUNIX>: QHash<int, QSocketNotifierSetUNIX>()
+extern "C" Q_DECL_EXPORT
+QHash<int, QSocketNotifierSetUNIX> *ritual_map_make_QHash_int_QSocketNotifierSetUNIX() {
+  return new QHash<int, QSocketNotifierSetUNIX>();
+}
+
+//  QHash<int, QSocketNotifierSetUNIX>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_int_QSocketNotifierSetUNIX(
+    QHash<int, QSocketNotifierSetUNIX> *self,
+    int key,
+    const QSocketNotifierSetUNIX *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<int, QSocketNotifierSetUNIX>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_int_QSocketNotifierSetUNIX(
+    const QHash<int, QSocketNotifierSetUNIX> *self) {
+  return self->size();
+}
+
+//  QHash<int, QSocketNotifierSetUNIX>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QHash_int_QSocketNotifierSetUNIX(
+    const QHash<int, QSocketNotifierSetUNIX> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<int, QSocketNotifierSetUNIX>: the value at a place
+extern "C" Q_DECL_EXPORT
+QSocketNotifierSetUNIX *ritual_map_value_QHash_int_QSocketNotifierSetUNIX(
+    const QHash<int, QSocketNotifierSetUNIX> *self,
+    long long index) {
+  return new QSocketNotifierSetUNIX(*std::next(self->constBegin(), index));
+}
+
+//  QHash<int, QSocketNotifierSetUNIX>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_int_QSocketNotifierSetUNIX(
+    const QHash<int, QSocketNotifierSetUNIX> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QHash<int, QSocketNotifierSetUNIX>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QSocketNotifierSetUNIX *ritual_map_get_QHash_int_QSocketNotifierSetUNIX(
+    const QHash<int, QSocketNotifierSetUNIX> *self,
+    int key) {
+  return new QSocketNotifierSetUNIX(self->value(key));
+}
+
+//  QHash<int, QSocketNotifierSetUNIX>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_int_QSocketNotifierSetUNIX(QHash<int, QSocketNotifierSetUNIX> *self) {
+  delete self;
+}
+#endif  // defined(Q_OS_UNIX) && !defined(Q_OS_WASM)

@@ -33,6 +33,10 @@
     ],
     "ritual_set_4QQC223QStyleOptionSearchField8iconSize": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN4QQC223QStyleOptionSearchFieldC1Ev": ["address"],
+    "ritual_ZN4QQC223QStyleOptionSearchFieldC1ERKS0_": ["address", "address"],
+    "ritual_ZN4QQC223QStyleOptionSearchFieldC1Ei": ["address", "int"],
+    "ritual_ZN4QQC223QStyleOptionSearchFieldD1Ev": ["nothing", "address"]
   }
 }

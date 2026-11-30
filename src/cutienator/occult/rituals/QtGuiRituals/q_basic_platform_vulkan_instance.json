@@ -122,6 +122,7 @@
     ],
     "ritual_set_28QBasicPlatformVulkanInstance33m_vkDestroyDebugUtilsMessengerEXT": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN28QBasicPlatformVulkanInstanceC1Ev": ["address"]
   }
 }

@@ -61,6 +61,9 @@
     "ritual_get_27QCanvasGradientBrushPrivate9textureId": ["int", "address"],
     "ritual_set_27QCanvasGradientBrushPrivate9textureId": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN27QCanvasGradientBrushPrivateC1EN12QCanvasBrush9BrushTypeE": [
+      "address", "int"
     ]
   }
 }

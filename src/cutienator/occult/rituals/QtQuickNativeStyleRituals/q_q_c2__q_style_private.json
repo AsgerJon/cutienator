@@ -22,6 +22,7 @@
     "ritual_get_4QQC213QStylePrivate10proxyStyle": ["address", "address"],
     "ritual_set_4QQC213QStylePrivate10proxyStyle": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN4QQC213QStylePrivate21useFullScreenForPopupEv": ["bool"]
   }
 }

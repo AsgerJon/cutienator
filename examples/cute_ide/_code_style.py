@@ -8,17 +8,23 @@ from typing import TYPE_CHECKING
 from cutienator.QtGui import QColor, QFont, QFontDatabase
 from cutienator.QtGui import QFontMetricsF, QTextCharFormat
 
+from ._color_scheme import ColorScheme
+
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  pass
+  from typing import Dict, Optional
 
 
 class CodeStyle:
   """
-  The look of code in Cute IDE, the same in every editor: the fixed
-  font of the system at a size the user zooms, the colors of the kinds
-  of spans 'PythonLexer' finds, and the colors the editor draws its
-  parts with. A color, a font or a format is made once and kept, as
-  each is asked for at every paint; what is given is not to be changed.
+  The look of code in Cute IDE, the same in every editor: a font, the
+  fixed font of the system or a family the user chose, at a size the
+  user zooms; the colors of the kinds of spans 'PythonLexer' finds, and
+  the colors the editor draws its parts with, from the color scheme set
+  by 'setScheme', see 'ColorScheme', 'Cute Dark' until one is set. A
+  color, a font or a format is made once and kept, as each is asked for
+  at every paint; what is given is not to be changed. Setting a scheme
+  or a font makes them anew; what holds one already, as a document
+  highlighted, is to be made again by its owner.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -29,7 +35,11 @@ class CodeStyle:
   def getFont(cls) -> QFont:
     """Gives the font of code."""
     if cls.__made_font__ is None:
-      font = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
+      if cls.__font_family__:
+        font = QFont(cls.__font_family__)
+      else:
+        font = QFontDatabase.systemFont(
+            QFontDatabase.SystemFont.FixedFont)
       font.setPointSizeF(cls.__font_size__)
       cls.__made_font__ = font
     return cls.__made_font__
@@ -55,6 +65,58 @@ class CodeStyle:
     cls.__made_advance__ = None
 
   @classmethod
+  def getFontFamily(cls) -> str:
+    """Gives the family of the font of code, '' for the fixed font of the
+    system."""
+    return cls.__font_family__
+
+  @classmethod
+  def setFontFamily(cls, family: str) -> None:
+    """Sets the family of the font of code, '' for the fixed font of the
+    system."""
+    if family != cls.__font_family__:
+      cls.__font_family__ = family
+      cls.__made_font__ = None
+      cls.__made_advance__ = None
+      cls.__made_formats__ = {}
+
+  @classmethod
+  def getScheme(cls) -> Dict[str, str]:
+    """Gives the color scheme in use; see 'ColorScheme'."""
+    if cls.__code_scheme__ is None:
+      cls.setScheme(ColorScheme.PRESETS[ColorScheme.DEFAULT])
+    return dict(cls.__code_scheme__)
+
+  @classmethod
+  def setScheme(cls, scheme: Dict[str, str]) -> None:
+    """
+    Sets the color scheme, a color of every name; see 'ColorScheme'.
+
+    Raises
+    ------
+
+    ValueError
+      A value is no color, or the scheme lacks a color of 'ColorScheme'.
+    """
+    colors, bold, italic = {}, set(), set()
+    for name, _, _ in ColorScheme.ENTRIES:
+      if name not in scheme:
+        raise ValueError("The color scheme has no color '%s'." % name)
+    for name, value in scheme.items():
+      rgb, isBold, isItalic = ColorScheme.readLook(name, value)
+      colors[name] = rgb
+      if isBold:
+        bold.add(name)
+      if isItalic:
+        italic.add(name)
+    cls.__code_scheme__ = dict(scheme)
+    cls.__code_colors__ = colors
+    cls.__bold_kinds__ = frozenset(bold)
+    cls.__italic_kinds__ = frozenset(italic)
+    cls.__made_colors__ = {}
+    cls.__made_formats__ = {}
+
+  @classmethod
   def getColor(cls, name: str, alpha: int = 255) -> QColor:
     """
     Gives a color of code or of the editor by its name.
@@ -68,13 +130,37 @@ class CodeStyle:
     made = cls.__made_colors__.get((name, alpha))
     if made is not None:
       return made
+    if cls.__code_scheme__ is None:
+      cls.setScheme(ColorScheme.PRESETS[ColorScheme.DEFAULT])
     colors = cls.__code_colors__
     if name not in colors:
       infoSpec = """CodeStyle has no color named '%s'; it has: %s."""
       raise KeyError(infoSpec % (name, ', '.join(sorted(colors))))
+    if colors[name] is None:
+      raise ValueError("The color scheme gives '%s' no color; see "
+                       "'getRegionColor'." % name)
     made = QColor(*colors[name], alpha)
     cls.__made_colors__[(name, alpha)] = made
     return made
+
+  @classmethod
+  def getRegionColor(cls, kind: str) -> Optional[QColor]:
+    """Gives the background of a kind of line, as 'class', or None when
+    the scheme gives it none; see 'LineRegions'."""
+    if cls.__code_scheme__ is None:
+      cls.setScheme(ColorScheme.PRESETS[ColorScheme.DEFAULT])
+    name = '%s background' % kind
+    if cls.__code_colors__[name] is None:
+      return None
+    return cls.getColor(name)
+
+  @classmethod
+  def hasRegions(cls) -> bool:
+    """Tells whether the scheme gives any kind of line a background."""
+    if cls.__code_scheme__ is None:
+      cls.setScheme(ColorScheme.PRESETS[ColorScheme.DEFAULT])
+    return any(cls.__code_colors__[name] is not None
+               for name in ColorScheme.REGIONS)
 
   @classmethod
   def getFormat(cls, kind: str) -> QTextCharFormat:
@@ -83,6 +169,8 @@ class CodeStyle:
     made = cls.__made_formats__.get(kind)
     if made is not None:
       return made
+    if cls.__code_scheme__ is None:
+      cls.setScheme(ColorScheme.PRESETS[ColorScheme.DEFAULT])
     made = QTextCharFormat()
     made.setForeground(cls.getColor(kind))
     if kind in cls.__bold_kinds__:
@@ -108,46 +196,12 @@ class CodeStyle:
   __made_advance__ = None
   __made_colors__ = {}
   __made_formats__ = {}
-  __bold_kinds__ = frozenset(('definition',))
-  __italic_kinds__ = frozenset(('comment', 'self', 'system'))
-  __code_colors__ = {
-      'keyword':        (226, 108, 154),
-      'constant':       (236, 162, 86),
-      'builtin':        (178, 136, 232),
-      'self':           (204, 150, 196),
-      'string':         (152, 200, 120),
-      'comment':        (120, 122, 134),
-      'number':         (112, 162, 240),
-      'decorator':      (230, 204, 110),
-      'definition':     (98, 198, 212),
-      'magic':          (210, 170, 236),
-      'text':           (224, 224, 228),
-      'current line':   (47, 47, 55),
-      'gutter':         (33, 33, 37),
-      'number area':    (96, 96, 106),
-      'current number': (206, 206, 214),
-      'margin':         (58, 58, 66),
-      'guide':          (54, 54, 62),
-      'occurrence':     (80, 80, 112),
-      'match':          (230, 204, 110),
-      'current match':  (236, 162, 86),
-      'bracket':        (136, 200, 120),
-      'fold':           (132, 132, 142),
-      'error':          (238, 98, 98),
-      'warning':        (230, 204, 110),
-      'weak':           (138, 138, 146),
-      'output':         (214, 214, 220),
-      'system':         (138, 138, 146),
-      'echo':           (98, 198, 212),
-      'link':           (112, 162, 240),
-      'breakpoint':     (226, 84, 84),
-      'execution':      (52, 70, 96),
-      'execution mark': (236, 204, 96),
-      'bookmark':       (98, 198, 212),
-      'added':          (110, 176, 98),
-      'changed':        (96, 140, 214),
-      'deleted':        (150, 150, 160),
-  }
+  __font_family__ = ''
+  #  The scheme in use, and the colors, bold and italic kinds read off it.
+  __code_scheme__ = None
+  __code_colors__ = None
+  __bold_kinds__ = None
+  __italic_kinds__ = None
 
   #  Public Variables
 

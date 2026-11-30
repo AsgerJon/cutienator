@@ -236,7 +236,7 @@ void ritual_own_ZN25QVkShaderResourceBindings15updateResourcesE6QFlagsIN26QRhiSh
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#if QT_CONFIG(vulkan)
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
 
 //  reads the data member int QVkShaderResourceBindings::poolIndex
 extern "C" Q_DECL_EXPORT
@@ -300,4 +300,83 @@ void ritual_set_25QVkShaderResourceBindings10generation(
   self->generation = value;
 }
 
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+#if QT_CONFIG(vulkan)
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 7133, as local:qrhivulkan.cpp:toVkDescriptorType
+static inline VkDescriptorType toVkDescriptorType(const QRhiShaderResourceBinding::Data *b)
+{
+    switch (b->type) {
+    case QRhiShaderResourceBinding::UniformBuffer:
+        return b->u.ubuf.hasDynamicOffset ? VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC
+                                          : VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER;
+
+    case QRhiShaderResourceBinding::SampledTexture:
+        return VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER;
+
+    case QRhiShaderResourceBinding::Texture:
+        return VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE;
+
+    case QRhiShaderResourceBinding::Sampler:
+        return VK_DESCRIPTOR_TYPE_SAMPLER;
+
+    case QRhiShaderResourceBinding::ImageLoad:
+    case QRhiShaderResourceBinding::ImageStore:
+    case QRhiShaderResourceBinding::ImageLoadStore:
+        return VK_DESCRIPTOR_TYPE_STORAGE_IMAGE;
+
+    case QRhiShaderResourceBinding::BufferLoad:
+    case QRhiShaderResourceBinding::BufferStore:
+    case QRhiShaderResourceBinding::BufferLoadStore:
+        return VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
+
+    default:
+        Q_UNREACHABLE_RETURN(VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER);
+    }
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 7164, as local:qrhivulkan.cpp:toVkShaderStageFlags
+static inline VkShaderStageFlags toVkShaderStageFlags(QRhiShaderResourceBinding::StageFlags stage)
+{
+    int s = 0;
+    if (stage.testFlag(QRhiShaderResourceBinding::VertexStage))
+        s |= VK_SHADER_STAGE_VERTEX_BIT;
+    if (stage.testFlag(QRhiShaderResourceBinding::FragmentStage))
+        s |= VK_SHADER_STAGE_FRAGMENT_BIT;
+    if (stage.testFlag(QRhiShaderResourceBinding::ComputeStage))
+        s |= VK_SHADER_STAGE_COMPUTE_BIT;
+    if (stage.testFlag(QRhiShaderResourceBinding::TessellationControlStage))
+        s |= VK_SHADER_STAGE_TESSELLATION_CONTROL_BIT;
+    if (stage.testFlag(QRhiShaderResourceBinding::TessellationEvaluationStage))
+        s |= VK_SHADER_STAGE_TESSELLATION_EVALUATION_BIT;
+    if (stage.testFlag(QRhiShaderResourceBinding::GeometryStage))
+        s |= VK_SHADER_STAGE_GEOMETRY_BIT;
+    return VkShaderStageFlags(s);
+}
+
+//  -----------------------------------------------------------------------
+
+//  bool QVkShaderResourceBindings::create()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN25QVkShaderResourceBindings6createEv(
+    QVkShaderResourceBindings *self) {
+  return self->create();
+}
+
 #endif  // QT_CONFIG(vulkan)
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)

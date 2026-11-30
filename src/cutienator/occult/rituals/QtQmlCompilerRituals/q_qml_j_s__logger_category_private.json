@@ -59,6 +59,15 @@
     ],
     "ritual_set_6QQmlJS21LoggerCategoryPrivate9m_changed": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN6QQmlJS21LoggerCategoryPrivateC1ERK7QStringS3_S3_N6QQmlSA15WarningSeverityENS_14LoggerCategory12EssentialityE": [
+      "address", "text", "text", "text", "int", "int"
+    ],
+    "ritual_ZN6QQmlJS21LoggerCategoryPrivate11setSeverityEN6QQmlSA15WarningSeverityE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN6QQmlJS21LoggerCategoryPrivate3getEPNS_14LoggerCategoryE": [
+      "address", "address"
     ]
   }
 }

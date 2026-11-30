@@ -629,6 +629,28 @@ class Rituals:
     return (*words,)
 
   @classmethod
+  def getPartOutsideLibraries(cls, partName: str) -> Paths:
+    """
+    Gives the libraries outside Qt the target file of a part is joined
+    to last: for the part itself and each part of 'getQtDependencies',
+    whose code its ritual files may carry copies of, what the Qt shared
+    object of that part calls into, as 'System.readOutsideLibraries'
+    finds it, each library once, in that order. A part Qt builds as a
+    static library, or one this machine lacks, gives none.
+    """
+    system = System.getHere()
+    paths = []  # type: List[str]
+    for part in (partName, *cls.getQtDependencies(partName)):
+      qtFile = cls._findQtFile(part)
+      if qtFile is None or qtFile.endswith(
+          system.getQtStaticFileName(part)):
+        continue
+      for path in system.readOutsideLibraries(qtFile):
+        if path not in paths:
+          paths.append(path)
+    return (*paths,)
+
+  @classmethod
   def getPartComponents(cls, partName: str) -> Paths:
     """
     Gives the parts the build of the target file of a part looks in
@@ -1547,7 +1569,8 @@ class Rituals:
     """
     Gives the 'Summon' of the target file of one part, told what
     'summon' tells it, without running it: the ritual files of the part,
-    its target file, the Qt shared objects of 'getPartSharedObjects'
+    its target file, the Qt shared objects of 'getPartSharedObjects',
+    what 'getPartStaticDependencies' and 'getPartOutsideLibraries' give,
     and the parts of 'getPartComponents'.
 
     Raises
@@ -1561,6 +1584,7 @@ class Rituals:
     build.setTargetFile(cls.getTargetFile(partName))
     build.setQtSharedObjects(*cls.getPartSharedObjects(partName))
     build.setStaticDependencies(*cls.getPartStaticDependencies(partName))
+    build.setOutsideLibraries(*cls.getPartOutsideLibraries(partName))
     build.setComponents(*cls.getPartComponents(partName))
     return build
 

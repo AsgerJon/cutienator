@@ -1,19 +1,24 @@
-//  Written by hand on 2026-11-25 from
-//  QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickmacstyle_mac_p.h,
-//  Qt 6.12.0, from Qt's source. Kept as it is when the generator runs
+//  Written by hand on 2026-11-25 from QtQuickNativeStyle/6.12.0/QtQuickNativ
+//  eStyle/private/qquickmacstyle_mac_p.h, Qt 6.12.0, from Qt's source.
+//  Edited by hand on 2026-11-30: the ritual of
+//  QMacStylePrivate::setAutoDefaultButton is taken out with its row: Qt
+//  declares it in qquickmacstyle_mac_p_p.h and defines it nowhere in its
+//  source. What the file needed besides (QCommonStyle's constructor and
+//  moc's code, QStyleOption's copy constructor) now stands in the ritual
+//  files of those classes for macOS. Kept as it is when the generator runs
 //  again. Objective-C++: Qt writes the class only in
-//  'qquickmacstyle_mac.mm', and Qt's library has no name for its
-//  functions, so the whole of that file is copied here, with moc's code
-//  for the class, which only a compiler of Objective-C++ on Apple's
-//  systems reads; 'summon' builds this file there only. With every
-//  function of the class here, its virtual ones and its meta-object
-//  among them, the compiler writes the class's table of virtual functions
-//  here, which Qt's library keeps to itself, and its constructor can be
-//  called. One change to Qt's code: the Objective-C classes of the file
-//  get names of their own here, '..._cutienator' after the names Qt
-//  gives them, as a program holds one class of a name; see the lines
-//  after Qt's own 'QT_MANGLE_NAMESPACE'. Data of the file that changes
-//  while Qt runs is this file's own, for the objects made here.
+//  'qquickmacstyle_mac.mm', and Qt's library has no name for its functions,
+//  so the whole of that file is copied here, with moc's code for the class,
+//  which only a compiler of Objective-C++ on Apple's systems reads; 'summon'
+//  builds this file there only. With every function of the class here, its
+//  virtual ones and its meta-object among them, the compiler writes the
+//  class's table of virtual functions here, which Qt's library keeps to
+//  itself, and its constructor can be called. One change to Qt's code: the
+//  Objective-C classes of the file get names of their own here,
+//  '..._cutienator' after the names Qt gives them, as a program holds one
+//  class of a name; see the lines after Qt's own 'QT_MANGLE_NAMESPACE'. Data
+//  of the file that changes while Qt runs is this file's own, for the
+//  objects made here.
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS)
@@ -6234,14 +6239,6 @@ QPainterPath *ritual_ZNK4QQC216QMacStylePrivate15windowPanelPathERK6QRectF(
     const QQC2::QMacStylePrivate *self,
     const QRectF *r) {
   return new QPainterPath(self->windowPanelPath(*r));
-}
-
-//  void QQC2::QMacStylePrivate::setAutoDefaultButton(QObject *button) const
-extern "C" Q_DECL_EXPORT
-void ritual_ZNK4QQC216QMacStylePrivate20setAutoDefaultButtonEP7QObject(
-    const QQC2::QMacStylePrivate *self,
-    QObject *button) {
-  self->setAutoDefaultButton(button);
 }
 
 //  static Direction

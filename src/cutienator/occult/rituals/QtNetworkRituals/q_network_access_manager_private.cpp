@@ -568,3 +568,96 @@ void ritual_set_28QNetworkAccessManagerPrivate15transferTimeout(
     long long value) {
   self->transferTimeout = std::chrono::milliseconds(value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#if QT_CONFIG(settings)
+#endif
+#if QT_CONFIG(http)
+#endif
+#if defined(Q_OS_MACOS)
+#endif
+#ifdef Q_OS_WASM
+#endif
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+using namespace Qt::StringLiterals;
+
+//  from src/network/access/qnetworkaccessmanager.cpp, line 1780, as _ZN28QNetworkAccessManagerPrivate16prepareMultipartERK15QNetworkRequestP14QHttpMultiPart
+#if QT_CONFIG(http) || defined(Q_OS_WASM)
+inline QNetworkRequest QNetworkAccessManagerPrivate::prepareMultipart(const QNetworkRequest &request, QHttpMultiPart *multiPart)
+{
+    // copy the request, we probably need to add some headers
+    QNetworkRequest newRequest(request);
+    auto h = newRequest.headers();
+
+    // add Content-Type header if not there already
+    if (!h.contains(QHttpHeaders::WellKnownHeader::ContentType)) {
+        QByteArray contentType;
+        contentType.reserve(34 + multiPart->d_func()->boundary.size());
+        contentType += "multipart/";
+        switch (multiPart->d_func()->contentType) {
+        case QHttpMultiPart::RelatedType:
+            contentType += "related";
+            break;
+        case QHttpMultiPart::FormDataType:
+            contentType += "form-data";
+            break;
+        case QHttpMultiPart::AlternativeType:
+            contentType += "alternative";
+            break;
+        default:
+            contentType += "mixed";
+            break;
+        }
+        // putting the boundary into quotes, recommended in RFC 2046 section 5.1.1
+        contentType += "; boundary=\"" + multiPart->d_func()->boundary + '"';
+        h.append(QHttpHeaders::WellKnownHeader::ContentType, contentType);
+    }
+
+    // add MIME-Version header if not there already (we must include the header
+    // if the message conforms to RFC 2045, see section 4 of that RFC)
+    if (!h.contains(QHttpHeaders::WellKnownHeader::MIMEVersion))
+        h.append(QHttpHeaders::WellKnownHeader::MIMEVersion, "1.0"_ba);
+
+    newRequest.setHeaders(std::move(h));
+
+    QIODevice *device = multiPart->d_func()->device;
+    if (!device->isReadable()) {
+        if (!device->isOpen()) {
+            if (!device->open(QIODevice::ReadOnly))
+                qWarning("could not open device for reading");
+        } else {
+            qWarning("device is not readable");
+        }
+    }
+
+    return newRequest;
+}
+#endif  // QT_CONFIG(http) || defined(Q_OS_WASM)
+
+//  -----------------------------------------------------------------------
+
+#if QT_CONFIG(http) || defined(Q_OS_WASM)
+//  QNetworkRequest QNetworkAccessManagerPrivate::prepareMultipart(const
+//      QNetworkRequest &request, QHttpMultiPart *multiPart)
+extern "C" Q_DECL_EXPORT
+QNetworkRequest *ritual_ZN28QNetworkAccessManagerPrivate16prepareMultipartERK15QNetworkRequestP14QHttpMultiPart(
+    QNetworkAccessManagerPrivate *self,
+    const QNetworkRequest *request,
+    QHttpMultiPart *multiPart) {
+  return new QNetworkRequest(self->prepareMultipart(*request, multiPart));
+}
+#endif  // QT_CONFIG(http) || defined(Q_OS_WASM)

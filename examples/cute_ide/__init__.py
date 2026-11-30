@@ -20,10 +20,12 @@ What it does
   Alt+Shift+Right and Alt+Shift+Left, and the headers of the blocks
   the top of the view is in kept at the top, a click going to them.
 - The problems of a file found as it is typed, by Python's own 'ast':
-  what Python refuses, and imports, variables and code never used,
-  '== None', bare 'except:' and more; drawn as wavy lines, listed in a
-  panel, gone to by F2. Unused imports removed by one command; a name
-  renamed in a file.
+  what Python refuses, and imports, variables and code never used, a
+  name hiding a built-in and more, and the rules of PEP 8 by their codes,
+  as 'E302'; each inspection crossed off or on, by its name and what it
+  means, on the page Inspections of the settings; drawn as wavy lines,
+  listed in a panel, gone to by F2. Unused imports removed by one
+  command; a name renamed in a file.
 - The outline of a file, and breadcrumbs under the editor of the
   classes and functions the cursor is in; Go to File, Go to Symbol,
   Find Action and Recent Files, each by a few letters typed; Go to
@@ -45,6 +47,11 @@ What it does
 - The changes since git's last commit marked in the gutter, each shown
   by a click and put back by Ctrl+Alt+Z; the whole of them against the
   last commit by Ctrl+Alt+D; the branch in the status bar.
+- Color schemes, as PyCharm's: Cute Dark and Cute Light, each color of
+  code and of the editor set by a swatch or its value, bold and italic
+  for each kind of code, a font of code, a sample that shows it at
+  once; a scheme changed keeps its name and is restored by a button,
+  and Save As keeps one of your own.
 - Settings, Ctrl+Alt+S: the style of code, indentation, tab width,
   line length, blank lines and spaces, which Reformat Code, Ctrl+Alt+L,
   brings a file to, with a sample that shows it as it is set; actions

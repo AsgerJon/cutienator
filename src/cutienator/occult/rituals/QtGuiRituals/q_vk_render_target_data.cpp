@@ -26,7 +26,7 @@ void ritual_ZN19QVkRenderTargetDataD1Ev(QVkRenderTargetData *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#if QT_CONFIG(vulkan)
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
 #include <QtCore/qsize.h>
 
 //  QVkRenderTargetData::QVkRenderTargetData()
@@ -206,4 +206,4 @@ void ritual_set_19QVkRenderTargetData14multiViewCount(
   self->multiViewCount = value;
 }
 
-#endif  // QT_CONFIG(vulkan)
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)

@@ -479,6 +479,24 @@
     "ritual_get_19QQuickGraphsSurface12m_grabresult": ["address", "address"],
     "ritual_set_19QQuickGraphsSurface12m_grabresult": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN19QQuickGraphsSurface12axisXChangedEP12QValue3DAxis": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN19QQuickGraphsSurface12axisYChangedEP12QValue3DAxis": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN19QQuickGraphsSurface12axisZChangedEP12QValue3DAxis": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN19QQuickGraphsSurface21selectedSeriesChangedEP16QSurface3DSeries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN19QQuickGraphsSurface25flipHorizontalGridChangedEb": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_ZN19QQuickGraphsSurface17sliceImageChangedERK6QImage": [
+      "nothing", "address", "address"
     ]
   }
 }

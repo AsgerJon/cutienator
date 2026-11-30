@@ -186,6 +186,17 @@ class Windows(System):
     """
     return ()
 
+  def readOutsideLibraries(self, qtFile: str) -> Paths:
+    """
+    Gives none. Qt's own build for Windows calls into no library outside
+    Qt but Windows' own: it is built without ICU, zstd and Brotli, whose
+    switches its 'qtcore-config.h' and 'qtnetwork-config.h' set to -1
+    (seen in Qt 6.12.0), and the code taken from Qt's source that calls
+    them stands under those switches. What a static library of Qt needs
+    of Windows, its '.prl' file names; see 'readStaticDependencies'.
+    """
+    return ()
+
   def prepareOpening(self, *qtFiles: str) -> None:
     """
     Tells Python where the DLLs of Qt are, so that the built file finds

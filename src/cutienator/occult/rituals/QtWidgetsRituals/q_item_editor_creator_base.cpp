@@ -113,3 +113,69 @@ QItemEditorCreatorBase *ritual_ZN22QItemEditorCreatorBaseC1Ev() {
 
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(itemviews)
+
+//  Added by hand on 2026-11-30: the rituals of QHash<int,
+//  QItemEditorCreatorBase *>, which the cute class calls; written as the
+//  generator writes those of other maps.
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<int, QItemEditorCreatorBase *>: QHash<int, QItemEditorCreatorBase *>()
+extern "C" Q_DECL_EXPORT
+QHash<int, QItemEditorCreatorBase *> *ritual_map_make_QHash_int_QItemEditorCreatorBase_ptr() {
+  return new QHash<int, QItemEditorCreatorBase *>();
+}
+
+//  QHash<int, QItemEditorCreatorBase *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_int_QItemEditorCreatorBase_ptr(
+    QHash<int, QItemEditorCreatorBase *> *self,
+    int key,
+    QItemEditorCreatorBase *value) {
+  self->insert(key, value);
+}
+
+//  QHash<int, QItemEditorCreatorBase *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_int_QItemEditorCreatorBase_ptr(
+    const QHash<int, QItemEditorCreatorBase *> *self) {
+  return self->size();
+}
+
+//  QHash<int, QItemEditorCreatorBase *>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QHash_int_QItemEditorCreatorBase_ptr(
+    const QHash<int, QItemEditorCreatorBase *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<int, QItemEditorCreatorBase *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QItemEditorCreatorBase *ritual_map_value_QHash_int_QItemEditorCreatorBase_ptr(
+    const QHash<int, QItemEditorCreatorBase *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<int, QItemEditorCreatorBase *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_int_QItemEditorCreatorBase_ptr(
+    const QHash<int, QItemEditorCreatorBase *> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QHash<int, QItemEditorCreatorBase *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QItemEditorCreatorBase *ritual_map_get_QHash_int_QItemEditorCreatorBase_ptr(
+    const QHash<int, QItemEditorCreatorBase *> *self,
+    int key) {
+  return self->value(key);
+}
+
+//  QHash<int, QItemEditorCreatorBase *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_int_QItemEditorCreatorBase_ptr(QHash<int, QItemEditorCreatorBase *> *self) {
+  delete self;
+}

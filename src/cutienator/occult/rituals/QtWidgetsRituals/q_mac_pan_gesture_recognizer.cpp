@@ -1,6 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWidgets/6.12.0/QtWidgets/private/qmacgesturerecognizer_p.h, Qt 6.12.0.
-//  Changes made here are lost.
+//  Edited by hand on 2026-11-30: moc's output for QMacPanGestureRecognizer
+//  is pasted in, as Qt's library for macOS exports nothing of the class (its
+//  staticMetaObject and table of virtual functions included). Kept as it is
+//  when the generator runs again.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
 #if defined(Q_OS_MACOS)
@@ -160,6 +163,104 @@ inline void QMacPanGestureRecognizer::timerEvent(QTimerEvent *ev)
     }
 }
 #endif  // !defined(QT_NO_GESTURES)
+
+//  moc of Qt 6.12.0, for qmacgesturerecognizer_p.h, taken by hand on
+//  2026-11-30: Qt's library for macOS exports nothing of this class, its
+//  staticMetaObject included, and the class's table of virtual functions
+//  goes where its metaObject is defined. A copy of a meta-object is a
+//  second one: 'qobject_cast' between it and Qt's own does not match.
+/****************************************************************************
+** Meta object code from reading C++ file 'qmacgesturerecognizer_p.h'
+**
+** Created by: The Qt Meta Object Compiler version 69 (Qt 6.12.0)
+**
+** WARNING! All changes made in this file will be lost!
+*****************************************************************************/
+
+#include <QtWidgets/private/qmacgesturerecognizer_p.h>
+#include <QtCore/qmetatype.h>
+
+#include <QtCore/qtmochelpers.h>
+
+#include <memory>
+
+
+#include <QtCore/qxptype_traits.h>
+#if !defined(Q_MOC_OUTPUT_REVISION)
+#error "The header file 'qmacgesturerecognizer_p.h' doesn't include <QObject>."
+#elif Q_MOC_OUTPUT_REVISION != 69
+#error "This file was generated using the moc from 6.12.0. It"
+#error "cannot be used with the include files from this version of Qt."
+#error "(The moc has changed too much.)"
+#endif
+
+#ifndef Q_CONSTINIT
+#define Q_CONSTINIT
+#endif
+
+QT_WARNING_PUSH
+QT_WARNING_DISABLE_DEPRECATED
+QT_WARNING_DISABLE_GCC("-Wuseless-cast")
+namespace {
+struct qt_meta_tag_ZN24QMacPanGestureRecognizerE_t {};
+} // unnamed namespace
+
+template <> constexpr inline auto QMacPanGestureRecognizer::qt_create_metaobjectdata<qt_meta_tag_ZN24QMacPanGestureRecognizerE_t>()
+{
+    namespace QMC = QtMocConstants;
+    QtMocHelpers::StringRefStorage qt_stringData {
+        "QMacPanGestureRecognizer"
+    };
+
+    QtMocHelpers::UintData qt_methods {
+    };
+    QtMocHelpers::UintData qt_properties {
+    };
+    QtMocHelpers::UintData qt_enums {
+    };
+    return QtMocHelpers::metaObjectData<QMacPanGestureRecognizer, qt_meta_tag_ZN24QMacPanGestureRecognizerE_t>(QMC::MetaObjectFlag{}, qt_stringData,
+            qt_methods, qt_properties, qt_enums);
+}
+Q_CONSTINIT const QMetaObject QMacPanGestureRecognizer::staticMetaObject = { {
+    QMetaObject::SuperData::link<QObject::staticMetaObject>(),
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN24QMacPanGestureRecognizerE_t>.stringdata,
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN24QMacPanGestureRecognizerE_t>.data,
+    qt_static_metacall,
+    nullptr,
+    qt_staticMetaObjectRelocatingContent<qt_meta_tag_ZN24QMacPanGestureRecognizerE_t>.metaTypes,
+    nullptr
+} };
+
+void QMacPanGestureRecognizer::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
+{
+    auto *_t = static_cast<QMacPanGestureRecognizer *>(_o);
+    (void)_t;
+    (void)_c;
+    (void)_id;
+    (void)_a;
+}
+
+const QMetaObject *QMacPanGestureRecognizer::metaObject() const
+{
+    return QObject::d_ptr->metaObject ? QObject::d_ptr->dynamicMetaObject() : &staticMetaObject;
+}
+
+void *QMacPanGestureRecognizer::qt_metacast(const char *_clname)
+{
+    if (!_clname) return nullptr;
+    if (!strcmp(_clname, qt_staticMetaObjectStaticContent<qt_meta_tag_ZN24QMacPanGestureRecognizerE_t>.strings))
+        return static_cast<void*>(this);
+    if (!strcmp(_clname, "QGestureRecognizer"))
+        return static_cast< QGestureRecognizer*>(this);
+    return QObject::qt_metacast(_clname);
+}
+
+int QMacPanGestureRecognizer::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
+{
+    _id = QObject::qt_metacall(_c, _id, _a);
+    return _id;
+}
+QT_WARNING_POP
 //  -----------------------------------------------------------------------
 
 //  Only a class built on QMacPanGestureRecognizer may call these functions of it.

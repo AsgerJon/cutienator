@@ -222,7 +222,7 @@ void ritual_own_ZN9QVkBuffer7destroyEv(QVkBuffer *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#if QT_CONFIG(vulkan)
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
 
 //  reads the data member int QVkBuffer::lastActiveFrameSlot
 extern "C" Q_DECL_EXPORT
@@ -248,4 +248,55 @@ void ritual_set_9QVkBuffer10generation(QVkBuffer *self, uint value) {
   self->generation = value;
 }
 
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+#if QT_CONFIG(vulkan)
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 6801, as local:qrhivulkan.cpp:toVkBufferUsage
+static inline VkBufferUsageFlagBits toVkBufferUsage(QRhiBuffer::UsageFlags usage)
+{
+    int u = 0;
+    if (usage.testFlag(QRhiBuffer::VertexBuffer))
+        u |= VK_BUFFER_USAGE_VERTEX_BUFFER_BIT;
+    if (usage.testFlag(QRhiBuffer::IndexBuffer))
+        u |= VK_BUFFER_USAGE_INDEX_BUFFER_BIT;
+    if (usage.testFlag(QRhiBuffer::UniformBuffer))
+        u |= VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT;
+    if (usage.testFlag(QRhiBuffer::StorageBuffer))
+        u |= VK_BUFFER_USAGE_STORAGE_BUFFER_BIT;
+    if (usage.testFlag(QRhiBuffer::IndirectBuffer))
+        u |= VK_BUFFER_USAGE_INDIRECT_BUFFER_BIT;
+    return VkBufferUsageFlagBits(u);
+}
+
+//  -----------------------------------------------------------------------
+
+//  bool QVkBuffer::create()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN9QVkBuffer6createEv(QVkBuffer *self) {
+  return self->create();
+}
+
+//  void QVkBuffer::endFullDynamicBufferUpdateForCurrentFrame()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN9QVkBuffer41endFullDynamicBufferUpdateForCurrentFrameEv(
+    QVkBuffer *self) {
+  self->endFullDynamicBufferUpdateForCurrentFrame();
+}
+
 #endif  // QT_CONFIG(vulkan)
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)

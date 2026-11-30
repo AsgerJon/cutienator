@@ -896,3 +896,69 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QSvgNode_ptr(QList<QSvgNode *> *self) {
   delete self;
 }
+
+//  Added by hand on 2026-11-30: the rituals of QHash<QString, QSvgNode *>,
+//  which the cute class calls; written as the generator writes those of
+//  other maps.
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QString, QSvgNode *>: QHash<QString, QSvgNode *>()
+extern "C" Q_DECL_EXPORT
+QHash<QString, QSvgNode *> *ritual_map_make_QHash_QString_QSvgNode_ptr() {
+  return new QHash<QString, QSvgNode *>();
+}
+
+//  QHash<QString, QSvgNode *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QString_QSvgNode_ptr(
+    QHash<QString, QSvgNode *> *self,
+    const QString *key,
+    QSvgNode *value) {
+  self->insert(*key, value);
+}
+
+//  QHash<QString, QSvgNode *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QString_QSvgNode_ptr(
+    const QHash<QString, QSvgNode *> *self) {
+  return self->size();
+}
+
+//  QHash<QString, QSvgNode *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QString * ritual_map_key_QHash_QString_QSvgNode_ptr(
+    const QHash<QString, QSvgNode *> *self,
+    long long index) {
+  return new QString(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QString, QSvgNode *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QSvgNode *ritual_map_value_QHash_QString_QSvgNode_ptr(
+    const QHash<QString, QSvgNode *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QString, QSvgNode *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QString_QSvgNode_ptr(
+    const QHash<QString, QSvgNode *> *self,
+    const QString *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QString, QSvgNode *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QSvgNode *ritual_map_get_QHash_QString_QSvgNode_ptr(
+    const QHash<QString, QSvgNode *> *self,
+    const QString *key) {
+  return self->value(*key);
+}
+
+//  QHash<QString, QSvgNode *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QString_QSvgNode_ptr(QHash<QString, QSvgNode *> *self) {
+  delete self;
+}

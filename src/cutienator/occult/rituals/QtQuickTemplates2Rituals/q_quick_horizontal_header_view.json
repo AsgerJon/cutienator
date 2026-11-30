@@ -30,6 +30,9 @@
     ],
     "ritual_take_QQuickHorizontalHeaderView": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN26QQuickHorizontalHeaderView21movableColumnsChangedEv": [
+      "nothing", "address"
     ]
   }
 }

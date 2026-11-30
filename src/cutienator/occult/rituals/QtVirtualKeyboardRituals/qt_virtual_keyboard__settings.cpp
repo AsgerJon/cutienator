@@ -833,3 +833,41 @@ bool ritual_take_QtVirtualKeyboard_Settings(
     void *call) {
   return static_cast<CuteQtVirtualKeyboard_Settings *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#include <QtCore/qlist.h>
+
+//  QStringList QtVirtualKeyboard::Settings::availableLocales() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_ZNK17QtVirtualKeyboard8Settings16availableLocalesEv(
+    const QtVirtualKeyboard::Settings *self) {
+  return new QList<QString>(self->availableLocales());
+}
+
+//  void QtVirtualKeyboard::Settings::setAvailableLocales(const QStringList
+//      &availableLocales)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QtVirtualKeyboard8Settings19setAvailableLocalesERK5QListI7QStringE(
+    QtVirtualKeyboard::Settings *self,
+    const QList<QString> *availableLocales) {
+  self->setAvailableLocales(*availableLocales);
+}
+
+//  QStringList QtVirtualKeyboard::Settings::activeLocales() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_ZNK17QtVirtualKeyboard8Settings13activeLocalesEv(
+    const QtVirtualKeyboard::Settings *self) {
+  return new QList<QString>(self->activeLocales());
+}
+
+//  void QtVirtualKeyboard::Settings::setActiveLocales(const QStringList
+//      &activeLocales)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QtVirtualKeyboard8Settings16setActiveLocalesERK5QListI7QStringE(
+    QtVirtualKeyboard::Settings *self,
+    const QList<QString> *activeLocales) {
+  self->setActiveLocales(*activeLocales);
+}

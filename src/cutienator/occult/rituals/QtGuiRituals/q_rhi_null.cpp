@@ -3160,3 +3160,980 @@ void ritual_set_8QRhiNull16currentSwapChain(
     QRhiSwapChain *value) {
   self->currentSwapChain = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from src/gui/rhi/qrhi.cpp, line 8567, as local:qrhi.cpp:resourceTypeStr
+static const char *resourceTypeStr(const QRhiResource *res)
+{
+    switch (res->resourceType()) {
+    case QRhiResource::Buffer:
+        return "Buffer";
+    case QRhiResource::Texture:
+        return "Texture";
+    case QRhiResource::Sampler:
+        return "Sampler";
+    case QRhiResource::RenderBuffer:
+        return "RenderBuffer";
+    case QRhiResource::RenderPassDescriptor:
+        return "RenderPassDescriptor";
+    case QRhiResource::SwapChainRenderTarget:
+        return "SwapChainRenderTarget";
+    case QRhiResource::TextureRenderTarget:
+        return "TextureRenderTarget";
+    case QRhiResource::ShaderResourceBindings:
+        return "ShaderResourceBindings";
+    case QRhiResource::GraphicsPipeline:
+        return "GraphicsPipeline";
+    case QRhiResource::SwapChain:
+        return "SwapChain";
+    case QRhiResource::ComputePipeline:
+        return "ComputePipeline";
+    case QRhiResource::CommandBuffer:
+        return "CommandBuffer";
+    case QRhiResource::ShadingRateMap:
+        return "ShadingRateMap";
+    }
+
+    Q_UNREACHABLE_RETURN("");
+}
+
+//  from src/gui/rhi/qrhi.cpp, line 8601, as _ZN18QRhiImplementationD2Ev
+inline QRhiImplementation::~QRhiImplementation()
+{
+    qDeleteAll(resUpdPool);
+
+    // Be nice and show something about leaked stuff. Though we may not get
+    // this far with some backends where the allocator or the api may check
+    // and freak out for unfreed graphics objects in the derived dtor already.
+#ifndef QT_NO_DEBUG
+    // debug builds: just do it always
+    static bool leakCheck = true;
+#else
+    // release builds: opt-in
+    static bool leakCheck = qEnvironmentVariableIntValue("QT_RHI_LEAK_CHECK");
+#endif
+    if (!resources.isEmpty()) {
+        if (leakCheck) {
+            qWarning("QRhi %p going down with %d unreleased resources that own native graphics objects. This is not nice.",
+                     q, int(resources.size()));
+        }
+        for (auto it = resources.cbegin(), end = resources.cend(); it != end; ++it) {
+            QRhiResource *res = it.key();
+            const bool ownsNativeResources = it.value();
+            if (leakCheck && ownsNativeResources)
+                qWarning("  %s resource %p (%s)", resourceTypeStr(res), res, res->m_objectName.constData());
+
+            // Null out the resource's rhi pointer. This is why it makes sense to do null
+            // checks in the destroy() implementations of the various resource types. It
+            // allows to survive in bad applications that somehow manage to destroy a
+            // resource of a QRhi after the QRhi itself.
+            res->m_rhi = nullptr;
+        }
+    }
+}
+
+//  from src/gui/rhi/qrhi.cpp, line 35, as _Z12QRHI_LOG_RUBv
+inline const QLoggingCategory &QRHI_LOG_RUB()
+{
+    static const QLoggingCategory category("qt.rhi.rub");
+    return category;
+}
+
+//  from src/gui/rhi/qrhi.cpp, line 8635, as _ZNK18QRhiImplementation18isCompressedFormatEN11QRhiTexture6FormatE
+inline bool QRhiImplementation::isCompressedFormat(QRhiTexture::Format format) const
+{
+    return (format >= QRhiTexture::BC1 && format <= QRhiTexture::BC7)
+            || (format >= QRhiTexture::ETC2_RGB8 && format <= QRhiTexture::ETC2_RGBA8)
+            || (format >= QRhiTexture::ASTC_4x4 && format <= QRhiTexture::ASTC_12x12);
+}
+
+//  from src/gui/rhi/qrhi.cpp, line 8642, as _ZNK18QRhiImplementation20compressedFormatInfoEN11QRhiTexture6FormatERK5QSizePjS5_PS2_
+inline bool QRhiImplementation::compressedFormatInfo(QRhiTexture::Format format, const QSize &size,
+                                              quint32 *bpl, quint32 *byteSize,
+                                              QSize *blockDim) const
+{
+    int xdim = 4;
+    int ydim = 4;
+    quint32 blockSize = 0;
+
+    switch (format) {
+    case QRhiTexture::BC1:
+        blockSize = 8;
+        break;
+    case QRhiTexture::BC2:
+        blockSize = 16;
+        break;
+    case QRhiTexture::BC3:
+        blockSize = 16;
+        break;
+    case QRhiTexture::BC4:
+        blockSize = 8;
+        break;
+    case QRhiTexture::BC5:
+        blockSize = 16;
+        break;
+    case QRhiTexture::BC6H:
+        blockSize = 16;
+        break;
+    case QRhiTexture::BC7:
+        blockSize = 16;
+        break;
+
+    case QRhiTexture::ETC2_RGB8:
+        blockSize = 8;
+        break;
+    case QRhiTexture::ETC2_RGB8A1:
+        blockSize = 8;
+        break;
+    case QRhiTexture::ETC2_RGBA8:
+        blockSize = 16;
+        break;
+
+    case QRhiTexture::ASTC_4x4:
+        blockSize = 16;
+        break;
+    case QRhiTexture::ASTC_5x4:
+        blockSize = 16;
+        xdim = 5;
+        break;
+    case QRhiTexture::ASTC_5x5:
+        blockSize = 16;
+        xdim = ydim = 5;
+        break;
+    case QRhiTexture::ASTC_6x5:
+        blockSize = 16;
+        xdim = 6;
+        ydim = 5;
+        break;
+    case QRhiTexture::ASTC_6x6:
+        blockSize = 16;
+        xdim = ydim = 6;
+        break;
+    case QRhiTexture::ASTC_8x5:
+        blockSize = 16;
+        xdim = 8;
+        ydim = 5;
+        break;
+    case QRhiTexture::ASTC_8x6:
+        blockSize = 16;
+        xdim = 8;
+        ydim = 6;
+        break;
+    case QRhiTexture::ASTC_8x8:
+        blockSize = 16;
+        xdim = ydim = 8;
+        break;
+    case QRhiTexture::ASTC_10x5:
+        blockSize = 16;
+        xdim = 10;
+        ydim = 5;
+        break;
+    case QRhiTexture::ASTC_10x6:
+        blockSize = 16;
+        xdim = 10;
+        ydim = 6;
+        break;
+    case QRhiTexture::ASTC_10x8:
+        blockSize = 16;
+        xdim = 10;
+        ydim = 8;
+        break;
+    case QRhiTexture::ASTC_10x10:
+        blockSize = 16;
+        xdim = ydim = 10;
+        break;
+    case QRhiTexture::ASTC_12x10:
+        blockSize = 16;
+        xdim = 12;
+        ydim = 10;
+        break;
+    case QRhiTexture::ASTC_12x12:
+        blockSize = 16;
+        xdim = ydim = 12;
+        break;
+
+    default:
+        Q_UNREACHABLE();
+        break;
+    }
+
+    const quint32 wblocks = quint32((qint64(qMax(0, size.width())) + xdim - 1) / xdim);
+    const quint32 hblocks = quint32((qint64(qMax(0, size.height())) + ydim - 1) / ydim);
+
+    if (blockDim)
+        *blockDim = QSize(xdim, ydim);
+
+    // Compute in 64-bit, as safety for extreme geometry that would not fit.
+    // wblocks and hblocks are at most 2^29 and blockSize at most 16.
+    const quint64 bytesPerLine = quint64(wblocks) * quint64(blockSize);
+    const quint64 totalSize = quint64(wblocks) * quint64(hblocks) * quint64(blockSize);
+    if (bytesPerLine > std::numeric_limits<quint32>::max()
+        || totalSize > std::numeric_limits<quint32>::max())
+    {
+        qWarning("Compressed texture of size %dx%d with format %d has a byte size of %llu "
+                 "which is too large to be handled",
+                 size.width(), size.height(), int(format), totalSize);
+        if (bpl)
+            *bpl = 0;
+        if (byteSize)
+            *byteSize = 0;
+        return false;
+    }
+
+    if (bpl)
+        *bpl = quint32(bytesPerLine);
+    if (byteSize)
+        *byteSize = quint32(totalSize);
+
+    return true;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 631, as _ZN11QNullBufferD1Ev
+inline QNullBuffer::~QNullBuffer()
+{
+    destroy();
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 636, as _ZN11QNullBuffer7destroyEv
+inline void QNullBuffer::destroy()
+{
+    delete[] data;
+    data = nullptr;
+
+    QRHI_RES_RHI(QRhiNull);
+    if (rhiD)
+        rhiD->unregisterResource(this);
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 646, as _ZN11QNullBuffer6createEv
+inline bool QNullBuffer::create()
+{
+    if (data)
+        destroy();
+
+    data = new char[m_size];
+    memset(data, 0, m_size);
+
+    QRHI_RES_RHI(QRhiNull);
+    rhiD->registerResource(this);
+
+    return true;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 660, as _ZN11QNullBuffer43beginFullDynamicBufferUpdateForCurrentFrameEv
+inline char *QNullBuffer::beginFullDynamicBufferUpdateForCurrentFrame()
+{
+    Q_ASSERT(m_type == Dynamic);
+    return data;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 792, as _ZN12QNullSamplerD1Ev
+inline QNullSampler::~QNullSampler()
+{
+    destroy();
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 797, as _ZN12QNullSampler7destroyEv
+inline void QNullSampler::destroy()
+{
+    QRHI_RES_RHI(QRhiNull);
+    if (rhiD)
+        rhiD->unregisterResource(this);
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 804, as _ZN12QNullSampler6createEv
+inline bool QNullSampler::create()
+{
+    QRHI_RES_RHI(QRhiNull);
+    rhiD->registerResource(this);
+    return true;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 712, as _ZN12QNullTextureD1Ev
+inline QNullTexture::~QNullTexture()
+{
+    destroy();
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 717, as _ZN12QNullTexture7destroyEv
+inline void QNullTexture::destroy()
+{
+    valid = false;
+
+    QRHI_RES_RHI(QRhiNull);
+    if (rhiD)
+        rhiD->unregisterResource(this);
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 726, as _ZN12QNullTexture6createEv
+inline bool QNullTexture::create()
+{
+    if (valid)
+        destroy();
+
+    valid = true;
+
+    QRHI_RES_RHI(QRhiNull);
+    const bool isCube = m_flags.testFlag(CubeMap);
+    const bool is3D = m_flags.testFlag(ThreeDimensional);
+    const bool isArray = m_flags.testFlag(TextureArray);
+    const bool hasMipMaps = m_flags.testFlag(MipMapped);
+    const bool is1D = m_flags.testFlags(OneDimensional);
+    QSize size = is1D ? QSize(qMax(1, m_pixelSize.width()), 1)
+                      : (m_pixelSize.isEmpty() ? QSize(1, 1) : m_pixelSize);
+    const int mipLevelCount = hasMipMaps ? rhiD->q->mipLevelsForSize(size) : 1;
+    const int layerCount = is3D ? qMax(1, m_depth)
+                                : (isCube ? 6
+                                          : (isArray ? qMax(0, m_arraySize)
+                                                     : 1));
+
+    if (!rhiD->textureFormatInfo(m_format, size, nullptr, nullptr, nullptr)) {
+        valid = false;
+        return false;
+    }
+
+    if (m_format == RGBA8) {
+        image.resize(layerCount);
+        for (int layer = 0; layer < layerCount; ++layer) {
+            for (int level = 0; level < mipLevelCount; ++level) {
+                image[layer][level] = QImage(rhiD->q->sizeForMipLevel(level, size),
+                                             QImage::Format_RGBA8888_Premultiplied);
+                image[layer][level].fill(Qt::yellow);
+            }
+        }
+    }
+
+    generation += 1;
+
+    rhiD->registerResource(this);
+
+    return true;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 770, as _ZN12QNullTexture10createFromEN11QRhiTexture13NativeTextureE
+inline bool QNullTexture::createFrom(QRhiTexture::NativeTexture src)
+{
+    Q_UNUSED(src);
+    if (valid)
+        destroy();
+
+    valid = true;
+
+    generation += 1;
+
+    QRHI_RES_RHI(QRhiNull);
+    rhiD->registerResource(this);
+
+    return true;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 1049, as _ZN14QNullSwapChainD1Ev
+inline QNullSwapChain::~QNullSwapChain()
+{
+    destroy();
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 1054, as _ZN14QNullSwapChain7destroyEv
+inline void QNullSwapChain::destroy()
+{
+    QRHI_RES_RHI(QRhiNull);
+    if (rhiD)
+        rhiD->unregisterResource(this);
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 1061, as _ZN14QNullSwapChain25currentFrameCommandBufferEv
+inline QRhiCommandBuffer *QNullSwapChain::currentFrameCommandBuffer()
+{
+    return &cb;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 1066, as _ZN14QNullSwapChain24currentFrameRenderTargetEv
+inline QRhiRenderTarget *QNullSwapChain::currentFrameRenderTarget()
+{
+    return &rt;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 1071, as _ZN14QNullSwapChain16surfacePixelSizeEv
+inline QSize QNullSwapChain::surfacePixelSize()
+{
+    return QSize(1280, 720);
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 1076, as _ZN14QNullSwapChain17isFormatSupportedEN13QRhiSwapChain6FormatE
+inline bool QNullSwapChain::isFormatSupported(Format f)
+{
+    return f == SDR;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 1081, as _ZN14QNullSwapChain33newCompatibleRenderPassDescriptorEv
+inline QRhiRenderPassDescriptor *QNullSwapChain::newCompatibleRenderPassDescriptor()
+{
+    QNullRenderPassDescriptor *rpD = new QNullRenderPassDescriptor(m_rhi);
+    QRHI_RES_RHI(QRhiNull);
+    rhiD->registerResource(rpD, false);
+    return rpD;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 1089, as _ZN14QNullSwapChain14createOrResizeEv
+inline bool QNullSwapChain::createOrResize()
+{
+    const bool needsRegistration = !window || window != m_window;
+    if (window && window != m_window)
+        destroy();
+
+    window = m_window;
+    m_currentPixelSize = surfacePixelSize();
+    rt.setRenderPassDescriptor(m_renderPassDesc); // for the public getter in QRhiRenderTarget
+    rt.d.rp = QRHI_RES(QNullRenderPassDescriptor, m_renderPassDesc);
+    rt.d.pixelSize = m_currentPixelSize;
+    frameCount = 0;
+
+    if (needsRegistration) {
+        QRHI_RES_RHI(QRhiNull);
+        rhiD->registerResource(this);
+    }
+
+    return true;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 673, as _ZN17QNullRenderBufferD1Ev
+inline QNullRenderBuffer::~QNullRenderBuffer()
+{
+    destroy();
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 678, as _ZN17QNullRenderBuffer7destroyEv
+inline void QNullRenderBuffer::destroy()
+{
+    valid = false;
+
+    QRHI_RES_RHI(QRhiNull);
+    if (rhiD)
+        rhiD->unregisterResource(this);
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 687, as _ZN17QNullRenderBuffer6createEv
+inline bool QNullRenderBuffer::create()
+{
+    if (valid)
+        destroy();
+
+    valid = true;
+    generation += 1;
+
+    QRHI_RES_RHI(QRhiNull);
+    rhiD->registerResource(this);
+
+    return true;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 701, as _ZNK17QNullRenderBuffer13backingFormatEv
+inline QRhiTexture::Format QNullRenderBuffer::backingFormat() const
+{
+    return m_type == Color ? QRhiTexture::RGBA8 : QRhiTexture::UnknownFormat;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 1008, as _ZN20QNullComputePipelineD1Ev
+inline QNullComputePipeline::~QNullComputePipeline()
+{
+    destroy();
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 1013, as _ZN20QNullComputePipeline7destroyEv
+inline void QNullComputePipeline::destroy()
+{
+    QRHI_RES_RHI(QRhiNull);
+    if (rhiD)
+        rhiD->unregisterResource(this);
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 1020, as _ZN20QNullComputePipeline6createEv
+inline bool QNullComputePipeline::create()
+{
+    QRHI_RES_RHI(QRhiNull);
+    rhiD->registerResource(this);
+    return true;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 981, as _ZN21QNullGraphicsPipelineD1Ev
+inline QNullGraphicsPipeline::~QNullGraphicsPipeline()
+{
+    destroy();
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 986, as _ZN21QNullGraphicsPipeline7destroyEv
+inline void QNullGraphicsPipeline::destroy()
+{
+    QRHI_RES_RHI(QRhiNull);
+    if (rhiD)
+        rhiD->unregisterResource(this);
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 993, as _ZN21QNullGraphicsPipeline6createEv
+inline bool QNullGraphicsPipeline::create()
+{
+    QRHI_RES_RHI(QRhiNull);
+    if (!rhiD->sanityCheckGraphicsPipeline(this))
+        return false;
+
+    rhiD->registerResource(this);
+    return true;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 885, as _ZN24QNullTextureRenderTargetD1Ev
+inline QNullTextureRenderTarget::~QNullTextureRenderTarget()
+{
+    destroy();
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 890, as _ZN24QNullTextureRenderTarget7destroyEv
+inline void QNullTextureRenderTarget::destroy()
+{
+    QRHI_RES_RHI(QRhiNull);
+    if (rhiD)
+        rhiD->unregisterResource(this);
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 924, as _ZNK24QNullTextureRenderTarget9pixelSizeEv
+inline QSize QNullTextureRenderTarget::pixelSize() const
+{
+    if (!QRhiRenderTargetAttachmentTracker::isUpToDate<QNullTexture, QNullRenderBuffer>(m_desc, d.currentResIdList))
+        const_cast<QNullTextureRenderTarget *>(this)->create();
+
+    return d.pixelSize;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 932, as _ZNK24QNullTextureRenderTarget16devicePixelRatioEv
+inline float QNullTextureRenderTarget::devicePixelRatio() const
+{
+    return d.dpr;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 937, as _ZNK24QNullTextureRenderTarget11sampleCountEv
+inline int QNullTextureRenderTarget::sampleCount() const
+{
+    return 1;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 897, as _ZN24QNullTextureRenderTarget33newCompatibleRenderPassDescriptorEv
+inline QRhiRenderPassDescriptor *QNullTextureRenderTarget::newCompatibleRenderPassDescriptor()
+{
+    QNullRenderPassDescriptor *rpD = new QNullRenderPassDescriptor(m_rhi);
+    QRHI_RES_RHI(QRhiNull);
+    rhiD->registerResource(rpD, false);
+    return rpD;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 905, as _ZN24QNullTextureRenderTarget6createEv
+inline bool QNullTextureRenderTarget::create()
+{
+    QRHI_RES_RHI(QRhiNull);
+    d.rp = QRHI_RES(QNullRenderPassDescriptor, m_renderPassDesc);
+    if (m_desc.cbeginColorAttachments() != m_desc.cendColorAttachments()) {
+        const QRhiColorAttachment *colorAtt = m_desc.cbeginColorAttachments();
+        QRhiTexture *tex = colorAtt->texture();
+        QRhiRenderBuffer *rb = colorAtt->renderBuffer();
+        d.pixelSize = tex ? rhiD->q->sizeForMipLevel(colorAtt->level(), tex->pixelSize()) : rb->pixelSize();
+    } else if (m_desc.depthStencilBuffer()) {
+        d.pixelSize = m_desc.depthStencilBuffer()->pixelSize();
+    } else if (m_desc.depthTexture()) {
+        d.pixelSize = m_desc.depthTexture()->pixelSize();
+    }
+    QRhiRenderTargetAttachmentTracker::updateResIdList<QNullTexture, QNullRenderBuffer>(m_desc, &d.currentResIdList);
+    rhiD->registerResource(this);
+    return true;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 947, as _ZN27QNullShaderResourceBindingsD1Ev
+inline QNullShaderResourceBindings::~QNullShaderResourceBindings()
+{
+    destroy();
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 952, as _ZN27QNullShaderResourceBindings7destroyEv
+inline void QNullShaderResourceBindings::destroy()
+{
+    QRHI_RES_RHI(QRhiNull);
+    if (rhiD)
+        rhiD->unregisterResource(this);
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 959, as _ZN27QNullShaderResourceBindings6createEv
+inline bool QNullShaderResourceBindings::create()
+{
+    QRHI_RES_RHI(QRhiNull);
+    if (!rhiD->sanityCheckShaderResourceBindings(this))
+        return false;
+
+    rhiD->updateLayoutDesc(this);
+
+    rhiD->registerResource(this, false);
+    return true;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 971, as _ZN27QNullShaderResourceBindings15updateResourcesE6QFlagsIN26QRhiShaderResourceBindings10UpdateFlagEE
+inline void QNullShaderResourceBindings::updateResources(UpdateFlags flags)
+{
+    Q_UNUSED(flags);
+}
+
+//  from src/gui/rhi/qrhi.cpp, line 5819, as _ZN18QRhiImplementation16updateLayoutDescEP26QRhiShaderResourceBindings
+inline void QRhiImplementation::updateLayoutDesc(QRhiShaderResourceBindings *srb)
+{
+    srb->m_layoutDescHash = 0;
+    srb->m_layoutDesc.clear();
+    auto layoutDescAppender = std::back_inserter(srb->m_layoutDesc);
+    for (const QRhiShaderResourceBinding &b : std::as_const(srb->m_bindings)) {
+        const QRhiShaderResourceBinding::Data *d = &b.d;
+        srb->m_layoutDescHash ^= uint(d->binding) ^ uint(d->stage) ^ uint(d->type)
+            ^ uint(d->arraySize());
+        layoutDescAppender = d->serialize(layoutDescAppender);
+    }
+}
+
+//  from src/gui/rhi/qrhi.cpp, line 8906, as _ZN18QRhiImplementation27sanityCheckGraphicsPipelineEP20QRhiGraphicsPipeline
+inline bool QRhiImplementation::sanityCheckGraphicsPipeline(QRhiGraphicsPipeline *ps)
+{
+    if (ps->cbeginShaderStages() == ps->cendShaderStages()) {
+        qWarning("Cannot build a graphics pipeline without any stages");
+        return false;
+    }
+
+    bool hasVertexStage = false;
+    for (auto it = ps->cbeginShaderStages(), itEnd = ps->cendShaderStages(); it != itEnd; ++it) {
+        if (!it->shader().isValid()) {
+            qWarning("Empty shader passed to graphics pipeline");
+            return false;
+        }
+        if (it->type() == QRhiShaderStage::Vertex)
+            hasVertexStage = true;
+    }
+    if (!hasVertexStage) {
+        qWarning("Cannot build a graphics pipeline without a vertex stage");
+        return false;
+    }
+
+    if (!ps->renderPassDescriptor()) {
+        qWarning("Cannot build a graphics pipeline without a QRhiRenderPassDescriptor");
+        return false;
+    }
+
+    if (!ps->shaderResourceBindings()) {
+        qWarning("Cannot build a graphics pipeline without QRhiShaderResourceBindings");
+        return false;
+    }
+
+    return true;
+}
+
+//  from src/gui/rhi/qrhi.cpp, line 8940, as _ZN18QRhiImplementation33sanityCheckShaderResourceBindingsEP26QRhiShaderResourceBindings
+inline bool QRhiImplementation::sanityCheckShaderResourceBindings(QRhiShaderResourceBindings *srb)
+{
+#ifndef QT_NO_DEBUG
+    bool bindingsOk = true;
+    const int CHECKED_BINDINGS_COUNT = 64;
+    bool bindingSeen[CHECKED_BINDINGS_COUNT] = {};
+    for (auto it = srb->cbeginBindings(), end = srb->cendBindings(); it != end; ++it) {
+        const int binding = shaderResourceBindingData(*it)->binding;
+        if (binding >= CHECKED_BINDINGS_COUNT)
+            continue;
+        if (binding < 0) {
+            qWarning("Invalid binding number %d", binding);
+            bindingsOk = false;
+            continue;
+        }
+        switch (shaderResourceBindingData(*it)->type) {
+        case QRhiShaderResourceBinding::UniformBuffer:
+            if (!bindingSeen[binding]) {
+                bindingSeen[binding] = true;
+            } else {
+                qWarning("Uniform buffer duplicates an existing binding number %d", binding);
+                bindingsOk = false;
+            }
+            break;
+        case QRhiShaderResourceBinding::SampledTexture:
+            if (!bindingSeen[binding]) {
+                bindingSeen[binding] = true;
+            } else {
+                qWarning("Combined image sampler duplicates an existing binding number %d", binding);
+                bindingsOk = false;
+            }
+            break;
+        case QRhiShaderResourceBinding::Texture:
+            if (!bindingSeen[binding]) {
+                bindingSeen[binding] = true;
+            } else {
+                qWarning("Texture duplicates an existing binding number %d", binding);
+                bindingsOk = false;
+            }
+            break;
+        case QRhiShaderResourceBinding::Sampler:
+            if (!bindingSeen[binding]) {
+                bindingSeen[binding] = true;
+            } else {
+                qWarning("Sampler duplicates an existing binding number %d", binding);
+                bindingsOk = false;
+            }
+            break;
+        case QRhiShaderResourceBinding::ImageLoad:
+        case QRhiShaderResourceBinding::ImageStore:
+        case QRhiShaderResourceBinding::ImageLoadStore:
+            if (!bindingSeen[binding]) {
+                bindingSeen[binding] = true;
+            } else {
+                qWarning("Image duplicates an existing binding number %d", binding);
+                bindingsOk = false;
+            }
+            break;
+        case QRhiShaderResourceBinding::BufferLoad:
+        case QRhiShaderResourceBinding::BufferStore:
+        case QRhiShaderResourceBinding::BufferLoadStore:
+            if (!bindingSeen[binding]) {
+                bindingSeen[binding] = true;
+            } else {
+                qWarning("Buffer duplicates an existing binding number %d", binding);
+                bindingsOk = false;
+            }
+            break;
+        default:
+            qWarning("Unknown binding type %d", int(shaderResourceBindingData(*it)->type));
+            bindingsOk = false;
+            break;
+        }
+    }
+
+    if (!bindingsOk) {
+        qWarning() << *srb;
+        return false;
+    }
+#else
+    Q_UNUSED(srb);
+#endif
+    return true;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 811, as _ZN25QNullRenderPassDescriptorC1EP18QRhiImplementation
+inline QNullRenderPassDescriptor::QNullRenderPassDescriptor(QRhiImplementation *rhi)
+    : QRhiRenderPassDescriptor(rhi)
+{
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 858, as _ZN26QNullSwapChainRenderTarget7destroyEv
+inline void QNullSwapChainRenderTarget::destroy()
+{
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 872, as _ZNK26QNullSwapChainRenderTarget11sampleCountEv
+inline int QNullSwapChainRenderTarget::sampleCount() const
+{
+    return 1;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 867, as _ZNK26QNullSwapChainRenderTarget16devicePixelRatioEv
+inline float QNullSwapChainRenderTarget::devicePixelRatio() const
+{
+    return d.dpr;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 862, as _ZNK26QNullSwapChainRenderTarget9pixelSizeEv
+inline QSize QNullSwapChainRenderTarget::pixelSize() const
+{
+    return d.pixelSize;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 816, as _ZN25QNullRenderPassDescriptorD1Ev
+inline QNullRenderPassDescriptor::~QNullRenderPassDescriptor()
+{
+    destroy();
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 821, as _ZN25QNullRenderPassDescriptor7destroyEv
+inline void QNullRenderPassDescriptor::destroy()
+{
+    QRHI_RES_RHI(QRhiNull);
+    if (rhiD)
+        rhiD->unregisterResource(this);
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 828, as _ZNK25QNullRenderPassDescriptor12isCompatibleEPK24QRhiRenderPassDescriptor
+inline bool QNullRenderPassDescriptor::isCompatible(const QRhiRenderPassDescriptor *other) const
+{
+    Q_UNUSED(other);
+    return true;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 834, as _ZNK25QNullRenderPassDescriptor33newCompatibleRenderPassDescriptorEv
+inline QRhiRenderPassDescriptor *QNullRenderPassDescriptor::newCompatibleRenderPassDescriptor() const
+{
+    QNullRenderPassDescriptor *rpD = new QNullRenderPassDescriptor(m_rhi);
+    QRHI_RES_RHI(QRhiNull);
+    rhiD->registerResource(rpD, false);
+    return rpD;
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 842, as _ZNK25QNullRenderPassDescriptor16serializedFormatEv
+inline QVector<quint32> QNullRenderPassDescriptor::serializedFormat() const
+{
+    return {};
+}
+
+//  from src/gui/rhi/qrhinull.cpp, line 45, as _ZN8QRhiNullC1EP18QRhiNullInitParams
+inline QRhiNull::QRhiNull(QRhiNullInitParams *params)
+    : offscreenCommandBuffer(this)
+{
+    Q_UNUSED(params);
+}
+
+//  -----------------------------------------------------------------------
+
+//  QRhiNull::QRhiNull(QRhiNullInitParams *params)
+extern "C" Q_DECL_EXPORT
+QRhiNull *ritual_ZN8QRhiNullC1EP18QRhiNullInitParams(
+    QRhiNullInitParams *params) {
+  return new CuteQRhiNull(params);
+}
+
+//  QList<int> QRhiNull::supportedSampleCounts() const
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_ZNK8QRhiNull21supportedSampleCountsEv(
+    const QRhiNull *self) {
+  return new QList<int>(self->supportedSampleCounts());
+}
+
+//  QRhiGraphicsPipeline *QRhiNull::createGraphicsPipeline()
+extern "C" Q_DECL_EXPORT
+QRhiGraphicsPipeline *ritual_own_ZN8QRhiNull22createGraphicsPipelineEv(
+    QRhiNull *self) {
+  return self->QRhiNull::createGraphicsPipeline();
+}
+
+//  QRhiComputePipeline *QRhiNull::createComputePipeline()
+extern "C" Q_DECL_EXPORT
+QRhiComputePipeline *ritual_own_ZN8QRhiNull21createComputePipelineEv(
+    QRhiNull *self) {
+  return self->QRhiNull::createComputePipeline();
+}
+
+//  QRhiShaderResourceBindings *QRhiNull::createShaderResourceBindings()
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBindings *ritual_own_ZN8QRhiNull28createShaderResourceBindingsEv(
+    QRhiNull *self) {
+  return self->QRhiNull::createShaderResourceBindings();
+}
+
+//  QRhiBuffer *QRhiNull::createBuffer(QRhiBuffer::Type type,
+//      QRhiBuffer::UsageFlags usage, quint32 size)
+extern "C" Q_DECL_EXPORT
+QRhiBuffer *ritual_own_ZN8QRhiNull12createBufferEN10QRhiBuffer4TypeE6QFlagsINS0_9UsageFlagEEj(
+    QRhiNull *self,
+    QRhiBuffer::Type type,
+    int usage,
+    quint32 size) {
+  return self->QRhiNull::createBuffer(
+      type,
+      QFlags<QRhiBuffer::UsageFlag>::fromInt(usage),
+      size);
+}
+
+//  QRhiRenderBuffer *QRhiNull::createRenderBuffer(QRhiRenderBuffer::Type
+//      type, const QSize &pixelSize, int sampleCount,
+//      QRhiRenderBuffer::Flags flags, QRhiTexture::Format backingFormatHint)
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_own_ZN8QRhiNull18createRenderBufferEN16QRhiRenderBuffer4TypeERK5QSizei6QFlagsINS0_4FlagEEN11QRhiTexture6FormatE(
+    QRhiNull *self,
+    QRhiRenderBuffer::Type type,
+    const QSize *pixelSize,
+    int sampleCount,
+    int flags,
+    QRhiTexture::Format backingFormatHint) {
+  return self->QRhiNull::createRenderBuffer(
+      type,
+      *pixelSize,
+      sampleCount,
+      QFlags<QRhiRenderBuffer::Flag>::fromInt(flags),
+      backingFormatHint);
+}
+
+//  QRhiTexture *QRhiNull::createTexture(QRhiTexture::Format format, const
+//      QSize &pixelSize, int depth, int arraySize, int sampleCount,
+//      QRhiTexture::Flags flags)
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_own_ZN8QRhiNull13createTextureEN11QRhiTexture6FormatERK5QSizeiii6QFlagsINS0_4FlagEE(
+    QRhiNull *self,
+    QRhiTexture::Format format,
+    const QSize *pixelSize,
+    int depth,
+    int arraySize,
+    int sampleCount,
+    int flags) {
+  return self->QRhiNull::createTexture(
+      format,
+      *pixelSize,
+      depth,
+      arraySize,
+      sampleCount,
+      QFlags<QRhiTexture::Flag>::fromInt(flags));
+}
+
+//  QRhiSampler *QRhiNull::createSampler(QRhiSampler::Filter magFilter,
+//      QRhiSampler::Filter minFilter, QRhiSampler::Filter mipmapMode,
+//      QRhiSampler::AddressMode u, QRhiSampler::AddressMode v,
+//      QRhiSampler::AddressMode w)
+extern "C" Q_DECL_EXPORT
+QRhiSampler *ritual_own_ZN8QRhiNull13createSamplerEN11QRhiSampler6FilterES1_S1_NS0_11AddressModeES2_S2_(
+    QRhiNull *self,
+    QRhiSampler::Filter magFilter,
+    QRhiSampler::Filter minFilter,
+    QRhiSampler::Filter mipmapMode,
+    QRhiSampler::AddressMode u,
+    QRhiSampler::AddressMode v,
+    QRhiSampler::AddressMode w) {
+  return self->QRhiNull::createSampler(
+      magFilter,
+      minFilter,
+      mipmapMode,
+      u,
+      v,
+      w);
+}
+
+//  QRhiTextureRenderTarget *QRhiNull::createTextureRenderTarget(const
+//      QRhiTextureRenderTargetDescription &desc,
+//      QRhiTextureRenderTarget::Flags flags)
+extern "C" Q_DECL_EXPORT
+QRhiTextureRenderTarget *ritual_own_ZN8QRhiNull25createTextureRenderTargetERK34QRhiTextureRenderTargetDescription6QFlagsIN23QRhiTextureRenderTarget4FlagEE(
+    QRhiNull *self,
+    const QRhiTextureRenderTargetDescription *desc,
+    int flags) {
+  return self->QRhiNull::createTextureRenderTarget(
+      *desc,
+      QFlags<QRhiTextureRenderTarget::Flag>::fromInt(flags));
+}
+
+//  QRhiSwapChain *QRhiNull::createSwapChain()
+extern "C" Q_DECL_EXPORT
+QRhiSwapChain *ritual_own_ZN8QRhiNull15createSwapChainEv(QRhiNull *self) {
+  return self->QRhiNull::createSwapChain();
+}
+
+//  void QRhiNull::resourceUpdate(QRhiCommandBuffer *cb,
+//      QRhiResourceUpdateBatch *resourceUpdates)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN8QRhiNull14resourceUpdateEP17QRhiCommandBufferP23QRhiResourceUpdateBatch(
+    QRhiNull *self,
+    QRhiCommandBuffer *cb,
+    QRhiResourceUpdateBatch *resourceUpdates) {
+  self->QRhiNull::resourceUpdate(cb, resourceUpdates);
+}

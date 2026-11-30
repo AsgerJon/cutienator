@@ -42,6 +42,9 @@
     "ritual_get_24QNullTextureRenderTarget1d": ["address", "address"],
     "ritual_set_24QNullTextureRenderTarget1d": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN24QNullTextureRenderTarget33newCompatibleRenderPassDescriptorEv": [
+      "address", "address"
     ]
   }
 }

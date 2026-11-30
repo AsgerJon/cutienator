@@ -69,6 +69,13 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_get_12QVkSwapChain10frameCount": ["int", "address"],
-    "ritual_set_12QVkSwapChain10frameCount": ["nothing", "address", "int"]
+    "ritual_set_12QVkSwapChain10frameCount": ["nothing", "address", "int"],
+    "ritual_ZN12QVkSwapChain17isFormatSupportedEN13QRhiSwapChain6FormatE": [
+      "bool", "address", "int"
+    ],
+    "ritual_ZN12QVkSwapChain14createOrResizeEv": ["bool", "address"],
+    "ritual_own_ZN12QVkSwapChain17isFormatSupportedEN13QRhiSwapChain6FormatE": [
+      "bool", "address", "int"
+    ]
   }
 }

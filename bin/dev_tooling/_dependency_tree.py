@@ -1349,7 +1349,7 @@ class DependencyTree:
       with open(sourceFile, 'w') as file:
         file.write('\n'.join(lines))
       command = (
-          'clang++', '-std=c++17', *Machine.getCompilerFlags(),
+          'clang++', '-std=gnu++17', *Machine.getCompilerFlags(),
           '-S', '-emit-llvm', '-ferror-limit=0',
           '-I%s' % HeaderReader.getQtHeaderFolder(),
           *private, sourceFile, '-o', compiledFile,

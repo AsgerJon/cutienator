@@ -192,3 +192,41 @@ void ritual_set_6QQmlJS21LoggerCategoryPrivate9m_changed(
     bool value) {
   self->m_changed = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  QQmlJS::LoggerCategoryPrivate::LoggerCategoryPrivate(const QString &name,
+//      const QString &settingsName, const QString &description,
+//      WarningSeverity severity, LoggerCategory::Essentiality essentiality)
+extern "C" Q_DECL_EXPORT
+QQmlJS::LoggerCategoryPrivate *ritual_ZN6QQmlJS21LoggerCategoryPrivateC1ERK7QStringS3_S3_N6QQmlSA15WarningSeverityENS_14LoggerCategory12EssentialityE(
+    const QString *name,
+    const QString *settingsName,
+    const QString *description,
+    QQmlJS::WarningSeverity severity,
+    QQmlJS::LoggerCategory::Essentiality essentiality) {
+  return new QQmlJS::LoggerCategoryPrivate(
+      *name,
+      *settingsName,
+      *description,
+      severity,
+      essentiality);
+}
+
+//  void QQmlJS::LoggerCategoryPrivate::setSeverity(WarningSeverity a0)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN6QQmlJS21LoggerCategoryPrivate11setSeverityEN6QQmlSA15WarningSeverityE(
+    QQmlJS::LoggerCategoryPrivate *self,
+    QQmlJS::WarningSeverity a0) {
+  self->setSeverity(a0);
+}
+
+//  LoggerCategoryPrivate *QQmlJS::LoggerCategoryPrivate::get(LoggerCategory
+//      *a0)
+extern "C" Q_DECL_EXPORT
+QQmlJS::LoggerCategoryPrivate *ritual_ZN6QQmlJS21LoggerCategoryPrivate3getEPNS_14LoggerCategoryE(
+    QQmlJS::LoggerCategory *a0) {
+  return QQmlJS::LoggerCategoryPrivate::get(a0);
+}

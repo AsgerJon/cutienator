@@ -8,6 +8,17 @@
     "ritual_ZNK24QWinOverlappedIoNotifier10metaObjectEv": [
       "address", "address"
     ],
-    "ritual_ZN24QWinOverlappedIoNotifierD1Ev": ["nothing", "address"]
+    "ritual_ZN24QWinOverlappedIoNotifierD1Ev": ["nothing", "address"],
+    "ritual_ZN24QWinOverlappedIoNotifier2trEPKcS1_i": [
+      "text", "chars", "chars", "int"
+    ],
+    "ritual_ZN24QWinOverlappedIoNotifierC1EP7QObject": ["address", "address"],
+    "ritual_ZN24QWinOverlappedIoNotifier10setEnabledEb": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_ZN24QWinOverlappedIoNotifier9_q_notifyEv": ["nothing", "address"],
+    "ritual_take_QWinOverlappedIoNotifier": [
+      "bool", "address", "chars", "address"
+    ]
   }
 }

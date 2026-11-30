@@ -362,3 +362,18 @@ QString *ritual_own_ZNK27QOAuthUriSchemeReplyHandler8callbackEv(
 }
 
 #endif  // QT_CONFIG(urischeme_replyhandler)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(urischeme_replyhandler)
+
+//  void QOAuthUriSchemeReplyHandler::redirectUrlChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN27QOAuthUriSchemeReplyHandler18redirectUrlChangedEv(
+    QOAuthUriSchemeReplyHandler *self) {
+  self->redirectUrlChanged();
+}
+
+#endif  // QT_CONFIG(urischeme_replyhandler)

@@ -419,6 +419,48 @@
     ],
     "ritual_drop_QXmlStreamReaderPrivate__std_optional_qsizetype": [
       "nothing", "address"
+    ],
+    "ritual_ZN23QXmlStreamReaderPrivateC1EP16QXmlStreamReader": [
+      "address", "address"
+    ],
+    "ritual_ZN23QXmlStreamReaderPrivate12isValidTokenEN16QXmlStreamReader9TokenTypeE": [
+      "bool", "address", "int"
+    ],
+    "ritual_ZN23QXmlStreamReaderPrivate13startDocumentEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN23QXmlStreamReaderPrivate6resumeEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN23QXmlStreamReaderPrivate20filterCarriageReturnEv": [
+      "unsigned int", "address"
+    ],
+    "ritual_ZN23QXmlStreamReaderPrivate7getCharEv": [
+      "unsigned int", "address"
+    ],
+    "ritual_ZN23QXmlStreamReaderPrivate8peekCharEv": [
+      "unsigned int", "address"
+    ],
+    "ritual_ZN23QXmlStreamReaderPrivate14getChar_helperEv": [
+      "unsigned int", "address"
+    ],
+    "ritual_ZN23QXmlStreamReaderPrivate9scanUntilEPKcs": [
+      "bool", "address", "chars", "short"
+    ],
+    "ritual_ZN23QXmlStreamReaderPrivate10scanStringEPKcsb": [
+      "bool", "address", "chars", "short", "bool"
+    ],
+    "ritual_ZN23QXmlStreamReaderPrivate22fastScanLiteralContentEv": [
+      "long long", "address"
+    ],
+    "ritual_ZN23QXmlStreamReaderPrivate13fastScanSpaceEv": [
+      "long long", "address"
+    ],
+    "ritual_ZN23QXmlStreamReaderPrivate23fastScanContentCharListEv": [
+      "long long", "address"
+    ],
+    "ritual_ZN23QXmlStreamReaderPrivate15fastScanNMTOKENEv": [
+      "long long", "address"
     ]
   }
 }

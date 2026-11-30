@@ -584,3 +584,69 @@ void ritual_set_15QListWidgetItem9itemFlags(
 
 #endif  // QT_CONFIG(listwidget)
 #endif  // QT_CONFIG(listwidget)
+
+//  Added by hand on 2026-11-30: the rituals of QHash<QString,
+//  QListWidgetItem *>, which the cute class calls; written as the generator
+//  writes those of other maps.
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QString, QListWidgetItem *>: QHash<QString, QListWidgetItem *>()
+extern "C" Q_DECL_EXPORT
+QHash<QString, QListWidgetItem *> *ritual_map_make_QHash_QString_QListWidgetItem_ptr() {
+  return new QHash<QString, QListWidgetItem *>();
+}
+
+//  QHash<QString, QListWidgetItem *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QString_QListWidgetItem_ptr(
+    QHash<QString, QListWidgetItem *> *self,
+    const QString *key,
+    QListWidgetItem *value) {
+  self->insert(*key, value);
+}
+
+//  QHash<QString, QListWidgetItem *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QString_QListWidgetItem_ptr(
+    const QHash<QString, QListWidgetItem *> *self) {
+  return self->size();
+}
+
+//  QHash<QString, QListWidgetItem *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QString * ritual_map_key_QHash_QString_QListWidgetItem_ptr(
+    const QHash<QString, QListWidgetItem *> *self,
+    long long index) {
+  return new QString(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QString, QListWidgetItem *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QListWidgetItem *ritual_map_value_QHash_QString_QListWidgetItem_ptr(
+    const QHash<QString, QListWidgetItem *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QString, QListWidgetItem *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QString_QListWidgetItem_ptr(
+    const QHash<QString, QListWidgetItem *> *self,
+    const QString *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QString, QListWidgetItem *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QListWidgetItem *ritual_map_get_QHash_QString_QListWidgetItem_ptr(
+    const QHash<QString, QListWidgetItem *> *self,
+    const QString *key) {
+  return self->value(*key);
+}
+
+//  QHash<QString, QListWidgetItem *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QString_QListWidgetItem_ptr(QHash<QString, QListWidgetItem *> *self) {
+  delete self;
+}

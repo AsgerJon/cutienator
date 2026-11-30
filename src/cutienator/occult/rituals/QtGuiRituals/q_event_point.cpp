@@ -387,3 +387,69 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QEventPoint(QList<QEventPoint> *self) {
   delete self;
 }
+
+//  Added by hand on 2026-11-30: the rituals of QMap<int, QEventPoint>, which
+//  the cute class calls; written as the generator writes those of other
+//  maps.
+#include <QtCore/qmap.h>
+#include <iterator>
+
+//  QMap<int, QEventPoint>: QMap<int, QEventPoint>()
+extern "C" Q_DECL_EXPORT
+QMap<int, QEventPoint> *ritual_map_make_QMap_int_QEventPoint() {
+  return new QMap<int, QEventPoint>();
+}
+
+//  QMap<int, QEventPoint>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_int_QEventPoint(
+    QMap<int, QEventPoint> *self,
+    int key,
+    const QEventPoint *value) {
+  self->insert(key, *value);
+}
+
+//  QMap<int, QEventPoint>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_int_QEventPoint(
+    const QMap<int, QEventPoint> *self) {
+  return self->size();
+}
+
+//  QMap<int, QEventPoint>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QMap_int_QEventPoint(
+    const QMap<int, QEventPoint> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMap<int, QEventPoint>: the value at a place
+extern "C" Q_DECL_EXPORT
+QEventPoint *ritual_map_value_QMap_int_QEventPoint(
+    const QMap<int, QEventPoint> *self,
+    long long index) {
+  return new QEventPoint(*std::next(self->constBegin(), index));
+}
+
+//  QMap<int, QEventPoint>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_int_QEventPoint(
+    const QMap<int, QEventPoint> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QMap<int, QEventPoint>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QEventPoint *ritual_map_get_QMap_int_QEventPoint(
+    const QMap<int, QEventPoint> *self,
+    int key) {
+  return new QEventPoint(self->value(key));
+}
+
+//  QMap<int, QEventPoint>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_int_QEventPoint(QMap<int, QEventPoint> *self) {
+  delete self;
+}

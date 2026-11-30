@@ -26,6 +26,15 @@ class IdeSettings:
   lines in a row; 'spacesBeforeComment', before a comment after code;
   'spacesAroundOperators' and 'spaceAfterComma', for a reformat.
 
+  The inspections: 'inspections', those the user turned off, or on,
+  'off' or 'on' by key, as 'E302'; any other is as 'Inspections' has
+  it by default.
+
+  The look: 'colorScheme', the name of the color scheme of the code,
+  one Cute IDE comes with or one of 'colorSchemes', those the user
+  saved, a dict of colors by name each, see 'ColorScheme'; 'codeFont',
+  the family of the font of code, '' for the fixed font of the system.
+
   The editor: 'stickyLines', the most headers of the blocks the top of
   the view is in, as a 'class' and a 'def', drawn at the top of it, 0
   for none.
@@ -85,11 +94,16 @@ class IdeSettings:
       raise ValueError("The setting '%s' takes a %s, not %r." % (
           name, type(default).__name__, value))
     if isinstance(default, dict):
+      made = {}
       for key, text in value.items():
-        if not isinstance(key, str) or not isinstance(text, str):
-          raise ValueError("The setting '%s' takes texts by texts, not "
-                           "%r: %r." % (name, key, text))
-      return dict(value)
+        inner = text if isinstance(text, dict) else {'': text}
+        if not isinstance(key, str) or not all(
+            isinstance(word, str) and isinstance(said, str)
+            for word, said in inner.items()):
+          raise ValueError("The setting '%s' takes texts by texts, or "
+                           "dicts of them, not %r: %r." % (name, key, text))
+        made[key] = dict(text) if isinstance(text, dict) else text
+      return made
     if isinstance(default, int) and not isinstance(default, bool):
       least, most = field[1], field[2]
       if not least <= value <= most:
@@ -150,6 +164,10 @@ class IdeSettings:
       'aiKeepSeconds': (30, 1, 600),
       'aiExamples': (3, 0, 8),
       'keymap': ({},),
+      'inspections': ({},),
+      'colorScheme': ('Cute Dark',),
+      'colorSchemes': ({},),
+      'codeFont': ('',),
       'stickyLines': (5, 0, 10),
   }
 
@@ -179,7 +197,10 @@ class IdeSettings:
     if name not in self.FIELDS:
       raise KeyError("There is no setting '%s'." % name)
     value = self.__settings_values__[name]
-    return dict(value) if isinstance(value, dict) else value
+    if isinstance(value, dict):
+      return {key: dict(inner) if isinstance(inner, dict) else inner
+              for key, inner in value.items()}
+    return value
 
   def getIndentUnit(self) -> str:
     """Gives a step of indentation of the style: a tab, or spaces."""
@@ -211,9 +232,13 @@ class IdeSettings:
 
   def __hash__(self) -> int:
     """Settings hash by their values, a dict by its items."""
+    def frozen(value: Any) -> Any:
+      if isinstance(value, dict):
+        return tuple(sorted((key, frozen(inner))
+                            for key, inner in value.items()))
+      return value
     return hash(tuple(sorted(
-        (name, tuple(sorted(value.items())) if isinstance(value, dict)
-         else value) for name, value in self.toRecord().items())))
+        (name, frozen(value)) for name, value in self.toRecord().items())))
 
   def __repr__(self) -> str:
     """Names the settings that differ from the defaults."""

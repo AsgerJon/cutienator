@@ -444,3 +444,27 @@ bool ritual_take_QBarDataProxy(
 }
 
 #endif  // (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))
+
+//  void QBarDataProxy::rowCountChanged(qsizetype count)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13QBarDataProxy15rowCountChangedEx(
+    QBarDataProxy *self,
+    qsizetype count) {
+  self->rowCountChanged(count);
+}
+
+//  void QBarDataProxy::colCountChanged(qsizetype count)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13QBarDataProxy15colCountChangedEx(
+    QBarDataProxy *self,
+    qsizetype count) {
+  self->colCountChanged(count);
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))

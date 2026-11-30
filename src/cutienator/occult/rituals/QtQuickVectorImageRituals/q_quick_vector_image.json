@@ -63,6 +63,27 @@
     "ritual_take_QQuickVectorImage": ["bool", "address", "chars", "address"],
     "ritual_own_ZN17QQuickVectorImage17componentCompleteEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN17QQuickVectorImage13sourceChangedEv": ["nothing", "address"],
+    "ritual_ZN17QQuickVectorImage15fillModeChangedEv": ["nothing", "address"],
+    "ritual_ZN17QQuickVectorImage28preferredRendererTypeChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN17QQuickVectorImage25asynchronousShapesChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN17QQuickVectorImage26assumeTrustedSourceChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN17QQuickVectorImage19asynchronousChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN17QQuickVectorImage13statusChangedEv": ["nothing", "address"],
+    "ritual_ZN17QQuickVectorImage25retainWhileLoadingChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN17QQuickVectorImage20generatedItemChangedEv": [
+      "nothing", "address"
     ]
   }
 }

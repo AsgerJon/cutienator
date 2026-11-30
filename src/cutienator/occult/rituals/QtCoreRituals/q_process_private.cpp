@@ -561,3 +561,73 @@ void ritual_set_15QProcessPrivate19emittedBytesWritten(
 #endif  // QT_CONFIG(process)
 #endif  // QT_CONFIG(processenvironment)
 #endif  // QT_CONFIG(processenvironment)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(processenvironment)
+#if QT_CONFIG(processenvironment)
+#if QT_CONFIG(process)
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+using namespace Qt::StringLiterals;
+
+//  from src/corelib/io/qprocess.cpp, line 392, as _ZN15QProcessPrivate7Channel5clearEv
+#if QT_CONFIG(process)
+inline void QProcessPrivate::Channel::clear()
+{
+    switch (type) {
+    case PipeSource:
+        Q_ASSERT(process);
+        process->stdinChannel.type = Normal;
+        process->stdinChannel.process = nullptr;
+        break;
+    case PipeSink:
+        Q_ASSERT(process);
+        process->stdoutChannel.type = Normal;
+        process->stdoutChannel.process = nullptr;
+        break;
+    default:
+        break;
+    }
+
+    type = Normal;
+    file.clear();
+    process = nullptr;
+}
+#endif  // QT_CONFIG(process)
+
+//  from src/corelib/io/qprocess.cpp, line 1042, as _ZN15QProcessPrivateC1Ev
+#if QT_CONFIG(process)
+//  (for every system, as Qt has it: its '#ifndef Q_OS_WIN' is in the code)
+inline QProcessPrivate::QProcessPrivate()
+{
+    readBufferChunkSize = QRINGBUFFER_CHUNKSIZE;
+#ifndef Q_OS_WIN
+    writeBufferChunkSize = QRINGBUFFER_CHUNKSIZE;
+#endif
+}
+#endif  // QT_CONFIG(process)
+
+//  -----------------------------------------------------------------------
+
+#if QT_CONFIG(process)
+//  QProcessPrivate::QProcessPrivate()
+extern "C" Q_DECL_EXPORT
+QProcessPrivate *ritual_ZN15QProcessPrivateC1Ev() {
+  return new CuteQProcessPrivate();
+}
+#endif  // QT_CONFIG(process)
+
+#endif  // QT_CONFIG(process)
+#endif  // QT_CONFIG(processenvironment)
+#endif  // QT_CONFIG(processenvironment)

@@ -1422,3 +1422,69 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_8QVariant1d(QVariant *self, const QVariant::Private *value) {
   self->d = *value;
 }
+
+//  Added by hand on 2026-11-30: the rituals of QHash<int,
+//  QVariant::Private>, which the cute class calls; written as the generator
+//  writes those of other maps.
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<int, QVariant::Private>: QHash<int, QVariant::Private>()
+extern "C" Q_DECL_EXPORT
+QHash<int, QVariant::Private> *ritual_map_make_QHash_int_QVariant() {
+  return new QHash<int, QVariant::Private>();
+}
+
+//  QHash<int, QVariant::Private>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_int_QVariant(
+    QHash<int, QVariant::Private> *self,
+    int key,
+    const QVariant::Private *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<int, QVariant::Private>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_int_QVariant(
+    const QHash<int, QVariant::Private> *self) {
+  return self->size();
+}
+
+//  QHash<int, QVariant::Private>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QHash_int_QVariant(
+    const QHash<int, QVariant::Private> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<int, QVariant::Private>: the value at a place
+extern "C" Q_DECL_EXPORT
+QVariant::Private *ritual_map_value_QHash_int_QVariant(
+    const QHash<int, QVariant::Private> *self,
+    long long index) {
+  return new QVariant::Private(*std::next(self->constBegin(), index));
+}
+
+//  QHash<int, QVariant::Private>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_int_QVariant(
+    const QHash<int, QVariant::Private> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QHash<int, QVariant::Private>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QVariant::Private *ritual_map_get_QHash_int_QVariant(
+    const QHash<int, QVariant::Private> *self,
+    int key) {
+  return new QVariant::Private(self->value(key));
+}
+
+//  QHash<int, QVariant::Private>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_int_QVariant(QHash<int, QVariant::Private> *self) {
+  delete self;
+}

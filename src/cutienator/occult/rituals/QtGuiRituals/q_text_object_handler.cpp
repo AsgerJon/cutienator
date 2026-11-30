@@ -44,3 +44,69 @@ void ritual_set_18QTextObjectHandler5iface(
     QTextObjectInterface *value) {
   self->iface = value;
 }
+
+//  Added by hand on 2026-11-30: the rituals of QHash<int,
+//  QTextObjectHandler>, which the cute class calls; written as the generator
+//  writes those of other maps.
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<int, QTextObjectHandler>: QHash<int, QTextObjectHandler>()
+extern "C" Q_DECL_EXPORT
+QHash<int, QTextObjectHandler> *ritual_map_make_QHash_int_QTextObjectHandler() {
+  return new QHash<int, QTextObjectHandler>();
+}
+
+//  QHash<int, QTextObjectHandler>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_int_QTextObjectHandler(
+    QHash<int, QTextObjectHandler> *self,
+    int key,
+    const QTextObjectHandler *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<int, QTextObjectHandler>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_int_QTextObjectHandler(
+    const QHash<int, QTextObjectHandler> *self) {
+  return self->size();
+}
+
+//  QHash<int, QTextObjectHandler>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QHash_int_QTextObjectHandler(
+    const QHash<int, QTextObjectHandler> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<int, QTextObjectHandler>: the value at a place
+extern "C" Q_DECL_EXPORT
+QTextObjectHandler *ritual_map_value_QHash_int_QTextObjectHandler(
+    const QHash<int, QTextObjectHandler> *self,
+    long long index) {
+  return new QTextObjectHandler(*std::next(self->constBegin(), index));
+}
+
+//  QHash<int, QTextObjectHandler>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_int_QTextObjectHandler(
+    const QHash<int, QTextObjectHandler> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QHash<int, QTextObjectHandler>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QTextObjectHandler *ritual_map_get_QHash_int_QTextObjectHandler(
+    const QHash<int, QTextObjectHandler> *self,
+    int key) {
+  return new QTextObjectHandler(self->value(key));
+}
+
+//  QHash<int, QTextObjectHandler>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_int_QTextObjectHandler(QHash<int, QTextObjectHandler> *self) {
+  delete self;
+}

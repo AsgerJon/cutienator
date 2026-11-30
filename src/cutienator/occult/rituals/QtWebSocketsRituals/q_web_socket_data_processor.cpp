@@ -1,14 +1,17 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWebSockets/6.12.0/QtWebSockets/private/qwebsocketdataprocessor_p.h, Qt
-//  6.12.0.
-//  Edited by hand on 2026-11-26: moc's output for 'QWebSocketDataProcessor'
-//  is pasted in, cut from what the moc of Qt 6.12.0 writes for its header:
-//  Qt's library keeps it to itself; added are 6 rituals that lean on what
-//  moc writes for a class of the part Qt keeps to itself, whose ritual file
-//  carries moc's output, drafted by a copy of the generator that lets those
-//  names through. A copy of a meta-object is a second one: 'qobject_cast'
-//  between it and Qt's own does not match. Kept as it is when the generator
-//  runs again.
+//  6.12.0. Edited by hand on 2026-11-26: moc's output for
+//  'QWebSocketDataProcessor' is pasted in, cut from what the moc of Qt
+//  6.12.0 writes for its header: Qt's library keeps it to itself; added are
+//  6 rituals that lean on what moc writes for a class of the part Qt keeps
+//  to itself, whose ritual file carries moc's output, drafted by a copy of
+//  the generator that lets those names through. A copy of a meta-object is a
+//  second one: 'qobject_cast' between it and Qt's own does not match. Edited
+//  by hand on 2026-11-30: the constructor and the destructor of
+//  QWebSocketDataProcessor taken from Qt are no longer 'inline': the one
+//  definition the target file has of each, which the ritual files of other
+//  classes of the part call, as Microsoft's ABI emits an 'inline' one only
+//  where it is used. Kept as it is when the generator runs again.
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #include <QtWebSockets/QtWebSockets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -352,7 +355,7 @@ inline void QWebSocketDataProcessor::clear()
 }
 
 //  from ../qtwebsockets/src/websockets/qwebsocketdataprocessor.cpp, line 63, as _ZN23QWebSocketDataProcessorD0Ev
-inline QWebSocketDataProcessor::~QWebSocketDataProcessor()
+QWebSocketDataProcessor::~QWebSocketDataProcessor()
 {
     clear();
 }
@@ -640,7 +643,7 @@ inline void QWebSocketProtocol::mask(char *payload, quint64 size, quint32 maskin
 }
 
 //  from ../qtwebsockets/src/websockets/qwebsocketdataprocessor.cpp, line 39, as _ZN23QWebSocketDataProcessorC1EP7QObject
-inline QWebSocketDataProcessor::QWebSocketDataProcessor(QObject *parent) :
+QWebSocketDataProcessor::QWebSocketDataProcessor(QObject *parent) :
     QObject(parent),
     m_processingState(PS_READ_HEADER),
     m_isFinalFrame(false),

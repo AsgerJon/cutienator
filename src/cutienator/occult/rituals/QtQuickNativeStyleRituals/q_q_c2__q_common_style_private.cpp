@@ -1,17 +1,18 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuickNativeS
 //  tyle/6.12.0/QtQuickNativeStyle/private/qqc2qcommonstyle_p_p.h, Qt 6.12.0.
-//  Edited by hand on 2026-11-25: the whole file now stands under
-//  the condition Qt builds this module under (macOS and Windows
-//  only, as quickcontrols/CMakeLists.txt says), as the module
-//  and its global header are not there on Linux. The Cute class
-//  and its 'take' ritual are taken out: Qt does not export this
-//  class, so no function of it is in Qt's library to fall back on.
-//  The include of QtWidgets is taken out: its 'QStyle' would be
-//  ambiguous with that of QQC2. Kept as it is when the generator
-//  runs again.
-//  Edited again on 2026-11-29: the rituals added at the end (phase 2)
-//  stand under the same condition, with the code of Qt's they need,
-//  which Qt's library offers under no name, taken from Qt's source.
+//  Edited by hand on 2026-11-25: the whole file now stands under the
+//  condition Qt builds this module under (macOS and Windows only, as
+//  quickcontrols/CMakeLists.txt says), as the module and its global header
+//  are not there on Linux. The include of QtWidgets is taken out: its
+//  'QStyle' would be ambiguous with that of QQC2. The Cute class and its
+//  'take' ritual, taken out on 2026-11-25 as Qt does not export this
+//  class, are back since 2026-11-30, with the code of Qt's they fall back
+//  on taken from Qt's source; the class stands before the constructor
+//  ritual of phase 2, which makes one. Kept as it is when the generator
+//  runs again. Edited again on 2026-11-29: the
+//  rituals added at the end (phase 2) stand under the same condition, with
+//  the code of Qt's they need, which Qt's library offers under no name,
+//  taken from Qt's source.
 #include <QtCore/qglobal.h>
 #include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
@@ -166,6 +167,7 @@ static QSizeF viewItemTextLayout(QTextLayout &textLayout, int lineWidth, int max
 }  // namespace QQC2
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyle.cpp, line 231, as _ZN4QQC26QStyle11alignedRectEN2Qt15LayoutDirectionE6QFlagsINS1_13AlignmentFlagEERK5QSizeRK5QRect
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QRect QStyle::alignedRect(Qt::LayoutDirection direction, Qt::Alignment alignment, const QSize &size, const QRect &rectangle)
 {
@@ -185,23 +187,29 @@ inline QRect QStyle::alignedRect(Qt::LayoutDirection direction, Qt::Alignment al
     return QRect(x, y, w, h);
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyle.cpp, line 262, as _ZN4QQC26QStyle15visualAlignmentEN2Qt15LayoutDirectionE6QFlagsINS1_13AlignmentFlagEE
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline Qt::Alignment QStyle::visualAlignment(Qt::LayoutDirection direction, Qt::Alignment alignment)
 {
     return QGuiApplicationPrivate::visualAlignment(direction, alignment);
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 27, as _ZN4QQC212QStyleOptionD2Ev
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleOption::~QStyleOption()
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qcommonstyle.cpp, line 1062, as _ZNK4QQC219QCommonStylePrivate9tabLayoutEPKNS_15QStyleOptionTabEP5QRectS5_
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline void QCommonStylePrivate::tabLayout(const QStyleOptionTab *opt, QRect *textRect, QRect *iconRect) const
 {
@@ -266,8 +274,10 @@ inline void QCommonStylePrivate::tabLayout(const QStyleOptionTab *opt, QRect *te
     *textRect = tr;
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyle.cpp, line 200, as _ZN4QQC26QStyle10visualRectEN2Qt15LayoutDirectionERK5QRectS5_
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QRect QStyle::visualRect(Qt::LayoutDirection direction, const QRect &boundingRect, const QRect &logicalRect)
 {
@@ -279,8 +289,10 @@ inline QRect QStyle::visualRect(Qt::LayoutDirection direction, const QRect &boun
     return rect;
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qcommonstyle.cpp, line 740, as _ZNK4QQC219QCommonStylePrivate19calculateElidedTextERK7QStringRK11QTextOptionRK5QFontRK5QRect6QFlagsIN2Qt13AlignmentFlagEENSE_13TextElideModeEibP7QPointF
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QString QCommonStylePrivate::calculateElidedText(const QString &text, const QTextOption &textOption,
                                                  const QFont &font, const QRect &textRect, const Qt::Alignment valign,
@@ -361,8 +373,10 @@ inline QString QCommonStylePrivate::calculateElidedText(const QString &text, con
     return ret;
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qcommonstyle.cpp, line 880, as _ZNK4QQC219QCommonStylePrivate16viewItemDrawTextEP8QPainterPKNS_20QStyleOptionViewItemERK5QRect
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 #if QT_CONFIG(quick_itemview)
 namespace QQC2 {
 inline void QCommonStylePrivate::viewItemDrawText(QPainter *p, const QStyleOptionViewItem *option, const QRect &rect) const
@@ -389,8 +403,10 @@ inline void QCommonStylePrivate::viewItemDrawText(QPainter *p, const QStyleOptio
 }
 }  // namespace QQC2
 #endif  // QT_CONFIG(quick_itemview)
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qcommonstyle.cpp, line 911, as _ZNK4QQC219QCommonStylePrivate14viewItemLayoutEPKNS_20QStyleOptionViewItemEP5QRectS5_S5_b
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 #if QT_CONFIG(quick_itemview)
 namespace QQC2 {
 inline void QCommonStylePrivate::viewItemLayout(const QStyleOptionViewItem *opt,  QRect *checkRect,
@@ -521,8 +537,10 @@ inline void QCommonStylePrivate::viewItemLayout(const QStyleOptionViewItem *opt,
 }
 }  // namespace QQC2
 #endif  // QT_CONFIG(quick_itemview)
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qcommonstyle.cpp, line 820, as _ZNK4QQC219QCommonStylePrivate12viewItemSizeEPKNS_20QStyleOptionViewItemEi
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 #if QT_CONFIG(quick_itemview)
 namespace QQC2 {
 inline QSize QCommonStylePrivate::viewItemSize(const QStyleOptionViewItem *option, int role) const
@@ -586,8 +604,10 @@ inline QSize QCommonStylePrivate::viewItemSize(const QStyleOptionViewItem *optio
 }
 }  // namespace QQC2
 #endif  // QT_CONFIG(quick_itemview)
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qcommonstyle.cpp, line 1039, as _ZNK4QQC219QCommonStylePrivate19toolButtonElideTextEPKNS_22QStyleOptionToolButtonERK5QRecti
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QString QCommonStylePrivate::toolButtonElideText(const QStyleOptionToolButton *option,
                                                  const QRect &textRect, int flags) const
@@ -607,8 +627,44 @@ inline QString QCommonStylePrivate::toolButtonElideText(const QStyleOptionToolBu
                                false, nullptr);
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  -----------------------------------------------------------------------
+
+#include <cstring>
+
+//  A QQC2::QCommonStylePrivate that Python can take functions over in. Every QQC2::QCommonStylePrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+typedef void (*CuteQQC2_QCommonStylePrivateCall0)(const void *, const QQC2::QStyleOptionTab *, QRect *, QRect *, int *);
+class CuteQQC2_QCommonStylePrivate : public QQC2::QCommonStylePrivate {
+public:
+  using QQC2::QCommonStylePrivate::QCommonStylePrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+    if (!std::strcmp(key, "_ZNK4QQC219QCommonStylePrivate9tabLayoutEPKNS_15QStyleOptionTabEP5QRectS5_")) {
+      taken[0] = call;
+      return true;
+    }
+    return false;
+  }
+
+  //  void QQC2::QCommonStylePrivate::tabLayout(const QStyleOptionTab *opt,
+  //      QRect *textRect, QRect *pixmapRect) const
+  void tabLayout(
+      const QQC2::QStyleOptionTab *opt,
+      QRect *textRect,
+      QRect *pixmapRect) const override {
+    if (taken[0]) {
+      int handled = 0;
+      CuteQQC2_QCommonStylePrivateCall0 call = reinterpret_cast<CuteQQC2_QCommonStylePrivateCall0>(taken[0]);
+      call(this, opt, textRect, pixmapRect, &handled);
+      if (handled) return;
+    }
+    QQC2::QCommonStylePrivate::tabLayout(opt, textRect, pixmapRect);
+  }
+};
 
 //  QQC2::QCommonStylePrivate::QCommonStylePrivate()
 extern "C" Q_DECL_EXPORT
@@ -709,6 +765,127 @@ void ritual_set_4QQC219QCommonStylePrivate21tabBarcloseButtonIcon(
     QQC2::QCommonStylePrivate *self,
     const QIcon *value) {
   self->tabBarcloseButtonIcon = *value;
+}
+
+#endif  // defined(Q_OS_MACOS) || defined(Q_OS_WIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
+#include <QtCore/qstring.h>
+#include <QtGui/qtextoption.h>
+#include <QtGui/qfont.h>
+#include <QtCore/qsize.h>
+#include <cstring>
+
+//  QString QQC2::QCommonStylePrivate::calculateElidedText(const QString
+//      &text, const QTextOption &textOption, const QFont &font, const QRect
+//      &textRect, const Qt::Alignment valign, Qt::TextElideMode
+//      textElideMode, int flags, bool lastVisibleLineShouldBeElided, QPointF
+//      *paintStartPosition) const
+extern "C" Q_DECL_EXPORT
+QString *ritual_ZNK4QQC219QCommonStylePrivate19calculateElidedTextERK7QStringRK11QTextOptionRK5QFontRK5QRect6QFlagsIN2Qt13AlignmentFlagEENSE_13TextElideModeEibP7QPointF(
+    const QQC2::QCommonStylePrivate *self,
+    const QString *text,
+    const QTextOption *textOption,
+    const QFont *font,
+    const QRect *textRect,
+    int valign,
+    Qt::TextElideMode textElideMode,
+    int flags,
+    bool lastVisibleLineShouldBeElided,
+    QPointF *paintStartPosition) {
+  return new QString(
+      self->calculateElidedText(
+          *text,
+          *textOption,
+          *font,
+          *textRect,
+          QFlags<Qt::AlignmentFlag>::fromInt(valign),
+          textElideMode,
+          flags,
+          lastVisibleLineShouldBeElided,
+          paintStartPosition));
+}
+
+#if QT_CONFIG(quick_itemview)
+//  void QQC2::QCommonStylePrivate::viewItemDrawText(QPainter *p, const
+//      QStyleOptionViewItem *option, const QRect &rect) const
+extern "C" Q_DECL_EXPORT
+void ritual_ZNK4QQC219QCommonStylePrivate16viewItemDrawTextEP8QPainterPKNS_20QStyleOptionViewItemERK5QRect(
+    const QQC2::QCommonStylePrivate *self,
+    QPainter *p,
+    const QQC2::QStyleOptionViewItem *option,
+    const QRect *rect) {
+  self->viewItemDrawText(p, option, *rect);
+}
+#endif  // QT_CONFIG(quick_itemview)
+
+#if QT_CONFIG(quick_itemview)
+//  void QQC2::QCommonStylePrivate::viewItemLayout(const QStyleOptionViewItem
+//      *opt, QRect *checkRect, QRect *pixmapRect, QRect *textRect, bool
+//      sizehint) const
+extern "C" Q_DECL_EXPORT
+void ritual_ZNK4QQC219QCommonStylePrivate14viewItemLayoutEPKNS_20QStyleOptionViewItemEP5QRectS5_S5_b(
+    const QQC2::QCommonStylePrivate *self,
+    const QQC2::QStyleOptionViewItem *opt,
+    QRect *checkRect,
+    QRect *pixmapRect,
+    QRect *textRect,
+    bool sizehint) {
+  self->viewItemLayout(opt, checkRect, pixmapRect, textRect, sizehint);
+}
+#endif  // QT_CONFIG(quick_itemview)
+
+#if QT_CONFIG(quick_itemview)
+//  QSize QQC2::QCommonStylePrivate::viewItemSize(const QStyleOptionViewItem
+//      *option, int role) const
+extern "C" Q_DECL_EXPORT
+QSize *ritual_ZNK4QQC219QCommonStylePrivate12viewItemSizeEPKNS_20QStyleOptionViewItemEi(
+    const QQC2::QCommonStylePrivate *self,
+    const QQC2::QStyleOptionViewItem *option,
+    int role) {
+  return new QSize(self->viewItemSize(option, role));
+}
+#endif  // QT_CONFIG(quick_itemview)
+
+//  QString QQC2::QCommonStylePrivate::toolButtonElideText(const
+//      QStyleOptionToolButton *toolbutton, const QRect &textRect, int flags)
+//      const
+extern "C" Q_DECL_EXPORT
+QString *ritual_ZNK4QQC219QCommonStylePrivate19toolButtonElideTextEPKNS_22QStyleOptionToolButtonERK5QRecti(
+    const QQC2::QCommonStylePrivate *self,
+    const QQC2::QStyleOptionToolButton *toolbutton,
+    const QRect *textRect,
+    int flags) {
+  return new QString(
+      self->toolButtonElideText(
+          toolbutton,
+          *textRect,
+          flags));
+}
+
+//  a Python function taken by a CuteQQC2_QCommonStylePrivate, for the
+//      function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QQC2_QCommonStylePrivate(
+    QQC2::QCommonStylePrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQQC2_QCommonStylePrivate *>(self)->take(key, call);
+}
+
+//  void QQC2::QCommonStylePrivate::tabLayout(const QStyleOptionTab *opt,
+//      QRect *textRect, QRect *pixmapRect) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK4QQC219QCommonStylePrivate9tabLayoutEPKNS_15QStyleOptionTabEP5QRectS5_(
+    const QQC2::QCommonStylePrivate *self,
+    const QQC2::QStyleOptionTab *opt,
+    QRect *textRect,
+    QRect *pixmapRect) {
+  self->QQC2::QCommonStylePrivate::tabLayout(opt, textRect, pixmapRect);
 }
 
 #endif  // defined(Q_OS_MACOS) || defined(Q_OS_WIN)

@@ -5,18 +5,23 @@ alone, without running it."""
 from __future__ import annotations
 
 import ast
+import builtins
 import io
 import re
 import tokenize
 import warnings
 from typing import TYPE_CHECKING
 
+from ._inspections import Inspections
 from ._outline_entry import OutlineEntry
+from ._pep8_checker import Pep8Checker
 from ._problem import Problem
 from ._text_units import TextUnits
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, List, Optional, Set, Tuple
+
+  from ._ide_settings import IdeSettings
 
   Place = Tuple[int, int]
   Imported = Tuple[str, Optional[str], int]
@@ -30,11 +35,13 @@ class CodeAnalysis:
   with Python's own 'ast'. Code Python refuses gives one problem, an
   'ERROR' where Python says, and nothing else.
 
-  The other problems are what a careful reader would point out: an
-  import never used, a local variable never read, '== None', a bare
-  'except:', an f-string without placeholders, a mutable default
-  argument, code after a 'return', and every warning Python itself
-  gives when it compiles the file, as an invalid escape in a string.
+  The other problems are the inspections the settings turn on, see
+  'Inspections': what a careful reader would point out, as an import
+  never used, a local variable never read, an f-string without
+  placeholders, a mutable default argument, code after a 'return', a
+  name that hides a built-in, and every warning Python itself gives
+  when it compiles the file; and the rules of PEP 8, see 'Pep8Checker',
+  each shown with its code, as 'E302 Expected 2 blank lines, found 1'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -65,10 +72,16 @@ class CodeAnalysis:
 
   @classmethod
   def analyze(cls, text: str, fileName: str = '<file>',
-              maxLength: Optional[int] = None) -> CodeAnalysis:
-    """Gives what is known of a text of Python, named a file name; with
-    a longest length, a line longer than it is a weak problem."""
+              settings: Optional[IdeSettings] = None,
+              indentSize: Optional[int] = None) -> CodeAnalysis:
+    """Gives what is known of a text of Python, named a file name. With
+    settings, the inspections they turn on are made, PEP 8 among them,
+    the indentation held to 'indentSize', the step the editor indents
+    the file by, or else to the indent size of the settings; without,
+    the inspections of the group 'Python' that are on by default."""
     analysis = cls()
+    if settings is not None:
+      analysis.__analysis_chosen__ = settings.get('inspections')
     analysis.__analysis_lines__ = text.split('\n')
     analysis.__analysis_file__ = fileName
     with warnings.catch_warnings(record=True) as caught:
@@ -84,12 +97,20 @@ class CodeAnalysis:
         return analysis
     analysis.__analysis_parsed__ = True
     for warned in caught:
+      if not analysis.isOn('compileWarning'):
+        break
       line = getattr(warned, 'lineno', 1) or 1
       message = str(warned.message).split('\n')[0]
       analysis._addLineProblem(line, Problem.WARNING, message)
     analysis._study(tree)
-    if maxLength is not None:
-      analysis._checkLengths(maxLength)
+    if settings is not None:
+      size = indentSize or settings.get('indentSize')
+      for line, column, length, code, message in Pep8Checker.check(
+          text, tree, size, settings.get('maxLineLength')):
+        if analysis.isOn(code):
+          analysis._addProblem(line, column, length,
+                               Inspections.getEntry(code)[4],
+                               '%s %s' % (code, message))
     return analysis
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,6 +123,8 @@ class CodeAnalysis:
 
   #  Private Variables
   __analysis_lines__ = None
+  #  The inspections the settings turn on or off; None without settings.
+  __analysis_chosen__ = None
   __analysis_file__ = None
   __analysis_parsed__ = False
   __analysis_problems__ = None
@@ -120,6 +143,15 @@ class CodeAnalysis:
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def isOn(self, key: str) -> bool:
+    """Tells whether an inspection is made: as the settings choose, or,
+    without settings, one of the group 'Python' that is on by default;
+    see 'Inspections'."""
+    if self.__analysis_chosen__ is None:
+      entry = Inspections.getEntry(key)
+      return entry[1] == 'Python' and entry[5]
+    return Inspections.isOn(self.__analysis_chosen__, key)
 
   def isParsed(self) -> bool:
     """Tells whether Python took the text: when not, only the problem
@@ -200,15 +232,6 @@ class CodeAnalysis:
       self.__analysis_problems__ = []
     self.__analysis_problems__.append(
         Problem(line, column, length, severity, message))
-
-  def _checkLengths(self, maxLength: int) -> None:
-    """Notes each line longer than a longest length, over what is too
-    long."""
-    for number, text in enumerate(self.__analysis_lines__, 1):
-      if len(text) > maxLength:
-        self._addProblem(number, maxLength, len(text) - maxLength,
-                         Problem.WEAK, 'Line longer than %d characters '
-                         '(%d)' % (maxLength, len(text)))
 
   def _addLineProblem(self, line: int, severity: str, message: str) -> None:
     """Notes a problem covering the text of a line."""
@@ -291,9 +314,12 @@ class CodeAnalysis:
         specs.add(id(node.format_spec))
     for node in ast.walk(tree):
       self._checkNode(node, specs)
-      if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+      if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and (
+          self.isOn('unusedLocal')):
         self._checkLocals(node)
     self._checkImports(tree, used)
+    if self.isOn('shadowedBuiltin'):
+      self._checkShadowing(tree)
 
   def _studyBody(self, body: List[ast.stmt], depth: int,
                  owner: Optional[str]) -> None:
@@ -428,27 +454,15 @@ class CodeAnalysis:
     return {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
 
   def _checkNode(self, node: ast.AST, specs: Set[int]) -> None:
-    """Notes the problems a node has by itself."""
-    if isinstance(node, ast.Compare):
-      for operator, right in zip(node.ops, node.comparators):
-        if not isinstance(operator, (ast.Eq, ast.NotEq)):
-          continue
-        sides = (node.left, right)
-        if any(isinstance(s, ast.Constant) and s.value is None
-               for s in sides):
-          better = 'is None' if isinstance(operator, ast.Eq) else (
-              'is not None')
-          self._addNodeProblem(node, Problem.WARNING,
-                               "Compare with None by '%s'" % better)
-    elif isinstance(node, ast.ExceptHandler) and node.type is None:
-      self._addProblem(node.lineno, self._getColumn(node), 6,
-                       Problem.WARNING, "A bare 'except:' also catches "
-                       'KeyboardInterrupt and SystemExit')
-    elif isinstance(node, ast.JoinedStr) and id(node) not in specs:
-      if not any(isinstance(v, ast.FormattedValue) for v in node.values):
+    """Notes the problems a node has by itself; the comparisons to None
+    and the bare 'except:' are rules of PEP 8, see 'Pep8Checker'."""
+    if isinstance(node, ast.JoinedStr) and id(node) not in specs:
+      if self.isOn('emptyFString') and not any(
+          isinstance(value, ast.FormattedValue) for value in node.values):
         self._addNodeProblem(node, Problem.WEAK,
                              'This f-string has no placeholders')
-    elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+    elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and (
+        self.isOn('mutableDefault')):
       defaults = list(node.args.defaults) + [
           d for d in node.args.kw_defaults if d is not None]
       for default in defaults:
@@ -458,7 +472,7 @@ class CodeAnalysis:
                                'A mutable default is shared by every call')
     for field in ('body', 'orelse', 'finalbody'):
       body = getattr(node, field, None)
-      if isinstance(body, list):
+      if isinstance(body, list) and self.isOn('unreachable'):
         self._checkReach(body)
 
   def _checkReach(self, body: List[Any]) -> None:
@@ -505,6 +519,50 @@ class CodeAnalysis:
       self._addNodeProblem(target, Problem.WEAK,
                            "Local variable '%s' is never read" % name)
 
+  def _checkShadowing(self, tree: ast.Module) -> None:
+    """Notes each name that hides a built-in: a variable or a function
+    or class at the top of the file or in a function, an argument, and
+    an import; not an attribute or a method of a class."""
+    hidden = {name for name in dir(builtins) if not name.startswith('_')}
+    hidden -= {'copyright', 'credits', 'license', 'exit', 'quit'}
+    pending = [(node, False) for node in tree.body]
+    while pending:
+      node, inClass = pending.pop()
+      if isinstance(node, ast.ClassDef):
+        if not inClass and node.name in hidden:
+          self._addProblem(node.lineno, self._findNameColumn(node),
+                           len(node.name), Problem.WEAK,
+                           "'%s' hides the built-in" % node.name)
+        pending.extend((child, True) for child in node.body)
+        continue
+      if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+        if not inClass and node.name in hidden:
+          self._addProblem(node.lineno, self._findNameColumn(node),
+                           len(node.name), Problem.WEAK,
+                           "'%s' hides the built-in" % node.name)
+        arguments = node.args
+        for arg in (arguments.posonlyargs + arguments.args
+                    + arguments.kwonlyargs + [arguments.vararg,
+                                              arguments.kwarg]):
+          if arg is not None and arg.arg in hidden:
+            self._addNodeProblem(arg, Problem.WEAK,
+                                 "'%s' hides the built-in" % arg.arg)
+        pending.extend((child, False) for child in node.body)
+        continue
+      if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
+        if not inClass and node.id in hidden:
+          self._addNodeProblem(node, Problem.WEAK,
+                               "'%s' hides the built-in" % node.id)
+      elif isinstance(node, (ast.Import, ast.ImportFrom)):
+        for alias in node.names:
+          bound = alias.asname or alias.name.split('.')[0]
+          if bound in hidden:
+            line, column = self._findAliasPlace(node, alias)
+            self._addProblem(line, column, len(bound), Problem.WEAK,
+                             "'%s' hides the built-in" % bound)
+      pending.extend((child, inClass) for child in ast.iter_child_nodes(
+          node) if not isinstance(child, (ast.Lambda,)))
+
   def _checkImports(self, tree: ast.Module, used: Set[str]) -> None:
     """Notes each name imported and never used, and the imports that
     hold them, except in a file '__init__.py', which imports to give."""
@@ -524,6 +582,8 @@ class CodeAnalysis:
         if bound in used:
           continue
         unused.append((alias.name, alias.asname))
+        if not self.isOn('unusedImport'):
+          continue
         line, column = self._findAliasPlace(node, alias)
         self._addProblem(line, column, len(alias.asname or alias.name),
                          Problem.WEAK, "Unused import '%s'" % bound)

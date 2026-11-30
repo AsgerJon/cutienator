@@ -90,3 +90,13 @@ void ritual_ZN16QJSEnginePrivate17uiLanguageChangedEv(
     QJSEnginePrivate *self) {
   self->uiLanguageChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  size_t QJSEnginePrivate::_qt_property_uiLanguage_offset()
+extern "C" Q_DECL_EXPORT
+size_t ritual_ZN16QJSEnginePrivate30_qt_property_uiLanguage_offsetEv() {
+  return QJSEnginePrivate::_qt_property_uiLanguage_offset();
+}

@@ -50,6 +50,9 @@
     ],
     "ritual_set_25QGles2TextureRenderTarget28nonMsaaThrowawayDepthTexture": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_own_ZN25QGles2TextureRenderTarget33newCompatibleRenderPassDescriptorEv": [
+      "address", "address"
     ]
   }
 }

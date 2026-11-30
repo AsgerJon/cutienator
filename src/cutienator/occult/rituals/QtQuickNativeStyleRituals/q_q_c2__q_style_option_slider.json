@@ -65,6 +65,10 @@
     "ritual_get_4QQC218QStyleOptionSlider8endAngle": ["double", "address"],
     "ritual_set_4QQC218QStyleOptionSlider8endAngle": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_ZN4QQC218QStyleOptionSliderC1Ev": ["address"],
+    "ritual_ZN4QQC218QStyleOptionSliderC1ERKS0_": ["address", "address"],
+    "ritual_ZN4QQC218QStyleOptionSliderC1Ei": ["address", "int"],
+    "ritual_ZN4QQC218QStyleOptionSliderD1Ev": ["nothing", "address"]
   }
 }

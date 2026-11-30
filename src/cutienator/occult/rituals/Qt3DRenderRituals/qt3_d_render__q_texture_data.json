@@ -5,6 +5,80 @@
   "sigils": {
     "ritual_ZN10Qt3DRender12QTextureData6d_funcEv": ["address", "address"],
     "ritual_ZNK10Qt3DRender12QTextureData6d_funcEv": ["address", "address"],
-    "ritual_ZN10Qt3DRender12QTextureDataC1ERKS0_": ["address", "address"]
+    "ritual_ZN10Qt3DRender12QTextureDataC1ERKS0_": ["address", "address"],
+    "ritual_ZN10Qt3DRender12QTextureDataC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender12QTextureDataD1Ev": ["nothing", "address"],
+    "ritual_ZNK10Qt3DRender12QTextureData6targetEv": ["int", "address"],
+    "ritual_ZN10Qt3DRender12QTextureData9setTargetENS_16QAbstractTexture6TargetE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK10Qt3DRender12QTextureData6formatEv": ["int", "address"],
+    "ritual_ZN10Qt3DRender12QTextureData9setFormatENS_16QAbstractTexture13TextureFormatE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK10Qt3DRender12QTextureData5widthEv": ["int", "address"],
+    "ritual_ZN10Qt3DRender12QTextureData8setWidthEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK10Qt3DRender12QTextureData6heightEv": ["int", "address"],
+    "ritual_ZN10Qt3DRender12QTextureData9setHeightEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK10Qt3DRender12QTextureData5depthEv": ["int", "address"],
+    "ritual_ZN10Qt3DRender12QTextureData8setDepthEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK10Qt3DRender12QTextureData6layersEv": ["int", "address"],
+    "ritual_ZN10Qt3DRender12QTextureData9setLayersEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK10Qt3DRender12QTextureData29isAutoMipMapGenerationEnabledEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN10Qt3DRender12QTextureData30setAutoMipMapGenerationEnabledEb": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_ZNK10Qt3DRender12QTextureData17maximumAnisotropyEv": [
+      "float", "address"
+    ],
+    "ritual_ZN10Qt3DRender12QTextureData20setMaximumAnisotropyEf": [
+      "nothing", "address", "float"
+    ],
+    "ritual_ZNK10Qt3DRender12QTextureData18minificationFilterEv": [
+      "int", "address"
+    ],
+    "ritual_ZN10Qt3DRender12QTextureData21setMinificationFilterENS_16QAbstractTexture6FilterE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK10Qt3DRender12QTextureData19magnificationFilterEv": [
+      "int", "address"
+    ],
+    "ritual_ZN10Qt3DRender12QTextureData22setMagnificationFilterENS_16QAbstractTexture6FilterE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK10Qt3DRender12QTextureData9wrapModeXEv": ["int", "address"],
+    "ritual_ZN10Qt3DRender12QTextureData12setWrapModeXENS_16QTextureWrapMode8WrapModeE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK10Qt3DRender12QTextureData9wrapModeYEv": ["int", "address"],
+    "ritual_ZN10Qt3DRender12QTextureData12setWrapModeYENS_16QTextureWrapMode8WrapModeE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK10Qt3DRender12QTextureData9wrapModeZEv": ["int", "address"],
+    "ritual_ZN10Qt3DRender12QTextureData12setWrapModeZENS_16QTextureWrapMode8WrapModeE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK10Qt3DRender12QTextureData18comparisonFunctionEv": [
+      "int", "address"
+    ],
+    "ritual_ZN10Qt3DRender12QTextureData21setComparisonFunctionENS_16QAbstractTexture18ComparisonFunctionE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK10Qt3DRender12QTextureData14comparisonModeEv": [
+      "int", "address"
+    ],
+    "ritual_ZN10Qt3DRender12QTextureData17setComparisonModeENS_16QAbstractTexture14ComparisonModeE": [
+      "nothing", "address", "int"
+    ]
   }
 }

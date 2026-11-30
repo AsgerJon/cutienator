@@ -19,6 +19,9 @@
     "ritual_get_17QTextEditMimeData8fragment": ["address", "address"],
     "ritual_set_17QTextEditMimeData8fragment": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN17QTextEditMimeDataC1ERK21QTextDocumentFragment": [
+      "address", "address"
     ]
   }
 }

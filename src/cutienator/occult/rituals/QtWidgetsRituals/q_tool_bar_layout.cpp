@@ -8,7 +8,12 @@
 //  from Qt's source no longer stands under defined(Q_OS_LINUX), which Qt
 //  does not write there; its rituals no longer stand under
 //  defined(Q_OS_LINUX), as the code taken from Qt they call no longer does.
-//  Kept as it is when the generator runs again.
+//  Edited by hand on 2026-11-30: for macOS Qt's QMainWindowPrivate (defined
+//  in qmainwindow.cpp alone), qt_mainwindow_layout, lcUnifiedToolBar,
+//  QMainWindowLayout::registerUnifiedToolBarArea and
+//  updateUnifiedToolBarArea are taken from Qt's source, as
+//  updateMacBorderMetrics calls them there and Qt's library for macOS
+//  exports none of them. Kept as it is when the generator runs again.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
 #if QT_CONFIG(toolbar)
@@ -63,6 +68,118 @@
 //      GPL-3.0-only
 //  Each function is as Qt wrote it, with the word
 //  'inline' put before it where Qt did not write it.
+
+#if defined(Q_OS_MACOS)
+//  Taken by hand on 2026-11-30 for macOS, where Qt's library exports
+//  none of these: updateMacBorderMetrics below calls qt_mainwindow_layout
+//  and registerUnifiedToolBarArea there; QMainWindowPrivate, which Qt
+//  defines in qmainwindow.cpp alone, is what qt_mainwindow_layout reads.
+#include <QtGui/qpa/qplatformwindow_p.h>
+#include <QtCore/qoperatingsystemversion.h>
+#include <QtWidgets/private/qwidget_p.h>
+
+//  from src/widgets/widgets/qmainwindow.cpp, line 41, taken by hand
+class QMainWindowPrivate : public QWidgetPrivate
+{
+    Q_DECLARE_PUBLIC(QMainWindow)
+public:
+    inline QMainWindowPrivate()
+        : layout(nullptr), explicitIconSize(false), toolButtonStyle(Qt::ToolButtonIconOnly)
+#ifdef Q_OS_MACOS
+            , useUnifiedToolBar(false)
+#endif
+    { }
+    QPointer<QMainWindowLayout> layout;
+    QSize iconSize;
+    bool explicitIconSize;
+    Qt::ToolButtonStyle toolButtonStyle;
+#ifdef Q_OS_MACOS
+    bool useUnifiedToolBar;
+#endif
+    void init();
+
+    static inline QMainWindowLayout *mainWindowLayout(const QMainWindow *mainWindow)
+    {
+        return mainWindow ? mainWindow->d_func()->layout.data() : static_cast<QMainWindowLayout *>(nullptr);
+    }
+};
+
+//  from src/widgets/widgets/qmainwindow.cpp, line 66, taken by hand
+inline QMainWindowLayout *qt_mainwindow_layout(const QMainWindow *mainWindow)
+{
+    return QMainWindowPrivate::mainWindowLayout(mainWindow);
+}
+
+//  from src/widgets/widgets/qmainwindowlayout.cpp, line 64, taken by hand
+Q_STATIC_LOGGING_CATEGORY(lcUnifiedToolBar, "qt.mainwindow.unifiedtoolbar");
+
+//  from src/widgets/widgets/qmainwindowlayout.cpp, line 3475, taken by hand
+inline void QMainWindowLayout::registerUnifiedToolBarArea(QWidget *widget, int upper, int lower)
+{
+    qCDebug(lcUnifiedToolBar) << "Registering unified toolbar area" << upper << lower << "for" << widget;
+    m_unifiedToolBarAreas.insert(widget, UnifiedToolBarRange(widget, upper, lower));
+    updateUnifiedToolBarArea();
+}
+
+//  from src/widgets/widgets/qmainwindowlayout.cpp, line 3500, taken by hand
+inline void QMainWindowLayout::updateUnifiedToolBarArea()
+{
+    qCDebug(lcUnifiedToolBar) << "Updating unified toolbar area";
+
+    QWindow *window = parentWidget()->windowHandle();
+    if (!window) {
+        qCDebug(lcUnifiedToolBar) << "No window yet, skipping";
+        return;
+    }
+
+    // Find consecutive registered border areas, starting from the top.
+    std::vector<UnifiedToolBarRange> ranges(m_unifiedToolBarAreas.cbegin(), m_unifiedToolBarAreas.cend());
+    std::sort(ranges.begin(), ranges.end());
+
+    // We account for the height of the titlebar and any native NSToolBars
+    // by taking the safe area top margin into account.
+    const auto safeAreaMargins = QWidgetPrivate::get(parentWidget())->safeAreaMargins();
+    int height = safeAreaMargins.top();
+
+    for (UnifiedToolBarRange range : ranges) {
+        bool enabled = m_enabledUnifiedToolBarAreas.value(range.widget, false);
+        qCDebug(lcUnifiedToolBar) << "Considering" << (enabled ? "enabled" : "disabled")
+            << "toolbar area" << range.upper << range.lower << "for" << range.widget;
+
+        // Skip disabled ranges (typically hidden tool bars)
+        // FIXME: This effectively adds a border below each toolbar
+        // in a stack if one of them is hidden. Why do we do this?
+        if (!enabled)
+            continue;
+
+        // Is this sub-range adjacent to or overlapping the
+        // existing total border area range? If so merge
+        // it into the total range,
+        if (range.upper <= (height + 1))
+            height = qMax(height, range.lower);
+        else
+            break;
+    }
+
+    QSize unifiedToolBarAreaSize(window->width(), height);
+    if (unifiedToolBarAreaSize == m_unifiedToolBarAreaSize)
+        return;
+
+    qCDebug(lcUnifiedToolBar) << "New unified toolbar area size is" << unifiedToolBarAreaSize;
+    m_unifiedToolBarAreaSize = unifiedToolBarAreaSize;
+
+    // macOS Tahoe and above uses a fully transparent titlebar with no material,
+    // while for earlier versions we need to manage a visual effects view ourselves.
+    if (QOperatingSystemVersion::current() < QOperatingSystemVersion::MacOSTahoe) {
+        if (auto *cocoaWindow = window->nativeInterface<QNativeInterface::Private::QCocoaWindow>()) {
+            cocoaWindow->manageVisualEffectArea(quintptr(this), QRect(QPoint(), m_unifiedToolBarAreaSize),
+                NSVisualEffectMaterial(3) /* NSVisualEffectMaterialTitlebar */,
+                NSVisualEffectBlendingMode(1) /* NSVisualEffectBlendingModeWithinWindow */,
+                NSVisualEffectState(0) /* NSVisualEffectStateFollowsWindowActiveState */);
+        }
+    }
+}
+#endif  // defined(Q_OS_MACOS)
 
 using namespace Qt::StringLiterals;
 

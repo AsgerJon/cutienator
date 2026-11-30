@@ -40,6 +40,9 @@
     ],
     "ritual_set_9Qt3DInput5Input21KeyboardDeviceFunctor9m_handler": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK9Qt3DInput5Input21KeyboardDeviceFunctor6createEN8Qt3DCore7QNodeIdE": [
+      "address", "address", "address"
     ]
   }
 }

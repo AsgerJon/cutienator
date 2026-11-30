@@ -388,3 +388,215 @@ void ritual_set_18QGles2RenderBuffer10generation(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(opengl)
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from src/gui/rhi/qrhigles2.cpp, line 674, as local:qrhigles2.cpp:currentSurfaceForCurrentContext
+static inline QSurface *currentSurfaceForCurrentContext(QOpenGLContext *ctx)
+{
+    static const bool doNotTrustCurrentContext =
+        qEnvironmentVariableIntValue("QT_GL_BROKEN_CONTEXT_TRACKING") != 0;
+    if (doNotTrustCurrentContext)
+        return nullptr; // -> makeCurrent all the time -> may have perf. implications
+
+    if (QOpenGLContext::currentContext() != ctx)
+        return nullptr;
+
+    QSurface *currentSurface = ctx->surface();
+    if (!currentSurface)
+        return nullptr;
+
+    if (currentSurface->surfaceClass() == QSurface::Window && !currentSurface->surfaceHandle())
+        return nullptr;
+
+    return currentSurface;
+}
+
+//  from src/gui/rhi/qrhigles2.cpp, line 1404, as local:qrhigles2.cpp:toGlTextureFormat
+static inline void toGlTextureFormat(QRhiTexture::Format format, const QRhiGles2::Caps &caps,
+                                     GLenum *glintformat, GLenum *glsizedintformat,
+                                     GLenum *glformat, GLenum *gltype)
+{
+    switch (format) {
+    case QRhiTexture::RGBA8:
+        *glintformat = GL_RGBA;
+        *glsizedintformat = caps.rgba8Format ? GL_RGBA8 : GL_RGBA;
+        *glformat = GL_RGBA;
+        *gltype = GL_UNSIGNED_BYTE;
+        break;
+    case QRhiTexture::BGRA8:
+        *glintformat = caps.bgraInternalFormat ? GL_BGRA : GL_RGBA;
+        *glsizedintformat = caps.rgba8Format ? GL_RGBA8 : GL_RGBA;
+        *glformat = GL_BGRA;
+        *gltype = GL_UNSIGNED_BYTE;
+        break;
+    case QRhiTexture::R16:
+        *glintformat = GL_R16;
+        *glsizedintformat = *glintformat;
+        *glformat = GL_RED;
+        *gltype = GL_UNSIGNED_SHORT;
+        break;
+    case QRhiTexture::RG16:
+        *glintformat = GL_RG16;
+        *glsizedintformat = *glintformat;
+        *glformat = GL_RG;
+        *gltype = GL_UNSIGNED_SHORT;
+        break;
+    case QRhiTexture::R8:
+        *glintformat = GL_R8;
+        *glsizedintformat = *glintformat;
+        *glformat = GL_RED;
+        *gltype = GL_UNSIGNED_BYTE;
+        break;
+    case QRhiTexture::R8SI:
+        *glintformat = GL_R8I;
+        *glsizedintformat = *glintformat;
+        *glformat = GL_RED_INTEGER;
+        *gltype = GL_BYTE;
+        break;
+    case QRhiTexture::R8UI:
+        *glintformat = GL_R8UI;
+        *glsizedintformat = *glintformat;
+        *glformat = GL_RED_INTEGER;
+        *gltype = GL_UNSIGNED_BYTE;
+        break;
+    case QRhiTexture::RG8:
+        *glintformat = GL_RG8;
+        *glsizedintformat = *glintformat;
+        *glformat = GL_RG;
+        *gltype = GL_UNSIGNED_BYTE;
+        break;
+    case QRhiTexture::RED_OR_ALPHA8:
+        *glintformat = caps.coreProfile ? GL_R8 : GL_ALPHA;
+        *glsizedintformat = *glintformat;
+        *glformat = caps.coreProfile ? GL_RED : GL_ALPHA;
+        *gltype = GL_UNSIGNED_BYTE;
+        break;
+    case QRhiTexture::RGBA16F:
+        *glintformat = GL_RGBA16F;
+        *glsizedintformat = *glintformat;
+        *glformat = GL_RGBA;
+        *gltype = GL_HALF_FLOAT;
+        break;
+    case QRhiTexture::RGBA32F:
+        *glintformat = GL_RGBA32F;
+        *glsizedintformat = *glintformat;
+        *glformat = GL_RGBA;
+        *gltype = GL_FLOAT;
+        break;
+    case QRhiTexture::R16F:
+        *glintformat = GL_R16F;
+        *glsizedintformat = *glintformat;
+        *glformat = GL_RED;
+        *gltype = GL_HALF_FLOAT;
+        break;
+    case QRhiTexture::R32F:
+        *glintformat = GL_R32F;
+        *glsizedintformat = *glintformat;
+        *glformat = GL_RED;
+        *gltype = GL_FLOAT;
+        break;
+    case QRhiTexture::RGB10A2:
+        *glintformat = GL_RGB10_A2;
+        *glsizedintformat = *glintformat;
+        *glformat = GL_RGBA;
+        *gltype = GL_UNSIGNED_INT_2_10_10_10_REV;
+        break;
+    case QRhiTexture::R32SI:
+        *glintformat = GL_R32I;
+        *glsizedintformat = *glintformat;
+        *glformat = GL_RED_INTEGER;
+        *gltype = GL_INT;
+        break;
+    case QRhiTexture::R32UI:
+        *glintformat = GL_R32UI;
+        *glsizedintformat = *glintformat;
+        *glformat = GL_RED_INTEGER;
+        *gltype = GL_UNSIGNED_INT;
+        break;
+    case QRhiTexture::RG32SI:
+        *glintformat = GL_RG32I;
+        *glsizedintformat = *glintformat;
+        *glformat = GL_RG_INTEGER;
+        *gltype = GL_INT;
+        break;
+    case QRhiTexture::RG32UI:
+        *glintformat = GL_RG32UI;
+        *glsizedintformat = *glintformat;
+        *glformat = GL_RG_INTEGER;
+        *gltype = GL_UNSIGNED_INT;
+        break;
+    case QRhiTexture::RGBA32SI:
+        *glintformat = GL_RGBA32I;
+        *glsizedintformat = *glintformat;
+        *glformat = GL_RGBA_INTEGER;
+        *gltype = GL_INT;
+        break;
+    case QRhiTexture::RGBA32UI:
+        *glintformat = GL_RGBA32UI;
+        *glsizedintformat = *glintformat;
+        *glformat = GL_RGBA_INTEGER;
+        *gltype = GL_UNSIGNED_INT;
+        break;
+    case QRhiTexture::D16:
+        *glintformat = GL_DEPTH_COMPONENT16;
+        *glsizedintformat = *glintformat;
+        *glformat = GL_DEPTH_COMPONENT;
+        *gltype = GL_UNSIGNED_SHORT;
+        break;
+    case QRhiTexture::D24:
+        *glintformat = GL_DEPTH_COMPONENT24;
+        *glsizedintformat = *glintformat;
+        *glformat = GL_DEPTH_COMPONENT;
+        *gltype = GL_UNSIGNED_INT;
+        break;
+    case QRhiTexture::D24S8:
+        *glintformat = GL_DEPTH24_STENCIL8;
+        *glsizedintformat = *glintformat;
+        *glformat = GL_DEPTH_STENCIL;
+        *gltype = GL_UNSIGNED_INT_24_8;
+        break;
+    case QRhiTexture::D32F:
+        *glintformat = GL_DEPTH_COMPONENT32F;
+        *glsizedintformat = *glintformat;
+        *glformat = GL_DEPTH_COMPONENT;
+        *gltype = GL_FLOAT;
+        break;
+    case QRhiTexture::D32FS8:
+        *glintformat = GL_DEPTH32F_STENCIL8;
+        *glsizedintformat = *glintformat;
+        *glformat = GL_DEPTH_STENCIL;
+        *gltype = GL_FLOAT_32_UNSIGNED_INT_24_8_REV;
+        break;
+    default:
+        Q_UNREACHABLE();
+        *glintformat = GL_RGBA;
+        *glsizedintformat = caps.rgba8Format ? GL_RGBA8 : GL_RGBA;
+        *glformat = GL_RGBA;
+        *gltype = GL_UNSIGNED_BYTE;
+        break;
+    }
+}
+
+//  -----------------------------------------------------------------------
+
+//  bool QGles2RenderBuffer::create()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN18QGles2RenderBuffer6createEv(QGles2RenderBuffer *self) {
+  return self->create();
+}
+
+#endif  // QT_CONFIG(opengl)

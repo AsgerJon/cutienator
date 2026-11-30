@@ -5,6 +5,14 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_map_make_QHash_int_QTextObjectHandler": ["address"],
+    "ritual_map_put_QHash_int_QTextObjectHandler": ["nothing", "address", "int", "address"],
+    "ritual_map_size_QHash_int_QTextObjectHandler": ["long long", "address"],
+    "ritual_map_key_QHash_int_QTextObjectHandler": ["int", "address", "long long"],
+    "ritual_map_value_QHash_int_QTextObjectHandler": ["address", "address", "long long"],
+    "ritual_map_has_QHash_int_QTextObjectHandler": ["bool", "address", "int"],
+    "ritual_map_get_QHash_int_QTextObjectHandler": ["address", "address", "int"],
+    "ritual_map_drop_QHash_int_QTextObjectHandler": ["nothing", "address"],
     "ritual_ZN18QTextObjectHandlerC1Ev": ["address"],
     "ritual_ZN18QTextObjectHandlerD1Ev": ["nothing", "address"],
     "ritual_ZN18QTextObjectHandlerC1ERKS_": ["address", "address"],

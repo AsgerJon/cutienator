@@ -5,6 +5,14 @@
     "are lost."
   ],
   "sigils": {
+    "ritual_map_make_QHash_QString_QCanSignalDescription": ["address"],
+    "ritual_map_put_QHash_QString_QCanSignalDescription": ["nothing", "address", "text", "address"],
+    "ritual_map_size_QHash_QString_QCanSignalDescription": ["long long", "address"],
+    "ritual_map_key_QHash_QString_QCanSignalDescription": ["text", "address", "long long"],
+    "ritual_map_value_QHash_QString_QCanSignalDescription": ["address", "address", "long long"],
+    "ritual_map_has_QHash_QString_QCanSignalDescription": ["bool", "address", "text"],
+    "ritual_map_get_QHash_QString_QCanSignalDescription": ["address", "address", "text"],
+    "ritual_map_drop_QHash_QString_QCanSignalDescription": ["nothing", "address"],
     "ritual_ZN21QCanSignalDescriptionC1Ev": ["address"],
     "ritual_ZN21QCanSignalDescriptionC1ERKS_": ["address", "address"],
     "ritual_ZN21QCanSignalDescriptionC1EOS_": ["address", "address"],

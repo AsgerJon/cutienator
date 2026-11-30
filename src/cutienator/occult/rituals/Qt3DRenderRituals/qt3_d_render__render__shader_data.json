@@ -25,6 +25,31 @@
     ],
     "ritual_set_10Qt3DRender6Render10ShaderData10m_managers": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render10ShaderDataC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender6Render10ShaderData20updateWorldTransformERK10QMatrix4x4": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK10Qt3DRender6Render10ShaderData22getTransformedPropertyEPKNS1_13PropertyValueERK10QMatrix4x4": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_ZNK10Qt3DRender6Render10ShaderData21propertyTransformTypeERK7QString": [
+      "int", "address", "text"
+    ],
+    "ritual_ZN10Qt3DRender6Render10ShaderData11setManagersEPNS0_12NodeManagersE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render10ShaderData16syncFromFrontEndEPKN8Qt3DCore5QNodeEb": [
+      "nothing", "address", "address", "bool"
+    ],
+    "ritual_ZN10Qt3DRender6Render10ShaderData38generatePropertyValuesForBlockIfNeededERK7QString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_ZN10Qt3DRender6Render10ShaderData14lookupResourceEPNS0_12NodeManagersEN8Qt3DCore7QNodeIdE": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render10ShaderData14lookupResourceEN8Qt3DCore7QNodeIdE": [
+      "address", "address", "address"
     ]
   }
 }

@@ -1,13 +1,13 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtWebEngineWid
 //  gets/6.12.0/QtWebEngineWidgets/private/qwebengine_accessible_p.h, Qt
-//  6.12.0. Edited by hand on 2026-11-27: the constructor's ritual and the
-//  copy of the constructor are taken out. Making one needs the table of
+//  6.12.0. Edited by hand on 2026-11-27, and on 2026-11-30: the table of
 //  virtual functions of QWebEngineViewAccessible, which Qt's library does
-//  not offer, and two of those functions, isValid and child, call
-//  WebEngine's Chromium side (QWebEnginePagePrivate, WebContentsAdapter),
-//  whose headers Qt does not install, so they cannot be copied; the other
-//  rituals work on an object Qt gives. Kept as it is when the generator
-//  runs again.
+//  not offer, is written here from copies, and the constructor's ritual
+//  is back. Two of those functions, isValid and child, call WebEngine's
+//  Chromium side (QWebEnginePagePrivate, WebContentsAdapter), whose
+//  headers Qt does not install; their copies ask Qt's own interface of
+//  the same view instead, which runs Qt's code for them. Kept as it is
+//  when the generator runs again.
 #include <QtGui/qtguiglobal.h>
 #include <QtWebEngineWidgets/qtwebenginewidgetsglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
@@ -126,6 +126,64 @@ int ritual_own_ZNK24QWebEngineViewAccessible12indexOfChildEPK20QAccessibleInterf
     const QWebEngineViewAccessible *self,
     const QAccessibleInterface *child) {
   return self->QWebEngineViewAccessible::indexOfChild(child);
+}
+
+//  Added by hand on 2026-11-30: the constructor, and isValid and child,
+//  the two functions of the table of virtual functions this file did
+//  not have, from qwebengine_accessible.cpp.
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  The constructor is as Qt wrote it, with the word 'inline' put
+//  before it. Taken by hand.
+
+//  from ../qtwebengine/src/webenginewidgets/qwebengine_accessible.cpp, line 14, as _ZN24QWebEngineViewAccessibleC1EP14QWebEngineView
+inline QWebEngineViewAccessible::QWebEngineViewAccessible(QWebEngineView *o) : QAccessibleWidget(o)
+{
+}
+
+//  -----------------------------------------------------------------------
+
+//  Written by hand on 2026-11-30, in the place of Qt's isValid (line 18)
+//  and child (line 41) of qwebengine_accessible.cpp, which read the
+//  view's page through QWebEnginePagePrivate and its WebContentsAdapter,
+//  whose headers Qt does not install. QtWebEngineWidgets gives every
+//  QWebEngineView an interface of this class of its own, made in Qt's
+//  library (its factory, installed with the first view), and that
+//  interface runs Qt's code for these two; the copies ask it. They
+//  never ask themselves: an interface found to be this one answers as
+//  Qt's code does for a view without a page.
+
+//  from ../qtwebengine/src/webenginewidgets/qwebengine_accessible.cpp, line 18, as _ZNK24QWebEngineViewAccessible7isValidEv
+inline bool QWebEngineViewAccessible::isValid() const
+{
+    if (!QAccessibleWidget::isValid())
+        return false;
+
+    QAccessibleInterface *own = QAccessible::queryAccessibleInterface(view());
+    if (!own || own == this)
+        return false;
+
+    return own->isValid();
+}
+
+//  from ../qtwebengine/src/webenginewidgets/qwebengine_accessible.cpp, line 41, as _ZNK24QWebEngineViewAccessible5childEi
+inline QAccessibleInterface *QWebEngineViewAccessible::child(int index) const
+{
+    if (index == 0 && isValid())
+        return QAccessible::queryAccessibleInterface(view())->child(0);
+    return nullptr;
+}
+
+//  QWebEngineViewAccessible::QWebEngineViewAccessible(QWebEngineView *o)
+extern "C" Q_DECL_EXPORT
+QWebEngineViewAccessible *ritual_ZN24QWebEngineViewAccessibleC1EP14QWebEngineView(
+    QWebEngineView *o) {
+  return new QWebEngineViewAccessible(o);
 }
 
 #endif  // QT_CONFIG(accessibility)

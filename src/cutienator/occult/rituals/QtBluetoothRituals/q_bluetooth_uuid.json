@@ -50,6 +50,9 @@
       "address", "unsigned int", "unsigned short", "unsigned short",
       "unsigned char", "unsigned char", "unsigned char", "unsigned char",
       "unsigned char", "unsigned char", "unsigned char", "unsigned char"
+    ],
+    "ritual_ZNK14QBluetoothUuid9toUInt128EN8QSysInfo6EndianE": [
+      "address", "address", "int"
     ]
   }
 }

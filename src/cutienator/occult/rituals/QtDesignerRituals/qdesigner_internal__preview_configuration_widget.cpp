@@ -976,3 +976,49 @@ bool ritual_take_qdesigner_internal_PreviewConfigurationWidget(
     void *call) {
   return static_cast<Cuteqdesigner_internal_PreviewConfigurationWidget *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  qdesigner_internal::PreviewConfigurationWidget::PreviewConfigurationWidge
+//      t(QDesignerFormEditorInterface *core, QWidget *parent)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::PreviewConfigurationWidget *ritual_ZN18qdesigner_internal26PreviewConfigurationWidgetC1EP28QDesignerFormEditorInterfaceP7QWidget(
+    QDesignerFormEditorInterface *core,
+    QWidget *parent) {
+  return new Cuteqdesigner_internal_PreviewConfigurationWidget(core, parent);
+}
+
+//  void qdesigner_internal::PreviewConfigurationWidget::saveState()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18qdesigner_internal26PreviewConfigurationWidget9saveStateEv(
+    qdesigner_internal::PreviewConfigurationWidget *self) {
+  self->saveState();
+}
+
+//  void
+//      qdesigner_internal::PreviewConfigurationWidget::slotEditAppStyleSheet
+//      ()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18qdesigner_internal26PreviewConfigurationWidget21slotEditAppStyleSheetEv(
+    qdesigner_internal::PreviewConfigurationWidget *self) {
+  self->slotEditAppStyleSheet();
+}
+
+//  void
+//      qdesigner_internal::PreviewConfigurationWidget::slotDeleteSkinEntry()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18qdesigner_internal26PreviewConfigurationWidget19slotDeleteSkinEntryEv(
+    qdesigner_internal::PreviewConfigurationWidget *self) {
+  self->slotDeleteSkinEntry();
+}
+
+//  void qdesigner_internal::PreviewConfigurationWidget::slotSkinChanged(int
+//      a0)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18qdesigner_internal26PreviewConfigurationWidget15slotSkinChangedEi(
+    qdesigner_internal::PreviewConfigurationWidget *self,
+    int a0) {
+  self->slotSkinChanged(a0);
+}

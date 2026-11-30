@@ -316,6 +316,86 @@
     ],
     "ritual_set_10QRhiVulkan30vkCmdSetFragmentShadingRateKHR": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN10QRhiVulkan6createE6QFlagsIN4QRhi4FlagEE": [
+      "bool", "address", "int"
+    ],
+    "ritual_ZN10QRhiVulkan7destroyEv": ["nothing", "address"],
+    "ritual_ZNK10QRhiVulkan29enumerateAdaptersBeforeCreateEP17QRhiNativeHandles": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN10QRhiVulkan8endFrameEP13QRhiSwapChain6QFlagsIN4QRhi12EndFrameFlagEE": [
+      "int", "address", "address", "int"
+    ],
+    "ritual_ZN10QRhiVulkan17endOffscreenFrameE6QFlagsIN4QRhi12EndFrameFlagEE": [
+      "int", "address", "int"
+    ],
+    "ritual_ZN10QRhiVulkan6finishEv": ["int", "address"],
+    "ritual_ZN10QRhiVulkan19setGraphicsPipelineEP17QRhiCommandBufferP20QRhiGraphicsPipeline": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN10QRhiVulkan11setViewportEP17QRhiCommandBufferRK12QRhiViewport": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN10QRhiVulkan10setScissorEP17QRhiCommandBufferRK11QRhiScissor": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN10QRhiVulkan17setBlendConstantsEP17QRhiCommandBufferRK6QColor": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN10QRhiVulkan13setStencilRefEP17QRhiCommandBufferj": [
+      "nothing", "address", "address", "unsigned int"
+    ],
+    "ritual_ZN10QRhiVulkan4drawEP17QRhiCommandBufferjjjj": [
+      "nothing", "address", "address", "unsigned int", "unsigned int", "unsigned int", "unsigned int"
+    ],
+    "ritual_ZN10QRhiVulkan11drawIndexedEP17QRhiCommandBufferjjjij": [
+      "nothing", "address", "address", "unsigned int", "unsigned int", "unsigned int", "int", "unsigned int"
+    ],
+    "ritual_ZN10QRhiVulkan12drawIndirectEP17QRhiCommandBufferP10QRhiBufferjjj": [
+      "nothing", "address", "address", "address", "unsigned int", "unsigned int", "unsigned int"
+    ],
+    "ritual_ZN10QRhiVulkan19drawIndexedIndirectEP17QRhiCommandBufferP10QRhiBufferjjj": [
+      "nothing", "address", "address", "address", "unsigned int", "unsigned int", "unsigned int"
+    ],
+    "ritual_ZN10QRhiVulkan18setComputePipelineEP17QRhiCommandBufferP19QRhiComputePipeline": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN10QRhiVulkan8dispatchEP17QRhiCommandBufferiii": [
+      "nothing", "address", "address", "int", "int", "int"
+    ],
+    "ritual_ZN10QRhiVulkan13beginExternalEP17QRhiCommandBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10QRhiVulkan11endExternalEP17QRhiCommandBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK10QRhiVulkan21supportedSampleCountsEv": ["address", "address"],
+    "ritual_ZNK10QRhiVulkan21supportedShadingRatesEi": [
+      "address", "address", "int"
+    ],
+    "ritual_ZNK10QRhiVulkan24isTextureFormatSupportedEN11QRhiTexture6FormatE6QFlagsINS0_4FlagEE": [
+      "bool", "address", "int", "int"
+    ],
+    "ritual_ZN10QRhiVulkan10statisticsEv": ["address", "address"],
+    "ritual_ZN10QRhiVulkan17pipelineCacheDataEv": ["address", "address"],
+    "ritual_ZN10QRhiVulkan20setPipelineCacheDataERK10QByteArray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10QRhiVulkan21trackedRegisterBufferEP23QRhiPassResourceTrackerP9QVkBufferiNS0_12BufferAccessENS0_11BufferStageE": [
+      "nothing", "address", "address", "address", "int", "int", "int"
+    ],
+    "ritual_ZN10QRhiVulkan22trackedRegisterTextureEP23QRhiPassResourceTrackerP10QVkTextureNS0_13TextureAccessENS0_12TextureStageE": [
+      "nothing", "address", "address", "address", "int", "int"
+    ],
+    "ritual_ZN10QRhiVulkan27activateTextureRenderTargetEP16QVkCommandBufferP22QVkTextureRenderTarget": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN10QRhiVulkan20trackedBufferBarrierEP16QVkCommandBufferP9QVkBufferijj": [
+      "nothing", "address", "address", "address", "int", "unsigned int", "unsigned int"
+    ],
+    "ritual_own_ZN10QRhiVulkan20createShadingRateMapEv": [
+      "address", "address"
     ]
   }
 }

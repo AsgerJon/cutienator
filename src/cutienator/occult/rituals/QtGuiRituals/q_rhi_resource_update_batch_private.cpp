@@ -231,3 +231,85 @@ void ritual_set_30QRhiResourceUpdateBatchPrivate9poolIndex(
     int value) {
   self->poolIndex = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCore/qloggingcategory.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from src/gui/rhi/qrhi.cpp, line 35, as _Z12QRHI_LOG_RUBv
+inline const QLoggingCategory &QRHI_LOG_RUB()
+{
+    static const QLoggingCategory category("qt.rhi.rub");
+    return category;
+}
+
+//  from src/gui/rhi/qrhi.cpp, line 10208, as _ZN30QRhiResourceUpdateBatchPrivate4freeEv
+inline void QRhiResourceUpdateBatchPrivate::free()
+{
+    Q_ASSERT(poolIndex >= 0 && rhi->resUpdPool[poolIndex] == q);
+
+    quint32 bufferDataTotal = 0;
+    quint32 bufferLargeAllocTotal = 0;
+    for (const BufferOp &op : std::as_const(bufferOps)) {
+        bufferDataTotal += op.data.size();
+        bufferLargeAllocTotal += op.data.largeAlloc(); // alloc when > 1 KB
+    }
+
+    if (QRHI_LOG_RUB().isDebugEnabled()) {
+        qDebug() << "[rub] release to pool upd.batch #" << poolIndex
+                << "/ bufferOps active" << activeBufferOpCount
+                << "of" << bufferOps.count()
+                << "data" << bufferDataTotal
+                << "largeAlloc" << bufferLargeAllocTotal
+                << "textureOps active" << activeTextureOpCount
+                << "of" << textureOps.count();
+    }
+
+    activeBufferOpCount = 0;
+    activeTextureOpCount = 0;
+
+    const quint64 mask = 1ULL << quint64(poolIndex);
+    rhi->resUpdPoolMap &= ~mask;
+    poolIndex = -1;
+
+    // textureOps is cleared, to not keep the potentially large image pixel
+    // data alive, but it is expected that the container keeps the list alloc
+    // at least. Only trimOpList() goes for the more aggressive route with squeeze.
+    textureOps.clear();
+
+    // bufferOps is not touched in many cases, to allow reusing allocations
+    // (incl. in the elements' QRhiBufferData) as much as possible when this
+    // batch is used again in the future, which is important for performance, in
+    // particular with Qt Quick where it is easy for scenes to produce lots of,
+    // typically small buffer changes on every frame.
+    //
+    // However, ensure that even in the unlikely case of having the max number
+    // of batches (64) created in resUpdPool, no more than 64 MB in total is
+    // used up by buffer data just to help future reuse. For simplicity, if
+    // there is more than 1 MB data -> clear. Applications with frequent, huge
+    // buffer updates probably have other bottlenecks anyway.
+    if (bufferLargeAllocTotal > 1024 * 1024)
+        bufferOps.clear();
+}
+
+//  -----------------------------------------------------------------------
+
+//  void QRhiResourceUpdateBatchPrivate::free()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN30QRhiResourceUpdateBatchPrivate4freeEv(
+    QRhiResourceUpdateBatchPrivate *self) {
+  self->free();
+}

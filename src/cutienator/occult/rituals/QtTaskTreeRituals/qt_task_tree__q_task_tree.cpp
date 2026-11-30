@@ -250,3 +250,122 @@ bool ritual_own_ZN10QtTaskTree9QTaskTree5eventEP6QEvent(
   return static_cast<OwnQtTaskTree_QTaskTree *>(self)->OwnQtTaskTree_QTaskTree::event(
       event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  QtTaskTree::QTaskTree::QTaskTree(QObject *parent)
+extern "C" Q_DECL_EXPORT
+QtTaskTree::QTaskTree *ritual_ZN10QtTaskTree9QTaskTreeC1EP7QObject(
+    QObject *parent) {
+  return new CuteQtTaskTree_QTaskTree(parent);
+}
+
+//  QtTaskTree::QTaskTree::QTaskTree(const Group &recipe, QObject *parent)
+extern "C" Q_DECL_EXPORT
+QtTaskTree::QTaskTree *ritual_ZN10QtTaskTree9QTaskTreeC1ERKNS_5GroupEP7QObject(
+    const QtTaskTree::Group *recipe,
+    QObject *parent) {
+  return new CuteQtTaskTree_QTaskTree(*recipe, parent);
+}
+
+//  void QtTaskTree::QTaskTree::setRecipe(const Group &recipe)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree9QTaskTree9setRecipeERKNS_5GroupE(
+    QtTaskTree::QTaskTree *self,
+    const QtTaskTree::Group *recipe) {
+  self->setRecipe(*recipe);
+}
+
+//  void QtTaskTree::QTaskTree::start()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree9QTaskTree5startEv(QtTaskTree::QTaskTree *self) {
+  self->start();
+}
+
+//  void QtTaskTree::QTaskTree::cancel()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree9QTaskTree6cancelEv(QtTaskTree::QTaskTree *self) {
+  self->cancel();
+}
+
+//  bool QtTaskTree::QTaskTree::isRunning() const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK10QtTaskTree9QTaskTree9isRunningEv(
+    const QtTaskTree::QTaskTree *self) {
+  return self->isRunning();
+}
+
+//  DoneWith QtTaskTree::QTaskTree::runBlocking()
+extern "C" Q_DECL_EXPORT
+QtTaskTree::DoneWith ritual_ZN10QtTaskTree9QTaskTree11runBlockingEv(
+    QtTaskTree::QTaskTree *self) {
+  return self->runBlocking();
+}
+
+//  DoneWith QtTaskTree::QTaskTree::runBlocking(const Group &recipe)
+extern "C" Q_DECL_EXPORT
+QtTaskTree::DoneWith ritual_ZN10QtTaskTree9QTaskTree11runBlockingERKNS_5GroupE(
+    const QtTaskTree::Group *recipe) {
+  return QtTaskTree::QTaskTree::runBlocking(*recipe);
+}
+
+//  qsizetype QtTaskTree::QTaskTree::asyncCount() const
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_ZNK10QtTaskTree9QTaskTree10asyncCountEv(
+    const QtTaskTree::QTaskTree *self) {
+  return self->asyncCount();
+}
+
+//  qsizetype QtTaskTree::QTaskTree::taskCount() const
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_ZNK10QtTaskTree9QTaskTree9taskCountEv(
+    const QtTaskTree::QTaskTree *self) {
+  return self->taskCount();
+}
+
+//  qsizetype QtTaskTree::QTaskTree::progressValue() const
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_ZNK10QtTaskTree9QTaskTree13progressValueEv(
+    const QtTaskTree::QTaskTree *self) {
+  return self->progressValue();
+}
+
+//  void QtTaskTree::QTaskTree::started()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree9QTaskTree7startedEv(QtTaskTree::QTaskTree *self) {
+  self->started();
+}
+
+//  void QtTaskTree::QTaskTree::done(QtTaskTree::DoneWith result)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree9QTaskTree4doneENS_8DoneWithE(
+    QtTaskTree::QTaskTree *self,
+    QtTaskTree::DoneWith result) {
+  self->done(result);
+}
+
+//  void QtTaskTree::QTaskTree::asyncCountChanged(qsizetype count)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree9QTaskTree17asyncCountChangedEx(
+    QtTaskTree::QTaskTree *self,
+    qsizetype count) {
+  self->asyncCountChanged(count);
+}
+
+//  void QtTaskTree::QTaskTree::progressValueChanged(qsizetype value)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree9QTaskTree20progressValueChangedEx(
+    QtTaskTree::QTaskTree *self,
+    qsizetype value) {
+  self->progressValueChanged(value);
+}
+
+//  bool QtTaskTree::QTaskTree::event(QEvent *event)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN10QtTaskTree9QTaskTree5eventEP6QEvent(
+    QtTaskTree::QTaskTree *self,
+    QEvent *event) {
+  return self->event(event);
+}

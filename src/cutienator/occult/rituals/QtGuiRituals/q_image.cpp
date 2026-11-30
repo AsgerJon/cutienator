@@ -1396,3 +1396,133 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_6QImage1d(QImage *self, QImageData *value) {
   self->d = value;
 }
+
+//  Added by hand on 2026-11-30: the rituals of QHash<int, QImage>, which the
+//  cute class calls; written as the generator writes those of other maps.
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<int, QImage>: QHash<int, QImage>()
+extern "C" Q_DECL_EXPORT
+QHash<int, QImage> *ritual_map_make_QHash_int_QImage() {
+  return new QHash<int, QImage>();
+}
+
+//  QHash<int, QImage>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_int_QImage(
+    QHash<int, QImage> *self,
+    int key,
+    const QImage *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<int, QImage>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_int_QImage(
+    const QHash<int, QImage> *self) {
+  return self->size();
+}
+
+//  QHash<int, QImage>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QHash_int_QImage(
+    const QHash<int, QImage> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<int, QImage>: the value at a place
+extern "C" Q_DECL_EXPORT
+QImage *ritual_map_value_QHash_int_QImage(
+    const QHash<int, QImage> *self,
+    long long index) {
+  return new QImage(*std::next(self->constBegin(), index));
+}
+
+//  QHash<int, QImage>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_int_QImage(
+    const QHash<int, QImage> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QHash<int, QImage>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QImage *ritual_map_get_QHash_int_QImage(
+    const QHash<int, QImage> *self,
+    int key) {
+  return new QImage(self->value(key));
+}
+
+//  QHash<int, QImage>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_int_QImage(QHash<int, QImage> *self) {
+  delete self;
+}
+
+//  Added by hand on 2026-11-30: the rituals of QMap<int, QImage>, which the
+//  cute class calls; written as the generator writes those of other maps.
+#include <QtCore/qmap.h>
+#include <iterator>
+
+//  QMap<int, QImage>: QMap<int, QImage>()
+extern "C" Q_DECL_EXPORT
+QMap<int, QImage> *ritual_map_make_QMap_int_QImage() {
+  return new QMap<int, QImage>();
+}
+
+//  QMap<int, QImage>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_int_QImage(
+    QMap<int, QImage> *self,
+    int key,
+    const QImage *value) {
+  self->insert(key, *value);
+}
+
+//  QMap<int, QImage>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_int_QImage(
+    const QMap<int, QImage> *self) {
+  return self->size();
+}
+
+//  QMap<int, QImage>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QMap_int_QImage(
+    const QMap<int, QImage> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMap<int, QImage>: the value at a place
+extern "C" Q_DECL_EXPORT
+QImage *ritual_map_value_QMap_int_QImage(
+    const QMap<int, QImage> *self,
+    long long index) {
+  return new QImage(*std::next(self->constBegin(), index));
+}
+
+//  QMap<int, QImage>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_int_QImage(
+    const QMap<int, QImage> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QMap<int, QImage>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QImage *ritual_map_get_QMap_int_QImage(
+    const QMap<int, QImage> *self,
+    int key) {
+  return new QImage(self->value(key));
+}
+
+//  QMap<int, QImage>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_int_QImage(QMap<int, QImage> *self) {
+  delete self;
+}

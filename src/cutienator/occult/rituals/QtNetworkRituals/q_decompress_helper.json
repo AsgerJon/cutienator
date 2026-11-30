@@ -109,6 +109,16 @@
     ],
     "ritual_set_17QDecompressHelper22brotliUnconsumedAmount": [
       "nothing", "address", "size_t"
+    ],
+    "ritual_ZN17QDecompressHelper13countInternalEv": ["bool", "address"],
+    "ritual_ZN17QDecompressHelper13countInternalERK10QByteArray": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN17QDecompressHelper13countInternalERK15QByteDataBuffer": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN17QDecompressHelper11setEncodingENS_15ContentEncodingE": [
+      "bool", "address", "int"
     ]
   }
 }

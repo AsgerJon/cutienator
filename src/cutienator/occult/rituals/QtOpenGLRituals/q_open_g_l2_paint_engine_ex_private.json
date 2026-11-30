@@ -259,6 +259,33 @@
     ],
     "ritual_set_28QOpenGL2PaintEngineExPrivate26multisamplingAlwaysEnabled": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN28QOpenGL2PaintEngineExPrivate10uploadDataEjPKfj": [
+      "nothing", "address", "unsigned int", "address", "unsigned int"
+    ],
+    "ritual_ZN28QOpenGL2PaintEngineExPrivate16drawVertexArraysEPKfPiij": [
+      "nothing", "address", "address", "address", "int", "unsigned int"
+    ],
+    "ritual_ZN28QOpenGL2PaintEngineExPrivate16drawVertexArraysER22QOpenGL2PEXVertexArrayj": [
+      "nothing", "address", "address", "unsigned int"
+    ],
+    "ritual_ZN28QOpenGL2PaintEngineExPrivate9compositeERK11QOpenGLRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN28QOpenGL2PaintEngineExPrivate26fillStencilWithVertexArrayEPKfiPiiRK11QOpenGLRectNS_15StencilFillModeE": [
+      "nothing", "address", "address", "int", "address", "int", "address", "int"
+    ],
+    "ritual_ZN28QOpenGL2PaintEngineExPrivate26fillStencilWithVertexArrayER22QOpenGL2PEXVertexArrayb": [
+      "nothing", "address", "address", "bool"
+    ],
+    "ritual_ZN28QOpenGL2PaintEngineExPrivate9writeClipERK11QVectorPathj": [
+      "nothing", "address", "address", "unsigned int"
+    ],
+    "ritual_ZN28QOpenGL2PaintEngineExPrivate17resetClipIfNeededEv": [
+      "nothing", "address"
+    ],
+    "ritual_own_ZN28QOpenGL2PaintEngineExPrivate18systemStateChangedEv": [
+      "nothing", "address"
     ]
   }
 }

@@ -409,8 +409,9 @@ class Judge:
     Turns the C++ half into a program that can be run.
 
     'clang++' is told what it is told when the rituals are built, save
-    for '-shared': the same standard, and what 'System' adds on the
-    system Python runs on, so that the program opens the Qt it was
+    for '-shared': the same standard, '-DQT_NO_DEBUG', so that Qt's
+    classes have the members of Qt's library, and what 'System' adds on
+    the system Python runs on, so that the program opens the Qt it was
     compiled against.
 
     Raises
@@ -430,7 +431,7 @@ class Judge:
     system = System.getHere()
     qtFolder = Summon.getQtSharedObjectFolder()
     command = (
-        'clang++', '-std=c++17', '-O2',
+        'clang++', Summon._getStandardFlag('c++17'), '-O2', '-DQT_NO_DEBUG',
         *system.getCompilerFlags(qtFolder),
         *system.getLinkerFlags(qtFolder),
         '-I%s' % Summon.getQtHeaderFolder(),

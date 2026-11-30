@@ -34,6 +34,40 @@
     ],
     "ritual_set_10Qt3DRender6Render22TriangleBoundingVolume3m_c": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render22TriangleBoundingVolumeC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender6Render22TriangleBoundingVolumeC1EN8Qt3DCore7QNodeIdERK9QVector3DS6_S6_": [
+      "address", "address", "address", "address", "address"
+    ],
+    "ritual_ZNK10Qt3DRender6Render22TriangleBoundingVolume2idEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK10Qt3DRender6Render22TriangleBoundingVolume4typeEv": [
+      "int", "address"
+    ],
+    "ritual_ZNK10Qt3DRender6Render22TriangleBoundingVolume1aEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK10Qt3DRender6Render22TriangleBoundingVolume1bEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK10Qt3DRender6Render22TriangleBoundingVolume1cEv": [
+      "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render22TriangleBoundingVolume4setAERK9QVector3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render22TriangleBoundingVolume4setBERK9QVector3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render22TriangleBoundingVolume4setCERK9QVector3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK10Qt3DRender6Render22TriangleBoundingVolume11transformedERK10QMatrix4x4": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render22TriangleBoundingVolume9transformERK10QMatrix4x4": [
+      "address", "address", "address"
     ]
   }
 }

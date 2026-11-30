@@ -26,7 +26,7 @@ void ritual_ZN10QVkTexture10UsageStateD1Ev(QVkTexture::UsageState *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#if QT_CONFIG(vulkan)
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
 
 //  QVkTexture::UsageState::UsageState()
 extern "C" Q_DECL_EXPORT
@@ -71,4 +71,4 @@ void ritual_set_10QVkTexture10UsageState5stage(
   self->stage = value;
 }
 
-#endif  // QT_CONFIG(vulkan)
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)

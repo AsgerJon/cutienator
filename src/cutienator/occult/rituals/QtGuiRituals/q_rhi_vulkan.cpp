@@ -3159,3 +3159,2018 @@ void ritual_set_10QRhiVulkan30vkCmdSetFragmentShadingRateKHR(
 
 #endif  // QT_CONFIG(vulkan)
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+#if QT_CONFIG(vulkan)
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtGui/private/qrhi_p.h>
+#include <QtCore/QLoggingCategory>
+#include <QtCore/private/qloggingregistry_p.h>
+#include <QtGui/private/qrhinull_p.h>
+#ifndef QT_NO_OPENGL
+#include <QtGui/private/qrhigles2_p.h>
+#endif
+#if QT_CONFIG(vulkan)
+#endif
+#ifdef Q_OS_WIN
+#include <QtGui/private/qrhid3d11_p.h>
+#include <QtGui/private/qrhid3d12_p.h>
+#endif
+#if QT_CONFIG(metal)
+#include <QtGui/private/qrhimetal_p.h>
+#endif
+#include <limits>
+#include <memory>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from src/gui/rhi/qrhi.cpp, line 8567, as local:qrhi.cpp:resourceTypeStr
+static const char *resourceTypeStr(const QRhiResource *res)
+{
+    switch (res->resourceType()) {
+    case QRhiResource::Buffer:
+        return "Buffer";
+    case QRhiResource::Texture:
+        return "Texture";
+    case QRhiResource::Sampler:
+        return "Sampler";
+    case QRhiResource::RenderBuffer:
+        return "RenderBuffer";
+    case QRhiResource::RenderPassDescriptor:
+        return "RenderPassDescriptor";
+    case QRhiResource::SwapChainRenderTarget:
+        return "SwapChainRenderTarget";
+    case QRhiResource::TextureRenderTarget:
+        return "TextureRenderTarget";
+    case QRhiResource::ShaderResourceBindings:
+        return "ShaderResourceBindings";
+    case QRhiResource::GraphicsPipeline:
+        return "GraphicsPipeline";
+    case QRhiResource::SwapChain:
+        return "SwapChain";
+    case QRhiResource::ComputePipeline:
+        return "ComputePipeline";
+    case QRhiResource::CommandBuffer:
+        return "CommandBuffer";
+    case QRhiResource::ShadingRateMap:
+        return "ShadingRateMap";
+    }
+
+    Q_UNREACHABLE_RETURN("");
+}
+
+//  from src/gui/rhi/qrhi.cpp, line 12099, as local:qrhi.cpp:earlierStage
+static inline QRhiPassResourceTracker::BufferStage earlierStage(QRhiPassResourceTracker::BufferStage a,
+                                                                QRhiPassResourceTracker::BufferStage b)
+{
+    return QRhiPassResourceTracker::BufferStage(qMin(int(a), int(b)));
+}
+
+//  from src/gui/rhi/qrhi.cpp, line 12132, as local:qrhi.cpp:earlierStage@12132
+static inline QRhiPassResourceTracker::TextureStage earlierStage(QRhiPassResourceTracker::TextureStage a,
+                                                                 QRhiPassResourceTracker::TextureStage b)
+{
+    return QRhiPassResourceTracker::TextureStage(qMin(int(a), int(b)));
+}
+
+//  from src/gui/rhi/qrhi.cpp, line 12138, as local:qrhi.cpp:isImageLoadStore
+static inline bool isImageLoadStore(QRhiPassResourceTracker::TextureAccess access)
+{
+    return access == QRhiPassResourceTracker::TexStorageLoad
+            || access == QRhiPassResourceTracker::TexStorageStore
+            || access == QRhiPassResourceTracker::TexStorageLoadStore;
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 374, as local:qrhivulkan.cpp:aligned
+template <class Int>
+inline Int aligned(Int v, Int byteAlign)
+{
+    return (v + byteAlign - 1) & ~(byteAlign - 1);
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 523, as local:qrhivulkan.cpp:addToChain
+template<typename T>
+static inline void addToChain(T *head, void *entry)
+{
+    VkBaseOutStructure *s = reinterpret_cast<VkBaseOutStructure *>(head);
+    for ( ; ; ) {
+        VkBaseOutStructure *next = reinterpret_cast<VkBaseOutStructure *>(s->pNext);
+        if (next)
+            s = next;
+        else
+            break;
+    }
+    s->pNext = reinterpret_cast<VkBaseOutStructure *>(entry);
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 1358, as local:qrhivulkan.cpp:toVkTextureFormat
+static inline VkFormat toVkTextureFormat(QRhiTexture::Format format, QRhiTexture::Flags flags)
+{
+    const bool srgb = flags.testFlag(QRhiTexture::sRGB);
+    switch (format) {
+    case QRhiTexture::RGBA8:
+        return srgb ? VK_FORMAT_R8G8B8A8_SRGB : VK_FORMAT_R8G8B8A8_UNORM;
+    case QRhiTexture::BGRA8:
+        return srgb ? VK_FORMAT_B8G8R8A8_SRGB : VK_FORMAT_B8G8R8A8_UNORM;
+    case QRhiTexture::R8:
+        return srgb ? VK_FORMAT_R8_SRGB : VK_FORMAT_R8_UNORM;
+    case QRhiTexture::RG8:
+        return srgb ? VK_FORMAT_R8G8_SRGB : VK_FORMAT_R8G8_UNORM;
+    case QRhiTexture::R16:
+        return VK_FORMAT_R16_UNORM;
+    case QRhiTexture::RG16:
+        return VK_FORMAT_R16G16_UNORM;
+    case QRhiTexture::RED_OR_ALPHA8:
+        return VK_FORMAT_R8_UNORM;
+
+    case QRhiTexture::RGBA16F:
+        return VK_FORMAT_R16G16B16A16_SFLOAT;
+    case QRhiTexture::RGBA32F:
+        return VK_FORMAT_R32G32B32A32_SFLOAT;
+    case QRhiTexture::R16F:
+        return VK_FORMAT_R16_SFLOAT;
+    case QRhiTexture::R32F:
+        return VK_FORMAT_R32_SFLOAT;
+
+    case QRhiTexture::RGB10A2:
+        // intentionally A2B10G10R10, not A2R10G10B10
+        return VK_FORMAT_A2B10G10R10_UNORM_PACK32;
+
+    case QRhiTexture::R8SI:
+        return VK_FORMAT_R8_SINT;
+    case QRhiTexture::R32SI:
+        return VK_FORMAT_R32_SINT;
+    case QRhiTexture::RG32SI:
+        return VK_FORMAT_R32G32_SINT;
+    case QRhiTexture::RGBA32SI:
+        return VK_FORMAT_R32G32B32A32_SINT;
+
+    case QRhiTexture::R8UI:
+        return VK_FORMAT_R8_UINT;
+    case QRhiTexture::R32UI:
+        return VK_FORMAT_R32_UINT;
+    case QRhiTexture::RG32UI:
+        return VK_FORMAT_R32G32_UINT;
+    case QRhiTexture::RGBA32UI:
+        return VK_FORMAT_R32G32B32A32_UINT;
+
+    case QRhiTexture::D16:
+        return VK_FORMAT_D16_UNORM;
+    case QRhiTexture::D24:
+        return VK_FORMAT_X8_D24_UNORM_PACK32;
+    case QRhiTexture::D24S8:
+        return VK_FORMAT_D24_UNORM_S8_UINT;
+    case QRhiTexture::D32F:
+        return VK_FORMAT_D32_SFLOAT;
+    case QRhiTexture::D32FS8:
+        return VK_FORMAT_D32_SFLOAT_S8_UINT;
+
+    case QRhiTexture::BC1:
+        return srgb ? VK_FORMAT_BC1_RGB_SRGB_BLOCK : VK_FORMAT_BC1_RGB_UNORM_BLOCK;
+    case QRhiTexture::BC2:
+        return srgb ? VK_FORMAT_BC2_SRGB_BLOCK : VK_FORMAT_BC2_UNORM_BLOCK;
+    case QRhiTexture::BC3:
+        return srgb ? VK_FORMAT_BC3_SRGB_BLOCK : VK_FORMAT_BC3_UNORM_BLOCK;
+    case QRhiTexture::BC4:
+        return VK_FORMAT_BC4_UNORM_BLOCK;
+    case QRhiTexture::BC5:
+        return VK_FORMAT_BC5_UNORM_BLOCK;
+    case QRhiTexture::BC6H:
+        return VK_FORMAT_BC6H_UFLOAT_BLOCK;
+    case QRhiTexture::BC7:
+        return srgb ? VK_FORMAT_BC7_SRGB_BLOCK : VK_FORMAT_BC7_UNORM_BLOCK;
+
+    case QRhiTexture::ETC2_RGB8:
+        return srgb ? VK_FORMAT_ETC2_R8G8B8_SRGB_BLOCK : VK_FORMAT_ETC2_R8G8B8_UNORM_BLOCK;
+    case QRhiTexture::ETC2_RGB8A1:
+        return srgb ? VK_FORMAT_ETC2_R8G8B8A1_SRGB_BLOCK : VK_FORMAT_ETC2_R8G8B8A1_UNORM_BLOCK;
+    case QRhiTexture::ETC2_RGBA8:
+        return srgb ? VK_FORMAT_ETC2_R8G8B8A8_SRGB_BLOCK : VK_FORMAT_ETC2_R8G8B8A8_UNORM_BLOCK;
+
+    case QRhiTexture::ASTC_4x4:
+        return srgb ? VK_FORMAT_ASTC_4x4_SRGB_BLOCK : VK_FORMAT_ASTC_4x4_UNORM_BLOCK;
+    case QRhiTexture::ASTC_5x4:
+        return srgb ? VK_FORMAT_ASTC_5x4_SRGB_BLOCK : VK_FORMAT_ASTC_5x4_UNORM_BLOCK;
+    case QRhiTexture::ASTC_5x5:
+        return srgb ? VK_FORMAT_ASTC_5x5_SRGB_BLOCK : VK_FORMAT_ASTC_5x5_UNORM_BLOCK;
+    case QRhiTexture::ASTC_6x5:
+        return srgb ? VK_FORMAT_ASTC_6x5_SRGB_BLOCK : VK_FORMAT_ASTC_6x5_UNORM_BLOCK;
+    case QRhiTexture::ASTC_6x6:
+        return srgb ? VK_FORMAT_ASTC_6x6_SRGB_BLOCK : VK_FORMAT_ASTC_6x6_UNORM_BLOCK;
+    case QRhiTexture::ASTC_8x5:
+        return srgb ? VK_FORMAT_ASTC_8x5_SRGB_BLOCK : VK_FORMAT_ASTC_8x5_UNORM_BLOCK;
+    case QRhiTexture::ASTC_8x6:
+        return srgb ? VK_FORMAT_ASTC_8x6_SRGB_BLOCK : VK_FORMAT_ASTC_8x6_UNORM_BLOCK;
+    case QRhiTexture::ASTC_8x8:
+        return srgb ? VK_FORMAT_ASTC_8x8_SRGB_BLOCK : VK_FORMAT_ASTC_8x8_UNORM_BLOCK;
+    case QRhiTexture::ASTC_10x5:
+        return srgb ? VK_FORMAT_ASTC_10x5_SRGB_BLOCK : VK_FORMAT_ASTC_10x5_UNORM_BLOCK;
+    case QRhiTexture::ASTC_10x6:
+        return srgb ? VK_FORMAT_ASTC_10x6_SRGB_BLOCK : VK_FORMAT_ASTC_10x6_UNORM_BLOCK;
+    case QRhiTexture::ASTC_10x8:
+        return srgb ? VK_FORMAT_ASTC_10x8_SRGB_BLOCK : VK_FORMAT_ASTC_10x8_UNORM_BLOCK;
+    case QRhiTexture::ASTC_10x10:
+        return srgb ? VK_FORMAT_ASTC_10x10_SRGB_BLOCK : VK_FORMAT_ASTC_10x10_UNORM_BLOCK;
+    case QRhiTexture::ASTC_12x10:
+        return srgb ? VK_FORMAT_ASTC_12x10_SRGB_BLOCK : VK_FORMAT_ASTC_12x10_UNORM_BLOCK;
+    case QRhiTexture::ASTC_12x12:
+        return srgb ? VK_FORMAT_ASTC_12x12_SRGB_BLOCK : VK_FORMAT_ASTC_12x12_UNORM_BLOCK;
+
+    default:
+        Q_UNREACHABLE_RETURN(VK_FORMAT_R8G8B8A8_UNORM);
+    }
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 1503, as local:qrhivulkan.cpp:isDepthTextureFormat
+static constexpr inline bool isDepthTextureFormat(QRhiTexture::Format format)
+{
+    switch (format) {
+    case QRhiTexture::Format::D16:
+    case QRhiTexture::Format::D24:
+    case QRhiTexture::Format::D24S8:
+    case QRhiTexture::Format::D32F:
+    case QRhiTexture::Format::D32FS8:
+        return true;
+
+    default:
+        return false;
+    }
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 1518, as local:qrhivulkan.cpp:isStencilTextureFormat
+static constexpr inline bool isStencilTextureFormat(QRhiTexture::Format format)
+{
+    switch (format) {
+    case QRhiTexture::Format::D24S8:
+    case QRhiTexture::Format::D32FS8:
+        return true;
+
+    default:
+        return false;
+    }
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 1530, as local:qrhivulkan.cpp:aspectMaskForTextureFormat
+static constexpr inline VkImageAspectFlags aspectMaskForTextureFormat(QRhiTexture::Format format)
+{
+    if (isDepthTextureFormat(format)) {
+        if (isStencilTextureFormat(format))
+            return VK_IMAGE_ASPECT_DEPTH_BIT | VK_IMAGE_ASPECT_STENCIL_BIT;
+        else
+            return VK_IMAGE_ASPECT_DEPTH_BIT;
+    } else {
+        return VK_IMAGE_ASPECT_COLOR_BIT;
+    }
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 1718, as local:qrhivulkan.cpp:MultiViewRenderPassSetupHelper
+struct MultiViewRenderPassSetupHelper
+{
+    bool prepare(VkRenderPassCreateInfo *rpInfo, int multiViewCount, bool multiViewCap)
+    {
+        if (multiViewCount < 2)
+            return true;
+        if (!multiViewCap) {
+            qWarning("Cannot create multiview render pass without support for the Vulkan 1.1 multiview feature");
+            return false;
+        }
+#ifdef VK_VERSION_1_1
+        uint32_t allViewsMask = 0;
+        for (uint32_t i = 0; i < uint32_t(multiViewCount); ++i)
+            allViewsMask |= (1 << i);
+        multiViewMask = allViewsMask;
+        multiViewCorrelationMask = allViewsMask;
+        multiViewInfo.sType = VK_STRUCTURE_TYPE_RENDER_PASS_MULTIVIEW_CREATE_INFO;
+        multiViewInfo.subpassCount = 1;
+        multiViewInfo.pViewMasks = &multiViewMask;
+        multiViewInfo.correlationMaskCount = 1;
+        multiViewInfo.pCorrelationMasks = &multiViewCorrelationMask;
+        rpInfo->pNext = &multiViewInfo;
+#endif
+        return true;
+    }
+
+#ifdef VK_VERSION_1_1
+    VkRenderPassMultiviewCreateInfo multiViewInfo = {};
+    uint32_t multiViewMask = 0;
+    uint32_t multiViewCorrelationMask = 0;
+#endif
+};
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 1755, as local:qrhivulkan.cpp:RenderPass2SetupHelper
+#if defined(VK_KHR_create_renderpass2)
+struct RenderPass2SetupHelper
+{
+    RenderPass2SetupHelper(QRhiVulkan *rhiD) : rhiD(rhiD) { }
+
+    bool prepare(VkRenderPassCreateInfo2 *rpInfo2, const VkRenderPassCreateInfo *rpInfo, const QVkRenderPassDescriptor *rpD, int multiViewCount) {
+        *rpInfo2 = {};
+
+        viewMask = 0;
+        if (multiViewCount >= 2) {
+            for (uint32_t i = 0; i < uint32_t(multiViewCount); ++i)
+                viewMask |= (1 << i);
+        }
+
+        attDescs2.resize(rpInfo->attachmentCount);
+        for (qsizetype i = 0; i < attDescs2.count(); ++i) {
+            VkAttachmentDescription2KHR &att2(attDescs2[i]);
+            const VkAttachmentDescription &att(rpInfo->pAttachments[i]);
+            att2 = {};
+            att2.sType = VK_STRUCTURE_TYPE_ATTACHMENT_DESCRIPTION_2;
+            att2.flags = att.flags;
+            att2.format = att.format;
+            att2.samples = att.samples;
+            att2.loadOp = att.loadOp;
+            att2.storeOp = att.storeOp;
+            att2.stencilLoadOp = att.stencilLoadOp;
+            att2.stencilStoreOp = att.stencilStoreOp;
+            att2.initialLayout = att.initialLayout;
+            att2.finalLayout = att.finalLayout;
+        }
+
+        attRefs2.clear();
+        subpass2 = {};
+        subpass2.sType = VK_STRUCTURE_TYPE_SUBPASS_DESCRIPTION_2_KHR;
+        const VkSubpassDescription &subpassDesc(rpInfo->pSubpasses[0]);
+        subpass2.flags = subpassDesc.flags;
+        subpass2.pipelineBindPoint = subpassDesc.pipelineBindPoint;
+        if (multiViewCount >= 2)
+            subpass2.viewMask = viewMask;
+
+        // color attachment refs
+        qsizetype startIndex = attRefs2.count();
+        for (uint32_t j = 0; j < subpassDesc.colorAttachmentCount; ++j) {
+            attRefs2.append({});
+            VkAttachmentReference2KHR &attref2(attRefs2.last());
+            const VkAttachmentReference &attref(subpassDesc.pColorAttachments[j]);
+            attref2.sType = VK_STRUCTURE_TYPE_ATTACHMENT_REFERENCE_2_KHR;
+            attref2.attachment = attref.attachment;
+            attref2.layout = attref.layout;
+            attref2.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+        }
+        subpass2.colorAttachmentCount = subpassDesc.colorAttachmentCount;
+        subpass2.pColorAttachments = attRefs2.constData() + startIndex;
+
+        // color resolve refs
+        if (subpassDesc.pResolveAttachments) {
+            startIndex = attRefs2.count();
+            for (uint32_t j = 0; j < subpassDesc.colorAttachmentCount; ++j) {
+                attRefs2.append({});
+                VkAttachmentReference2KHR &attref2(attRefs2.last());
+                const VkAttachmentReference &attref(subpassDesc.pResolveAttachments[j]);
+                attref2.sType = VK_STRUCTURE_TYPE_ATTACHMENT_REFERENCE_2_KHR;
+                attref2.attachment = attref.attachment;
+                attref2.layout = attref.layout;
+                attref2.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+            }
+            subpass2.pResolveAttachments = attRefs2.constData() + startIndex;
+        }
+
+        // depth-stencil ref
+        if (subpassDesc.pDepthStencilAttachment) {
+            startIndex = attRefs2.count();
+            attRefs2.append({});
+            VkAttachmentReference2KHR &attref2(attRefs2.last());
+            const VkAttachmentReference &attref(*subpassDesc.pDepthStencilAttachment);
+            attref2.sType = VK_STRUCTURE_TYPE_ATTACHMENT_REFERENCE_2_KHR;
+            attref2.attachment = attref.attachment;
+            attref2.layout = attref.layout;
+            attref2.aspectMask = VK_IMAGE_ASPECT_DEPTH_BIT | VK_IMAGE_ASPECT_STENCIL_BIT;
+            subpass2.pDepthStencilAttachment = attRefs2.constData() + startIndex;
+        }
+
+        // depth-stencil resolve ref
+#ifdef VK_KHR_depth_stencil_resolve
+        dsResolveDesc = {};
+        if (rpD->hasDepthStencilResolve) {
+            startIndex = attRefs2.count();
+            attRefs2.append({});
+            VkAttachmentReference2KHR &attref2(attRefs2.last());
+            attref2.sType = VK_STRUCTURE_TYPE_ATTACHMENT_REFERENCE_2_KHR;
+            attref2.attachment = rpD->dsResolveRef.attachment;
+            attref2.layout = rpD->dsResolveRef.layout;
+            attref2.aspectMask = VK_IMAGE_ASPECT_DEPTH_BIT | VK_IMAGE_ASPECT_STENCIL_BIT;
+            dsResolveDesc.sType = VK_STRUCTURE_TYPE_SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE_KHR;
+            dsResolveDesc.depthResolveMode = VK_RESOLVE_MODE_SAMPLE_ZERO_BIT;
+            dsResolveDesc.stencilResolveMode = VK_RESOLVE_MODE_SAMPLE_ZERO_BIT;
+            dsResolveDesc.pDepthStencilResolveAttachment = attRefs2.constData() + startIndex;
+            addToChain(&subpass2, &dsResolveDesc);
+        }
+#endif
+
+#ifdef VK_KHR_fragment_shading_rate
+        shadingRateAttInfo = {};
+        if (rpD->hasShadingRateMap) {
+            startIndex = attRefs2.count();
+            attRefs2.append({});
+            VkAttachmentReference2KHR &attref2(attRefs2.last());
+            attref2.sType = VK_STRUCTURE_TYPE_ATTACHMENT_REFERENCE_2_KHR;
+            attref2.attachment = rpD->shadingRateRef.attachment;
+            attref2.layout = rpD->shadingRateRef.layout;
+            shadingRateAttInfo.sType = VK_STRUCTURE_TYPE_FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR;
+            shadingRateAttInfo.pFragmentShadingRateAttachment = attRefs2.constData() + startIndex;
+            shadingRateAttInfo.shadingRateAttachmentTexelSize.width = rhiD->caps.imageBasedShadingRateTileSize;
+            shadingRateAttInfo.shadingRateAttachmentTexelSize.height = rhiD->caps.imageBasedShadingRateTileSize;
+            addToChain(&subpass2, &shadingRateAttInfo);
+        }
+#endif
+
+        // subpass dependencies, typically 0, 1, 2 of them,
+        // depending on targeting swapchain or texture
+        subpassDeps2.clear();
+        for (uint32_t i = 0; i < rpInfo->dependencyCount; ++i) {
+            const VkSubpassDependency &dep(rpInfo->pDependencies[i]);
+            subpassDeps2.append({});
+            VkSubpassDependency2 &dep2(subpassDeps2.last());
+            dep2.sType = VK_STRUCTURE_TYPE_SUBPASS_DEPENDENCY_2_KHR;
+            dep2.srcSubpass = dep.srcSubpass;
+            dep2.dstSubpass = dep.dstSubpass;
+            dep2.srcStageMask = dep.srcStageMask;
+            dep2.dstStageMask = dep.dstStageMask;
+            dep2.srcAccessMask = dep.srcAccessMask;
+            dep2.dstAccessMask = dep.dstAccessMask;
+            dep2.dependencyFlags = dep.dependencyFlags;
+        }
+
+        rpInfo2->sType = VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO_2_KHR;
+        rpInfo2->pNext = nullptr; // the 1.1 VkRenderPassMultiviewCreateInfo is part of the '2' structs
+        rpInfo2->flags = rpInfo->flags;
+        rpInfo2->attachmentCount = rpInfo->attachmentCount;
+        rpInfo2->pAttachments = attDescs2.constData();
+        rpInfo2->subpassCount = 1;
+        rpInfo2->pSubpasses = &subpass2;
+        rpInfo2->dependencyCount = subpassDeps2.count();
+        rpInfo2->pDependencies = !subpassDeps2.isEmpty() ? subpassDeps2.constData() : nullptr;
+        if (multiViewCount >= 2) {
+            rpInfo2->correlatedViewMaskCount = 1;
+            rpInfo2->pCorrelatedViewMasks = &viewMask;
+        }
+        return true;
+    }
+
+    QRhiVulkan *rhiD;
+    QVarLengthArray<VkAttachmentDescription2KHR, 8> attDescs2;
+    QVarLengthArray<VkAttachmentReference2KHR, 8> attRefs2;
+    VkSubpassDescription2KHR subpass2;
+    QVarLengthArray<VkSubpassDependency2KHR, 4> subpassDeps2;
+#ifdef VK_KHR_depth_stencil_resolve
+    VkSubpassDescriptionDepthStencilResolveKHR dsResolveDesc;
+#endif
+#ifdef VK_KHR_fragment_shading_rate
+    VkFragmentShadingRateAttachmentInfoKHR shadingRateAttInfo;
+#endif
+    uint32_t viewMask;
+};
+#endif  // defined(VK_KHR_create_renderpass2)
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 1920, as local:qrhivulkan.cpp:fillRenderPassCreateInfo
+static void fillRenderPassCreateInfo(VkRenderPassCreateInfo *rpInfo,
+                                     VkSubpassDescription *subpassDesc,
+                                     QVkRenderPassDescriptor *rpD)
+{
+    memset(subpassDesc, 0, sizeof(VkSubpassDescription));
+    subpassDesc->pipelineBindPoint = VK_PIPELINE_BIND_POINT_GRAPHICS;
+    subpassDesc->colorAttachmentCount = uint32_t(rpD->colorRefs.size());
+    subpassDesc->pColorAttachments = !rpD->colorRefs.isEmpty() ? rpD->colorRefs.constData() : nullptr;
+    subpassDesc->pDepthStencilAttachment = rpD->hasDepthStencil ? &rpD->dsRef : nullptr;
+    subpassDesc->pResolveAttachments = !rpD->resolveRefs.isEmpty() ? rpD->resolveRefs.constData() : nullptr;
+
+    memset(rpInfo, 0, sizeof(VkRenderPassCreateInfo));
+    rpInfo->sType = VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO;
+    rpInfo->attachmentCount = uint32_t(rpD->attDescs.size());
+    rpInfo->pAttachments = rpD->attDescs.constData();
+    rpInfo->subpassCount = 1;
+    rpInfo->pSubpasses = subpassDesc;
+    rpInfo->dependencyCount = uint32_t(rpD->subpassDeps.size());
+    rpInfo->pDependencies = !rpD->subpassDeps.isEmpty() ? rpD->subpassDeps.constData() : nullptr;
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 3224, as local:qrhivulkan.cpp:toPassTrackerUsageState
+static inline QRhiPassResourceTracker::UsageState toPassTrackerUsageState(const QVkBuffer::UsageState &bufUsage)
+{
+    QRhiPassResourceTracker::UsageState u;
+    u.layout = 0; // unused with buffers
+    u.access = int(bufUsage.access);
+    u.stage = int(bufUsage.stage);
+    return u;
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 3233, as local:qrhivulkan.cpp:toPassTrackerUsageState@3233
+static inline QRhiPassResourceTracker::UsageState toPassTrackerUsageState(const QVkTexture::UsageState &texUsage)
+{
+    QRhiPassResourceTracker::UsageState u;
+    u.layout = texUsage.layout;
+    u.access = int(texUsage.access);
+    u.stage = int(texUsage.stage);
+    return u;
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 3580, as local:qrhivulkan.cpp:qrhivk_accumulateComputeResource
+template<typename T>
+inline void qrhivk_accumulateComputeResource(T *writtenResources, QRhiResource *resource,
+                                             QRhiShaderResourceBinding::Type bindingType,
+                                             int loadTypeVal, int storeTypeVal, int loadStoreTypeVal)
+{
+    VkAccessFlags access = 0;
+    if (bindingType == loadTypeVal) {
+        access = VK_ACCESS_SHADER_READ_BIT;
+    } else {
+        access = VK_ACCESS_SHADER_WRITE_BIT;
+        if (bindingType == loadStoreTypeVal)
+            access |= VK_ACCESS_SHADER_READ_BIT;
+    }
+    auto it = writtenResources->find(resource);
+    if (it != writtenResources->end())
+        it->second.accessFlags |= access;
+    else if (bindingType == storeTypeVal || bindingType == loadStoreTypeVal)
+        writtenResources->insert(resource, { access, true });
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 3906, as local:qrhivulkan.cpp:accessIsWrite
+static inline bool accessIsWrite(VkAccessFlags access)
+{
+    return (access & VK_ACCESS_SHADER_WRITE_BIT) != 0
+            || (access & VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT) != 0
+            || (access & VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT) != 0
+            || (access & VK_ACCESS_TRANSFER_WRITE_BIT) != 0
+            || (access & VK_ACCESS_HOST_WRITE_BIT) != 0
+            || (access & VK_ACCESS_MEMORY_WRITE_BIT) != 0;
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 5196, as local:qrhivulkan.cpp:toVkAccess
+static inline VkAccessFlags toVkAccess(QRhiPassResourceTracker::BufferAccess access)
+{
+    switch (access) {
+    case QRhiPassResourceTracker::BufIndirectDraw:
+        return VK_ACCESS_INDIRECT_COMMAND_READ_BIT;
+    case QRhiPassResourceTracker::BufVertexInput:
+        return VK_ACCESS_VERTEX_ATTRIBUTE_READ_BIT;
+    case QRhiPassResourceTracker::BufIndexRead:
+        return VK_ACCESS_INDEX_READ_BIT;
+    case QRhiPassResourceTracker::BufUniformRead:
+        return VK_ACCESS_UNIFORM_READ_BIT;
+    case QRhiPassResourceTracker::BufStorageLoad:
+        return VK_ACCESS_SHADER_READ_BIT;
+    case QRhiPassResourceTracker::BufStorageStore:
+        return VK_ACCESS_SHADER_WRITE_BIT;
+    case QRhiPassResourceTracker::BufStorageLoadStore:
+        return VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT;
+    default:
+        Q_UNREACHABLE();
+        break;
+    }
+    return 0;
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 5220, as local:qrhivulkan.cpp:toVkPipelineStage
+static inline VkPipelineStageFlags toVkPipelineStage(QRhiPassResourceTracker::BufferStage stage)
+{
+    switch (stage) {
+    case QRhiPassResourceTracker::BufIndirectDrawStage:
+        return VK_PIPELINE_STAGE_DRAW_INDIRECT_BIT;
+    case QRhiPassResourceTracker::BufVertexInputStage:
+        return VK_PIPELINE_STAGE_VERTEX_INPUT_BIT;
+    case QRhiPassResourceTracker::BufVertexStage:
+        return VK_PIPELINE_STAGE_VERTEX_SHADER_BIT;
+    case QRhiPassResourceTracker::BufTCStage:
+        return VK_PIPELINE_STAGE_TESSELLATION_CONTROL_SHADER_BIT;
+    case QRhiPassResourceTracker::BufTEStage:
+        return VK_PIPELINE_STAGE_TESSELLATION_EVALUATION_SHADER_BIT;
+    case QRhiPassResourceTracker::BufFragmentStage:
+        return VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT;
+    case QRhiPassResourceTracker::BufComputeStage:
+        return VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT;
+    case QRhiPassResourceTracker::BufGeometryStage:
+        return VK_PIPELINE_STAGE_GEOMETRY_SHADER_BIT;
+    default:
+        Q_UNREACHABLE();
+        break;
+    }
+    return 0;
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 5246, as local:qrhivulkan.cpp:toVkBufferUsageState
+static inline QVkBuffer::UsageState toVkBufferUsageState(QRhiPassResourceTracker::UsageState usage)
+{
+    QVkBuffer::UsageState u;
+    u.access = VkAccessFlags(usage.access);
+    u.stage = VkPipelineStageFlags(usage.stage);
+    return u;
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 5254, as local:qrhivulkan.cpp:toVkLayout
+static inline VkImageLayout toVkLayout(QRhiPassResourceTracker::TextureAccess access)
+{
+    switch (access) {
+    case QRhiPassResourceTracker::TexSample:
+        return VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+    case QRhiPassResourceTracker::TexColorOutput:
+        return VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+    case QRhiPassResourceTracker::TexDepthOutput:
+    case QRhiPassResourceTracker::TexDepthResolveOutput:
+        return VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL;
+    case QRhiPassResourceTracker::TexStorageLoad:
+    case QRhiPassResourceTracker::TexStorageStore:
+    case QRhiPassResourceTracker::TexStorageLoadStore:
+        return VK_IMAGE_LAYOUT_GENERAL;
+    case QRhiPassResourceTracker::TexShadingRate:
+#ifdef VK_KHR_fragment_shading_rate
+        return VK_IMAGE_LAYOUT_FRAGMENT_SHADING_RATE_ATTACHMENT_OPTIMAL_KHR;
+#else
+        return VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+#endif
+    default:
+        Q_UNREACHABLE();
+        break;
+    }
+    return VK_IMAGE_LAYOUT_GENERAL;
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 5281, as local:qrhivulkan.cpp:toVkAccess@5281
+static inline VkAccessFlags toVkAccess(QRhiPassResourceTracker::TextureAccess access)
+{
+    switch (access) {
+    case QRhiPassResourceTracker::TexSample:
+        return VK_ACCESS_SHADER_READ_BIT;
+    case QRhiPassResourceTracker::TexColorOutput:
+        return VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
+    case QRhiPassResourceTracker::TexDepthOutput:
+        return VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
+    case QRhiPassResourceTracker::TexDepthResolveOutput:
+        // a multisample resolve, even for depth-stencil, is a color attachment
+        // write as far as synchronization is concerned
+        return VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
+    case QRhiPassResourceTracker::TexStorageLoad:
+        return VK_ACCESS_SHADER_READ_BIT;
+    case QRhiPassResourceTracker::TexStorageStore:
+        return VK_ACCESS_SHADER_WRITE_BIT;
+    case QRhiPassResourceTracker::TexStorageLoadStore:
+        return VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT;
+    case QRhiPassResourceTracker::TexShadingRate:
+        return 0;
+    default:
+        Q_UNREACHABLE();
+        break;
+    }
+    return 0;
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 5309, as local:qrhivulkan.cpp:toVkPipelineStage@5309
+static inline VkPipelineStageFlags toVkPipelineStage(QRhiPassResourceTracker::TextureStage stage)
+{
+    switch (stage) {
+    case QRhiPassResourceTracker::TexVertexStage:
+        return VK_PIPELINE_STAGE_VERTEX_SHADER_BIT;
+    case QRhiPassResourceTracker::TexTCStage:
+        return VK_PIPELINE_STAGE_TESSELLATION_CONTROL_SHADER_BIT;
+    case QRhiPassResourceTracker::TexTEStage:
+        return VK_PIPELINE_STAGE_TESSELLATION_EVALUATION_SHADER_BIT;
+    case QRhiPassResourceTracker::TexFragmentStage:
+        return VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT;
+    case QRhiPassResourceTracker::TexColorOutputStage:
+        return VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
+    case QRhiPassResourceTracker::TexDepthOutputStage:
+        return VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
+    case QRhiPassResourceTracker::TexComputeStage:
+        return VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT;
+    case QRhiPassResourceTracker::TexGeometryStage:
+        return VK_PIPELINE_STAGE_GEOMETRY_SHADER_BIT;
+    default:
+        Q_UNREACHABLE();
+        break;
+    }
+    return 0;
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 5740, as local:qrhivulkan.cpp:QVkPipelineCacheDataHeader
+struct QVkPipelineCacheDataHeader
+{
+    quint32 rhiId;
+    quint32 arch;
+    quint32 driverVersion;
+    quint32 vendorId;
+    quint32 deviceId;
+    quint32 dataSize;
+    quint32 uuidSize;
+    quint32 reserved;
+};
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 6684, as local:qrhivulkan.cpp:maybeRenderTargetData
+static inline QVkRenderTargetData *maybeRenderTargetData(QVkCommandBuffer *cbD)
+{
+    Q_ASSERT(cbD->currentTarget);
+    QVkRenderTargetData *rtD = nullptr;
+    if (cbD->recordingPass == QVkCommandBuffer::RenderPass) {
+        switch (cbD->currentTarget->resourceType()) {
+        case QRhiResource::SwapChainRenderTarget:
+            rtD = &QRHI_RES(QVkSwapChainRenderTarget, cbD->currentTarget)->d;
+            break;
+        case QRhiResource::TextureRenderTarget:
+            rtD = &QRHI_RES(QVkTextureRenderTarget, cbD->currentTarget)->d;
+            break;
+        default:
+            Q_UNREACHABLE();
+            break;
+        }
+    }
+    return rtD;
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 6801, as local:qrhivulkan.cpp:toVkBufferUsage
+static inline VkBufferUsageFlagBits toVkBufferUsage(QRhiBuffer::UsageFlags usage)
+{
+    int u = 0;
+    if (usage.testFlag(QRhiBuffer::VertexBuffer))
+        u |= VK_BUFFER_USAGE_VERTEX_BUFFER_BIT;
+    if (usage.testFlag(QRhiBuffer::IndexBuffer))
+        u |= VK_BUFFER_USAGE_INDEX_BUFFER_BIT;
+    if (usage.testFlag(QRhiBuffer::UniformBuffer))
+        u |= VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT;
+    if (usage.testFlag(QRhiBuffer::StorageBuffer))
+        u |= VK_BUFFER_USAGE_STORAGE_BUFFER_BIT;
+    if (usage.testFlag(QRhiBuffer::IndirectBuffer))
+        u |= VK_BUFFER_USAGE_INDIRECT_BUFFER_BIT;
+    return VkBufferUsageFlagBits(u);
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 6817, as local:qrhivulkan.cpp:toVkFilter
+static inline VkFilter toVkFilter(QRhiSampler::Filter f)
+{
+    switch (f) {
+    case QRhiSampler::Nearest:
+        return VK_FILTER_NEAREST;
+    case QRhiSampler::Linear:
+        return VK_FILTER_LINEAR;
+    default:
+        Q_UNREACHABLE_RETURN(VK_FILTER_NEAREST);
+    }
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 6829, as local:qrhivulkan.cpp:toVkMipmapMode
+static inline VkSamplerMipmapMode toVkMipmapMode(QRhiSampler::Filter f)
+{
+    switch (f) {
+    case QRhiSampler::None:
+        return VK_SAMPLER_MIPMAP_MODE_NEAREST;
+    case QRhiSampler::Nearest:
+        return VK_SAMPLER_MIPMAP_MODE_NEAREST;
+    case QRhiSampler::Linear:
+        return VK_SAMPLER_MIPMAP_MODE_LINEAR;
+    default:
+        Q_UNREACHABLE_RETURN(VK_SAMPLER_MIPMAP_MODE_NEAREST);
+    }
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 6843, as local:qrhivulkan.cpp:toVkAddressMode
+static inline VkSamplerAddressMode toVkAddressMode(QRhiSampler::AddressMode m)
+{
+    switch (m) {
+    case QRhiSampler::Repeat:
+        return VK_SAMPLER_ADDRESS_MODE_REPEAT;
+    case QRhiSampler::ClampToEdge:
+        return VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
+    case QRhiSampler::Mirror:
+        return VK_SAMPLER_ADDRESS_MODE_MIRRORED_REPEAT;
+    default:
+        Q_UNREACHABLE_RETURN(VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE);
+    }
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 7133, as local:qrhivulkan.cpp:toVkDescriptorType
+static inline VkDescriptorType toVkDescriptorType(const QRhiShaderResourceBinding::Data *b)
+{
+    switch (b->type) {
+    case QRhiShaderResourceBinding::UniformBuffer:
+        return b->u.ubuf.hasDynamicOffset ? VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC
+                                          : VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER;
+
+    case QRhiShaderResourceBinding::SampledTexture:
+        return VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER;
+
+    case QRhiShaderResourceBinding::Texture:
+        return VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE;
+
+    case QRhiShaderResourceBinding::Sampler:
+        return VK_DESCRIPTOR_TYPE_SAMPLER;
+
+    case QRhiShaderResourceBinding::ImageLoad:
+    case QRhiShaderResourceBinding::ImageStore:
+    case QRhiShaderResourceBinding::ImageLoadStore:
+        return VK_DESCRIPTOR_TYPE_STORAGE_IMAGE;
+
+    case QRhiShaderResourceBinding::BufferLoad:
+    case QRhiShaderResourceBinding::BufferStore:
+    case QRhiShaderResourceBinding::BufferLoadStore:
+        return VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
+
+    default:
+        Q_UNREACHABLE_RETURN(VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER);
+    }
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 7164, as local:qrhivulkan.cpp:toVkShaderStageFlags
+static inline VkShaderStageFlags toVkShaderStageFlags(QRhiShaderResourceBinding::StageFlags stage)
+{
+    int s = 0;
+    if (stage.testFlag(QRhiShaderResourceBinding::VertexStage))
+        s |= VK_SHADER_STAGE_VERTEX_BIT;
+    if (stage.testFlag(QRhiShaderResourceBinding::FragmentStage))
+        s |= VK_SHADER_STAGE_FRAGMENT_BIT;
+    if (stage.testFlag(QRhiShaderResourceBinding::ComputeStage))
+        s |= VK_SHADER_STAGE_COMPUTE_BIT;
+    if (stage.testFlag(QRhiShaderResourceBinding::TessellationControlStage))
+        s |= VK_SHADER_STAGE_TESSELLATION_CONTROL_BIT;
+    if (stage.testFlag(QRhiShaderResourceBinding::TessellationEvaluationStage))
+        s |= VK_SHADER_STAGE_TESSELLATION_EVALUATION_BIT;
+    if (stage.testFlag(QRhiShaderResourceBinding::GeometryStage))
+        s |= VK_SHADER_STAGE_GEOMETRY_BIT;
+    return VkShaderStageFlags(s);
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 7182, as local:qrhivulkan.cpp:toVkTextureCompareOp
+static inline VkCompareOp toVkTextureCompareOp(QRhiSampler::CompareOp op)
+{
+    switch (op) {
+    case QRhiSampler::Never:
+        return VK_COMPARE_OP_NEVER;
+    case QRhiSampler::Less:
+        return VK_COMPARE_OP_LESS;
+    case QRhiSampler::Equal:
+        return VK_COMPARE_OP_EQUAL;
+    case QRhiSampler::LessOrEqual:
+        return VK_COMPARE_OP_LESS_OR_EQUAL;
+    case QRhiSampler::Greater:
+        return VK_COMPARE_OP_GREATER;
+    case QRhiSampler::NotEqual:
+        return VK_COMPARE_OP_NOT_EQUAL;
+    case QRhiSampler::GreaterOrEqual:
+        return VK_COMPARE_OP_GREATER_OR_EQUAL;
+    case QRhiSampler::Always:
+        return VK_COMPARE_OP_ALWAYS;
+    default:
+        Q_UNREACHABLE_RETURN(VK_COMPARE_OP_NEVER);
+    }
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 9178, as local:qrhivulkan.cpp:hdrFormatMatchesVkSurfaceFormat
+static inline bool hdrFormatMatchesVkSurfaceFormat(QRhiSwapChain::Format f, const VkSurfaceFormatKHR &s)
+{
+    switch (f) {
+    case QRhiSwapChain::HDRExtendedSrgbLinear:
+        return s.format == VK_FORMAT_R16G16B16A16_SFLOAT
+                && s.colorSpace == VK_COLOR_SPACE_EXTENDED_SRGB_LINEAR_EXT;
+    case QRhiSwapChain::HDR10:
+        return s.format == VK_FORMAT_A2B10G10R10_UNORM_PACK32
+                && s.colorSpace == VK_COLOR_SPACE_HDR10_ST2084_EXT;
+    case QRhiSwapChain::HDRExtendedDisplayP3Linear:
+        return s.format == VK_FORMAT_R16G16B16A16_SFLOAT
+               && s.colorSpace == VK_COLOR_SPACE_DISPLAY_P3_LINEAR_EXT;
+    default:
+        break;
+    }
+    return false;
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 9261, as local:qrhivulkan.cpp:isSrgbFormat
+static inline bool isSrgbFormat(VkFormat format)
+{
+    switch (format) {
+    case VK_FORMAT_R8_SRGB:
+    case VK_FORMAT_R8G8_SRGB:
+    case VK_FORMAT_R8G8B8_SRGB:
+    case VK_FORMAT_B8G8R8_SRGB:
+    case VK_FORMAT_R8G8B8A8_SRGB:
+    case VK_FORMAT_B8G8R8A8_SRGB:
+    case VK_FORMAT_A8B8G8R8_SRGB_PACK32:
+        return true;
+    default:
+        return false;
+    }
+}
+
+//  from src/gui/rhi/qrhi.cpp, line 12217, as _ZN18QRhiImplementation28clampedSubResourceUploadSizeE5QSize6QPointiS0_b
+inline QSize QRhiImplementation::clampedSubResourceUploadSize(QSize size, QPoint dstPos, int level, QSize textureSizeAtLevelZero, bool warn)
+{
+    const QSize subResSize = q->sizeForMipLevel(level, textureSizeAtLevelZero);
+    const bool outOfBoundsHoriz = dstPos.x() + size.width() > subResSize.width();
+    const bool outOfBoundsVert = dstPos.y() + size.height() > subResSize.height();
+    if (Q_UNLIKELY(outOfBoundsHoriz || outOfBoundsVert)) {
+        if (warn) {
+            qWarning("Invalid texture upload issued; size %dx%d dst.position %d,%d dst.subresource size %dx%d; size will be clamped",
+                     size.width(), size.height(), dstPos.x(), dstPos.y(), subResSize.width(), subResSize.height());
+        }
+        if (outOfBoundsHoriz)
+            size.setWidth(subResSize.width() - dstPos.x());
+        if (outOfBoundsVert)
+            size.setHeight(subResSize.height() - dstPos.y());
+    }
+    return size;
+}
+
+//  from src/gui/rhi/qrhi.cpp, line 12239, as _ZN18QRhiImplementation41clampedSubResourceUploadSizeForSourceDataE5QSizejjxb
+inline QSize QRhiImplementation::clampedSubResourceUploadSizeForSourceData(QSize size, quint32 bpl,
+                                                                    quint32 bytesPerPixel,
+                                                                    qsizetype dataSize, bool warn)
+{
+    if (size.isEmpty() || !bytesPerPixel)
+        return size;
+
+    const quint64 rowBytes = quint64(bytesPerPixel) * quint64(size.width());
+    if (!bpl)
+        bpl = quint32(qMin(rowBytes, quint64(std::numeric_limits<quint32>::max())));
+
+    if (quint64(bpl) < rowBytes) {
+        if (warn) {
+            qWarning("Invalid texture upload issued; source row stride %u is smaller than the %llu "
+                     "bytes a row of %d pixels needs; upload will be skipped",
+                     bpl, rowBytes, size.width());
+        }
+        return QSize(size.width(), 0);
+    }
+
+    // Row y is read from y * bpl and needs rowBytes bytes, so the last row ends
+    // at (height - 1) * bpl + rowBytes.
+    const quint64 needed = quint64(bpl) * quint64(size.height() - 1) + rowBytes;
+    if (quint64(dataSize) >= needed)
+        return size;
+
+    int rows = 0;
+    if (quint64(dataSize) >= rowBytes)
+        rows = int((quint64(dataSize) - rowBytes) / quint64(bpl)) + 1;
+
+    if (warn) {
+        qWarning("Invalid texture upload issued; %lld bytes of data cannot back a %dx%d upload with "
+                 "source row stride %u (needs %llu bytes); height will be clamped to %d",
+                 qint64(dataSize), size.width(), size.height(), bpl, needed, rows);
+    }
+
+    return QSize(size.width(), rows);
+}
+
+//  from src/gui/rhi/qrhi.cpp, line 8782, as _ZNK18QRhiImplementation17textureFormatInfoEN11QRhiTexture6FormatERK5QSizePjS5_S5_
+inline bool QRhiImplementation::textureFormatInfo(QRhiTexture::Format format, const QSize &size,
+                                           quint32 *bpl, quint32 *byteSize, quint32 *bytesPerPixel) const
+{
+    if (isCompressedFormat(format))
+        return compressedFormatInfo(format, size, bpl, byteSize, nullptr);
+
+    quint32 bpc = 0;
+    switch (format) {
+    case QRhiTexture::RGBA8:
+        bpc = 4;
+        break;
+    case QRhiTexture::BGRA8:
+        bpc = 4;
+        break;
+    case QRhiTexture::R8:
+        bpc = 1;
+        break;
+    case QRhiTexture::RG8:
+        bpc = 2;
+        break;
+    case QRhiTexture::R16:
+        bpc = 2;
+        break;
+    case QRhiTexture::RG16:
+        bpc = 4;
+        break;
+    case QRhiTexture::RED_OR_ALPHA8:
+        bpc = 1;
+        break;
+
+    case QRhiTexture::RGBA16F:
+        bpc = 8;
+        break;
+    case QRhiTexture::RGBA32F:
+        bpc = 16;
+        break;
+    case QRhiTexture::R16F:
+        bpc = 2;
+        break;
+    case QRhiTexture::R32F:
+        bpc = 4;
+        break;
+
+    case QRhiTexture::RGB10A2:
+        bpc = 4;
+        break;
+
+    case QRhiTexture::D16:
+        bpc = 2;
+        break;
+    case QRhiTexture::D24:
+    case QRhiTexture::D24S8:
+    case QRhiTexture::D32F:
+        bpc = 4;
+        break;
+
+    case QRhiTexture::D32FS8:
+        bpc = 8;
+        break;
+
+    case QRhiTexture::R8SI:
+    case QRhiTexture::R8UI:
+        bpc = 1;
+        break;
+    case QRhiTexture::R32SI:
+    case QRhiTexture::R32UI:
+        bpc = 4;
+        break;
+    case QRhiTexture::RG32SI:
+    case QRhiTexture::RG32UI:
+        bpc = 8;
+        break;
+    case QRhiTexture::RGBA32SI:
+    case QRhiTexture::RGBA32UI:
+        bpc = 16;
+        break;
+
+    default:
+        Q_UNREACHABLE();
+        break;
+    }
+
+    const quint32 width = uint(qMax(0, size.width()));
+    const quint32 height = uint(qMax(0, size.height()));
+
+    if (bytesPerPixel)
+        *bytesPerPixel = bpc;
+
+    // Compute in 64-bit, as safety for extreme geometry that would not fit.
+    const quint64 bytesPerLine = quint64(width) * quint64(bpc);
+    const quint64 pixelCount = quint64(width) * quint64(height);
+    if (bytesPerLine > std::numeric_limits<quint32>::max()
+        || pixelCount > std::numeric_limits<quint32>::max() / bpc)
+    {
+        qWarning("Texture of size %dx%d with format %d has a byte size "
+                 "which is too large to be handled",
+                 size.width(), size.height(), int(format));
+        if (bpl)
+            *bpl = 0;
+        if (byteSize)
+            *byteSize = 0;
+        return false;
+    }
+
+    if (bpl)
+        *bpl = quint32(bytesPerLine);
+    if (byteSize)
+        *byteSize = quint32(pixelCount * quint64(bpc));
+
+    return true;
+}
+
+//  from src/gui/rhi/qrhi.cpp, line 8635, as _ZNK18QRhiImplementation18isCompressedFormatEN11QRhiTexture6FormatE
+inline bool QRhiImplementation::isCompressedFormat(QRhiTexture::Format format) const
+{
+    return (format >= QRhiTexture::BC1 && format <= QRhiTexture::BC7)
+            || (format >= QRhiTexture::ETC2_RGB8 && format <= QRhiTexture::ETC2_RGBA8)
+            || (format >= QRhiTexture::ASTC_4x4 && format <= QRhiTexture::ASTC_12x12);
+}
+
+//  from src/gui/rhi/qrhi.cpp, line 8642, as _ZNK18QRhiImplementation20compressedFormatInfoEN11QRhiTexture6FormatERK5QSizePjS5_PS2_
+inline bool QRhiImplementation::compressedFormatInfo(QRhiTexture::Format format, const QSize &size,
+                                              quint32 *bpl, quint32 *byteSize,
+                                              QSize *blockDim) const
+{
+    int xdim = 4;
+    int ydim = 4;
+    quint32 blockSize = 0;
+
+    switch (format) {
+    case QRhiTexture::BC1:
+        blockSize = 8;
+        break;
+    case QRhiTexture::BC2:
+        blockSize = 16;
+        break;
+    case QRhiTexture::BC3:
+        blockSize = 16;
+        break;
+    case QRhiTexture::BC4:
+        blockSize = 8;
+        break;
+    case QRhiTexture::BC5:
+        blockSize = 16;
+        break;
+    case QRhiTexture::BC6H:
+        blockSize = 16;
+        break;
+    case QRhiTexture::BC7:
+        blockSize = 16;
+        break;
+
+    case QRhiTexture::ETC2_RGB8:
+        blockSize = 8;
+        break;
+    case QRhiTexture::ETC2_RGB8A1:
+        blockSize = 8;
+        break;
+    case QRhiTexture::ETC2_RGBA8:
+        blockSize = 16;
+        break;
+
+    case QRhiTexture::ASTC_4x4:
+        blockSize = 16;
+        break;
+    case QRhiTexture::ASTC_5x4:
+        blockSize = 16;
+        xdim = 5;
+        break;
+    case QRhiTexture::ASTC_5x5:
+        blockSize = 16;
+        xdim = ydim = 5;
+        break;
+    case QRhiTexture::ASTC_6x5:
+        blockSize = 16;
+        xdim = 6;
+        ydim = 5;
+        break;
+    case QRhiTexture::ASTC_6x6:
+        blockSize = 16;
+        xdim = ydim = 6;
+        break;
+    case QRhiTexture::ASTC_8x5:
+        blockSize = 16;
+        xdim = 8;
+        ydim = 5;
+        break;
+    case QRhiTexture::ASTC_8x6:
+        blockSize = 16;
+        xdim = 8;
+        ydim = 6;
+        break;
+    case QRhiTexture::ASTC_8x8:
+        blockSize = 16;
+        xdim = ydim = 8;
+        break;
+    case QRhiTexture::ASTC_10x5:
+        blockSize = 16;
+        xdim = 10;
+        ydim = 5;
+        break;
+    case QRhiTexture::ASTC_10x6:
+        blockSize = 16;
+        xdim = 10;
+        ydim = 6;
+        break;
+    case QRhiTexture::ASTC_10x8:
+        blockSize = 16;
+        xdim = 10;
+        ydim = 8;
+        break;
+    case QRhiTexture::ASTC_10x10:
+        blockSize = 16;
+        xdim = ydim = 10;
+        break;
+    case QRhiTexture::ASTC_12x10:
+        blockSize = 16;
+        xdim = 12;
+        ydim = 10;
+        break;
+    case QRhiTexture::ASTC_12x12:
+        blockSize = 16;
+        xdim = ydim = 12;
+        break;
+
+    default:
+        Q_UNREACHABLE();
+        break;
+    }
+
+    const quint32 wblocks = quint32((qint64(qMax(0, size.width())) + xdim - 1) / xdim);
+    const quint32 hblocks = quint32((qint64(qMax(0, size.height())) + ydim - 1) / ydim);
+
+    if (blockDim)
+        *blockDim = QSize(xdim, ydim);
+
+    // Compute in 64-bit, as safety for extreme geometry that would not fit.
+    // wblocks and hblocks are at most 2^29 and blockSize at most 16.
+    const quint64 bytesPerLine = quint64(wblocks) * quint64(blockSize);
+    const quint64 totalSize = quint64(wblocks) * quint64(hblocks) * quint64(blockSize);
+    if (bytesPerLine > std::numeric_limits<quint32>::max()
+        || totalSize > std::numeric_limits<quint32>::max())
+    {
+        qWarning("Compressed texture of size %dx%d with format %d has a byte size of %llu "
+                 "which is too large to be handled",
+                 size.width(), size.height(), int(format), totalSize);
+        if (bpl)
+            *bpl = 0;
+        if (byteSize)
+            *byteSize = 0;
+        return false;
+    }
+
+    if (bpl)
+        *bpl = quint32(bytesPerLine);
+    if (byteSize)
+        *byteSize = quint32(totalSize);
+
+    return true;
+}
+
+//  from src/gui/rhi/qrhi.cpp, line 12105, as _ZN23QRhiPassResourceTracker14registerBufferEP10QRhiBufferiPNS_12BufferAccessEPNS_11BufferStageERKNS_10UsageStateE
+inline void QRhiPassResourceTracker::registerBuffer(QRhiBuffer *buf, int slot, BufferAccess *access, BufferStage *stage,
+                                             const UsageState &state)
+{
+    auto it = m_buffers.find(buf);
+    if (it != m_buffers.end()) {
+        Buffer &b = it->second;
+        if (Q_UNLIKELY(b.access != *access)) {
+            const QByteArray name = buf->name();
+            qWarning("Buffer %p (%s) used with different accesses within the same pass, this is not allowed.",
+                     buf, name.constData());
+            return;
+        }
+        if (b.stage != *stage) {
+            b.stage = earlierStage(b.stage, *stage);
+            *stage = b.stage;
+        }
+        return;
+    }
+
+    Buffer b;
+    b.slot = slot;
+    b.access = *access;
+    b.stage = *stage;
+    b.stateAtPassBegin = state; // first use -> initial state
+    m_buffers.insert(buf, b);
+}
+
+//  from src/gui/rhi/qrhi.cpp, line 12145, as _ZN23QRhiPassResourceTracker15registerTextureEP11QRhiTexturePNS_13TextureAccessEPNS_12TextureStageERKNS_10UsageStateE
+inline void QRhiPassResourceTracker::registerTexture(QRhiTexture *tex, TextureAccess *access, TextureStage *stage,
+                                              const UsageState &state)
+{
+    auto it = m_textures.find(tex);
+    if (it != m_textures.end()) {
+        Texture &t = it->second;
+        if (t.access != *access) {
+            // Different subresources of a texture may be used for both load
+            // and store in the same pass. (think reading from one mip level
+            // and writing to another one in a compute shader) This we can
+            // handle by treating the entire resource as read-write.
+            if (Q_LIKELY(isImageLoadStore(t.access) && isImageLoadStore(*access))) {
+                t.access = QRhiPassResourceTracker::TexStorageLoadStore;
+                *access = t.access;
+            } else {
+                const QByteArray name = tex->name();
+                qWarning("Texture %p (%s) used with different accesses within the same pass, this is not allowed.",
+                         tex, name.constData());
+            }
+        }
+        if (t.stage != *stage) {
+            t.stage = earlierStage(t.stage, *stage);
+            *stage = t.stage;
+        }
+        return;
+    }
+
+    Texture t;
+    t.access = *access;
+    t.stage = *stage;
+    t.stateAtPassBegin = state; // first use -> initial state
+    m_textures.insert(tex, t);
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 8146, as _ZN17QVkShadingRateMapD1Ev
+inline QVkShadingRateMap::~QVkShadingRateMap()
+{
+    destroy();
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 8151, as _ZN17QVkShadingRateMap7destroyEv
+inline void QVkShadingRateMap::destroy()
+{
+    if (!texture)
+        return;
+
+    texture = nullptr;
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 8159, as _ZN17QVkShadingRateMap10createFromEP11QRhiTexture
+inline bool QVkShadingRateMap::createFrom(QRhiTexture *src)
+{
+    if (texture)
+        destroy();
+
+    texture = QRHI_RES(QVkTexture, src);
+
+    return true;
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 4058, as _ZNK10QRhiVulkan20subresUploadByteSizeERK39QRhiTextureSubresourceUploadDescription
+inline VkDeviceSize QRhiVulkan::subresUploadByteSize(const QRhiTextureSubresourceUploadDescription &subresDesc) const
+{
+    VkDeviceSize size = 0;
+    const qsizetype imageSizeBytes = subresDesc.image().isNull() ?
+                subresDesc.data().size() : subresDesc.image().sizeInBytes();
+    if (imageSizeBytes > 0)
+        size += aligned(VkDeviceSize(imageSizeBytes), texbufAlign);
+    return size;
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 4068, as _ZN10QRhiVulkan19prepareUploadSubresEP10QVkTextureiiRK39QRhiTextureSubresourceUploadDescriptionPmPvP15QVarLengthArrayI17VkBufferImageCopyLx16EE
+inline void QRhiVulkan::prepareUploadSubres(QVkTexture *texD, int layer, int level,
+                                     const QRhiTextureSubresourceUploadDescription &subresDesc,
+                                     size_t *curOfs, void *mp,
+                                     BufferImageCopyList *copyInfos)
+{
+    qsizetype copySizeBytes = 0;
+    qsizetype imageSizeBytes = 0;
+    const void *src = nullptr;
+    const bool is3D = texD->m_flags.testFlag(QRhiTexture::ThreeDimensional);
+    const bool is1D = texD->m_flags.testFlag(QRhiTexture::OneDimensional);
+
+    VkBufferImageCopy copyInfo = {};
+    copyInfo.bufferOffset = *curOfs;
+    copyInfo.imageSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+    copyInfo.imageSubresource.mipLevel = uint32_t(level);
+    copyInfo.imageSubresource.baseArrayLayer = is3D ? 0 : uint32_t(layer);
+    copyInfo.imageSubresource.layerCount = 1;
+    copyInfo.imageExtent.depth = 1;
+    if (is3D)
+        copyInfo.imageOffset.z = uint32_t(layer);
+    if (is1D)
+        copyInfo.imageOffset.y = uint32_t(layer);
+
+    const QByteArray rawData = subresDesc.data();
+    const QPoint dp = subresDesc.destinationTopLeft();
+    QImage image = subresDesc.image();
+    if (!image.isNull()) {
+        copySizeBytes = imageSizeBytes = image.sizeInBytes();
+        QSize size = image.size();
+        src = image.constBits();
+        // Scanlines in QImage are 4 byte aligned so bpl must
+        // be taken into account for bufferRowLength.
+        int bpc = qMax(1, image.depth() / 8);
+        // this is in pixels, not bytes, to make it more complicated...
+        copyInfo.bufferRowLength = uint32_t(image.bytesPerLine() / bpc);
+        if (!subresDesc.sourceSize().isEmpty() || !subresDesc.sourceTopLeft().isNull()) {
+            const int sx = subresDesc.sourceTopLeft().x();
+            const int sy = subresDesc.sourceTopLeft().y();
+            if (!subresDesc.sourceSize().isEmpty())
+                size = subresDesc.sourceSize();
+            size = clampedSubResourceUploadSize(size, dp, level, texD->m_pixelSize);
+            if (size.width() == image.width()) {
+                // No need to make a QImage copy here, can copy from the source
+                // QImage into staging directly.
+                src = image.constBits() + sy * image.bytesPerLine() + sx * bpc;
+                copySizeBytes = size.height() * image.bytesPerLine();
+            } else {
+                image = image.copy(sx, sy, size.width(), size.height());
+                src = image.constBits();
+                // The staging buffer gets the slice only. The rest of the
+                // space reserved for this mip will be unused.
+                copySizeBytes = image.sizeInBytes();
+                bpc = qMax(1, image.depth() / 8);
+                copyInfo.bufferRowLength = uint32_t(image.bytesPerLine() / bpc);
+            }
+        } else {
+            size = clampedSubResourceUploadSize(size, dp, level, texD->m_pixelSize);
+        }
+        copyInfo.imageOffset.x = dp.x();
+        copyInfo.imageOffset.y = dp.y();
+        copyInfo.imageExtent.width = uint32_t(size.width());
+        copyInfo.imageExtent.height = uint32_t(size.height());
+        copyInfos->append(copyInfo);
+    } else if (!rawData.isEmpty() && isCompressedFormat(texD->m_format)) {
+        copySizeBytes = imageSizeBytes = rawData.size();
+        src = rawData.constData();
+        QSize size = q->sizeForMipLevel(level, texD->m_pixelSize);
+        const int subresw = size.width();
+        const int subresh = size.height();
+        if (!subresDesc.sourceSize().isEmpty())
+            size = subresDesc.sourceSize();
+        const int w = size.width();
+        const int h = size.height();
+        QSize blockDim;
+        compressedFormatInfo(texD->m_format, QSize(w, h), nullptr, nullptr, &blockDim);
+        // x and y must be multiples of the block width and height
+        copyInfo.imageOffset.x = aligned(dp.x(), blockDim.width());
+        copyInfo.imageOffset.y = aligned(dp.y(), blockDim.height());
+        // width and height must be multiples of the block width and height
+        // or x + width and y + height must equal the subresource width and height
+        copyInfo.imageExtent.width = uint32_t(dp.x() + w == subresw ? w : aligned(w, blockDim.width()));
+        copyInfo.imageExtent.height = uint32_t(dp.y() + h == subresh ? h : aligned(h, blockDim.height()));
+        copyInfos->append(copyInfo);
+    } else if (!rawData.isEmpty()) {
+        copySizeBytes = imageSizeBytes = rawData.size();
+        src = rawData.constData();
+        QSize size = q->sizeForMipLevel(level, texD->m_pixelSize);
+        if (!subresDesc.sourceSize().isEmpty())
+            size = subresDesc.sourceSize();
+        size = clampedSubResourceUploadSize(size, dp, level, texD->m_pixelSize);
+
+        quint32 bytesPerPixel = 0;
+        textureFormatInfo(texD->m_format, size, nullptr, nullptr, &bytesPerPixel);
+        if (subresDesc.dataStride() && bytesPerPixel)
+            copyInfo.bufferRowLength = subresDesc.dataStride() / bytesPerPixel;
+
+        size = clampedSubResourceUploadSizeForSourceData(size, subresDesc.dataStride(),
+                                                        bytesPerPixel, rawData.size());
+
+        if (!size.isEmpty()) {
+            copyInfo.imageOffset.x = dp.x();
+            copyInfo.imageOffset.y = dp.y();
+            copyInfo.imageExtent.width = uint32_t(size.width());
+            copyInfo.imageExtent.height = uint32_t(size.height());
+            copyInfos->append(copyInfo);
+        }
+    } else {
+        qWarning("Invalid texture upload for %p layer=%d mip=%d", texD, layer, level);
+    }
+
+    if (src) {
+        memcpy(reinterpret_cast<char *>(mp) + *curOfs, src, size_t(copySizeBytes));
+        *curOfs += aligned(VkDeviceSize(imageSizeBytes), texbufAlign);
+    }
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 5344, as _ZN10QRhiVulkan21trackedRegisterBufferEP23QRhiPassResourceTrackerP9QVkBufferiNS0_12BufferAccessENS0_11BufferStageE
+inline void QRhiVulkan::trackedRegisterBuffer(QRhiPassResourceTracker *passResTracker,
+                                       QVkBuffer *bufD,
+                                       int slot,
+                                       QRhiPassResourceTracker::BufferAccess access,
+                                       QRhiPassResourceTracker::BufferStage stage)
+{
+    QVkBuffer::UsageState &u(bufD->usageState[slot]);
+    const VkAccessFlags newAccess = toVkAccess(access);
+    const VkPipelineStageFlags newStage = toVkPipelineStage(stage);
+    if (u.access == newAccess && u.stage == newStage) {
+        if (!accessIsWrite(newAccess))
+            return;
+    }
+    passResTracker->registerBuffer(bufD, slot, &access, &stage, toPassTrackerUsageState(u));
+    u.access = newAccess;
+    u.stage = newStage;
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 5362, as _ZN10QRhiVulkan22trackedRegisterTextureEP23QRhiPassResourceTrackerP10QVkTextureNS0_13TextureAccessENS0_12TextureStageE
+inline void QRhiVulkan::trackedRegisterTexture(QRhiPassResourceTracker *passResTracker,
+                                        QVkTexture *texD,
+                                        QRhiPassResourceTracker::TextureAccess access,
+                                        QRhiPassResourceTracker::TextureStage stage)
+{
+    QVkTexture::UsageState &u(texD->usageState);
+    const VkAccessFlags newAccess = toVkAccess(access);
+    const VkPipelineStageFlags newStage = toVkPipelineStage(stage);
+    const VkImageLayout newLayout = toVkLayout(access);
+    if (u.access == newAccess && u.stage == newStage && u.layout == newLayout) {
+        if (!accessIsWrite(newAccess))
+            return;
+    }
+    passResTracker->registerTexture(texD, &access, &stage, toPassTrackerUsageState(u));
+    u.layout = newLayout;
+    u.access = newAccess;
+    u.stage = newStage;
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 3242, as _ZN10QRhiVulkan27activateTextureRenderTargetEP16QVkCommandBufferP22QVkTextureRenderTarget
+inline void QRhiVulkan::activateTextureRenderTarget(QVkCommandBuffer *cbD, QVkTextureRenderTarget *rtD)
+{
+    if (!QRhiRenderTargetAttachmentTracker::isUpToDate<QVkTexture, QVkRenderBuffer>(rtD->description(), rtD->d.currentResIdList))
+        rtD->create();
+
+    rtD->lastActiveFrameSlot = currentFrameSlot;
+    rtD->d.rp->lastActiveFrameSlot = currentFrameSlot;
+    QRhiPassResourceTracker &passResTracker(cbD->passResTrackers[cbD->currentPassResTrackerIndex]);
+    for (auto it = rtD->m_desc.cbeginColorAttachments(), itEnd = rtD->m_desc.cendColorAttachments(); it != itEnd; ++it) {
+        QVkTexture *texD = QRHI_RES(QVkTexture, it->texture());
+        QVkTexture *resolveTexD = QRHI_RES(QVkTexture, it->resolveTexture());
+        QVkRenderBuffer *rbD = QRHI_RES(QVkRenderBuffer, it->renderBuffer());
+        if (texD) {
+            trackedRegisterTexture(&passResTracker, texD,
+                                   QRhiPassResourceTracker::TexColorOutput,
+                                   QRhiPassResourceTracker::TexColorOutputStage);
+            texD->lastActiveFrameSlot = currentFrameSlot;
+        } else if (rbD) {
+            // Won't register rbD->backingTexture because it cannot be used for
+            // anything in a renderpass, its use makes only sense in
+            // combination with a resolveTexture.
+            rbD->lastActiveFrameSlot = currentFrameSlot;
+        }
+        if (resolveTexD) {
+            trackedRegisterTexture(&passResTracker, resolveTexD,
+                                   QRhiPassResourceTracker::TexColorOutput,
+                                   QRhiPassResourceTracker::TexColorOutputStage);
+            resolveTexD->lastActiveFrameSlot = currentFrameSlot;
+        }
+    }
+    if (rtD->m_desc.depthStencilBuffer()) {
+        QVkRenderBuffer *rbD = QRHI_RES(QVkRenderBuffer, rtD->m_desc.depthStencilBuffer());
+        Q_ASSERT(rbD->m_type == QRhiRenderBuffer::DepthStencil);
+        // We specify no explicit VkSubpassDependency for an offscreen render
+        // target, meaning we need an explicit barrier for the depth-stencil
+        // buffer to avoid a write-after-write hazard (as the implicit one is
+        // not sufficient). Textures are taken care of by the resource tracking
+        // but that excludes the (content-wise) throwaway depth-stencil buffer.
+        depthStencilExplicitBarrier(cbD, rbD);
+        rbD->lastActiveFrameSlot = currentFrameSlot;
+    }
+    if (rtD->m_desc.depthTexture()) {
+        QVkTexture *depthTexD = QRHI_RES(QVkTexture, rtD->m_desc.depthTexture());
+        trackedRegisterTexture(&passResTracker, depthTexD,
+                               QRhiPassResourceTracker::TexDepthOutput,
+                               QRhiPassResourceTracker::TexDepthOutputStage);
+        depthTexD->lastActiveFrameSlot = currentFrameSlot;
+    }
+    if (rtD->m_desc.depthResolveTexture()) {
+        QVkTexture *depthResolveTexD = QRHI_RES(QVkTexture, rtD->m_desc.depthResolveTexture());
+        trackedRegisterTexture(&passResTracker, depthResolveTexD,
+                               QRhiPassResourceTracker::TexDepthResolveOutput,
+                               QRhiPassResourceTracker::TexColorOutputStage);
+        depthResolveTexD->lastActiveFrameSlot = currentFrameSlot;
+    }
+    if (rtD->m_desc.shadingRateMap()) {
+        QVkTexture *texD = QRHI_RES(QVkShadingRateMap, rtD->m_desc.shadingRateMap())->texture;
+        trackedRegisterTexture(&passResTracker, texD,
+                               QRhiPassResourceTracker::TexShadingRate,
+                               QRhiPassResourceTracker::TexColorOutputStage);
+        texD->lastActiveFrameSlot = currentFrameSlot;
+    }
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 6776, as _ZN10QRhiVulkan13setObjectNameEm12VkObjectTypeRK10QByteArrayi
+inline void QRhiVulkan::setObjectName(uint64_t object, VkObjectType type, const QByteArray &name, int slot)
+{
+#ifdef VK_EXT_debug_utils
+    if (!debugMarkers || !caps.debugUtils || name.isEmpty())
+        return;
+
+    VkDebugUtilsObjectNameInfoEXT nameInfo = {};
+    nameInfo.sType = VK_STRUCTURE_TYPE_DEBUG_UTILS_OBJECT_NAME_INFO_EXT;
+    nameInfo.objectType = type;
+    nameInfo.objectHandle = object;
+    QByteArray decoratedName = name;
+    if (slot >= 0) {
+        decoratedName += '/';
+        decoratedName += QByteArray::number(slot);
+    }
+    nameInfo.pObjectName = decoratedName.constData();
+    vkSetDebugUtilsObjectNameEXT(dev, &nameInfo);
+#else
+    Q_UNUSED(object);
+    Q_UNUSED(type);
+    Q_UNUSED(name);
+    Q_UNUSED(slot);
+#endif
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 3916, as _ZN10QRhiVulkan20trackedBufferBarrierEP16QVkCommandBufferP9QVkBufferijj
+inline void QRhiVulkan::trackedBufferBarrier(QVkCommandBuffer *cbD, QVkBuffer *bufD, int slot,
+                                      VkAccessFlags access, VkPipelineStageFlags stage)
+{
+    Q_ASSERT(cbD->recordingPass == QVkCommandBuffer::NoPass);
+    Q_ASSERT(access && stage);
+    QVkBuffer::UsageState &s(bufD->usageState[slot]);
+    if (!s.stage) {
+        s.access = access;
+        s.stage = stage;
+        return;
+    }
+
+    if (s.access == access && s.stage == stage) {
+        // No need to flood with unnecessary read-after-read barriers.
+        // Write-after-write is a different matter, however.
+        if (!accessIsWrite(access))
+            return;
+    }
+
+    VkBufferMemoryBarrier bufMemBarrier = {};
+    bufMemBarrier.sType = VK_STRUCTURE_TYPE_BUFFER_MEMORY_BARRIER;
+    bufMemBarrier.srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+    bufMemBarrier.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+    bufMemBarrier.srcAccessMask = s.access;
+    bufMemBarrier.dstAccessMask = access;
+    bufMemBarrier.buffer = bufD->buffers[slot];
+    bufMemBarrier.size = VK_WHOLE_SIZE;
+
+    QVkCommandBuffer::Command &cmd(cbD->commands.get());
+    cmd.cmd = QVkCommandBuffer::Command::BufferBarrier;
+    cmd.args.bufferBarrier.srcStageMask = s.stage;
+    cmd.args.bufferBarrier.dstStageMask = stage;
+    cmd.args.bufferBarrier.count = 1;
+    cmd.args.bufferBarrier.index = cbD->pools.bufferBarrier.size();
+    cbD->pools.bufferBarrier.append(bufMemBarrier);
+
+    s.access = access;
+    s.stage = stage;
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 3956, as _ZN10QRhiVulkan19trackedImageBarrierEP16QVkCommandBufferP10QVkTexture13VkImageLayoutjj
+inline void QRhiVulkan::trackedImageBarrier(QVkCommandBuffer *cbD, QVkTexture *texD,
+                                     VkImageLayout layout, VkAccessFlags access, VkPipelineStageFlags stage)
+{
+    Q_ASSERT(cbD->recordingPass == QVkCommandBuffer::NoPass);
+    Q_ASSERT(layout && access && stage);
+    QVkTexture::UsageState &s(texD->usageState);
+    if (s.access == access && s.stage == stage && s.layout == layout) {
+        if (!accessIsWrite(access))
+            return;
+    }
+
+    VkImageMemoryBarrier barrier = {};
+    barrier.sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER;
+    barrier.subresourceRange.aspectMask = aspectMaskForTextureFormat(texD->m_format);
+    barrier.subresourceRange.baseMipLevel = 0;
+    barrier.subresourceRange.levelCount = VK_REMAINING_MIP_LEVELS;
+    barrier.subresourceRange.baseArrayLayer = 0;
+    barrier.subresourceRange.layerCount = VK_REMAINING_ARRAY_LAYERS;
+    barrier.oldLayout = s.layout; // new textures have this set to PREINITIALIZED
+    barrier.newLayout = layout;
+    barrier.srcAccessMask = s.access; // may be 0 but that's fine
+    barrier.dstAccessMask = access;
+    barrier.image = texD->image;
+
+    VkPipelineStageFlags srcStage = s.stage;
+    // stage mask cannot be 0
+    if (!srcStage)
+        srcStage = VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT;
+
+    QVkCommandBuffer::Command &cmd(cbD->commands.get());
+    cmd.cmd = QVkCommandBuffer::Command::ImageBarrier;
+    cmd.args.imageBarrier.srcStageMask = srcStage;
+    cmd.args.imageBarrier.dstStageMask = stage;
+    cmd.args.imageBarrier.count = 1;
+    cmd.args.imageBarrier.index = cbD->pools.imageBarrier.size();
+    cbD->pools.imageBarrier.append(barrier);
+
+    s.layout = layout;
+    s.access = access;
+    s.stage = stage;
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 4028, as _ZN10QRhiVulkan18subresourceBarrierEP16QVkCommandBufferP9VkImage_T13VkImageLayoutS4_jjjjiiii
+inline void QRhiVulkan::subresourceBarrier(QVkCommandBuffer *cbD, VkImage image,
+                                    VkImageLayout oldLayout, VkImageLayout newLayout,
+                                    VkAccessFlags srcAccess, VkAccessFlags dstAccess,
+                                    VkPipelineStageFlags srcStage, VkPipelineStageFlags dstStage,
+                                    int startLayer, int layerCount,
+                                    int startLevel, int levelCount)
+{
+    Q_ASSERT(cbD->recordingPass == QVkCommandBuffer::NoPass);
+    VkImageMemoryBarrier barrier = {};
+    barrier.sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER;
+    barrier.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+    barrier.subresourceRange.baseMipLevel = uint32_t(startLevel);
+    barrier.subresourceRange.levelCount = uint32_t(levelCount);
+    barrier.subresourceRange.baseArrayLayer = uint32_t(startLayer);
+    barrier.subresourceRange.layerCount = uint32_t(layerCount);
+    barrier.oldLayout = oldLayout;
+    barrier.newLayout = newLayout;
+    barrier.srcAccessMask = srcAccess;
+    barrier.dstAccessMask = dstAccess;
+    barrier.image = image;
+
+    QVkCommandBuffer::Command &cmd(cbD->commands.get());
+    cmd.cmd = QVkCommandBuffer::Command::ImageBarrier;
+    cmd.args.imageBarrier.srcStageMask = srcStage;
+    cmd.args.imageBarrier.dstStageMask = dstStage;
+    cmd.args.imageBarrier.count = 1;
+    cmd.args.imageBarrier.index = cbD->pools.imageBarrier.size();
+    cbD->pools.imageBarrier.append(barrier);
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 4184, as _ZN10QRhiVulkan19printExtraErrorInfoE8VkResult
+inline void QRhiVulkan::printExtraErrorInfo(VkResult err)
+{
+    if (err == VK_ERROR_DEVICE_LOST)
+        printDeviceLossErrorInfo();
+    if (err == VK_ERROR_OUT_OF_DEVICE_MEMORY)
+        qWarning() << "Out of device memory, current allocator statistics are" << statistics();
+}
+
+//  -----------------------------------------------------------------------
+
+//  bool QRhiVulkan::create(QRhi::Flags flags)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN10QRhiVulkan6createE6QFlagsIN4QRhi4FlagEE(
+    QRhiVulkan *self,
+    int flags) {
+  return self->create(QFlags<QRhi::Flag>::fromInt(flags));
+}
+
+//  void QRhiVulkan::destroy()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan7destroyEv(QRhiVulkan *self) {
+  self->destroy();
+}
+
+//  QRhi::AdapterList
+//      QRhiVulkan::enumerateAdaptersBeforeCreate(QRhiNativeHandles
+//      *nativeHandles) const
+extern "C" Q_DECL_EXPORT
+QList<QRhiAdapter *> *ritual_ZNK10QRhiVulkan29enumerateAdaptersBeforeCreateEP17QRhiNativeHandles(
+    const QRhiVulkan *self,
+    QRhiNativeHandles *nativeHandles) {
+  return new QList<QRhiAdapter *>(
+      self->enumerateAdaptersBeforeCreate(
+          nativeHandles));
+}
+
+//  QRhi::FrameOpResult QRhiVulkan::endFrame(QRhiSwapChain *swapChain,
+//      QRhi::EndFrameFlags flags)
+extern "C" Q_DECL_EXPORT
+QRhi::FrameOpResult ritual_ZN10QRhiVulkan8endFrameEP13QRhiSwapChain6QFlagsIN4QRhi12EndFrameFlagEE(
+    QRhiVulkan *self,
+    QRhiSwapChain *swapChain,
+    int flags) {
+  return self->endFrame(
+      swapChain,
+      QFlags<QRhi::EndFrameFlag>::fromInt(flags));
+}
+
+//  QRhi::FrameOpResult QRhiVulkan::endOffscreenFrame(QRhi::EndFrameFlags
+//      flags)
+extern "C" Q_DECL_EXPORT
+QRhi::FrameOpResult ritual_ZN10QRhiVulkan17endOffscreenFrameE6QFlagsIN4QRhi12EndFrameFlagEE(
+    QRhiVulkan *self,
+    int flags) {
+  return self->endOffscreenFrame(QFlags<QRhi::EndFrameFlag>::fromInt(flags));
+}
+
+//  QRhi::FrameOpResult QRhiVulkan::finish()
+extern "C" Q_DECL_EXPORT
+QRhi::FrameOpResult ritual_ZN10QRhiVulkan6finishEv(QRhiVulkan *self) {
+  return self->finish();
+}
+
+//  void QRhiVulkan::setGraphicsPipeline(QRhiCommandBuffer *cb,
+//      QRhiGraphicsPipeline *ps)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan19setGraphicsPipelineEP17QRhiCommandBufferP20QRhiGraphicsPipeline(
+    QRhiVulkan *self,
+    QRhiCommandBuffer *cb,
+    QRhiGraphicsPipeline *ps) {
+  self->setGraphicsPipeline(cb, ps);
+}
+
+//  void QRhiVulkan::setViewport(QRhiCommandBuffer *cb, const QRhiViewport
+//      &viewport)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan11setViewportEP17QRhiCommandBufferRK12QRhiViewport(
+    QRhiVulkan *self,
+    QRhiCommandBuffer *cb,
+    const QRhiViewport *viewport) {
+  self->setViewport(cb, *viewport);
+}
+
+//  void QRhiVulkan::setScissor(QRhiCommandBuffer *cb, const QRhiScissor
+//      &scissor)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan10setScissorEP17QRhiCommandBufferRK11QRhiScissor(
+    QRhiVulkan *self,
+    QRhiCommandBuffer *cb,
+    const QRhiScissor *scissor) {
+  self->setScissor(cb, *scissor);
+}
+
+//  void QRhiVulkan::setBlendConstants(QRhiCommandBuffer *cb, const QColor
+//      &c)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan17setBlendConstantsEP17QRhiCommandBufferRK6QColor(
+    QRhiVulkan *self,
+    QRhiCommandBuffer *cb,
+    const QColor *c) {
+  self->setBlendConstants(cb, *c);
+}
+
+//  void QRhiVulkan::setStencilRef(QRhiCommandBuffer *cb, quint32 refValue)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan13setStencilRefEP17QRhiCommandBufferj(
+    QRhiVulkan *self,
+    QRhiCommandBuffer *cb,
+    quint32 refValue) {
+  self->setStencilRef(cb, refValue);
+}
+
+//  void QRhiVulkan::draw(QRhiCommandBuffer *cb, quint32 vertexCount, quint32
+//      instanceCount, quint32 firstVertex, quint32 firstInstance)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan4drawEP17QRhiCommandBufferjjjj(
+    QRhiVulkan *self,
+    QRhiCommandBuffer *cb,
+    quint32 vertexCount,
+    quint32 instanceCount,
+    quint32 firstVertex,
+    quint32 firstInstance) {
+  self->draw(cb, vertexCount, instanceCount, firstVertex, firstInstance);
+}
+
+//  void QRhiVulkan::drawIndexed(QRhiCommandBuffer *cb, quint32 indexCount,
+//      quint32 instanceCount, quint32 firstIndex, qint32 vertexOffset,
+//      quint32 firstInstance)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan11drawIndexedEP17QRhiCommandBufferjjjij(
+    QRhiVulkan *self,
+    QRhiCommandBuffer *cb,
+    quint32 indexCount,
+    quint32 instanceCount,
+    quint32 firstIndex,
+    qint32 vertexOffset,
+    quint32 firstInstance) {
+  self->drawIndexed(
+      cb,
+      indexCount,
+      instanceCount,
+      firstIndex,
+      vertexOffset,
+      firstInstance);
+}
+
+//  void QRhiVulkan::drawIndirect(QRhiCommandBuffer *cb, QRhiBuffer
+//      *indirectBuffer, quint32 indirectBufferOffset, quint32 drawCount,
+//      quint32 stride)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan12drawIndirectEP17QRhiCommandBufferP10QRhiBufferjjj(
+    QRhiVulkan *self,
+    QRhiCommandBuffer *cb,
+    QRhiBuffer *indirectBuffer,
+    quint32 indirectBufferOffset,
+    quint32 drawCount,
+    quint32 stride) {
+  self->drawIndirect(
+      cb,
+      indirectBuffer,
+      indirectBufferOffset,
+      drawCount,
+      stride);
+}
+
+//  void QRhiVulkan::drawIndexedIndirect(QRhiCommandBuffer *cb, QRhiBuffer
+//      *indirectBuffer, quint32 indirectBufferOffset, quint32 drawCount,
+//      quint32 stride)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan19drawIndexedIndirectEP17QRhiCommandBufferP10QRhiBufferjjj(
+    QRhiVulkan *self,
+    QRhiCommandBuffer *cb,
+    QRhiBuffer *indirectBuffer,
+    quint32 indirectBufferOffset,
+    quint32 drawCount,
+    quint32 stride) {
+  self->drawIndexedIndirect(
+      cb,
+      indirectBuffer,
+      indirectBufferOffset,
+      drawCount,
+      stride);
+}
+
+//  void QRhiVulkan::setComputePipeline(QRhiCommandBuffer *cb,
+//      QRhiComputePipeline *ps)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan18setComputePipelineEP17QRhiCommandBufferP19QRhiComputePipeline(
+    QRhiVulkan *self,
+    QRhiCommandBuffer *cb,
+    QRhiComputePipeline *ps) {
+  self->setComputePipeline(cb, ps);
+}
+
+//  void QRhiVulkan::dispatch(QRhiCommandBuffer *cb, int x, int y, int z)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan8dispatchEP17QRhiCommandBufferiii(
+    QRhiVulkan *self,
+    QRhiCommandBuffer *cb,
+    int x,
+    int y,
+    int z) {
+  self->dispatch(cb, x, y, z);
+}
+
+//  void QRhiVulkan::beginExternal(QRhiCommandBuffer *cb)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan13beginExternalEP17QRhiCommandBuffer(
+    QRhiVulkan *self,
+    QRhiCommandBuffer *cb) {
+  self->beginExternal(cb);
+}
+
+//  void QRhiVulkan::endExternal(QRhiCommandBuffer *cb)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan11endExternalEP17QRhiCommandBuffer(
+    QRhiVulkan *self,
+    QRhiCommandBuffer *cb) {
+  self->endExternal(cb);
+}
+
+//  QList<int> QRhiVulkan::supportedSampleCounts() const
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_ZNK10QRhiVulkan21supportedSampleCountsEv(
+    const QRhiVulkan *self) {
+  return new QList<int>(self->supportedSampleCounts());
+}
+
+//  QList<QSize> QRhiVulkan::supportedShadingRates(int sampleCount) const
+extern "C" Q_DECL_EXPORT
+QList<QSize> *ritual_ZNK10QRhiVulkan21supportedShadingRatesEi(
+    const QRhiVulkan *self,
+    int sampleCount) {
+  return new QList<QSize>(self->supportedShadingRates(sampleCount));
+}
+
+//  bool QRhiVulkan::isTextureFormatSupported(QRhiTexture::Format format,
+//      QRhiTexture::Flags flags) const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK10QRhiVulkan24isTextureFormatSupportedEN11QRhiTexture6FormatE6QFlagsINS0_4FlagEE(
+    const QRhiVulkan *self,
+    QRhiTexture::Format format,
+    int flags) {
+  return self->isTextureFormatSupported(
+      format,
+      QFlags<QRhiTexture::Flag>::fromInt(flags));
+}
+
+//  QRhiStats QRhiVulkan::statistics()
+extern "C" Q_DECL_EXPORT
+QRhiStats *ritual_ZN10QRhiVulkan10statisticsEv(QRhiVulkan *self) {
+  return new QRhiStats(self->statistics());
+}
+
+//  QByteArray QRhiVulkan::pipelineCacheData()
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_ZN10QRhiVulkan17pipelineCacheDataEv(QRhiVulkan *self) {
+  return new QByteArray(self->pipelineCacheData());
+}
+
+//  void QRhiVulkan::setPipelineCacheData(const QByteArray &data)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan20setPipelineCacheDataERK10QByteArray(
+    QRhiVulkan *self,
+    const QByteArray *data) {
+  self->setPipelineCacheData(*data);
+}
+
+//  void QRhiVulkan::trackedRegisterBuffer(QRhiPassResourceTracker
+//      *passResTracker, QVkBuffer *bufD, int slot,
+//      QRhiPassResourceTracker::BufferAccess access,
+//      QRhiPassResourceTracker::BufferStage stage)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan21trackedRegisterBufferEP23QRhiPassResourceTrackerP9QVkBufferiNS0_12BufferAccessENS0_11BufferStageE(
+    QRhiVulkan *self,
+    QRhiPassResourceTracker *passResTracker,
+    QVkBuffer *bufD,
+    int slot,
+    QRhiPassResourceTracker::BufferAccess access,
+    QRhiPassResourceTracker::BufferStage stage) {
+  self->trackedRegisterBuffer(passResTracker, bufD, slot, access, stage);
+}
+
+//  void QRhiVulkan::trackedRegisterTexture(QRhiPassResourceTracker
+//      *passResTracker, QVkTexture *texD,
+//      QRhiPassResourceTracker::TextureAccess access,
+//      QRhiPassResourceTracker::TextureStage stage)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan22trackedRegisterTextureEP23QRhiPassResourceTrackerP10QVkTextureNS0_13TextureAccessENS0_12TextureStageE(
+    QRhiVulkan *self,
+    QRhiPassResourceTracker *passResTracker,
+    QVkTexture *texD,
+    QRhiPassResourceTracker::TextureAccess access,
+    QRhiPassResourceTracker::TextureStage stage) {
+  self->trackedRegisterTexture(passResTracker, texD, access, stage);
+}
+
+//  void QRhiVulkan::activateTextureRenderTarget(QVkCommandBuffer *cbD,
+//      QVkTextureRenderTarget *rtD)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan27activateTextureRenderTargetEP16QVkCommandBufferP22QVkTextureRenderTarget(
+    QRhiVulkan *self,
+    QVkCommandBuffer *cbD,
+    QVkTextureRenderTarget *rtD) {
+  self->activateTextureRenderTarget(cbD, rtD);
+}
+
+//  void QRhiVulkan::trackedBufferBarrier(QVkCommandBuffer *cbD, QVkBuffer
+//      *bufD, int slot, VkAccessFlags access, VkPipelineStageFlags stage)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan20trackedBufferBarrierEP16QVkCommandBufferP9QVkBufferijj(
+    QRhiVulkan *self,
+    QVkCommandBuffer *cbD,
+    QVkBuffer *bufD,
+    int slot,
+    VkAccessFlags access,
+    VkPipelineStageFlags stage) {
+  self->trackedBufferBarrier(cbD, bufD, slot, access, stage);
+}
+
+//  QRhiShadingRateMap *QRhiVulkan::createShadingRateMap()
+extern "C" Q_DECL_EXPORT
+QRhiShadingRateMap *ritual_own_ZN10QRhiVulkan20createShadingRateMapEv(
+    QRhiVulkan *self) {
+  return self->QRhiVulkan::createShadingRateMap();
+}
+
+#endif  // QT_CONFIG(vulkan)
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)

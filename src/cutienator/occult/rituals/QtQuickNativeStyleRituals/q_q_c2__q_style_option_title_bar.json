@@ -25,6 +25,10 @@
     ],
     "ritual_set_4QQC220QStyleOptionTitleBar13titleBarFlags": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_ZN4QQC220QStyleOptionTitleBarC1Ev": ["address"],
+    "ritual_ZN4QQC220QStyleOptionTitleBarC1ERKS0_": ["address", "address"],
+    "ritual_ZN4QQC220QStyleOptionTitleBarC1Ei": ["address", "int"],
+    "ritual_ZN4QQC220QStyleOptionTitleBarD1Ev": ["nothing", "address"]
   }
 }

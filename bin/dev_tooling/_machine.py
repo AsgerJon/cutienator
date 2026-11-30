@@ -74,9 +74,12 @@ class Machine:
   #  What 'clang++' is told on each system beside what it is told on
   #  every one. Qt's headers insist on '-fPIC' where there is such a
   #  thing; on Windows 'clang++' is told to compile as MinGW does.
+  #  '-DQT_NO_DEBUG' on every system, as Qt's release is built: without
+  #  it Qt's headers say QT_DEBUG, and some classes hold other members
+  #  than Qt's library has, as cutienator's 'Summon' says.
   __compiler_flags__ = dict(
-      Linux=('-fPIC',), Darwin=('-fPIC',),
-      Windows=('--target=x86_64-w64-windows-gnu',),
+      Linux=('-fPIC', '-DQT_NO_DEBUG'), Darwin=('-fPIC', '-DQT_NO_DEBUG'),
+      Windows=('--target=x86_64-w64-windows-gnu', '-DQT_NO_DEBUG'),
   )  # type: Dict[str, Words]
 
   #  The program that turns the compiler's own name of a function back
@@ -140,7 +143,7 @@ class Machine:
   @classmethod
   def getCompilerFlags(cls) -> Words:
     """Gives what 'clang++' is told on the system beside what it is told
-    on every one, as ('-fPIC',) on Linux."""
+    on every one, as ('-fPIC', '-DQT_NO_DEBUG') on Linux."""
     return cls.__compiler_flags__[cls.getSystemName()]
 
   @classmethod

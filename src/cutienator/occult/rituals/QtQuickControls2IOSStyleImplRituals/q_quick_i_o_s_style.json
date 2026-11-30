@@ -6,6 +6,7 @@
   ],
   "sigils": {
     "ritual_ZNK14QQuickIOSStyle10metaObjectEv": ["address", "address"],
-    "ritual_ZN14QQuickIOSStyleD1Ev": ["nothing", "address"]
+    "ritual_ZN14QQuickIOSStyleD1Ev": ["nothing", "address"],
+    "ritual_take_QQuickIOSStyle": ["bool", "address", "chars", "address"]
   }
 }

@@ -114,3 +114,28 @@ void ritual_set_27QQuickVectorImageAnimations8m_paused(
     bool value) {
   self->m_paused = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  void QQuickVectorImageAnimations::loopsChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN27QQuickVectorImageAnimations12loopsChangedEv(
+    QQuickVectorImageAnimations *self) {
+  self->loopsChanged();
+}
+
+//  void QQuickVectorImageAnimations::enabledChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN27QQuickVectorImageAnimations14enabledChangedEv(
+    QQuickVectorImageAnimations *self) {
+  self->enabledChanged();
+}
+
+//  void QQuickVectorImageAnimations::pausedChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN27QQuickVectorImageAnimations13pausedChangedEv(
+    QQuickVectorImageAnimations *self) {
+  self->pausedChanged();
+}

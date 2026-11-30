@@ -1,17 +1,49 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCharts/6.12.0/QtCharts/private/chartconfig_p.h, Qt 6.12.0.
-//  Edited by hand on 2026-11-25: the whole file stands under
-//  '!defined(Q_OS_WIN)'. Qt's header defines the static member
-//  'ChartConfig::m_instance' of its exported class in the header itself,
-//  which outside QtCharts on Windows is a definition of a member imported
-//  from a DLL, and no compiler takes it: the header is broken on Qt's side
-//  there. Kept as it is when the generator runs again.
+//  Edited by hand on 2026-11-25, again on 2026-11-30: Qt's header
+//  defines the static member 'ChartConfig::m_instance' of its exported
+//  class in the header itself, which outside QtCharts on Windows is a
+//  definition of a member imported from a DLL, and no compiler takes it.
+//  On Windows this file therefore declares the class as Qt's header does,
+//  without that line, and the rituals reach Qt's own exported members.
+//  Kept as it is when the generator runs again.
 #include <QtCharts/6.12.0/QtCharts/private/qchartglobal_p.h>
-#if !defined(Q_OS_WIN)
 #include <QtCharts/QtCharts>
+#if defined(Q_OS_WIN)
+//  Qt's own declaration of the class, from
+//  QtCharts/6.12.0/QtCharts/private/chartconfig_p.h, without its line
+//  'ChartConfig *ChartConfig::m_instance = 0;': there the class is
+//  imported from Qt's library, and its static member, which that
+//  library exports, is not to be defined again.
+//  Copyright (C) The Qt Company Ltd. It stays under the license of the
+//  file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR GPL-3.0-only
+QT_BEGIN_NAMESPACE
+
+class Q_CHARTS_EXPORT ChartConfig
+{
+private:
+    ChartConfig() {
+        m_instance = this;
+    }
+public:
+    static ChartConfig *instance() {
+        if (!m_instance) {
+            m_instance = new ChartConfig();
+        }
+        return m_instance;
+    }
+
+private:
+    static ChartConfig *m_instance;
+};
+
+QT_END_NAMESPACE
+#else
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCharts/6.12.0/QtCharts/private/chartconfig_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#endif  // defined(Q_OS_WIN)
 
 //  ChartConfig::ChartConfig()
 extern "C" Q_DECL_EXPORT
@@ -30,8 +62,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11ChartConfigD1Ev(ChartConfig *self) {
   delete self;
 }
-
-#endif  // !defined(Q_OS_WIN)
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
 //  what the compiler writes itself, data members, lists, and lists

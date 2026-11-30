@@ -26,6 +26,12 @@
     ],
     "ritual_set_9Qt3DInput5Input18AxisAccumulatorJob4m_dt": [
       "nothing", "address", "float"
+    ],
+    "ritual_ZN9Qt3DInput5Input18AxisAccumulatorJobC1EPNS0_22AxisAccumulatorManagerEPNS0_11AxisManagerE": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZN9Qt3DInput5Input18AxisAccumulatorJob3runEv": [
+      "nothing", "address"
     ]
   }
 }

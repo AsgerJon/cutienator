@@ -1,11 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtSpatialAudio/6.12.0/QtSpatialAudio/private/qaudioengine_threaded_p.h,
-//  Qt 6.12.0.
-//  Edited by hand on 2026-11-26: the class QAudioOutputStream, taken from
-//  Qt's qaudioengine_threaded.cpp, no longer stands under
+//  Qt 6.12.0. Edited by hand on 2026-11-26: the class QAudioOutputStream,
+//  taken from Qt's qaudioengine_threaded.cpp, no longer stands under
 //  'defined(Q_OS_LINUX)', which Qt does not write there: Qt defines it on
 //  every system, and the code taken for its functions, which stands on every
-//  system here, needs it whole. Kept as it is when the generator runs again.
+//  system here, needs it whole. Edited by hand on 2026-11-30: the class
+//  QAmbisonicDecoderFilter taken from Qt's qambisonicdecoder.cpp no longer
+//  stands under 'defined(Q_PROCESSOR_X86_64)', which Qt does not write
+//  there: Qt defines it on every processor (Apple silicon refused the
+//  decoder's destructor without it). Kept as it is when the generator runs
+//  again.
 #include <QtSpatialAudio/6.12.0/QtSpatialAudio/private/qtspatialaudioglobal_p.h>
 #include <QtSpatialAudio/QtSpatialAudio>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -92,7 +96,6 @@ constexpr float reverb_x_1[] = {
 };
 
 //  from ../qtmultimedia/src/spatialaudio/qambisonicdecoder.cpp, line 82, as local:qambisonicdecoder.cpp:QAmbisonicDecoderFilter
-#if defined(Q_PROCESSOR_X86_64)
 class QAmbisonicDecoderFilter
 {
 public:
@@ -153,7 +156,6 @@ private:
     double s1_lf = 0.0, s2_lf = 0.0;
     double s1_hf = 0.0, s2_hf = 0.0;
 };
-#endif  // defined(Q_PROCESSOR_X86_64)
 
 //  from ../qtmultimedia/src/spatialaudio/qambisonicdecoder.cpp, line 145, as local:qambisonicdecoder.cpp:inputChannelsForAmbisonicOrder
 namespace {
@@ -436,4 +438,16 @@ void ritual_set_20QAudioEngineThreaded8m_device(
     QAudioEngineThreaded *self,
     const QAudioDevice *value) {
   self->m_device = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  void QAudioEngineThreaded::setPaused(bool paused)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QAudioEngineThreaded9setPausedEb(
+    QAudioEngineThreaded *self,
+    bool paused) {
+  self->setPaused(paused);
 }

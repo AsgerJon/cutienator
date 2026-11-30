@@ -24,6 +24,33 @@
     ],
     "ritual_own_ZN10QtTaskTree17QTcpSocketWrapper5eventEP6QEvent": [
       "bool", "address", "address"
+    ],
+    "ritual_ZN10QtTaskTree17QTcpSocketWrapperC1EP7QObject": [
+      "address", "address"
+    ],
+    "ritual_ZN10QtTaskTree17QTcpSocketWrapper10setAddressERK12QHostAddress": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10QtTaskTree17QTcpSocketWrapper7setPortEt": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_ZN10QtTaskTree17QTcpSocketWrapper7setDataERK10QByteArray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK10QtTaskTree17QTcpSocketWrapper6socketEv": [
+      "address", "address"
+    ],
+    "ritual_ZN10QtTaskTree17QTcpSocketWrapper5startEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN10QtTaskTree17QTcpSocketWrapper7startedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN10QtTaskTree17QTcpSocketWrapper4doneENS_10DoneResultE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN10QtTaskTree17QTcpSocketWrapper5eventEP6QEvent": [
+      "bool", "address", "address"
     ]
   }
 }

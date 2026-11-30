@@ -257,6 +257,18 @@
     ],
     "ritual_take_QtVirtualKeyboard_Settings": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZNK17QtVirtualKeyboard8Settings16availableLocalesEv": [
+      "address", "address"
+    ],
+    "ritual_ZN17QtVirtualKeyboard8Settings19setAvailableLocalesERK5QListI7QStringE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK17QtVirtualKeyboard8Settings13activeLocalesEv": [
+      "address", "address"
+    ],
+    "ritual_ZN17QtVirtualKeyboard8Settings16setActiveLocalesERK5QListI7QStringE": [
+      "nothing", "address", "address"
     ]
   }
 }

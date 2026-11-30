@@ -1,8 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitreader_p.h, Qt
 //  6.12.0. Edited by hand on 2026-11-25: the ritual of
-//  typeAsControlType() is taken out, for Qt's library does not offer
-//  it (it is declared and defined only in a debug build of Qt).
+//  typeAsControlType() was taken out, for Qt's library does not offer
+//  it (it is declared and defined only in a debug build of Qt). Edited
+//  by hand on 2026-11-30: the ritual is written again, doing what Qt's
+//  one-line body does on the object, with its row.
 //  Kept as it is when the generator runs again.
 #include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitglobal_p.h>
 #include <QtLabsStyleKit/QtLabsStyleKit>
@@ -263,6 +265,17 @@ extern "C" Q_DECL_EXPORT
 QQStyleKitExtendableControlType ritual_ZNK16QQStyleKitReader11controlTypeEv(
     const QQStyleKitReader *self) {
   return self->controlType();
+}
+
+//  ControlType QQStyleKitReader::typeAsControlType() const
+//  Qt declares and defines it only in a debug build (QT_DEBUG), so a
+//  release build of Qt has no such member; the ritual does what its body,
+//  from qtdeclarative/src/labs/stylekit/qqstylekitreader.cpp, line 647,
+//  does: 'return ControlType(m_type);'.
+extern "C" Q_DECL_EXPORT
+int ritual_ZNK16QQStyleKitReader17typeAsControlTypeEv(
+    const QQStyleKitReader *self) {
+  return int(QQStyleKitReader::ControlType(self->m_type));
 }
 
 //  void QQStyleKitReader::setControlType(QQStyleKitExtendableControlType
@@ -838,4 +851,84 @@ void ritual_set_16QQStyleKitReader18m_trackedDelegates(
     QQStyleKitReader *self,
     int value) {
   self->m_trackedDelegates = QFlags<QQSK::Delegate>::fromInt(value);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  void QQStyleKitReader::controlTypeChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQStyleKitReader18controlTypeChangedEv(
+    QQStyleKitReader *self) {
+  self->controlTypeChanged();
+}
+
+//  void QQStyleKitReader::customTypeChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQStyleKitReader17customTypeChangedEv(
+    QQStyleKitReader *self) {
+  self->customTypeChanged();
+}
+
+//  void QQStyleKitReader::propertiesChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQStyleKitReader17propertiesChangedEv(
+    QQStyleKitReader *self) {
+  self->propertiesChanged();
+}
+
+//  void QQStyleKitReader::enabledChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQStyleKitReader14enabledChangedEv(QQStyleKitReader *self) {
+  self->enabledChanged();
+}
+
+//  void QQStyleKitReader::focusedChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQStyleKitReader14focusedChangedEv(QQStyleKitReader *self) {
+  self->focusedChanged();
+}
+
+//  void QQStyleKitReader::checkedChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQStyleKitReader14checkedChangedEv(QQStyleKitReader *self) {
+  self->checkedChanged();
+}
+
+//  void QQStyleKitReader::hoveredChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQStyleKitReader14hoveredChangedEv(QQStyleKitReader *self) {
+  self->hoveredChanged();
+}
+
+//  void QQStyleKitReader::pressedChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQStyleKitReader14pressedChangedEv(QQStyleKitReader *self) {
+  self->pressedChanged();
+}
+
+//  void QQStyleKitReader::paletteChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQStyleKitReader14paletteChangedEv(QQStyleKitReader *self) {
+  self->paletteChanged();
+}
+
+//  void QQStyleKitReader::verticalChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQStyleKitReader15verticalChangedEv(QQStyleKitReader *self) {
+  self->verticalChanged();
+}
+
+//  void QQStyleKitReader::highlightedChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQStyleKitReader18highlightedChangedEv(
+    QQStyleKitReader *self) {
+  self->highlightedChanged();
+}
+
+//  void QQStyleKitReader::fontChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQStyleKitReader11fontChangedEv(QQStyleKitReader *self) {
+  self->fontChanged();
 }

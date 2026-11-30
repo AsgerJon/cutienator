@@ -192,11 +192,26 @@ class MacOS(System):
     """
     #  A ritual file of Objective-C++ calls Apple's own frameworks and
     #  the runtime of Objective-C, which no Qt shared object offers for
-    #  it.
+    #  it. Code taken from Qt's source for macOS calls some more:
+    #  Security, as 'getProxyAuth' of qnetworkaccessmanager.cpp does,
+    #  and CoreServices, whose FSEvents qfilesystemwatcher_fsevents.mm
+    #  uses.
     apple = (
         '-framework', 'Foundation', '-framework', 'AppKit',
-        '-framework', 'Metal', '-framework', 'QuartzCore', '-lobjc')
+        '-framework', 'Metal', '-framework', 'QuartzCore',
+        '-framework', 'Security', '-framework', 'CoreServices', '-lobjc')
     return ('-Wl,-rpath,%s' % qtFolder, *apple)
+
+  def readOutsideLibraries(self, qtFile: str) -> Paths:
+    """
+    Gives none. Qt's own build for macOS calls into no library outside
+    Qt but Apple's own frameworks, of which 'getLinkerFlags' names those
+    code taken from Qt's source calls so far: it is built without
+    ICU, zstd and Brotli, whose switches its 'qtcore-config.h' and
+    'qtnetwork-config.h' set to -1 (seen in Qt 6.12.0), and the code
+    taken from Qt's source that calls them stands under those switches.
+    """
+    return ()
 
   def prepareOpening(self, *qtFiles: str) -> None:
     """

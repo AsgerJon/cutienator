@@ -83,6 +83,10 @@
     ],
     "ritual_set_4QQC220QStyleOptionViewItem15backgroundBrush": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN4QQC220QStyleOptionViewItemC1Ev": ["address"],
+    "ritual_ZN4QQC220QStyleOptionViewItemC1ERKS0_": ["address", "address"],
+    "ritual_ZN4QQC220QStyleOptionViewItemC1Ei": ["address", "int"],
+    "ritual_ZN4QQC220QStyleOptionViewItemD1Ev": ["nothing", "address"]
   }
 }

@@ -1983,3 +1983,31 @@ void ritual_set_13PointRenderer12m_tapHandler(
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area) || QT_CONFIG(graphs_2d_line) || QT_CONFIG(graphs_2d_scatter) || QT_CONFIG(graphs_2d_spline))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area) || QT_CONFIG(graphs_2d_line) || QT_CONFIG(graphs_2d_scatter) || QT_CONFIG(graphs_2d_spline))
+
+#if QT_CONFIG(graphs_2d_high_performance_backend)
+//  void PointRenderer::paintSnapshot(const PaintSnapshot &snapshot,
+//      QCanvasPainter *p)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13PointRenderer13paintSnapshotERK5QListINS_14PointPaintDataEEP14QCanvasPainter(
+    const QList<PointRenderer::PointPaintData> *snapshot,
+    QCanvasPainter *p) {
+  PointRenderer::paintSnapshot(*snapshot, p);
+}
+#endif  // QT_CONFIG(graphs_2d_high_performance_backend)
+
+#if QT_CONFIG(graphs_2d_high_performance_backend)
+//  QList<PointPaintData> PointRenderer::paintSnapshot() const
+extern "C" Q_DECL_EXPORT
+QList<PointRenderer::PointPaintData> *ritual_ZNK13PointRenderer13paintSnapshotEv(
+    const PointRenderer *self) {
+  return new QList<PointRenderer::PointPaintData>(self->paintSnapshot());
+}
+#endif  // QT_CONFIG(graphs_2d_high_performance_backend)
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area) || QT_CONFIG(graphs_2d_line) || QT_CONFIG(graphs_2d_scatter) || QT_CONFIG(graphs_2d_spline))

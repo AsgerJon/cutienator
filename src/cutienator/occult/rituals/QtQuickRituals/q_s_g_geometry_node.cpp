@@ -205,3 +205,69 @@ void ritual_set_15QSGGeometryNode9m_opacity(
     qreal value) {
   self->m_opacity = value;
 }
+
+//  Added by hand on 2026-11-30: the rituals of QHash<int, QSGGeometryNode
+//  *>, which the cute class calls; written as the generator writes those of
+//  other maps.
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<int, QSGGeometryNode *>: QHash<int, QSGGeometryNode *>()
+extern "C" Q_DECL_EXPORT
+QHash<int, QSGGeometryNode *> *ritual_map_make_QHash_int_QSGGeometryNode_ptr() {
+  return new QHash<int, QSGGeometryNode *>();
+}
+
+//  QHash<int, QSGGeometryNode *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_int_QSGGeometryNode_ptr(
+    QHash<int, QSGGeometryNode *> *self,
+    int key,
+    QSGGeometryNode *value) {
+  self->insert(key, value);
+}
+
+//  QHash<int, QSGGeometryNode *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_int_QSGGeometryNode_ptr(
+    const QHash<int, QSGGeometryNode *> *self) {
+  return self->size();
+}
+
+//  QHash<int, QSGGeometryNode *>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QHash_int_QSGGeometryNode_ptr(
+    const QHash<int, QSGGeometryNode *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<int, QSGGeometryNode *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QSGGeometryNode *ritual_map_value_QHash_int_QSGGeometryNode_ptr(
+    const QHash<int, QSGGeometryNode *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<int, QSGGeometryNode *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_int_QSGGeometryNode_ptr(
+    const QHash<int, QSGGeometryNode *> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QHash<int, QSGGeometryNode *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QSGGeometryNode *ritual_map_get_QHash_int_QSGGeometryNode_ptr(
+    const QHash<int, QSGGeometryNode *> *self,
+    int key) {
+  return self->value(key);
+}
+
+//  QHash<int, QSGGeometryNode *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_int_QSGGeometryNode_ptr(QHash<int, QSGGeometryNode *> *self) {
+  delete self;
+}

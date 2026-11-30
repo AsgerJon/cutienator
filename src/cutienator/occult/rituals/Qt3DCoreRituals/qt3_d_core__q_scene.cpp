@@ -203,3 +203,27 @@ Qt3DCore::QNode *ritual_own_ZNK8Qt3DCore6QScene10lookupNodeENS_7QNodeIdE(
     const Qt3DCore::QNodeId *id) {
   return self->Qt3DCore::QScene::lookupNode(*id);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#include <Qt3DCore/qnode.h>
+#include <QtCore/qlist.h>
+
+//  QList<QNode *> Qt3DCore::QScene::lookupNodes(const QList<QNodeId> &ids)
+//      const
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNode *> *ritual_ZNK8Qt3DCore6QScene11lookupNodesERK5QListINS_7QNodeIdEE(
+    const Qt3DCore::QScene *self,
+    const QList<Qt3DCore::QNodeId> *ids) {
+  return new QList<Qt3DCore::QNode *>(self->lookupNodes(*ids));
+}
+
+//  QList<QNodeId> Qt3DCore::QScene::entitiesForComponent(QNodeId id) const
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_ZNK8Qt3DCore6QScene20entitiesForComponentENS_7QNodeIdE(
+    const Qt3DCore::QScene *self,
+    const Qt3DCore::QNodeId *id) {
+  return new QList<Qt3DCore::QNodeId>(self->entitiesForComponent(*id));
+}

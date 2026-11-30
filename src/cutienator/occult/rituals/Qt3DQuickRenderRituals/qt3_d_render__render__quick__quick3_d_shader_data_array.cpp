@@ -217,3 +217,18 @@ bool ritual_take_Qt3DRender_Render_Quick_Quick3DShaderDataArray(
     void *call) {
   return static_cast<CuteQt3DRender_Render_Quick_Quick3DShaderDataArray *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#include <Qt3DRender/qshaderdata.h>
+#include <QtCore/qlist.h>
+
+//  QList<QShaderData *>
+//      Qt3DRender::Render::Quick::Quick3DShaderDataArray::values() const
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QShaderData *> *ritual_ZNK10Qt3DRender6Render5Quick22Quick3DShaderDataArray6valuesEv(
+    const Qt3DRender::Render::Quick::Quick3DShaderDataArray *self) {
+  return new QList<Qt3DRender::QShaderData *>(self->values());
+}

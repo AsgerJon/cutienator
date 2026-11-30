@@ -69,7 +69,12 @@ class TestOccultMacOS(BaseTest):
     self.assertEqual(MacOS().getLinkerFlags('/qt/lib'), (
         '-Wl,-rpath,/qt/lib', '-framework', 'Foundation', '-framework',
         'AppKit', '-framework', 'Metal', '-framework', 'QuartzCore',
-        '-lobjc'))
+        '-framework', 'Security', '-framework', 'CoreServices', '-lobjc'))
+
+  def test_no_libraries_outside_qt(self) -> None:
+    """Qt's own build for macOS calls into none but Apple's."""
+    self.assertEqual(
+        MacOS().readOutsideLibraries('/qt/lib/QtCore.framework/QtCore'), ())
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  HEADERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

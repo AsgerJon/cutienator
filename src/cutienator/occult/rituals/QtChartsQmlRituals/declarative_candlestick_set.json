@@ -35,6 +35,9 @@
     ],
     "ritual_set_25DeclarativeCandlestickSet12m_brushImage": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN25DeclarativeCandlestickSet20brushFilenameChangedERK7QString": [
+      "nothing", "address", "text"
     ]
   }
 }

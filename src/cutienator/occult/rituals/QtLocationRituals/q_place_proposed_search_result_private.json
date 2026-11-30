@@ -38,6 +38,9 @@
     ],
     "ritual_set_33QPlaceProposedSearchResultPrivate13searchRequest": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK33QPlaceProposedSearchResultPrivate5cloneEv": [
+      "address", "address"
     ]
   }
 }

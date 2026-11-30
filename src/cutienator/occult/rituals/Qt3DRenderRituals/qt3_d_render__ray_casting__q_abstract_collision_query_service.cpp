@@ -98,3 +98,45 @@ const Qt3DRender::RayCasting::QAbstractCollisionQueryServicePrivate *ritual_ZNK1
     const Qt3DRender::RayCasting::QAbstractCollisionQueryService *self) {
   return self->d_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#include <Qt3DCore/qnodeid.h>
+#include <QtGui/qvectornd.h>
+#include <QtCore/qlist.h>
+
+//  QList<QCollisionQueryResult>
+//      Qt3DRender::RayCasting::QAbstractCollisionQueryService::fetchAllResul
+//      ts() const
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::RayCasting::QCollisionQueryResult> *ritual_ZNK10Qt3DRender10RayCasting30QAbstractCollisionQueryService15fetchAllResultsEv(
+    const Qt3DRender::RayCasting::QAbstractCollisionQueryService *self) {
+  return new QList<Qt3DRender::RayCasting::QCollisionQueryResult>(
+      self->fetchAllResults());
+}
+
+//  void Qt3DRender::RayCasting::QAbstractCollisionQueryService::setResultHan
+//      dle(QCollisionQueryResult &result, const QQueryHandle &handle)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender10RayCasting30QAbstractCollisionQueryService15setResultHandleERNS0_21QCollisionQueryResultERKi(
+    Qt3DRender::RayCasting::QAbstractCollisionQueryService *self,
+    Qt3DRender::RayCasting::QCollisionQueryResult *result,
+    Qt3DRender::RayCasting::QQueryHandle handle) {
+  self->setResultHandle(*result, handle);
+}
+
+//  void Qt3DRender::RayCasting::QAbstractCollisionQueryService::addEntityHit
+//      (QCollisionQueryResult &result, Qt3DCore::QNodeId entity, const
+//      Vector3D &intersection, float distance, const Vector3D &uvw)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender10RayCasting30QAbstractCollisionQueryService12addEntityHitERNS0_21QCollisionQueryResultEN8Qt3DCore7QNodeIdERK9QVector3DfS8_(
+    Qt3DRender::RayCasting::QAbstractCollisionQueryService *self,
+    Qt3DRender::RayCasting::QCollisionQueryResult *result,
+    const Qt3DCore::QNodeId *entity,
+    const QVector3D *intersection,
+    float distance,
+    const QVector3D *uvw) {
+  self->addEntityHit(*result, *entity, Vector3D(*intersection), distance, Vector3D(*uvw));
+}

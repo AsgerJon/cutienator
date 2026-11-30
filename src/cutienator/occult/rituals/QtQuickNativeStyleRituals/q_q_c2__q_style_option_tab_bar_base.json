@@ -27,6 +27,10 @@
     "ritual_get_4QQC222QStyleOptionTabBarBase5shape": ["int", "address"],
     "ritual_set_4QQC222QStyleOptionTabBarBase5shape": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_ZN4QQC222QStyleOptionTabBarBaseC1Ev": ["address"],
+    "ritual_ZN4QQC222QStyleOptionTabBarBaseC1ERKS0_": ["address", "address"],
+    "ritual_ZN4QQC222QStyleOptionTabBarBaseC1Ei": ["address", "int"],
+    "ritual_ZN4QQC222QStyleOptionTabBarBaseD1Ev": ["nothing", "address"]
   }
 }

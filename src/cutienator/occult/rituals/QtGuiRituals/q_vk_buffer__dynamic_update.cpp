@@ -25,7 +25,7 @@ void ritual_ZN9QVkBuffer13DynamicUpdateD1Ev(QVkBuffer::DynamicUpdate *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#if QT_CONFIG(vulkan)
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
 #include <QtGui/6.12.0/QtGui/private/qrhi_p.h>
 
 //  QVkBuffer::DynamicUpdate::DynamicUpdate()
@@ -72,4 +72,4 @@ void ritual_set_9QVkBuffer13DynamicUpdate4data(
   self->data = *value;
 }
 
-#endif  // QT_CONFIG(vulkan)
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)

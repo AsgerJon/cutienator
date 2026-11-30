@@ -71,6 +71,15 @@
     ],
     "ritual_set_23QVkRenderPassDescriptor19lastActiveFrameSlot": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZNK23QVkRenderPassDescriptor12isCompatibleEPK24QRhiRenderPassDescriptor": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZNK23QVkRenderPassDescriptor33newCompatibleRenderPassDescriptorEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK23QVkRenderPassDescriptor12isCompatibleEPK24QRhiRenderPassDescriptor": [
+      "bool", "address", "address"
     ]
   }
 }

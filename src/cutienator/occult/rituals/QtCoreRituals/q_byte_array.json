@@ -4,6 +4,14 @@
     "QtCore/qbytearray.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_map_make_QMap_int_QByteArray": ["address"],
+    "ritual_map_put_QMap_int_QByteArray": ["nothing", "address", "int", "address"],
+    "ritual_map_size_QMap_int_QByteArray": ["long long", "address"],
+    "ritual_map_key_QMap_int_QByteArray": ["int", "address", "long long"],
+    "ritual_map_value_QMap_int_QByteArray": ["address", "address", "long long"],
+    "ritual_map_has_QMap_int_QByteArray": ["bool", "address", "int"],
+    "ritual_map_get_QMap_int_QByteArray": ["address", "address", "int"],
+    "ritual_map_drop_QMap_int_QByteArray": ["nothing", "address"],
     "ritual_ZN10QByteArrayC1Ev": ["address"],
     "ritual_ZN10QByteArrayC1EPKcx": ["address", "chars", "long long"],
     "ritual_ZN10QByteArrayC1Exc": ["address", "long long", "char"],

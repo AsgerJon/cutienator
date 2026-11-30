@@ -52,6 +52,8 @@ class System:
     told everywhere.
   - 'getLinkerFlags': how a missing name is refused, and how a built
     file is told where its Qt is.
+  - 'readOutsideLibraries': the libraries outside Qt a file of Qt calls
+    into, which a ritual file carrying a copy of Qt's code calls too.
   - 'prepareOpening': what has to be done in Python before a built file
     is opened.
 
@@ -407,6 +409,33 @@ class System:
       A 'Tuple[str, ...]', one argument per entry.
     """
     raise self._refuse('getLinkerFlags')
+
+  @abstractmethod
+  def readOutsideLibraries(self, qtFile: str) -> Paths:
+    """
+    Gives the libraries outside Qt that one file of Qt calls into, as
+    Qt's own build joined it to them: ICU for 'QtCore5Compat', zstd and
+    Brotli for 'QtNetwork'. A ritual file carrying a copy of Qt's own
+    code calls what that code calls, as the copy of 'QDecompressHelper'
+    calls zstd, and the line joining its target file is handed these
+    libraries for it. A shared object of Qt brings them when it is
+    opened, but the linker refuses a name the target file takes from a
+    library it was not handed.
+
+    Parameters
+    ----------
+
+    qtFile : str
+      The full path of the Qt shared object of one part.
+
+    Returns
+    -------
+
+    Paths
+      A 'Tuple[str, ...]', the full path of each library, as the line
+      joining a target file takes it.
+    """
+    raise self._refuse('readOutsideLibraries')
 
   @abstractmethod
   def buildsObjectiveC(self) -> bool:

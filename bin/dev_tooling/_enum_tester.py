@@ -137,7 +137,7 @@ class EnumTester:
       with open(sourceFile, 'w') as file:
         file.write(self.getProgramText())
       command = (
-          'clang++', '-std=c++17', '-fPIC', '-Wno-deprecated-declarations',
+          'clang++', '-std=gnu++17', '-fPIC', '-Wno-deprecated-declarations',
           '-I%s' % HeaderReader.getQtHeaderFolder(), sourceFile,
           '-o', programFile,
           '-Wl,-rpath,%s' % HeaderReader.getQtSharedObjectFolder(),

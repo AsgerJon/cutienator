@@ -5,6 +5,45 @@
   "sigils": {
     "ritual_ZN6QQmlSA11GenericPass6d_funcEv": ["address", "address"],
     "ritual_ZNK6QQmlSA11GenericPass6d_funcEv": ["address", "address"],
-    "ritual_ZN6QQmlSA11GenericPassD1Ev": ["nothing", "address"]
+    "ritual_ZN6QQmlSA11GenericPassD1Ev": ["nothing", "address"],
+    "ritual_ZN6QQmlSA11GenericPassC1EPNS_11PassManagerE": [
+      "address", "address"
+    ],
+    "ritual_ZN6QQmlSA11GenericPass11emitWarningE14QAnyStringViewNS_15LoggerWarningIdE": [
+      "nothing", "address", "text", "address"
+    ],
+    "ritual_ZN6QQmlSA11GenericPass11emitWarningE14QAnyStringViewNS_15LoggerWarningIdENS_14SourceLocationE": [
+      "nothing", "address", "text", "address", "address"
+    ],
+    "ritual_ZN6QQmlSA11GenericPass11emitWarningE14QAnyStringViewNS_15LoggerWarningIdENS_14SourceLocationERKNS_13FixSuggestionE": [
+      "nothing", "address", "text", "address", "address", "address"
+    ],
+    "ritual_ZN6QQmlSA11GenericPass22resolveTypeInFileScopeE14QAnyStringView": [
+      "address", "address", "text"
+    ],
+    "ritual_ZN6QQmlSA11GenericPass26resolveAttachedInFileScopeE14QAnyStringView": [
+      "address", "address", "text"
+    ],
+    "ritual_ZN6QQmlSA11GenericPass11resolveTypeE14QAnyStringViewS1_": [
+      "address", "address", "text", "text"
+    ],
+    "ritual_ZNK6QQmlSA11GenericPass18resolveBuiltinTypeE14QAnyStringView": [
+      "address", "address", "text"
+    ],
+    "ritual_ZN6QQmlSA11GenericPass15resolveAttachedE14QAnyStringViewS1_": [
+      "address", "address", "text", "text"
+    ],
+    "ritual_ZN6QQmlSA11GenericPass18resolveLiteralTypeERKNS_7BindingE": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN6QQmlSA11GenericPass18resolveIdToElementE14QAnyStringViewRKNS_7ElementE": [
+      "address", "address", "text", "address"
+    ],
+    "ritual_ZN6QQmlSA11GenericPass18resolveElementToIdERKNS_7ElementES3_": [
+      "text", "address", "address", "address"
+    ],
+    "ritual_ZN6QQmlSA11GenericPass10sourceCodeENS_14SourceLocationE": [
+      "text", "address", "address"
+    ]
   }
 }

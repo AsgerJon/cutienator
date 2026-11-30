@@ -77,6 +77,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_6QQmlJS6Engine5_code": ["text", "address"],
-    "ritual_set_6QQmlJS6Engine5_code": ["nothing", "address", "text"]
+    "ritual_set_6QQmlJS6Engine5_code": ["nothing", "address", "text"],
+    "ritual_ZNK6QQmlJS6Engine8commentsEv": ["address", "address"]
   }
 }

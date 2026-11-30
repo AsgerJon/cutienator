@@ -225,3 +225,27 @@ void ritual_set_10Qt3DRender6Render17FrustumCullingJob8m_active(
     bool value) {
   self->m_active = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  Qt3DRender::Render::FrustumCullingJob::FrustumCullingJob()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::FrustumCullingJob *ritual_ZN10Qt3DRender6Render17FrustumCullingJobC1Ev() {
+  return new CuteQt3DRender_Render_FrustumCullingJob();
+}
+
+//  bool Qt3DRender::Render::FrustumCullingJob::isRequired()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN10Qt3DRender6Render17FrustumCullingJob10isRequiredEv(
+    Qt3DRender::Render::FrustumCullingJob *self) {
+  return self->isRequired();
+}
+
+//  void Qt3DRender::Render::FrustumCullingJob::run()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render17FrustumCullingJob3runEv(
+    Qt3DRender::Render::FrustumCullingJob *self) {
+  self->run();
+}

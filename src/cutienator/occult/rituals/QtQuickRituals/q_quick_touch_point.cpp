@@ -647,3 +647,69 @@ void ritual_set_16QQuickTouchPoint9_uniqueId(
     const QPointingDeviceUniqueId *value) {
   self->_uniqueId = *value;
 }
+
+//  Added by hand on 2026-11-30: the rituals of QMap<int, QQuickTouchPoint
+//  *>, which the cute class calls; written as the generator writes those of
+//  other maps.
+#include <QtCore/qmap.h>
+#include <iterator>
+
+//  QMap<int, QQuickTouchPoint *>: QMap<int, QQuickTouchPoint *>()
+extern "C" Q_DECL_EXPORT
+QMap<int, QQuickTouchPoint *> *ritual_map_make_QMap_int_QQuickTouchPoint_ptr() {
+  return new QMap<int, QQuickTouchPoint *>();
+}
+
+//  QMap<int, QQuickTouchPoint *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_int_QQuickTouchPoint_ptr(
+    QMap<int, QQuickTouchPoint *> *self,
+    int key,
+    QQuickTouchPoint *value) {
+  self->insert(key, value);
+}
+
+//  QMap<int, QQuickTouchPoint *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_int_QQuickTouchPoint_ptr(
+    const QMap<int, QQuickTouchPoint *> *self) {
+  return self->size();
+}
+
+//  QMap<int, QQuickTouchPoint *>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QMap_int_QQuickTouchPoint_ptr(
+    const QMap<int, QQuickTouchPoint *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMap<int, QQuickTouchPoint *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QQuickTouchPoint *ritual_map_value_QMap_int_QQuickTouchPoint_ptr(
+    const QMap<int, QQuickTouchPoint *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMap<int, QQuickTouchPoint *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_int_QQuickTouchPoint_ptr(
+    const QMap<int, QQuickTouchPoint *> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QMap<int, QQuickTouchPoint *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QQuickTouchPoint *ritual_map_get_QMap_int_QQuickTouchPoint_ptr(
+    const QMap<int, QQuickTouchPoint *> *self,
+    int key) {
+  return self->value(key);
+}
+
+//  QMap<int, QQuickTouchPoint *>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_int_QQuickTouchPoint_ptr(QMap<int, QQuickTouchPoint *> *self) {
+  delete self;
+}

@@ -7671,3 +7671,488 @@ void ritual_set_16QQuickGraphsItem13m_activeTheme(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if !(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+#include <QtGui/qeventpoint.h>
+
+//  QQuickGraphsItem::QQuickGraphsItem(QQuickItem *parent)
+extern "C" Q_DECL_EXPORT
+QQuickGraphsItem *ritual_ZN16QQuickGraphsItemC1EP10QQuickItem(
+    QQuickItem *parent) {
+  return new CuteQQuickGraphsItem(parent);
+}
+
+//  void QQuickGraphsItem::selectionModeChanged(QtGraphs3D::SelectionFlags
+//      mode)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem20selectionModeChangedE6QFlagsIN10QtGraphs3D13SelectionFlagEE(
+    QQuickGraphsItem *self,
+    int mode) {
+  self->selectionModeChanged(
+      QFlags<QtGraphs3D::SelectionFlag>::fromInt(mode));
+}
+
+//  void QQuickGraphsItem::shadowQualityChanged(QtGraphs3D::ShadowQuality
+//      quality)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem20shadowQualityChangedEN10QtGraphs3D13ShadowQualityE(
+    QQuickGraphsItem *self,
+    QtGraphs3D::ShadowQuality quality) {
+  self->shadowQualityChanged(quality);
+}
+
+//  void QQuickGraphsItem::shadowsSupportedChanged(bool supported)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem23shadowsSupportedChangedEb(
+    QQuickGraphsItem *self,
+    bool supported) {
+  self->shadowsSupportedChanged(supported);
+}
+
+//  void QQuickGraphsItem::msaaSamplesChanged(int samples)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem18msaaSamplesChangedEi(
+    QQuickGraphsItem *self,
+    int samples) {
+  self->msaaSamplesChanged(samples);
+}
+
+//  void QQuickGraphsItem::themeChanged(QGraphsTheme *theme)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem12themeChangedEP12QGraphsTheme(
+    QQuickGraphsItem *self,
+    QGraphsTheme *theme) {
+  self->themeChanged(theme);
+}
+
+//  void QQuickGraphsItem::renderingModeChanged(QtGraphs3D::RenderingMode
+//      mode)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem20renderingModeChangedEN10QtGraphs3D13RenderingModeE(
+    QQuickGraphsItem *self,
+    QtGraphs3D::RenderingMode mode) {
+  self->renderingModeChanged(mode);
+}
+
+//  void QQuickGraphsItem::transparencyTechniqueChanged(QtGraphs3D::Transpare
+//      ncyTechnique technique)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem28transparencyTechniqueChangedEN10QtGraphs3D21TransparencyTechniqueE(
+    QQuickGraphsItem *self,
+    QtGraphs3D::TransparencyTechnique technique) {
+  self->transparencyTechniqueChanged(technique);
+}
+
+//  void QQuickGraphsItem::measureFpsChanged(bool enabled)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem17measureFpsChangedEb(
+    QQuickGraphsItem *self,
+    bool enabled) {
+  self->measureFpsChanged(enabled);
+}
+
+//  void QQuickGraphsItem::currentFpsChanged(int fps)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem17currentFpsChangedEi(
+    QQuickGraphsItem *self,
+    int fps) {
+  self->currentFpsChanged(fps);
+}
+
+//  void QQuickGraphsItem::selectedElementChanged(QtGraphs3D::ElementType
+//      type)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem22selectedElementChangedEN10QtGraphs3D11ElementTypeE(
+    QQuickGraphsItem *self,
+    QtGraphs3D::ElementType type) {
+  self->selectedElementChanged(type);
+}
+
+//  void QQuickGraphsItem::orthoProjectionChanged(bool enabled)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem22orthoProjectionChangedEb(
+    QQuickGraphsItem *self,
+    bool enabled) {
+  self->orthoProjectionChanged(enabled);
+}
+
+//  void QQuickGraphsItem::aspectRatioChanged(qreal ratio)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem18aspectRatioChangedEd(
+    QQuickGraphsItem *self,
+    qreal ratio) {
+  self->aspectRatioChanged(ratio);
+}
+
+//  void
+//      QQuickGraphsItem::optimizationHintChanged(QtGraphs3D::OptimizationHin
+//      t hint)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem23optimizationHintChangedEN10QtGraphs3D16OptimizationHintE(
+    QQuickGraphsItem *self,
+    QtGraphs3D::OptimizationHint hint) {
+  self->optimizationHintChanged(hint);
+}
+
+//  void QQuickGraphsItem::polarChanged(bool enabled)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem12polarChangedEb(
+    QQuickGraphsItem *self,
+    bool enabled) {
+  self->polarChanged(enabled);
+}
+
+//  void QQuickGraphsItem::labelMarginChanged(float margin)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem18labelMarginChangedEf(
+    QQuickGraphsItem *self,
+    float margin) {
+  self->labelMarginChanged(margin);
+}
+
+//  void QQuickGraphsItem::radialLabelOffsetChanged(float offset)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem24radialLabelOffsetChangedEf(
+    QQuickGraphsItem *self,
+    float offset) {
+  self->radialLabelOffsetChanged(offset);
+}
+
+//  void QQuickGraphsItem::horizontalAspectRatioChanged(qreal ratio)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem28horizontalAspectRatioChangedEd(
+    QQuickGraphsItem *self,
+    qreal ratio) {
+  self->horizontalAspectRatioChanged(ratio);
+}
+
+//  void QQuickGraphsItem::localeChanged(const QLocale &locale)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem13localeChangedERK7QLocale(
+    QQuickGraphsItem *self,
+    const QLocale *locale) {
+  self->localeChanged(*locale);
+}
+
+//  void QQuickGraphsItem::queriedGraphPositionChanged(QVector3D data)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem27queriedGraphPositionChangedE9QVector3D(
+    QQuickGraphsItem *self,
+    const QVector3D *data) {
+  self->queriedGraphPositionChanged(*data);
+}
+
+//  void QQuickGraphsItem::marginChanged(qreal margin)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem13marginChangedEd(
+    QQuickGraphsItem *self,
+    qreal margin) {
+  self->marginChanged(margin);
+}
+
+//  void QQuickGraphsItem::cutoffMarginChanged(qreal newMargin)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem19cutoffMarginChangedEd(
+    QQuickGraphsItem *self,
+    qreal newMargin) {
+  self->cutoffMarginChanged(newMargin);
+}
+
+//  void QQuickGraphsItem::cameraPresetChanged(QtGraphs3D::CameraPreset
+//      preset)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem19cameraPresetChangedEN10QtGraphs3D12CameraPresetE(
+    QQuickGraphsItem *self,
+    QtGraphs3D::CameraPreset preset) {
+  self->cameraPresetChanged(preset);
+}
+
+//  void QQuickGraphsItem::cameraXRotationChanged(float rotation)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem22cameraXRotationChangedEf(
+    QQuickGraphsItem *self,
+    float rotation) {
+  self->cameraXRotationChanged(rotation);
+}
+
+//  void QQuickGraphsItem::cameraYRotationChanged(float rotation)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem22cameraYRotationChangedEf(
+    QQuickGraphsItem *self,
+    float rotation) {
+  self->cameraYRotationChanged(rotation);
+}
+
+//  void QQuickGraphsItem::cameraZoomLevelChanged(float zoomLevel)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem22cameraZoomLevelChangedEf(
+    QQuickGraphsItem *self,
+    float zoomLevel) {
+  self->cameraZoomLevelChanged(zoomLevel);
+}
+
+//  void QQuickGraphsItem::cameraTargetPositionChanged(QVector3D target)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem27cameraTargetPositionChangedE9QVector3D(
+    QQuickGraphsItem *self,
+    const QVector3D *target) {
+  self->cameraTargetPositionChanged(*target);
+}
+
+//  void QQuickGraphsItem::minCameraZoomLevelChanged(float zoomLevel)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem25minCameraZoomLevelChangedEf(
+    QQuickGraphsItem *self,
+    float zoomLevel) {
+  self->minCameraZoomLevelChanged(zoomLevel);
+}
+
+//  void QQuickGraphsItem::maxCameraZoomLevelChanged(float zoomLevel)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem25maxCameraZoomLevelChangedEf(
+    QQuickGraphsItem *self,
+    float zoomLevel) {
+  self->maxCameraZoomLevelChanged(zoomLevel);
+}
+
+//  void QQuickGraphsItem::minCameraXRotationChanged(float rotation)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem25minCameraXRotationChangedEf(
+    QQuickGraphsItem *self,
+    float rotation) {
+  self->minCameraXRotationChanged(rotation);
+}
+
+//  void QQuickGraphsItem::minCameraYRotationChanged(float rotation)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem25minCameraYRotationChangedEf(
+    QQuickGraphsItem *self,
+    float rotation) {
+  self->minCameraYRotationChanged(rotation);
+}
+
+//  void QQuickGraphsItem::maxCameraXRotationChanged(float rotation)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem25maxCameraXRotationChangedEf(
+    QQuickGraphsItem *self,
+    float rotation) {
+  self->maxCameraXRotationChanged(rotation);
+}
+
+//  void QQuickGraphsItem::maxCameraYRotationChanged(float rotation)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem25maxCameraYRotationChangedEf(
+    QQuickGraphsItem *self,
+    float rotation) {
+  self->maxCameraYRotationChanged(rotation);
+}
+
+//  void QQuickGraphsItem::wrapCameraXRotationChanged(bool wrap)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem26wrapCameraXRotationChangedEb(
+    QQuickGraphsItem *self,
+    bool wrap) {
+  self->wrapCameraXRotationChanged(wrap);
+}
+
+//  void QQuickGraphsItem::wrapCameraYRotationChanged(bool wrap)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem26wrapCameraYRotationChangedEb(
+    QQuickGraphsItem *self,
+    bool wrap) {
+  self->wrapCameraYRotationChanged(wrap);
+}
+
+//  void QQuickGraphsItem::needRender()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem10needRenderEv(QQuickGraphsItem *self) {
+  self->needRender();
+}
+
+//  void QQuickGraphsItem::themeTypeChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem16themeTypeChangedEv(
+    QQuickGraphsItem *self) {
+  self->themeTypeChanged();
+}
+
+//  void QQuickGraphsItem::axisXChanged(QAbstract3DAxis *axis)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem12axisXChangedEP15QAbstract3DAxis(
+    QQuickGraphsItem *self,
+    QAbstract3DAxis *axis) {
+  self->axisXChanged(axis);
+}
+
+//  void QQuickGraphsItem::axisYChanged(QAbstract3DAxis *axis)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem12axisYChangedEP15QAbstract3DAxis(
+    QQuickGraphsItem *self,
+    QAbstract3DAxis *axis) {
+  self->axisYChanged(axis);
+}
+
+//  void QQuickGraphsItem::axisZChanged(QAbstract3DAxis *axis)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem12axisZChangedEP15QAbstract3DAxis(
+    QQuickGraphsItem *self,
+    QAbstract3DAxis *axis) {
+  self->axisZChanged(axis);
+}
+
+//  void QQuickGraphsItem::activeThemeChanged(QGraphsTheme *activeTheme)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem18activeThemeChangedEP12QGraphsTheme(
+    QQuickGraphsItem *self,
+    QGraphsTheme *activeTheme) {
+  self->activeThemeChanged(activeTheme);
+}
+
+//  void QQuickGraphsItem::tapped(QEventPoint eventPoint, Qt::MouseButton
+//      button)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem6tappedE11QEventPointN2Qt11MouseButtonE(
+    QQuickGraphsItem *self,
+    const QEventPoint *eventPoint,
+    Qt::MouseButton button) {
+  self->tapped(*eventPoint, button);
+}
+
+//  void QQuickGraphsItem::doubleTapped(QEventPoint eventPoint,
+//      Qt::MouseButton button)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem12doubleTappedE11QEventPointN2Qt11MouseButtonE(
+    QQuickGraphsItem *self,
+    const QEventPoint *eventPoint,
+    Qt::MouseButton button) {
+  self->doubleTapped(*eventPoint, button);
+}
+
+//  void QQuickGraphsItem::longPressed()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem11longPressedEv(QQuickGraphsItem *self) {
+  self->longPressed();
+}
+
+//  void QQuickGraphsItem::dragged(QVector2D delta)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem7draggedE9QVector2D(
+    QQuickGraphsItem *self,
+    const QVector2D *delta) {
+  self->dragged(*delta);
+}
+
+//  void QQuickGraphsItem::wheel(QQuickWheelEvent *event)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem5wheelEP16QQuickWheelEvent(
+    QQuickGraphsItem *self,
+    QQuickWheelEvent *event) {
+  self->wheel(event);
+}
+
+//  void QQuickGraphsItem::pinch(qreal delta)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem5pinchEd(
+    QQuickGraphsItem *self,
+    qreal delta) {
+  self->pinch(delta);
+}
+
+//  void QQuickGraphsItem::mouseMove(QPoint mousePos)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem9mouseMoveE6QPoint(
+    QQuickGraphsItem *self,
+    const QPoint *mousePos) {
+  self->mouseMove(*mousePos);
+}
+
+//  void QQuickGraphsItem::zoomEnabledChanged(bool enable)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem18zoomEnabledChangedEb(
+    QQuickGraphsItem *self,
+    bool enable) {
+  self->zoomEnabledChanged(enable);
+}
+
+//  void QQuickGraphsItem::zoomAtTargetEnabledChanged(bool enable)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem26zoomAtTargetEnabledChangedEb(
+    QQuickGraphsItem *self,
+    bool enable) {
+  self->zoomAtTargetEnabledChanged(enable);
+}
+
+//  void QQuickGraphsItem::rotationEnabledChanged(bool enable)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem22rotationEnabledChangedEb(
+    QQuickGraphsItem *self,
+    bool enable) {
+  self->rotationEnabledChanged(enable);
+}
+
+//  void QQuickGraphsItem::panEnabledChanged(bool enable)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem17panEnabledChangedEb(
+    QQuickGraphsItem *self,
+    bool enable) {
+  self->panEnabledChanged(enable);
+}
+
+//  void QQuickGraphsItem::dragModeChanged(QtGraphs3D::DragMode newDragMode)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem15dragModeChangedEN10QtGraphs3D8DragModeE(
+    QQuickGraphsItem *self,
+    QtGraphs3D::DragMode newDragMode) {
+  self->dragModeChanged(newDragMode);
+}
+
+//  void QQuickGraphsItem::selectionEnabledChanged(bool enable)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem23selectionEnabledChangedEb(
+    QQuickGraphsItem *self,
+    bool enable) {
+  self->selectionEnabledChanged(enable);
+}
+
+//  void QQuickGraphsItem::ambientLightStrengthChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem27ambientLightStrengthChangedEv(
+    QQuickGraphsItem *self) {
+  self->ambientLightStrengthChanged();
+}
+
+//  void QQuickGraphsItem::lightStrengthChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem20lightStrengthChangedEv(
+    QQuickGraphsItem *self) {
+  self->lightStrengthChanged();
+}
+
+//  void QQuickGraphsItem::shadowStrengthChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem21shadowStrengthChangedEv(
+    QQuickGraphsItem *self) {
+  self->shadowStrengthChanged();
+}
+
+//  void QQuickGraphsItem::lightColorChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem17lightColorChangedEv(
+    QQuickGraphsItem *self) {
+  self->lightColorChanged();
+}
+
+//  void QQuickGraphsItem::gridLineTypeChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem19gridLineTypeChangedEv(
+    QQuickGraphsItem *self) {
+  self->gridLineTypeChanged();
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+#endif  // !(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))

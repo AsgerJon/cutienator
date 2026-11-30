@@ -228,3 +228,73 @@ bool ritual_take_QtGrpcQuickPrivate_QQmlGrpcCallOptions(
     void *call) {
   return static_cast<CuteQtGrpcQuickPrivate_QQmlGrpcCallOptions *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#include <QtGrpc/qgrpccalloptions.h>
+
+//  QtGrpcQuickPrivate::QQmlGrpcCallOptions::QQmlGrpcCallOptions(QObject
+//      *parent)
+extern "C" Q_DECL_EXPORT
+QtGrpcQuickPrivate::QQmlGrpcCallOptions *ritual_ZN18QtGrpcQuickPrivate19QQmlGrpcCallOptionsC1EP7QObject(
+    QObject *parent) {
+  return new CuteQtGrpcQuickPrivate_QQmlGrpcCallOptions(parent);
+}
+
+//  const QGrpcCallOptions
+//      &QtGrpcQuickPrivate::QQmlGrpcCallOptions::options() const
+extern "C" Q_DECL_EXPORT
+QGrpcCallOptions *ritual_ZNKR18QtGrpcQuickPrivate19QQmlGrpcCallOptions7optionsEv(
+    const QtGrpcQuickPrivate::QQmlGrpcCallOptions *self) {
+  return new QGrpcCallOptions(self->options());
+}
+
+//  qint64 QtGrpcQuickPrivate::QQmlGrpcCallOptions::deadlineTimeout() const
+extern "C" Q_DECL_EXPORT
+qint64 ritual_ZNK18QtGrpcQuickPrivate19QQmlGrpcCallOptions15deadlineTimeoutEv(
+    const QtGrpcQuickPrivate::QQmlGrpcCallOptions *self) {
+  return self->deadlineTimeout();
+}
+
+//  void QtGrpcQuickPrivate::QQmlGrpcCallOptions::setDeadlineTimeout(qint64
+//      value)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QtGrpcQuickPrivate19QQmlGrpcCallOptions18setDeadlineTimeoutEx(
+    QtGrpcQuickPrivate::QQmlGrpcCallOptions *self,
+    qint64 value) {
+  self->setDeadlineTimeout(value);
+}
+
+//  QQmlGrpcMetadata *QtGrpcQuickPrivate::QQmlGrpcCallOptions::metadata()
+//      const
+extern "C" Q_DECL_EXPORT
+QQmlGrpcMetadata *ritual_ZNK18QtGrpcQuickPrivate19QQmlGrpcCallOptions8metadataEv(
+    const QtGrpcQuickPrivate::QQmlGrpcCallOptions *self) {
+  return self->metadata();
+}
+
+//  void
+//      QtGrpcQuickPrivate::QQmlGrpcCallOptions::setMetadata(QQmlGrpcMetadata
+//      *value)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QtGrpcQuickPrivate19QQmlGrpcCallOptions11setMetadataEP16QQmlGrpcMetadata(
+    QtGrpcQuickPrivate::QQmlGrpcCallOptions *self,
+    QQmlGrpcMetadata *value) {
+  self->setMetadata(value);
+}
+
+//  void QtGrpcQuickPrivate::QQmlGrpcCallOptions::deadlineTimeoutChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QtGrpcQuickPrivate19QQmlGrpcCallOptions22deadlineTimeoutChangedEv(
+    QtGrpcQuickPrivate::QQmlGrpcCallOptions *self) {
+  self->deadlineTimeoutChanged();
+}
+
+//  void QtGrpcQuickPrivate::QQmlGrpcCallOptions::metadataChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QtGrpcQuickPrivate19QQmlGrpcCallOptions15metadataChangedEv(
+    QtGrpcQuickPrivate::QQmlGrpcCallOptions *self) {
+  self->metadataChanged();
+}

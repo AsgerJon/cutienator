@@ -64,6 +64,24 @@
     ],
     "ritual_own_ZN17QtVirtualKeyboard17DesktopInputPanel11destroyViewEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN17QtVirtualKeyboard17DesktopInputPanel4showEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN17QtVirtualKeyboard17DesktopInputPanel4hideEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZNK17QtVirtualKeyboard17DesktopInputPanel9isVisibleEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN17QtVirtualKeyboard17DesktopInputPanel12setInputRectERK5QRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN17QtVirtualKeyboard17DesktopInputPanel10createViewEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN17QtVirtualKeyboard17DesktopInputPanel11destroyViewEv": [
+      "nothing", "address"
     ]
   }
 }

@@ -13,6 +13,20 @@
       "bool", "address", "int"
     ],
     "ritual_get_11QPngHandler1d": ["address", "address"],
-    "ritual_set_11QPngHandler1d": ["nothing", "address", "address"]
+    "ritual_set_11QPngHandler1d": ["nothing", "address", "address"],
+    "ritual_ZNK11QPngHandler7canReadEv": ["bool", "address"],
+    "ritual_ZN11QPngHandler4readEP6QImage": ["bool", "address", "address"],
+    "ritual_ZN11QPngHandler5writeERK6QImage": ["bool", "address", "address"],
+    "ritual_ZNK11QPngHandler6optionEN15QImageIOHandler11ImageOptionE": [
+      "address", "address", "int"
+    ],
+    "ritual_ZN11QPngHandler9setOptionEN15QImageIOHandler11ImageOptionERK8QVariant": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_ZN11QPngHandler7canReadEP9QIODevice": ["bool", "address"],
+    "ritual_own_ZNK11QPngHandler7canReadEv": ["bool", "address"],
+    "ritual_own_ZN11QPngHandler9setOptionEN15QImageIOHandler11ImageOptionERK8QVariant": [
+      "nothing", "address", "int", "address"
+    ]
   }
 }

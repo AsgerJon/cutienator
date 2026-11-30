@@ -447,3 +447,69 @@ void ritual_set_23QRemoteObjectRootSource6m_name(
     const QString *value) {
   self->m_name = *value;
 }
+
+//  Added by hand on 2026-11-30: the rituals of QMap<QString,
+//  QRemoteObjectRootSource *>, which the cute class calls; written as the
+//  generator writes those of other maps.
+#include <QtCore/qmap.h>
+#include <iterator>
+
+//  QMap<QString, QRemoteObjectRootSource *>: QMap<QString, QRemoteObjectRootSource *>()
+extern "C" Q_DECL_EXPORT
+QMap<QString, QRemoteObjectRootSource *> *ritual_map_make_QMap_QString_QRemoteObjectRootSource_ptr() {
+  return new QMap<QString, QRemoteObjectRootSource *>();
+}
+
+//  QMap<QString, QRemoteObjectRootSource *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_QString_QRemoteObjectRootSource_ptr(
+    QMap<QString, QRemoteObjectRootSource *> *self,
+    const QString *key,
+    QRemoteObjectRootSource *value) {
+  self->insert(*key, value);
+}
+
+//  QMap<QString, QRemoteObjectRootSource *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_QString_QRemoteObjectRootSource_ptr(
+    const QMap<QString, QRemoteObjectRootSource *> *self) {
+  return self->size();
+}
+
+//  QMap<QString, QRemoteObjectRootSource *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QString * ritual_map_key_QMap_QString_QRemoteObjectRootSource_ptr(
+    const QMap<QString, QRemoteObjectRootSource *> *self,
+    long long index) {
+  return new QString(*std::next(self->keyBegin(), index));
+}
+
+//  QMap<QString, QRemoteObjectRootSource *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QRemoteObjectRootSource *ritual_map_value_QMap_QString_QRemoteObjectRootSource_ptr(
+    const QMap<QString, QRemoteObjectRootSource *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMap<QString, QRemoteObjectRootSource *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_QString_QRemoteObjectRootSource_ptr(
+    const QMap<QString, QRemoteObjectRootSource *> *self,
+    const QString *key) {
+  return self->contains(*key);
+}
+
+//  QMap<QString, QRemoteObjectRootSource *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QRemoteObjectRootSource *ritual_map_get_QMap_QString_QRemoteObjectRootSource_ptr(
+    const QMap<QString, QRemoteObjectRootSource *> *self,
+    const QString *key) {
+  return self->value(*key);
+}
+
+//  QMap<QString, QRemoteObjectRootSource *>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_QString_QRemoteObjectRootSource_ptr(QMap<QString, QRemoteObjectRootSource *> *self) {
+  delete self;
+}

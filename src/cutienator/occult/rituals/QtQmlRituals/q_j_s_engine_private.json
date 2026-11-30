@@ -24,6 +24,9 @@
     ],
     "ritual_ZN16QJSEnginePrivate17uiLanguageChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN16QJSEnginePrivate30_qt_property_uiLanguage_offsetEv": [
+      "size_t"
     ]
   }
 }

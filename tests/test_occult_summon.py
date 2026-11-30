@@ -372,6 +372,17 @@ class TestOccultSummon(BaseTest):
     with self.assertRaises(TypeException):
       build.setStaticDependencies(None)
 
+  def test_the_outside_libraries(self) -> None:
+    """The libraries outside Qt, none to begin with; one that is no
+    'str' is refused."""
+    build = Summon()
+    self.assertEqual(build.getOutsideLibraries(), ())
+    build.setOutsideLibraries('/usr/lib/libzstd.so.1.5.7')
+    self.assertEqual(build.getOutsideLibraries(),
+                     ('/usr/lib/libzstd.so.1.5.7',))
+    with self.assertRaises(TypeException):
+      build.setOutsideLibraries(None)
+
   def test_the_job_count(self) -> None:
     """As many jobs as processors, or as told; a count that is no
     'int', a 'bool', or below one, is refused."""
@@ -601,13 +612,18 @@ class TestOccultSummon(BaseTest):
     self.assertEqual(build.getStaleRitualFiles(), (second, third))
 
   def test_what_the_told_file_says(self) -> None:
-    """The told file holds the version of Qt and both commands."""
+    """The told file holds the version of Qt, both commands, and what
+    the target file is joined to."""
     build = self._build(_ONE)
+    build.setStaticDependencies('-lm')
+    build.setOutsideLibraries('/usr/lib/libzstd.so.1.5.7')
     said = build.getToldText().split('\n')
     self.assertEqual(said[0], 'Qt 6.12.0')
     self.assertEqual(said[1], ' '.join(build.getPrecompileCommand()))
     self.assertIn('RITUAL_FILE', said[2])
-    self.assertEqual(said[3], '')
+    self.assertEqual(said[3], ' '.join((
+        *build.getQtSharedObjects(), '-lm', '/usr/lib/libzstd.so.1.5.7')))
+    self.assertEqual(said[4], '')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  THE COMMANDS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -619,8 +635,9 @@ class TestOccultSummon(BaseTest):
     build = self._build(_ONE)
     include = os.path.join(self.qt, 'include')
     self.assertEqual(build.getPrecompileCommand(), (
-        'clang++', '-std=c++17', '-O2', '-fno-access-control',
-        '-DQT_USE_QSTRINGBUILDER', '-fPIC', '-fvisibility=hidden',
+        'clang++', '-std=gnu++17', '-O2', '-fno-access-control',
+        '-DQT_USE_QSTRINGBUILDER', '-DQT_NO_DEBUG', '-fPIC',
+        '-fvisibility=hidden',
         '-fvisibility-inlines-hidden', '-I%s' % include,
         '-fpch-instantiate-templates', '-x', 'c++-header',
         build.getCommonHeaderFile(), '-o',
@@ -641,8 +658,9 @@ class TestOccultSummon(BaseTest):
         (plain, 'c++17', pch), (newer, 'c++20', ()), (apple, 'c++17', ())):
       with self.subTest(ritualFile=ritualFile):
         self.assertEqual(build.getCompileCommand(ritualFile), (
-            'clang++', '-std=%s' % standard, '-O2', '-fno-access-control',
-            '-DQT_USE_QSTRINGBUILDER', '-c', '-fPIC', '-fvisibility=hidden',
+            'clang++', '-std=gnu++%s' % standard[3:], '-O2',
+            '-fno-access-control', '-DQT_USE_QSTRINGBUILDER',
+            '-DQT_NO_DEBUG', '-c', '-fPIC', '-fvisibility=hidden',
             '-fvisibility-inlines-hidden', '-I%s' % include, *precompiled,
             ritualFile, '-o', build.getObjectFile(ritualFile)))
     build.__without_precompiled__ = True
@@ -650,9 +668,11 @@ class TestOccultSummon(BaseTest):
 
   def test_the_command_that_joins(self) -> None:
     """The object files of every ritual file are joined into the target
-    file, with Qt's shared objects and the static dependencies."""
+    file, with Qt's shared objects, the static dependencies and the
+    libraries outside Qt."""
     build = self._build(_ONE, _TWO)
     build.setStaticDependencies('-lm')
+    build.setOutsideLibraries('/usr/lib/libzstd.so.1.5.7')
     command = build.getLinkCommand()
     objects = [build.getObjectFile(f) for f in build.getRitualFiles()]
     self.assertEqual(command[:5], (
@@ -662,7 +682,7 @@ class TestOccultSummon(BaseTest):
         os.path.join(self.qt, 'lib')))
     self.assertEqual(command[9:], (
         *objects, '-o', build.getTargetFile(), *build.getQtSharedObjects(),
-        '-lm'))
+        '-lm', '/usr/lib/libzstd.so.1.5.7'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  THE RECORD   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -786,7 +806,7 @@ class TestOccultSummon(BaseTest):
     command = run.call_args[0]
     self.assertEqual(command[:6], (
         'clang++', '-ferror-limit=0', '-ftemplate-backtrace-limit=0',
-        '-iquote', os.path.dirname(ritualFile), '-std=c++17'))
+        '-iquote', os.path.dirname(ritualFile), '-std=gnu++17'))
     self.assertEqual(command[-3:],
                      (copyFile, '-o', build.getObjectFile(ritualFile)))
     with mock.patch.object(Summon, '_run', side_effect=RuntimeError('no')):

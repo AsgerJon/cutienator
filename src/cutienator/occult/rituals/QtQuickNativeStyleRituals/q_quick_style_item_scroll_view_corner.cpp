@@ -93,3 +93,40 @@ QQuickStyleItemScrollViewCorner *ritual_ZN31QQuickStyleItemScrollViewCornerC1Ev(
 }
 
 #endif  // defined(Q_OS_MACOS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+#if defined(Q_OS_MACOS)
+#include <QtCore/qstring.h>
+
+//  QString QQuickStyleItemScrollViewCorner::tr(const char *s, const char *c,
+//      int n)
+extern "C" Q_DECL_EXPORT
+QString *ritual_ZN31QQuickStyleItemScrollViewCorner2trEPKcS1_i(
+    const char *s,
+    const char *c,
+    int n) {
+  return new QString(QQuickStyleItemScrollViewCorner::tr(s, c, n));
+}
+
+//  void QQuickStyleItemScrollViewCorner::initStyleOption(QStyleOptionSlider
+//      &styleOption) const
+extern "C" Q_DECL_EXPORT
+void ritual_ZNK31QQuickStyleItemScrollViewCorner15initStyleOptionERN4QQC218QStyleOptionSliderE(
+    const QQuickStyleItemScrollViewCorner *self,
+    QStyleOptionSlider *styleOption) {
+  self->initStyleOption(*styleOption);
+}
+
+//  void QQuickStyleItemScrollViewCorner::paintEvent(QPainter *painter) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK31QQuickStyleItemScrollViewCorner10paintEventEP8QPainter(
+    const QQuickStyleItemScrollViewCorner *self,
+    QPainter *painter) {
+  static_cast<const OwnQQuickStyleItemScrollViewCorner *>(self)->OwnQQuickStyleItemScrollViewCorner::paintEvent(
+      painter);
+}
+
+#endif  // defined(Q_OS_MACOS)

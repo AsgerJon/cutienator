@@ -243,3 +243,80 @@ bool ritual_own_ZN10QtTaskTree8QBarrier5eventEP6QEvent(
   return static_cast<OwnQtTaskTree_QBarrier *>(self)->OwnQtTaskTree_QBarrier::event(
       event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  QtTaskTree::QBarrier::QBarrier(QObject *parent)
+extern "C" Q_DECL_EXPORT
+QtTaskTree::QBarrier *ritual_ZN10QtTaskTree8QBarrierC1EP7QObject(
+    QObject *parent) {
+  return new CuteQtTaskTree_QBarrier(parent);
+}
+
+//  void QtTaskTree::QBarrier::setLimit(qsizetype value)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree8QBarrier8setLimitEx(
+    QtTaskTree::QBarrier *self,
+    qsizetype value) {
+  self->setLimit(value);
+}
+
+//  qsizetype QtTaskTree::QBarrier::limit() const
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_ZNK10QtTaskTree8QBarrier5limitEv(
+    const QtTaskTree::QBarrier *self) {
+  return self->limit();
+}
+
+//  void QtTaskTree::QBarrier::start()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree8QBarrier5startEv(QtTaskTree::QBarrier *self) {
+  self->start();
+}
+
+//  void QtTaskTree::QBarrier::advance()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree8QBarrier7advanceEv(QtTaskTree::QBarrier *self) {
+  self->advance();
+}
+
+//  void QtTaskTree::QBarrier::stopWithResult(DoneResult result)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree8QBarrier14stopWithResultENS_10DoneResultE(
+    QtTaskTree::QBarrier *self,
+    QtTaskTree::DoneResult result) {
+  self->stopWithResult(result);
+}
+
+//  bool QtTaskTree::QBarrier::isRunning() const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK10QtTaskTree8QBarrier9isRunningEv(
+    const QtTaskTree::QBarrier *self) {
+  return self->isRunning();
+}
+
+//  qsizetype QtTaskTree::QBarrier::current() const
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_ZNK10QtTaskTree8QBarrier7currentEv(
+    const QtTaskTree::QBarrier *self) {
+  return self->current();
+}
+
+//  void QtTaskTree::QBarrier::done(QtTaskTree::DoneResult success,
+//      QPrivateSignal a1)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree8QBarrier4doneENS_10DoneResultENS0_14QPrivateSignalE(
+    QtTaskTree::QBarrier *self,
+    QtTaskTree::DoneResult success) {
+  self->done(success, QtTaskTree::QBarrier::QPrivateSignal());
+}
+
+//  bool QtTaskTree::QBarrier::event(QEvent *event)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN10QtTaskTree8QBarrier5eventEP6QEvent(
+    QtTaskTree::QBarrier *self,
+    QEvent *event) {
+  return self->event(event);
+}

@@ -664,3 +664,13 @@ void ritual_set_14QQuickTimeLine1d(
     QQuickTimeLinePrivate *value) {
   self->d = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  void QQuickTimeLine::completed()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN14QQuickTimeLine9completedEv(QQuickTimeLine *self) {
+  self->completed();
+}

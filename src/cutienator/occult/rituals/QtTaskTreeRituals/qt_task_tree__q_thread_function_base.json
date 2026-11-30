@@ -9,6 +9,26 @@
     "ritual_ZNK10QtTaskTree19QThreadFunctionBase6d_funcEv": [
       "address", "address"
     ],
-    "ritual_ZN10QtTaskTree19QThreadFunctionBaseD1Ev": ["nothing", "address"]
+    "ritual_ZN10QtTaskTree19QThreadFunctionBaseD1Ev": ["nothing", "address"],
+    "ritual_ZN10QtTaskTree19QThreadFunctionBaseC1Ev": ["address"],
+    "ritual_ZN10QtTaskTree19QThreadFunctionBase13setThreadPoolEP11QThreadPool": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK10QtTaskTree19QThreadFunctionBase10threadPoolEv": [
+      "address", "address"
+    ],
+    "ritual_ZN10QtTaskTree19QThreadFunctionBase18setAutoDelayedSyncEb": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_ZNK10QtTaskTree19QThreadFunctionBase17isAutoDelayedSyncEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN10QtTaskTree19QThreadFunctionBase14setSyncSkippedEb": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_ZNK10QtTaskTree19QThreadFunctionBase13isSyncSkippedEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN10QtTaskTree19QThreadFunctionBase7syncAllEv": ["nothing"]
   }
 }

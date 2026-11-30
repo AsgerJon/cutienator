@@ -53,6 +53,7 @@ void ritual_ZN16LeCmacCalculatorD1Ev(LeCmacCalculator *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
+#if QT_CONFIG(bluez_le)
 //  LeCmacCalculator::LeCmacCalculator(const LeCmacCalculator &other)
 extern "C" Q_DECL_EXPORT
 LeCmacCalculator *ritual_ZN16LeCmacCalculatorC1ERKS_(
@@ -73,3 +74,5 @@ void ritual_set_16LeCmacCalculator12m_baseSocket(
     int value) {
   self->m_baseSocket = value;
 }
+
+#endif  // QT_CONFIG(bluez_le)

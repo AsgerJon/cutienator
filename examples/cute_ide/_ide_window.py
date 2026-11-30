@@ -29,6 +29,7 @@ from ._code_analysis import CodeAnalysis
 from ._code_formatter import CodeFormatter
 from ._code_editor import CodeEditor
 from ._code_style import CodeStyle
+from ._color_scheme import ColorScheme
 from ._copyright_notice import CopyrightNotice
 from ._debug_panel import DebugPanel
 from ._diff_dialog import DiffDialog
@@ -145,6 +146,8 @@ class IdeWindow(QMainWindow):
   __window_commands__ = None
   #  The keys Cute IDE gives each command, by its text; see 'keymap'.
   __default_keys__ = None
+  #  The color scheme and the font of code the editors were given.
+  __applied_look__ = None
   __status_labels__ = None
   __timer_id__ = None
   __analysis_due__ = None
@@ -326,7 +329,6 @@ class IdeWindow(QMainWindow):
     menus; the keymap of the settings changes them."""
     return dict(self.__default_keys__)
 
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -337,6 +339,7 @@ class IdeWindow(QMainWindow):
     self.getSession().setSettings(settings)
     self._applyAiSettings(settings)
     self._applyKeymap(settings)
+    self._applyLook(settings)
     for editor in self.__window_tabs__.getEditors():
       editor.applySettings(settings)
       if not settings.get('aiComplete'):
@@ -468,6 +471,7 @@ class IdeWindow(QMainWindow):
     self._buildMenus()
     self._buildStatus()
     self._applyKeymap(self.getSettings())
+    self._applyLook(self.getSettings())
     self.__window_picker__ = QuickPicker(self)
     self.setAcceptDrops(True)
     self.__timer_id__ = self.startTimer(self.TICK)
@@ -553,6 +557,29 @@ class IdeWindow(QMainWindow):
     self.__window_commands__[name] = command
     self.__default_keys__[name] = command.shortcut().toString()
     return command
+
+  def _applyLook(self, settings: IdeSettings) -> None:
+    """Gives code the color scheme and the font of code the settings
+    choose, in every editor, when they differ from those it has. A
+    scheme that cannot be read is told of in the status bar, and the
+    one in use kept."""
+    try:
+      scheme = ColorScheme.getScheme(settings.get('colorScheme'),
+                                     settings.get('colorSchemes'))
+    except (KeyError, ValueError) as refusal:
+      self.say('The color scheme is kept: %s' % refusal)
+      scheme = CodeStyle.getScheme()
+    family = settings.get('codeFont')
+    if (scheme, family) == self.__applied_look__:
+      return
+    CodeStyle.setScheme(scheme)
+    CodeStyle.setFontFamily(family)
+    self.__applied_look__ = (scheme, family)
+    if self.__window_tabs__ is None:
+      return
+    for editor in self.__window_tabs__.getEditors():
+      editor.applyStyle()
+      editor.applyColors()
 
   def _giveSuggestionKeys(self, editor: CodeEditor) -> None:
     """Gives an editor the keys of the commands that take the next word
@@ -781,9 +808,10 @@ class IdeWindow(QMainWindow):
       return
     self.__analyzed_key__ = (id(editor), editor.document().revision())
     name = editor.getPath() or editor.getTitle()
+    unit = editor.getIndentUnit()
     analysis = CodeAnalysis.analyze(
-        editor.toPlainText(), name,
-        self.getSettings().get('maxLineLength'))
+        editor.toPlainText(), name, self.getSettings(),
+        None if unit == '\t' else len(unit))
     editor.setAnalysis(analysis)
     self._showAnalysis(analysis)
 
@@ -796,6 +824,7 @@ class IdeWindow(QMainWindow):
     editor.setZoomAction(self.zoom)
     editor.applySettings(self.getSettings())
     editor.applyStyle()
+    editor.applyColors()
     path = editor.getPath()
     if path is not None:
       kept = self.__kept_marks__

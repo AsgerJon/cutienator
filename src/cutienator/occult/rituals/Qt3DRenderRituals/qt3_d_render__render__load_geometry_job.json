@@ -16,6 +16,9 @@
     ],
     "ritual_set_10Qt3DRender6Render15LoadGeometryJob14m_nodeManagers": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render15LoadGeometryJob3runEv": [
+      "nothing", "address"
     ]
   }
 }

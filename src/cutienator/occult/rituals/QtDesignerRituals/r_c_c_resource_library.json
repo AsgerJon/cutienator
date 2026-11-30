@@ -172,6 +172,45 @@
     "ritual_get_18RCCResourceLibrary8m_noZstd": ["bool", "address"],
     "ritual_set_18RCCResourceLibrary8m_noZstd": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN18RCCResourceLibraryC1Eh": ["address", "unsigned char"],
+    "ritual_ZN18RCCResourceLibrary6outputER9QIODeviceS1_S1_": [
+      "bool", "address", "address", "address", "address"
+    ],
+    "ritual_ZN18RCCResourceLibrary9readFilesEbR9QIODevice": [
+      "bool", "address", "bool", "address"
+    ],
+    "ritual_ZNK18RCCResourceLibrary9dataFilesEv": ["address", "address"],
+    "ritual_ZN18RCCResourceLibrary25parseCompressionAlgorithmE11QStringViewP7QString": [
+      "int", "text", "address"
+    ],
+    "ritual_ZN18RCCResourceLibrary21parseCompressionLevelENS_20CompressionAlgorithmERK7QStringPS1_": [
+      "int", "int", "text", "address"
+    ],
+    "ritual_ZN18RCCResourceLibrary21interpretResourceFileEP9QIODeviceRK7QStringS2_b": [
+      "bool", "address", "address", "text", "text", "bool"
+    ],
+    "ritual_ZN18RCCResourceLibrary11writeHeaderEv": ["bool", "address"],
+    "ritual_ZN18RCCResourceLibrary14writeDataBlobsEv": ["bool", "address"],
+    "ritual_ZN18RCCResourceLibrary14writeDataNamesEv": ["bool", "address"],
+    "ritual_ZN18RCCResourceLibrary18writeDataStructureEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN18RCCResourceLibrary16writeInitializerEv": ["bool", "address"],
+    "ritual_ZN18RCCResourceLibrary8writeHexEh": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_ZN18RCCResourceLibrary15write2HexDigitsEh": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_ZN18RCCResourceLibrary12writeNumber2Et": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_ZN18RCCResourceLibrary12writeNumber4Ej": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_ZN18RCCResourceLibrary12writeNumber8Ey": [
+      "nothing", "address", "unsigned long long"
     ]
   }
 }

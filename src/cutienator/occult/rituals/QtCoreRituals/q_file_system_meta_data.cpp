@@ -13,8 +13,12 @@
 //  by hand on 2026-11-27: code taken from Qt's qfilesystemengine_unix.cpp
 //  stands under defined(Q_OS_UNIX), as Qt builds that file, not
 //  defined(Q_OS_LINUX); its rituals stand under defined(Q_OS_UNIX), as the
-//  code taken from Qt for Unix they call does, not defined(Q_OS_LINUX). Kept
-//  as it is when the generator runs again.
+//  code taken from Qt for Unix they call does, not defined(Q_OS_LINUX).
+//  Edited by hand on 2026-11-30: for Windows, Qt's accessTime, birthTime,
+//  metadataChangeTime and modificationTime and their helper
+//  fileTimeToQDateTime are taken from qfilesystemengine_win.cpp, as Qt's
+//  library there exports none of them. Kept as it is when the generator
+//  runs again.
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -213,6 +217,41 @@ inline void QFileSystemMetaData::fillFromDirEnt(const QT_DIRENT &entry)
 #endif
 }
 #endif  // defined(Q_OS_UNIX)
+#if defined(Q_OS_WIN)
+//  from src/corelib/io/qfilesystemengine_win.cpp, line 1893, taken by hand
+static inline QDateTime fileTimeToQDateTime(const FILETIME *time)
+{
+    if (time->dwHighDateTime == 0 && time->dwLowDateTime == 0)
+        return QDateTime();
+
+    SYSTEMTIME sTime;
+    FileTimeToSystemTime(time, &sTime);
+    return QDateTime(QDate(sTime.wYear, sTime.wMonth, sTime.wDay),
+                     QTime(sTime.wHour, sTime.wMinute, sTime.wSecond, sTime.wMilliseconds),
+                     QTimeZone::UTC);
+}
+
+//  from src/corelib/io/qfilesystemengine_win.cpp, line 1905, taken by hand
+inline QDateTime QFileSystemMetaData::birthTime() const
+{
+    return fileTimeToQDateTime(&birthTime_);
+}
+//  from src/corelib/io/qfilesystemengine_win.cpp, line 1909, taken by hand
+inline QDateTime QFileSystemMetaData::metadataChangeTime() const
+{
+    return fileTimeToQDateTime(&changeTime_);
+}
+//  from src/corelib/io/qfilesystemengine_win.cpp, line 1913, taken by hand
+inline QDateTime QFileSystemMetaData::modificationTime() const
+{
+    return fileTimeToQDateTime(&lastWriteTime_);
+}
+//  from src/corelib/io/qfilesystemengine_win.cpp, line 1917, taken by hand
+inline QDateTime QFileSystemMetaData::accessTime() const
+{
+    return fileTimeToQDateTime(&lastAccessTime_);
+}
+#endif  // defined(Q_OS_WIN)
 //  -----------------------------------------------------------------------
 
 //  QFileSystemMetaData::QFileSystemMetaData()

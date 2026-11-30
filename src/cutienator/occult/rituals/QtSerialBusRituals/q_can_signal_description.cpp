@@ -398,3 +398,69 @@ void ritual_drop_QCanSignalDescription__QCanSignalDescription_MultiplexSignalVal
     QCanSignalDescription::MultiplexSignalValues *self) {
   delete self;
 }
+
+//  Added by hand on 2026-11-30: the rituals of QHash<QString,
+//  QCanSignalDescription::MultiplexValueRange>, which the cute class calls;
+//  written as the generator writes those of other maps.
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QString, QCanSignalDescription::MultiplexValueRange>: QHash<QString, QCanSignalDescription::MultiplexValueRange>()
+extern "C" Q_DECL_EXPORT
+QHash<QString, QCanSignalDescription::MultiplexValueRange> *ritual_map_make_QHash_QString_QCanSignalDescription() {
+  return new QHash<QString, QCanSignalDescription::MultiplexValueRange>();
+}
+
+//  QHash<QString, QCanSignalDescription::MultiplexValueRange>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QString_QCanSignalDescription(
+    QHash<QString, QCanSignalDescription::MultiplexValueRange> *self,
+    const QString *key,
+    const QCanSignalDescription::MultiplexValueRange *value) {
+  self->insert(*key, *value);
+}
+
+//  QHash<QString, QCanSignalDescription::MultiplexValueRange>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QString_QCanSignalDescription(
+    const QHash<QString, QCanSignalDescription::MultiplexValueRange> *self) {
+  return self->size();
+}
+
+//  QHash<QString, QCanSignalDescription::MultiplexValueRange>: the key at a place
+extern "C" Q_DECL_EXPORT
+QString * ritual_map_key_QHash_QString_QCanSignalDescription(
+    const QHash<QString, QCanSignalDescription::MultiplexValueRange> *self,
+    long long index) {
+  return new QString(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QString, QCanSignalDescription::MultiplexValueRange>: the value at a place
+extern "C" Q_DECL_EXPORT
+QCanSignalDescription::MultiplexValueRange *ritual_map_value_QHash_QString_QCanSignalDescription(
+    const QHash<QString, QCanSignalDescription::MultiplexValueRange> *self,
+    long long index) {
+  return new QCanSignalDescription::MultiplexValueRange(*std::next(self->constBegin(), index));
+}
+
+//  QHash<QString, QCanSignalDescription::MultiplexValueRange>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QString_QCanSignalDescription(
+    const QHash<QString, QCanSignalDescription::MultiplexValueRange> *self,
+    const QString *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QString, QCanSignalDescription::MultiplexValueRange>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QCanSignalDescription::MultiplexValueRange *ritual_map_get_QHash_QString_QCanSignalDescription(
+    const QHash<QString, QCanSignalDescription::MultiplexValueRange> *self,
+    const QString *key) {
+  return new QCanSignalDescription::MultiplexValueRange(self->value(*key));
+}
+
+//  QHash<QString, QCanSignalDescription::MultiplexValueRange>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QString_QCanSignalDescription(QHash<QString, QCanSignalDescription::MultiplexValueRange> *self) {
+  delete self;
+}

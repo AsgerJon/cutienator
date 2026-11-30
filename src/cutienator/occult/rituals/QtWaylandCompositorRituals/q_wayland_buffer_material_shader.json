@@ -7,6 +7,9 @@
   "sigils": {
     "ritual_ZN28QWaylandBufferMaterialShader22setupExternalOESShaderERK7QString": [
       "nothing", "address", "text"
+    ],
+    "ritual_ZN28QWaylandBufferMaterialShader17updateUniformDataERN17QSGMaterialShader11RenderStateEP11QSGMaterialS4_": [
+      "bool", "address", "address", "address", "address"
     ]
   }
 }

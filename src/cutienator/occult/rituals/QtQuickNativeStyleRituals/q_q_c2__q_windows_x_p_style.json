@@ -44,6 +44,49 @@
     ],
     "ritual_ZNK4QQC215QWindowsXPStyle16ninePatchMarginsENS_6QStyle14ComplexControlEPKNS_19QStyleOptionComplexERK5QSize": [
       "address", "address", "int", "address", "address"
+    ],
+    "ritual_ZN4QQC215QWindowsXPStyle2trEPKcS2_i": [
+      "text", "chars", "chars", "int"
+    ],
+    "ritual_ZN4QQC215QWindowsXPStyleC1Ev": ["address"],
+    "ritual_take_QQC2_QWindowsXPStyle": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_own_ZNK4QQC215QWindowsXPStyle13drawPrimitiveENS_6QStyle16PrimitiveElementEPKNS_12QStyleOptionEP8QPainter": [
+      "nothing", "address", "int", "address", "address"
+    ],
+    "ritual_own_ZNK4QQC215QWindowsXPStyle11drawControlENS_6QStyle14ControlElementEPKNS_12QStyleOptionEP8QPainter": [
+      "nothing", "address", "int", "address", "address"
+    ],
+    "ritual_own_ZNK4QQC215QWindowsXPStyle14subElementRectENS_6QStyle10SubElementEPKNS_12QStyleOptionE": [
+      "address", "address", "int", "address"
+    ],
+    "ritual_own_ZNK4QQC215QWindowsXPStyle14subControlRectENS_6QStyle14ComplexControlEPKNS_19QStyleOptionComplexENS1_10SubControlE": [
+      "address", "address", "int", "address", "int"
+    ],
+    "ritual_own_ZNK4QQC215QWindowsXPStyle18drawComplexControlENS_6QStyle14ComplexControlEPKNS_19QStyleOptionComplexEP8QPainter": [
+      "nothing", "address", "int", "address", "address"
+    ],
+    "ritual_own_ZNK4QQC215QWindowsXPStyle16sizeFromContentsENS_6QStyle12ContentsTypeEPKNS_12QStyleOptionERK5QSize": [
+      "address", "address", "int", "address", "address"
+    ],
+    "ritual_own_ZNK4QQC215QWindowsXPStyle11pixelMetricENS_6QStyle11PixelMetricEPKNS_12QStyleOptionE": [
+      "int", "address", "int", "address"
+    ],
+    "ritual_own_ZNK4QQC215QWindowsXPStyle9styleHintENS_6QStyle9StyleHintEPKNS_12QStyleOptionEPNS_16QStyleHintReturnE": [
+      "int", "address", "int", "address", "address"
+    ],
+    "ritual_own_ZNK4QQC215QWindowsXPStyle15standardPaletteEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK4QQC215QWindowsXPStyle14standardPixmapENS_6QStyle14StandardPixmapEPKNS_12QStyleOptionE": [
+      "address", "address", "int", "address"
+    ],
+    "ritual_own_ZNK4QQC215QWindowsXPStyle12standardIconENS_6QStyle14StandardPixmapEPKNS_12QStyleOptionE": [
+      "address", "address", "int", "address"
+    ],
+    "ritual_own_ZNK4QQC215QWindowsXPStyle16ninePatchMarginsENS_6QStyle14ComplexControlEPKNS_19QStyleOptionComplexERK5QSize": [
+      "address", "address", "int", "address", "address"
     ]
   }
 }

@@ -235,3 +235,16 @@ void ritual_set_34QQuickShapeConicalGradientMaterial6m_node(
     QQuickShapeGenericStrokeFillNode *value) {
   self->m_node = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  QSGMaterialShader *QQuickShapeConicalGradientMaterial::createShader(QSGRe
+//      ndererInterface::RenderMode renderMode) const
+extern "C" Q_DECL_EXPORT
+QSGMaterialShader *ritual_own_ZNK34QQuickShapeConicalGradientMaterial12createShaderEN20QSGRendererInterface10RenderModeE(
+    const QQuickShapeConicalGradientMaterial *self,
+    QSGRendererInterface::RenderMode renderMode) {
+  return self->QQuickShapeConicalGradientMaterial::createShader(renderMode);
+}

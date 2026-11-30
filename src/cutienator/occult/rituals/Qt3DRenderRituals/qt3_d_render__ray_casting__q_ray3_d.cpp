@@ -184,3 +184,80 @@ void ritual_set_10Qt3DRender10RayCasting6QRay3D10m_distance(
     float value) {
   self->m_distance = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  Qt3DRender::RayCasting::QRay3D::~QRay3D()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender10RayCasting6QRay3DD1Ev(
+    Qt3DRender::RayCasting::QRay3D *self) {
+  delete self;
+}
+
+//  float Qt3DRender::RayCasting::QRay3D::distance() const
+extern "C" Q_DECL_EXPORT
+float ritual_ZNK10Qt3DRender10RayCasting6QRay3D8distanceEv(
+    const Qt3DRender::RayCasting::QRay3D *self) {
+  return self->distance();
+}
+
+//  void Qt3DRender::RayCasting::QRay3D::setDistance(float distance)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender10RayCasting6QRay3D11setDistanceEf(
+    Qt3DRender::RayCasting::QRay3D *self,
+    float distance) {
+  self->setDistance(distance);
+}
+
+//  bool Qt3DRender::RayCasting::QRay3D::contains(const Vector3D &point)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK10Qt3DRender10RayCasting6QRay3D8containsERK9QVector3D(
+    const Qt3DRender::RayCasting::QRay3D *self,
+    const QVector3D *point) {
+  return self->contains(Vector3D(*point));
+}
+
+//  bool Qt3DRender::RayCasting::QRay3D::contains(const QRay3D &ray) const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK10Qt3DRender10RayCasting6QRay3D8containsERKS1_(
+    const Qt3DRender::RayCasting::QRay3D *self,
+    const Qt3DRender::RayCasting::QRay3D *ray) {
+  return self->contains(*ray);
+}
+
+//  float Qt3DRender::RayCasting::QRay3D::projectedDistance(const Vector3D
+//      &point) const
+extern "C" Q_DECL_EXPORT
+float ritual_ZNK10Qt3DRender10RayCasting6QRay3D17projectedDistanceERK9QVector3D(
+    const Qt3DRender::RayCasting::QRay3D *self,
+    const QVector3D *point) {
+  return self->projectedDistance(Vector3D(*point));
+}
+
+//  Vector3D Qt3DRender::RayCasting::QRay3D::project(const Vector3D &vector)
+//      const
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_ZNK10Qt3DRender10RayCasting6QRay3D7projectERK9QVector3D(
+    const Qt3DRender::RayCasting::QRay3D *self,
+    const QVector3D *vector) {
+  return new QVector3D([](const auto &value) -> QVector3D {
+    if constexpr (std::is_same_v<
+        std::decay_t<decltype(value)>, QVector3D>) {
+      return value;
+    } else {
+      return value.toQVector3D();
+    }
+  }(self->project(Vector3D(*vector))));
+}
+
+//  float Qt3DRender::RayCasting::QRay3D::distance(const Vector3D &point)
+//      const
+extern "C" Q_DECL_EXPORT
+float ritual_ZNK10Qt3DRender10RayCasting6QRay3D8distanceERK9QVector3D(
+    const Qt3DRender::RayCasting::QRay3D *self,
+    const QVector3D *point) {
+  return self->distance(Vector3D(*point));
+}

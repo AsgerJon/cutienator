@@ -100,3 +100,69 @@ bool ritual_ZNK10QPlaceUser7isEqualERKS_(
     const QPlaceUser *other) {
   return self->isEqual(*other);
 }
+
+//  Added by hand on 2026-11-30: the rituals of QMap<QString, QPlaceUser>,
+//  which the cute class calls; written as the generator writes those of
+//  other maps.
+#include <QtCore/qmap.h>
+#include <iterator>
+
+//  QMap<QString, QPlaceUser>: QMap<QString, QPlaceUser>()
+extern "C" Q_DECL_EXPORT
+QMap<QString, QPlaceUser> *ritual_map_make_QMap_QString_QPlaceUser() {
+  return new QMap<QString, QPlaceUser>();
+}
+
+//  QMap<QString, QPlaceUser>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_QString_QPlaceUser(
+    QMap<QString, QPlaceUser> *self,
+    const QString *key,
+    const QPlaceUser *value) {
+  self->insert(*key, *value);
+}
+
+//  QMap<QString, QPlaceUser>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_QString_QPlaceUser(
+    const QMap<QString, QPlaceUser> *self) {
+  return self->size();
+}
+
+//  QMap<QString, QPlaceUser>: the key at a place
+extern "C" Q_DECL_EXPORT
+QString * ritual_map_key_QMap_QString_QPlaceUser(
+    const QMap<QString, QPlaceUser> *self,
+    long long index) {
+  return new QString(*std::next(self->keyBegin(), index));
+}
+
+//  QMap<QString, QPlaceUser>: the value at a place
+extern "C" Q_DECL_EXPORT
+QPlaceUser *ritual_map_value_QMap_QString_QPlaceUser(
+    const QMap<QString, QPlaceUser> *self,
+    long long index) {
+  return new QPlaceUser(*std::next(self->constBegin(), index));
+}
+
+//  QMap<QString, QPlaceUser>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_QString_QPlaceUser(
+    const QMap<QString, QPlaceUser> *self,
+    const QString *key) {
+  return self->contains(*key);
+}
+
+//  QMap<QString, QPlaceUser>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QPlaceUser *ritual_map_get_QMap_QString_QPlaceUser(
+    const QMap<QString, QPlaceUser> *self,
+    const QString *key) {
+  return new QPlaceUser(self->value(*key));
+}
+
+//  QMap<QString, QPlaceUser>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_QString_QPlaceUser(QMap<QString, QPlaceUser> *self) {
+  delete self;
+}

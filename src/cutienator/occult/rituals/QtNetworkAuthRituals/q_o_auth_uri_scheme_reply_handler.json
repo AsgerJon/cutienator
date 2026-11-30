@@ -48,6 +48,9 @@
     ],
     "ritual_own_ZNK27QOAuthUriSchemeReplyHandler8callbackEv": [
       "text", "address"
+    ],
+    "ritual_ZN27QOAuthUriSchemeReplyHandler18redirectUrlChangedEv": [
+      "nothing", "address"
     ]
   }
 }

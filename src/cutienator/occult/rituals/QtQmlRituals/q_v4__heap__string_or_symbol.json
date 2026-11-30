@@ -28,6 +28,13 @@
     ],
     "ritual_set_3QV44Heap14StringOrSymbol10stringHash": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_ZN3QV44Heap14StringOrSymbol11markObjectsEPNS0_4BaseEPNS_9MarkStackE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN3QV44Heap14StringOrSymbol7destroyEv": ["nothing", "address"],
+    "ritual_ZNK3QV44Heap14StringOrSymbol15createHashValueEv": [
+      "nothing", "address"
     ]
   }
 }

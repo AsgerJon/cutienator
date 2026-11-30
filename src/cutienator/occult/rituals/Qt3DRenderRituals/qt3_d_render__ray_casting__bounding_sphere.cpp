@@ -137,3 +137,13 @@ bool ritual_take_Qt3DRender_RayCasting_BoundingSphere(
     void *call) {
   return static_cast<CuteQt3DRender_RayCasting_BoundingSphere *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  Qt3DRender::RayCasting::BoundingSphere::BoundingSphere()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::RayCasting::BoundingSphere *ritual_ZN10Qt3DRender10RayCasting14BoundingSphereC1Ev() {
+  return new CuteQt3DRender_RayCasting_BoundingSphere();
+}

@@ -45,6 +45,10 @@
     ],
     "ritual_set_4QQC223QStyleOptionProgressBar11bottomToTop": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_ZN4QQC223QStyleOptionProgressBarC1Ev": ["address"],
+    "ritual_ZN4QQC223QStyleOptionProgressBarC1ERKS0_": ["address", "address"],
+    "ritual_ZN4QQC223QStyleOptionProgressBarC1Ei": ["address", "int"],
+    "ritual_ZN4QQC223QStyleOptionProgressBarD1Ev": ["nothing", "address"]
   }
 }

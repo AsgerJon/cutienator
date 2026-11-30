@@ -5,6 +5,14 @@
     "made here are lost."
   ],
   "sigils": {
+    "ritual_map_make_QHash_int_QRemoteObjectPendingCall": ["address"],
+    "ritual_map_put_QHash_int_QRemoteObjectPendingCall": ["nothing", "address", "int", "address"],
+    "ritual_map_size_QHash_int_QRemoteObjectPendingCall": ["long long", "address"],
+    "ritual_map_key_QHash_int_QRemoteObjectPendingCall": ["int", "address", "long long"],
+    "ritual_map_value_QHash_int_QRemoteObjectPendingCall": ["address", "address", "long long"],
+    "ritual_map_has_QHash_int_QRemoteObjectPendingCall": ["bool", "address", "int"],
+    "ritual_map_get_QHash_int_QRemoteObjectPendingCall": ["address", "address", "int"],
+    "ritual_map_drop_QHash_int_QRemoteObjectPendingCall": ["nothing", "address"],
     "ritual_ZN24QRemoteObjectPendingCallC1Ev": ["address"],
     "ritual_ZN24QRemoteObjectPendingCallC1ERKS_": ["address", "address"],
     "ritual_ZN24QRemoteObjectPendingCallD1Ev": ["nothing", "address"],

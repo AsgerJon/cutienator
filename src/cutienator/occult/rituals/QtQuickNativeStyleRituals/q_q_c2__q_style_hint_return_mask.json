@@ -10,6 +10,8 @@
     "ritual_get_4QQC220QStyleHintReturnMask6region": ["address", "address"],
     "ritual_set_4QQC220QStyleHintReturnMask6region": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN4QQC220QStyleHintReturnMaskC1Ev": ["address"],
+    "ritual_ZN4QQC220QStyleHintReturnMaskD1Ev": ["nothing", "address"]
   }
 }

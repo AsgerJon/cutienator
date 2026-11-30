@@ -4,6 +4,14 @@
     "QtUiPlugin/customwidget.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_map_make_QMap_QString_QDesignerCustomWidgetInterface_ptr": ["address"],
+    "ritual_map_put_QMap_QString_QDesignerCustomWidgetInterface_ptr": ["nothing", "address", "text", "address"],
+    "ritual_map_size_QMap_QString_QDesignerCustomWidgetInterface_ptr": ["long long", "address"],
+    "ritual_map_key_QMap_QString_QDesignerCustomWidgetInterface_ptr": ["text", "address", "long long"],
+    "ritual_map_value_QMap_QString_QDesignerCustomWidgetInterface_ptr": ["address", "address", "long long"],
+    "ritual_map_has_QMap_QString_QDesignerCustomWidgetInterface_ptr": ["bool", "address", "text"],
+    "ritual_map_get_QMap_QString_QDesignerCustomWidgetInterface_ptr": ["address", "address", "text"],
+    "ritual_map_drop_QMap_QString_QDesignerCustomWidgetInterface_ptr": ["nothing", "address"],
     "ritual_ZN30QDesignerCustomWidgetInterfaceD1Ev": ["nothing", "address"],
     "ritual_ZNK30QDesignerCustomWidgetInterface4nameEv": ["text", "address"],
     "ritual_ZNK30QDesignerCustomWidgetInterface5groupEv": [

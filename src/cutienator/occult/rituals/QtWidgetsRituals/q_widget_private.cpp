@@ -1,6 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWidgets/6.12.0/QtWidgets/private/qwidget_p.h, Qt 6.12.0. Edited by hand
 //  on 2026-11-25: added by hand, instances of templates of the class: 1.
+//  Edited by hand on 2026-11-30: for Windows, Qt's templates markDirty and
+//  invalidateBackingStore, the helpers widgetRectFor and the logging
+//  category lcWidgetPainting are taken from qwidgetrepaintmanager.cpp and
+//  qwidget.cpp (see the block after the includes): Qt's library there
+//  exports neither the instances it makes of the templates nor the category.
 //  Kept as it is when the generator runs again.
 #include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
 #include <QtWidgets/qwidget.h>
@@ -28,6 +33,177 @@
 #include <QtCore/qlist.h>
 #include <cstring>
 #include <string>
+
+#if defined(Q_OS_WIN)
+#include <QtWidgets/private/qwidgetrepaintmanager_p.h>
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+//  Taken for Windows only: Qt's library for Windows does not export the
+//  instances of these templates Qt makes for itself ('template void
+//  ...' in qwidgetrepaintmanager.cpp), nor 'lcWidgetPainting'; the
+//  other systems offer them.
+
+//  from src/widgets/kernel/qwidget.cpp, line 83, taken by hand
+inline Q_LOGGING_CATEGORY(lcWidgetPainting, "qt.widgets.painting", QtWarningMsg);
+
+//  from src/widgets/kernel/qwidgetrepaintmanager.cpp, line 152, taken by hand
+static inline QRect widgetRectFor(QWidget *, const QRect &r) { return r; }
+static inline QRect widgetRectFor(QWidget *widget, const QRegion &) { return widget->rect(); }
+
+//  from src/widgets/kernel/qwidgetrepaintmanager.cpp, line 167, taken by hand
+template <class T>
+void QWidgetRepaintManager::markDirty(const T &r, QWidget *widget, UpdateTime updateTime, BufferState bufferState)
+{
+    qCInfo(lcWidgetPainting) << "Marking" << r << "of" << widget << "dirty"
+        << "with" << updateTime;
+
+    Q_ASSERT(tlw->d_func()->extra);
+    Q_ASSERT(tlw->d_func()->extra->topextra);
+    Q_ASSERT(widget->isVisible() && widget->updatesEnabled());
+    Q_ASSERT(widget->window() == tlw);
+    Q_ASSERT(!r.isEmpty());
+
+#if QT_CONFIG(graphicseffect)
+    widget->d_func()->invalidateGraphicsEffectsRecursively();
+#endif
+
+    QRect widgetRect = widgetRectFor(widget, r);
+
+    // ---------------------------------------------------------------------------
+
+    if (widget->d_func()->shouldPaintOnScreen()) {
+        if (widget->d_func()->dirty.isEmpty()) {
+            widget->d_func()->dirty = r;
+            sendUpdateRequest(widget, updateTime);
+            return;
+        } else if (qt_region_strictContains(widget->d_func()->dirty, widgetRect)) {
+            if (updateTime == UpdateNow)
+                sendUpdateRequest(widget, updateTime);
+            return; // Already dirty
+        }
+
+        const bool eventAlreadyPosted = !widget->d_func()->dirty.isEmpty();
+        widget->d_func()->dirty += r;
+        if (!eventAlreadyPosted || updateTime == UpdateNow)
+            sendUpdateRequest(widget, updateTime);
+        return;
+    }
+
+    // ---------------------------------------------------------------------------
+
+    if (QWidgetPrivate::get(widget)->renderToTexture) {
+        if (!widget->d_func()->inDirtyList)
+            addDirtyRenderToTextureWidget(widget);
+        if (!updateRequestSent || updateTime == UpdateNow)
+            sendUpdateRequest(tlw, updateTime);
+        return;
+    }
+
+    // ---------------------------------------------------------------------------
+
+    QRect effectiveWidgetRect = widget->d_func()->effectiveRectFor(widgetRect);
+    const QPoint offset = widget->mapTo(tlw, QPoint());
+    QRect translatedRect = effectiveWidgetRect.translated(offset);
+#if QT_CONFIG(graphicseffect)
+    // Graphics effects may exceed window size, clamp
+    translatedRect = translatedRect.intersected(QRect(QPoint(), tlw->size()));
+#endif
+    if (qt_region_strictContains(dirty, translatedRect)) {
+        if (updateTime == UpdateNow)
+            sendUpdateRequest(tlw, updateTime);
+        return; // Already dirty
+    }
+
+    // ---------------------------------------------------------------------------
+
+    if (bufferState == BufferInvalid) {
+        const bool eventAlreadyPosted = !dirty.isEmpty() || updateRequestSent;
+#if QT_CONFIG(graphicseffect)
+        if (widget->d_func()->graphicsEffect)
+            dirty += widget->d_func()->effectiveRectFor(r).translated(offset);
+        else
+#endif
+            dirty += r.translated(offset);
+
+        if (!eventAlreadyPosted || updateTime == UpdateNow)
+            sendUpdateRequest(tlw, updateTime);
+        return;
+    }
+
+    // ---------------------------------------------------------------------------
+
+    if (dirtyWidgets.isEmpty()) {
+        addDirtyWidget(widget, r);
+        sendUpdateRequest(tlw, updateTime);
+        return;
+    }
+
+    // ---------------------------------------------------------------------------
+
+    if (widget->d_func()->inDirtyList) {
+        if (!qt_region_strictContains(widget->d_func()->dirty, effectiveWidgetRect)) {
+#if QT_CONFIG(graphicseffect)
+            if (widget->d_func()->graphicsEffect)
+                widget->d_func()->dirty += widget->d_func()->effectiveRectFor(r);
+            else
+#endif
+                widget->d_func()->dirty += r;
+        }
+    } else {
+        addDirtyWidget(widget, r);
+    }
+
+    // ---------------------------------------------------------------------------
+
+    if (updateTime == UpdateNow)
+        sendUpdateRequest(tlw, updateTime);
+}
+
+//  from src/widgets/kernel/qwidgetrepaintmanager.cpp, line 114, taken by hand
+template <class T>
+void QWidgetPrivate::invalidateBackingStore(const T &r)
+{
+    if (r.isEmpty())
+        return;
+
+    if (QCoreApplication::closingDown())
+        return;
+
+    Q_Q(QWidget);
+    if (!q->isVisible() || !q->updatesEnabled())
+        return;
+
+    QTLWExtra *tlwExtra = q->window()->d_func()->maybeTopData();
+    if (!tlwExtra || !tlwExtra->backingStore || !tlwExtra->repaintManager)
+        return;
+
+    T clipped(r);
+    clipped &= clipRect();
+    if (clipped.isEmpty())
+        return;
+
+    if (!graphicsEffect && extra && extra->hasMask) {
+        QRegion masked(extra->mask);
+        masked &= clipped;
+        if (masked.isEmpty())
+            return;
+
+        tlwExtra->repaintManager->markDirty(masked, q,
+            QWidgetRepaintManager::UpdateLater, QWidgetRepaintManager::BufferInvalid);
+    } else {
+        tlwExtra->repaintManager->markDirty(clipped, q,
+            QWidgetRepaintManager::UpdateLater, QWidgetRepaintManager::BufferInvalid);
+    }
+}
+//  -----------------------------------------------------------------------
+#endif  // defined(Q_OS_WIN)
 
 //  A QWidgetPrivate that Python can take functions over in. Every QWidgetPrivate
 //  Python makes is one. Each function below asks the Python

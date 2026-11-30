@@ -195,3 +195,16 @@ void ritual_set_9Qt3DLogic5Logic14HandlerFunctor9m_manager(
     Qt3DLogic::Logic::Manager *value) {
   self->m_manager = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
+//  the cute class calls that this file, edited by hand before the
+//  generator of 2026-11-26, did not have yet.
+
+//  Qt3DCore::QBackendNode
+//      *Qt3DLogic::Logic::HandlerFunctor::create(Qt3DCore::QNodeId id) const
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QBackendNode *ritual_own_ZNK9Qt3DLogic5Logic14HandlerFunctor6createEN8Qt3DCore7QNodeIdE(
+    const Qt3DLogic::Logic::HandlerFunctor *self,
+    const Qt3DCore::QNodeId *id) {
+  return self->Qt3DLogic::Logic::HandlerFunctor::create(*id);
+}
