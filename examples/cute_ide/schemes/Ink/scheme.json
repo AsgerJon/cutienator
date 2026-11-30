@@ -2,6 +2,7 @@
   "name": "Ink",
   "author": "Cute IDE",
   "description": "Ink-wash landscapes on warm rice paper behind the docstrings, in grey ink with one seal-red accent.",
+  "placeholder": true,
   "base": "Cute Light",
   "colors": {
     "keyword": "#17191e bold",

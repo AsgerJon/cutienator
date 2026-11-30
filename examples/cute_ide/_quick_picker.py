@@ -136,6 +136,10 @@ class QuickPicker(QFrame):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def getProvider(self) -> Optional[Provider]:
+    """Gives the function that gives the rows shown, or None."""
+    return self.__picker_provider__
+
   def showPicker(self, title: str, provider: Provider,
                  action: Callable[[Row], None], text: str = '',
                  place: Optional[QPoint] = None) -> None:

@@ -2,6 +2,7 @@
   "name": "Nebula",
   "author": "Cute IDE",
   "description": "Deep space behind the docstrings: gas clouds in violet, teal and rose, dust lanes, star fields and a far galaxy or the edge of a planet; the class bodies lie in faint star dust.",
+  "placeholder": true,
   "base": "Cute Dark",
   "colors": {
     "keyword": "#ff6fa6 bold",

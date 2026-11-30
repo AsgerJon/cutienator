@@ -44,23 +44,22 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 class SettingsDialog(QDialog):
   """
   The settings of an 'IdeSettings' in seven pages: Code Style, with a
-  sample of code reformatted to the style as it is set; Color Scheme,
-  the colors of code and of the editor and the font of code, shown at
-  once in a sample, and in the editors when OK keeps them; Actions on
-  Save; Auto-Save; AI Completion, with what Cute IDE downloaded for the
-  language model it runs itself, from 'setAiRuntime', and the buttons
-  to download it and to delete it; Inspections, each check of
-  'Inspections' with a check box, its code or name and what it means,
-  found by a line of text; and Keymap, the commands of the menus
-  with their keys, given by 'setCommands', found by their names or
-  their keys. A command chosen takes the keys pressed in the box of
-  keys, which are taken from any other command that has them, as Qt
-  runs neither of two commands of the same keys. The commands of
-  'setSuggestionCommands' take their keys only while the model offers
-  code, and before any other command, so they share keys with the
-  others and take them only from each other. OK keeps what is set,
-  Cancel leaves it, and Reset to Defaults sets every setting back, the
-  keys included.
+  sample of code reformatted to the style as it is set; Color Scheme, the
+  colors of code and of the editor and the font of code, shown at once in a
+  sample, and in the editors when OK keeps them; Actions on Save; System,
+  auto-save and the start window; AI Completion, with what Cute IDE
+  downloaded for the language model it runs itself, from 'setAiRuntime',
+  and the buttons to download it and to delete it; Inspections, each check
+  of 'Inspections' with a check box, its code or name and what it means,
+  found by a line of text; and Keymap, the commands of the menus with their
+  keys, given by 'setCommands', found by their names or their keys. A
+  command chosen takes the keys pressed in the box of keys, which are taken
+  from any other command that has them, as Qt runs neither of two commands
+  of the same keys. The commands of 'setSuggestionCommands' take their keys
+  only while the model offers code, and before any other command, so they
+  share keys with the others and take them only from each other. OK keeps
+  what is set, Cancel leaves it, and Reset to Defaults sets every setting
+  back, the keys included.
 
   Each setting has one widget, by its name: a 'QSpinBox' for a number,
   bounded as the setting is, a 'QCheckBox' for a yes or no, a
@@ -503,7 +502,7 @@ class SettingsDialog(QDialog):
     tabs.addTab(self._buildStyle(), 'Code Style')
     tabs.addTab(self._buildScheme(), 'Color Scheme')
     tabs.addTab(self._buildActions(), 'Actions on Save')
-    tabs.addTab(self._buildAutoSave(), 'Auto-Save')
+    tabs.addTab(self._buildSystem(), 'System')
     tabs.addTab(self._buildAi(), 'AI Completion')
     tabs.addTab(self._buildInspections(), 'Inspections')
     tabs.addTab(self._buildKeymap(), 'Keymap')
@@ -594,6 +593,9 @@ class SettingsDialog(QDialog):
     self._addCheck(form, 'spaceAfterComma', 'A space after a comma')
     self._addSpin(form, 'stickyLines', 'Headers kept at the top of the '
                   'editor, at most:', ' lines')
+    self._addCheck(form, 'hoverDocs', 'The mouse resting on a class or '
+                   'function shows what it accepts')
+    self._addSpin(form, 'hoverDelay', 'After resting for:', ' ms')
     self._addNote(form, 'Code > Reformat Code, Ctrl+Alt+L, reformats the '
                   'file shown to this style; the sample shows how.')
     preview = QPlainTextEdit()
@@ -641,8 +643,9 @@ class SettingsDialog(QDialog):
                   'does none of them.')
     return page
 
-  def _buildAutoSave(self) -> QWidget:
-    """Makes the page of auto-save."""
+  def _buildSystem(self) -> QWidget:
+    """Makes the page of the system: auto-save, and how Cute IDE
+    begins."""
     page = QWidget()
     form = QFormLayout(page)
     self._addCheck(form, 'autoSaveIdle', 'Save the files changed when '
@@ -650,6 +653,8 @@ class SettingsDialog(QDialog):
     self._addSpin(form, 'autoSaveSeconds', 'After:', ' seconds')
     self._addCheck(form, 'autoSaveFocus', 'Save the files changed when '
                    'Cute IDE loses the focus to another program')
+    self._addCheck(form, 'startWindow', 'Begin with the start window, to '
+                   'choose a project, rather than the last project')
     self._addNote(form, 'Files not saved yet, which have no name, are '
                   'left for you to save.')
     return page
@@ -937,6 +942,10 @@ class SettingsDialog(QDialog):
           'the fixed font of the system%s' % (
               ', as this machine has none of %s' % ', '.join(
                   pack.getFonts()) if pack.getFonts() else '')))
+      if pack.isPlaceholder():
+        told += (' Placeholder art, drawn by code. An artist\'s own is '
+                 'welcome in its place: see the scheme Example, and '
+                 'examples/cute_ide/schemes/Example/README.txt.')
     self.__pack_note__.setText(told)
     shown = pack.findPictures()[:self.THUMBNAILS] if pack else []
     for number, label in enumerate(self.__pack_pictures__):

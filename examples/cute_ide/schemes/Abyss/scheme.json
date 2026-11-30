@@ -2,6 +2,7 @@
   "name": "Abyss",
   "author": "Cute IDE",
   "description": "Light falls from far above a night ocean, past drifting particles, jellyfish and kelp; each docstring is a window into a deep of its own, and the class bodies lie in faint caustic light.",
+  "placeholder": true,
   "pools": {
     "depths": [
       "art/abyss_1.png",

@@ -2,6 +2,7 @@
   "name": "Nocturne",
   "author": "Cute IDE",
   "description": "Each docstring is a window into a night landscape of its own; the class bodies lie on faint paper.",
+  "placeholder": true,
   "pools": {
     "nights": [
       "art/night_1.png",

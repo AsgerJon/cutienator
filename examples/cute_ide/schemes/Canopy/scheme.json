@@ -2,6 +2,7 @@
   "name": "Canopy",
   "author": "Cute IDE",
   "description": "A rainforest seen from below and within: light breaks through layered leaves, vines hang in the mist and fireflies drift over the ferns, one picture of it behind each docstring.",
+  "placeholder": true,
   "base": "Cute Dark",
   "colors": {
     "keyword": "#e68fb6 bold",

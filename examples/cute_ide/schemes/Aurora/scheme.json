@@ -2,6 +2,7 @@
   "name": "Aurora",
   "author": "Cute IDE",
   "description": "Each docstring is a window onto northern lights over snowy hills and a frozen lake; the class bodies lie on faint snow.",
+  "placeholder": true,
   "pools": {
     "skies": [
       "art/aurora_1.png",

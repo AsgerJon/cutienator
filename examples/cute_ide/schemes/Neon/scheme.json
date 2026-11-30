@@ -2,6 +2,7 @@
   "name": "Neon",
   "author": "Cute IDE",
   "description": "A rain-soaked city at night: each docstring is a window onto a skyline of lit windows, magenta and cyan glow and wet streets, and the class bodies lie on faint rain.",
+  "placeholder": true,
   "pools": {
     "skylines": [
       "art/window_1.png",

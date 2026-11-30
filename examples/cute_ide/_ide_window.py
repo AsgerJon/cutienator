@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import ast
 import difflib
+import html
 import keyword
 import os
 import sys
@@ -15,7 +16,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import MissingVariable
 
-from cutienator.QtCore import Qt
+from cutienator.QtCore import QByteArray, Qt
 from cutienator.QtGui import QFontDatabase, QKeySequence, QTextCursor
 from cutienator.QtWidgets import QApplication, QDockWidget, QFileDialog
 from cutienator.QtWidgets import QInputDialog, QLabel
@@ -43,16 +44,20 @@ from ._doc_finder import DocFinder
 from ._edit_actions import EditActions
 from ._editor_tabs import EditorTabs
 from ._find_bar import FindBar
+from ._file_search import FileSearch
 from ._find_panel import FindPanel
 from ._fuzzy_match import FuzzyMatch
 from ._git_changes import GitChanges
 from ._ide_settings import IdeSettings
 from ._ide_icons import IdeIcons
 from ._import_cleaner import ImportCleaner
+from ._import_finder import ImportFinder
+from ._signature_finder import SignatureFinder
 from ._inspection_panel import InspectionPanel
 from ._inspections import Inspections
 from ._local_history import LocalHistory
 from ._local_history_dialog import LocalHistoryDialog
+from ._name_search import NameSearch
 from ._navigation_history import NavigationHistory
 from ._problems_panel import ProblemsPanel
 from ._project_index import ProjectIndex
@@ -67,12 +72,13 @@ from ._session import Session
 from ._settings_dialog import SettingsDialog
 from ._structure_panel import StructurePanel
 from ._suppressions import Suppressions
+from ._text_units import TextUnits
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
   from cutienator.QtGui import QCloseEvent, QDragEnterEvent, QDropEvent
-  from cutienator.QtCore import QTimerEvent
+  from cutienator.QtCore import QPoint, QTimerEvent
 
   from ._problem import Problem
 
@@ -136,6 +142,8 @@ class IdeWindow(QMainWindow):
   #  model offers code, before a command of the same keys; see
   #  'CodeEditor.event'.
   SUGGESTION_COMMANDS = ('Accept Suggested Word', 'Accept Suggested Line')
+  #  The panels shown when the session has no layout of its own yet.
+  SHOWN_PANELS = ('Project', 'Run')
   PANELS = ('Project', 'Structure', 'Run', 'Debug', 'Console', 'Find',
             'Problems', 'Inspection')
 
@@ -202,6 +210,16 @@ class IdeWindow(QMainWindow):
   __window_crumbs__ = None
   __kept_marks__ = None
   __debug_editor__ = None
+  __tab_menu__ = None
+  #  Whether the panels are laid out as the session has them, so the
+  #  layout may be saved; not before 'restoreSession'.
+  __layout_ready__ = False
+  __close_project_action__ = None
+  #  The search for the usages the picker shows, its function of rows,
+  #  and how many it had found when last shown; see 'showUsages'.
+  __usage_search__ = None
+  __usage_provider__ = None
+  __usage_count__ = -1
   __last_debug__ = None
   __changes_due__ = None
   __seen_key__ = None
@@ -431,7 +449,7 @@ class IdeWindow(QMainWindow):
     self._applyAiSettings(settings)
     self._applyKeymap(settings)
     self._applyLook(settings)
-    for editor in self.__window_tabs__.getEditors():
+    for editor in self.__window_tabs__.getViews():
       editor.applySettings(settings)
       if not settings.get('aiComplete'):
         editor.clearSuggestion()
@@ -487,7 +505,7 @@ class IdeWindow(QMainWindow):
         self.__kept_marks__[kind][path] = lines
       else:
         self.__kept_marks__[kind].pop(path, None)
-    if editor is self.__debug_editor__:
+    if self.__debug_editor__ in editor.getFamily():
       self.__debug_editor__ = None
 
   def _noteFileChange(self, kind: str, path: str,
@@ -511,7 +529,8 @@ class IdeWindow(QMainWindow):
         tabs.renameKey(editor)
         index.noteCreated(editor.getPath())
       else:
-        tabs.closeEditor(editor, ask=False)
+        for view in editor.getFamily():
+          tabs.closeEditor(view, ask=False)
         self.__window_history__.forget(known)
     if kind == 'renamed' and os.path.isdir(new):
       self.__window_index__ = ProjectIndex(self.getFolder())
@@ -549,9 +568,10 @@ class IdeWindow(QMainWindow):
     tabs.setCurrentAction(self._noteEditor)
     tabs.setCloseQuestion(self._askToClose)
     tabs.setClosedAction(self._noteClosed)
+    tabs.setMenuAction(self._showTabMenu)
     findBar = FindBar()
     findBar.setEditorSource(tabs.getCurrent)
-    tabs.getLayout().insertWidget(1, findBar)
+    tabs.getLayout().insertWidget(0, findBar)
     crumbs = Breadcrumbs()
     crumbs.setPlaceAction(lambda line: self._goInCurrent(line, 0))
     tabs.getLayout().addWidget(crumbs)
@@ -569,6 +589,9 @@ class IdeWindow(QMainWindow):
     self.__window_picker__ = QuickPicker(self)
     self.setAcceptDrops(True)
     self.__timer_id__ = self.startTimer(self.TICK)
+    #  Before the window is first shown, Qt counts the panels hidden
+    #  in its least width, about 1650 pixels, until it is laid out.
+    self.layout().activate()
     self.resize(1400, 900)
 
   def _buildPanels(self) -> None:
@@ -622,6 +645,9 @@ class IdeWindow(QMainWindow):
     self.tabifyDockWidget(docks['Project'], docks['Structure'])
     for name in ('Debug', 'Console', 'Find', 'Problems', 'Inspection'):
       self.tabifyDockWidget(docks['Run'], docks[name])
+    for name, dock in docks.items():
+      if name not in self.SHOWN_PANELS:
+        dock.hide()
     docks['Project'].raise_()
     docks['Run'].raise_()
 
@@ -696,7 +722,7 @@ class IdeWindow(QMainWindow):
     self.__applied_look__ = key
     if self.__window_tabs__ is None:
       return
-    for editor in self.__window_tabs__.getEditors():
+    for editor in self.__window_tabs__.getViews():
       editor.applyStyle()
       editor.applyColors()
 
@@ -817,7 +843,7 @@ class IdeWindow(QMainWindow):
       keys = keymap.get(name, self.__default_keys__[name])
       if command.shortcut().toString() != keys:
         command.setShortcut(QKeySequence.fromString(keys))
-    for editor in self.__window_tabs__.getEditors():
+    for editor in self.__window_tabs__.getViews():
       self._giveSuggestionKeys(editor)
     unknown = sorted(set(keymap) - set(self.__window_commands__))
     if unknown:
@@ -843,6 +869,7 @@ class IdeWindow(QMainWindow):
     add(menu, '&New File', Standard.New, self.newFile)
     add(menu, '&Open File...', Standard.Open, self.openFileDialog)
     add(menu, 'Open &Folder...', None, self.openFolderDialog)
+    add(menu, 'Close Pro&ject', None, self.closeProject)
     self.__recent_menu__ = self._addMenu('Open &Recent', menu)
     menu.addSeparator()
     add(menu, '&Save', Standard.Save, self.save)
@@ -851,15 +878,17 @@ class IdeWindow(QMainWindow):
     add(menu, 'Local &History...', 'Alt+Shift+H', self.showLocalHistory)
     menu.addSeparator()
     add(menu, '&Close Tab', 'Ctrl+W', self.closeCurrent)
+    add(menu, 'Close &Other Tabs', None, self.closeOthers)
+    add(menu, 'Close All Ta&bs', None, self.closeAll)
     add(menu, 'Se&ttings...', 'Ctrl+Alt+S', self.openSettings)
     add(menu, '&Quit', Standard.Quit, self.close)
     menu = self._addMenu('&Edit')
     add(menu, '&Undo', None, edit(lambda e: e.undo()))
     add(menu, '&Redo', None, edit(lambda e: e.redo()))
     menu.addSeparator()
-    add(menu, 'Cu&t', None, edit(lambda e: e.cut()))
-    add(menu, '&Copy', None, edit(lambda e: e.copy()))
-    add(menu, '&Paste', None, edit(lambda e: e.paste()))
+    add(menu, 'Cu&t', None, edit(lambda e: e.cutText()))
+    add(menu, '&Copy', None, edit(lambda e: e.copyText()))
+    add(menu, '&Paste', None, edit(lambda e: e.pasteText()))
     add(menu, 'Select &All', None, edit(lambda e: e.selectAll()))
     menu.addSeparator()
     add(menu, '&Find...', 'Ctrl+F', lambda: self.openFind(False))
@@ -971,6 +1000,20 @@ class IdeWindow(QMainWindow):
     menu.addSeparator()
     self.__scheme_menu__ = self._addMenu('Color &Scheme', menu)
     self.fillSchemeMenu()
+    menu = self._addMenu('&Window')
+    tabs = self.__window_tabs__
+    add(menu, 'Split &Right', None, lambda: self.splitEditor('right'))
+    add(menu, 'Split &Down', None, lambda: self.splitEditor('down'))
+    add(menu, 'Split and Move R&ight', None,
+        lambda: self.splitAndMove('right'))
+    add(menu, 'Split and Move Do&wn', None,
+        lambda: self.splitAndMove('down'))
+    add(menu, 'Move to &Opposite Group', None, self.moveToOpposite)
+    add(menu, '&Unsplit', None, self.unsplit)
+    add(menu, 'Unsplit &All', None, self.unsplitAll)
+    menu.addSeparator()
+    add(menu, 'Go to &Next Splitter', None, lambda: tabs.stepGroup(1))
+    add(menu, 'Go to &Previous Splitter', None, lambda: tabs.stepGroup(-1))
     menu = self._addMenu('&Help')
     add(menu, '&About Cute IDE', None, self.showAbout)
 
@@ -1055,7 +1098,7 @@ class IdeWindow(QMainWindow):
     editor.applyStyle()
     editor.applyColors()
     path = editor.getPath()
-    if path is not None:
+    if path is not None and len(editor.getFamily()) == 1:
       kept = self.__kept_marks__
       editor.getBookmarks().setLines(
           line - 1 for line in kept['bookmarks'].get(path, ()))
@@ -1100,12 +1143,10 @@ class IdeWindow(QMainWindow):
   def _goToPlace(self, place: Tuple[str, int]) -> None:
     """Goes to a place noted: a file and a position in it."""
     key, position = place
-    editor = None
-    for known in self.__window_tabs__.getEditors():
-      if known.getKey() == key:
-        editor = known
-        self.__window_tabs__.setCurrent(known)
-    if editor is None and os.path.isfile(key):
+    editor = self.__window_tabs__.findKey(key)
+    if editor is not None:
+      self.__window_tabs__.setCurrent(editor)
+    elif os.path.isfile(key):
       editor = self.openFile(key)
     if editor is None:
       return
@@ -1182,14 +1223,6 @@ class IdeWindow(QMainWindow):
           return candidate
     return None
 
-  def _findSymbolLine(self, path: str, name: str) -> Optional[int]:
-    """Gives the line of a class or function of a name in a file."""
-    self.getIndex().noteFile(path)
-    for symbol in self.getIndex().findSymbols(name):
-      if symbol[2] == path:
-        return symbol[3]
-    return None
-
   def _goToDefinitionAt(self, editor: CodeEditor, position: int) -> None:
     """Goes to where the name at a position is defined: in the file, in
     the module it is imported from, or anywhere in the folder."""
@@ -1199,17 +1232,19 @@ class IdeWindow(QMainWindow):
       return
     word = found[2]
     analysis = editor.getParsedAnalysis() or editor.getAnalysis()
-    line = editor.textCursor().blockNumber() + 1
+    block = editor.document().findBlock(position)
+    line = block.blockNumber() + 1
+    column = TextUnits.fromUnits(block.text(), found[0] - block.position())
+    if analysis is not None and any(
+        place[0] == line and place[1] == column
+        for place in analysis.getDefinitions(word)) and (
+        word not in analysis.getImports()):
+      self.showUsages(editor, word, found[0])
+      return
     if analysis is not None and word in analysis.getImports():
-      module, name, level = analysis.getImports()[word]
-      target = self._findModuleFile(module, level, editor.getPath())
-      if name is not None and target is None:
-        target = self._findModuleFile('%s.%s' % (module, name), level,
-                                      editor.getPath())
-        name = None
-      if target is not None:
-        symbol = self._findSymbolLine(target, name) if name else None
-        self.openAt(target, symbol or 1)
+      place = self._findImportedPlace(editor, word)
+      if place is not None:
+        self.openAt(*place)
         return
     if analysis is not None:
       places = [p for p in analysis.getDefinitions(word) if p[0] != line]
@@ -1226,6 +1261,167 @@ class IdeWindow(QMainWindow):
           lambda row: self.openAt(*row.getPayload()))
     else:
       self.say("No definition of '%s' found." % word)
+
+  def _getRoots(self, editor: CodeEditor) -> List[str]:
+    """Gives the folders a run of an editor's file puts on the path, or
+    the folder open for a file not saved yet."""
+    here = editor.getPath()
+    if here is None:
+      return [self.getFolder()]
+    return self._planRun(here)[2]
+
+  def _findImportedPlace(self, editor: CodeEditor, word: str
+                         ) -> Optional[Tuple[str, int]]:
+    """Gives the file and line that define a name an import of an
+    editor's file brings, through the imports that bring it on, in the
+    folder open or installed; the module's file for a module; or
+    None."""
+    analysis = editor.getParsedAnalysis() or editor.getAnalysis()
+    if analysis is None or word not in analysis.getImports():
+      return None
+    module, name, level = analysis.getImports()[word]
+    here, roots = editor.getPath(), self._getRoots(editor)
+    target = SignatureFinder.findModule(module, level, here, roots)
+    if name is not None and target is not None:
+      place = SignatureFinder.findPlace(target, name, roots)
+      if place is not None:
+        return place
+    if name is not None:
+      module = '%s.%s' % (module, name) if module else name
+      found = SignatureFinder.findModule(module, level, here, roots)
+      target = found or target
+    return None if target is None else (target, 1)
+
+  def describeName(self, editor: CodeEditor, position: int
+                   ) -> Optional[str]:
+    """Gives the rich text of the tip of the class or function whose
+    name is at a position of an editor: what it accepts, see
+    'SignatureFinder', where it is, and its doc; or None for another
+    name, or one not found."""
+    found = editor.getWordAt(position)
+    if found is None:
+      return None
+    word = found[2]
+    analysis = editor.getParsedAnalysis() or editor.getAnalysis()
+    index = self.__window_index__
+    described, place = None, ''
+    if analysis is not None and word in analysis.getImports():
+      where = self._findImportedPlace(editor, word)
+      if where is not None:
+        described = SignatureFinder.describe(where[0], word if (
+            analysis.getImports()[word][1] is None) else (
+            analysis.getImports()[word][1]), where[1])
+        place = '%s:%d' % (self._showPath(where[0]), where[1])
+    elif analysis is not None and analysis.getDefinitions(word):
+      for line, _ in analysis.getDefinitions(word):
+        described = SignatureFinder.describe(
+            editor.getPath() or '', word, line, editor.toPlainText())
+        if described is not None:
+          place = '%s:%d' % (editor.getTitle(), line)
+          break
+    elif DocFinder.findBuiltin(word) is not None:
+      head, doc, _ = DocFinder.findBuiltin(word)
+      described = {'head': head, 'signatures': [], 'line': None,
+                   'doc': doc.strip().split('\n\n')[0]}
+      place = 'built in'
+    elif index is not None:
+      for symbol in index.findSymbols(word):
+        described = SignatureFinder.describe(symbol[2], word, symbol[3])
+        if described is not None:
+          place = '%s:%d' % (index.getRelative(symbol[2]), symbol[3])
+          break
+    if described is None:
+      return None
+    return SignatureFinder.describeHtml(described, place)
+
+  def _showPath(self, path: str) -> str:
+    """Gives a path from the folder open, or as it is when outside it."""
+    folder = self.__window_index__ and self.getFolder()
+    if folder and os.path.abspath(path).startswith(
+        os.path.abspath(folder) + os.sep):
+      return os.path.relpath(path, folder)
+    return path
+
+  def _tickHover(self, editor: CodeEditor, now: float) -> None:
+    """Shows the tip of the class or function the mouse rests on, once
+    it rested for the delay of the settings."""
+    settings = self.getSettings()
+    spot = editor.getHover()
+    if spot is None or not settings.get('hoverDocs') or (
+        now - spot[2] < settings.get('hoverDelay') / 1000.0):
+      return
+    editor.markHoverShown()
+    text = self.describeName(editor, spot[0])
+    if text is None:
+      return
+    problems = ''.join('<span style="color:#ff6b6b">%s</span><br>' % (
+        html.escape(message)) for message in spot[3])
+    QToolTip.showText(spot[1], problems + text, editor)
+
+  def showUsages(self, editor: CodeEditor, word: str,
+                 position: int) -> None:
+    """Shows, in a small window under a name, the places of the files of
+    Python of the folder that use it, as they are found; the one chosen
+    opens. The place at the position is left out."""
+    if self.__window_index__ is None:
+      return
+    block = editor.document().findBlock(position)
+    skipped = (editor.getPath(), block.blockNumber() + 1,
+               TextUnits.fromUnits(block.text(),
+                                   position - block.position()))
+    files = [path for path in self.getIndex().getFiles()
+             if path.endswith('.py')]
+    search = FileSearch(files, NameSearch(word))
+    self.__usage_search__ = search
+    index = self.getIndex()
+
+    def provide(text: str) -> List[Row]:
+      """Gives the rows of the usages found so far that match a text."""
+      rows = []
+      for hit in search.getHits():
+        if (hit.getPath(), hit.getLine(), hit.getColumn()) == skipped:
+          continue
+        where = '%s:%d' % (index.getRelative(hit.getPath()), hit.getLine())
+        shown = hit.getText().strip()
+        if text and text.lower() not in (shown + ' ' + where).lower():
+          continue
+        rows.append(Row(shown, where, ('U', 'cyan'), (
+            hit.getPath(), hit.getLine(), hit.getColumn(),
+            hit.getLength())))
+      return rows
+
+    self.__usage_provider__ = provide
+    cursor = editor.textCursor()
+    cursor.setPosition(position)
+    point = editor.viewport().mapToGlobal(
+        editor.cursorRect(cursor).bottomLeft())
+    self.__usage_count__ = -1
+    self.__window_picker__.showPicker(
+        'Usages of %s' % word, provide,
+        lambda row: self.openAt(*row.getPayload()), place=point)
+    self._tickUsages()
+
+  def _tickUsages(self) -> None:
+    """Searches on for the usages shown, and shows those found."""
+    search = self.__usage_search__
+    picker = self.__window_picker__
+    if search is None:
+      return
+    if not picker.isVisible() or (
+        picker.getProvider() is not self.__usage_provider__):
+      self.__usage_search__ = None
+      return
+    if not search.isDone():
+      search.step(0.03)
+    count = len(search.getHits())
+    if count != self.__usage_count__:
+      self.__usage_count__ = count
+      picker.refresh()
+    if search.isDone():
+      self.say('%d usage%s found in %d files.' % (
+          max(count - 1, 0), '' if count == 2 else 's',
+          search.getSearched()))
+      self.__usage_search__ = None
 
   def _describeSymbols(self, symbols: List[Tuple[str, str, str, int]],
                        text: str) -> List[Row]:
@@ -1346,6 +1542,10 @@ class IdeWindow(QMainWindow):
              if editor.getPath() is not None]
     current = self.getCurrent()
     session.setFiles(files, None if current is None else current.getPath())
+    record = self.__window_tabs__.getRecord()
+    session.setSplit(record if len(record['groups']) > 1 else None)
+    if self.__layout_ready__:
+      session.setLayout(self._readLayout())
     session.setFontSize(CodeStyle.getFontSize())
     session.setBreakpoints(self.collectMarks('breakpoints'))
     session.setBookmarks(self.collectMarks('bookmarks'))
@@ -1513,7 +1713,7 @@ class IdeWindow(QMainWindow):
     if not pending:
       return
     wait = self.getSettings().get('aiKeepSeconds')
-    editors = self.__window_tabs__.getEditors()
+    editors = self.__window_tabs__.getViews()
     waiting = []
     for one in pending:
       if now - one['at'] < wait:
@@ -1665,7 +1865,7 @@ class IdeWindow(QMainWindow):
     """Shows the line the program debugged stopped at, in its editor;
     or, without a path, that it goes on."""
     known = self.__debug_editor__
-    if known is not None:
+    if known is not None and known in self.__window_tabs__.getViews():
       known.setExecutionLine(None)
       self.__debug_editor__ = None
     if path is None or not os.path.isfile(path):
@@ -1759,8 +1959,14 @@ class IdeWindow(QMainWindow):
           editor.getTitle(), editor.getParsedAnalysis() or (
               editor.getAnalysis()), line))
       self._tickAi(editor, now)
+      self._tickHover(editor, now)
     else:
       self.__window_crumbs__.setCrumbs([])
+    for shown in tabs.getShown():
+      if shown is not editor:
+        shown.poll()
+        self._tickHover(shown, now)
+    self._tickUsages()
     tabs.updateTitles()
     self.__find_bar__.refresh()
     if self.__window_index__ is not None:
@@ -1850,7 +2056,7 @@ class IdeWindow(QMainWindow):
       return False
     tabs = self.__window_tabs__
     if self.__window_index__ is not None:
-      for editor in tabs.getEditors():
+      for editor in tabs.getViews():
         if not tabs.closeEditor(editor):
           return False
       self._saveSession()
@@ -1859,7 +2065,10 @@ class IdeWindow(QMainWindow):
     self.__window_index__ = ProjectIndex(folder)
     self.__project_tree__.setRoot(folder)
     self.setWindowTitle('%s - Cute IDE' % os.path.basename(folder))
-    if restore:
+    split = session.getSplit() if restore else None
+    if split is not None:
+      tabs.setRecord(split, self._openQuietly)
+    elif restore:
       for path, position in session.getFiles():
         if not os.path.isfile(path):
           continue
@@ -1875,17 +2084,57 @@ class IdeWindow(QMainWindow):
     self._showBranch()
     return True
 
+  def _restoreLayout(self) -> None:
+    """Puts the panels and the window as the session saved them: which
+    panels are shown, where and how large, and the window's size and
+    place; with none saved, the panels of 'SHOWN_PANELS' are shown."""
+    layout = self.getSession().getLayout()
+    if layout is None:
+      return
+    state, geometry = (QByteArray.fromBase64(QByteArray(layout[key]))
+                       for key in ('state', 'geometry'))
+    restored = self.restoreState(state)
+    self.layout().activate()
+    if not restored or not self.restoreGeometry(geometry):
+      self.say('The panels are as at first: the layout the session '
+               'kept could not be read.')
+
+  def _readLayout(self) -> Dict[str, str]:
+    """Gives the panels and the window as Qt saves them, each as base64
+    text, as the session keeps them."""
+    return {'state': self.saveState().toBase64().data(),
+            'geometry': self.saveGeometry().toBase64().data()}
+
+  def setCloseProjectAction(self, action: Callable[[], bool]) -> None:
+    """Sets the function Close Project calls, which closes the window
+    and shows the start window, see 'IdeLauncher'."""
+    self.__close_project_action__ = action
+
+  def closeProject(self) -> None:
+    """Closes the project, as the function of 'setCloseProjectAction'
+    does; without one, closes the window."""
+    if self.__close_project_action__ is not None:
+      self.__close_project_action__()
+    else:
+      self.close()
+
   def restoreSession(self, folder: Optional[str] = None) -> None:
-    """Opens a folder, or the folder of the session, or the folder
-    Python runs in, with its files open when it is the folder of the
-    session."""
+    """Lays out the panels as the session kept them, see
+    '_restoreLayout'; opens a folder, or the folder of the session, or
+    the folder Python runs in, with its files open when it is the folder
+    of the session; and starts the Console when it is shown."""
     session = self.getSession()
+    self._restoreLayout()
+    self.__layout_ready__ = True
     chosen = folder or session.getFolder() or os.getcwd()
     if not os.path.isdir(chosen):
       chosen = os.getcwd()
     same = session.getFolder() is not None and os.path.abspath(
         chosen) == os.path.abspath(session.getFolder())
     self.openFolder(chosen, same)
+    if not self.getDock('Console').isHidden() and (
+        not self.__console_started__):
+      self.restartConsole()
 
   def openFile(self, path: str) -> Optional[CodeEditor]:
     """Shows a file in an editor, opening it if it is not; gives the
@@ -1899,6 +2148,10 @@ class IdeWindow(QMainWindow):
     self.getSession().noteFile(editor.getPath())
     self.__project_tree__.selectPath(editor.getPath())
     return editor
+
+  def _openQuietly(self, path: str) -> Optional[CodeEditor]:
+    """Opens a file the session had open, or None when it is gone."""
+    return self.openFile(path) if os.path.isfile(path) else None
 
   def openAt(self, path: str, line: int, column: int = 0,
              length: int = 0) -> None:
@@ -2033,6 +2286,71 @@ class IdeWindow(QMainWindow):
     if editor is not None:
       self.__window_tabs__.closeEditor(editor)
 
+  def closeOthers(self) -> None:
+    """Closes the other tabs of the group of the editor shown, asking
+    first of those not saved."""
+    editor = self.getCurrent()
+    if editor is not None:
+      self.__window_tabs__.closeOthers(editor)
+
+  def closeAll(self) -> None:
+    """Closes every tab of every group, asking first of the files not
+    saved; stops at the first the user keeps."""
+    tabs = self.__window_tabs__
+    for editor in tabs.getViews():
+      if not tabs.closeEditor(editor):
+        return
+
+  def splitEditor(self, orientation: str) -> None:
+    """Shows the file shown again in a new group, at the right of its
+    group or under it, by 'right' or 'down'."""
+    if self.__window_tabs__.split(orientation) is None:
+      self.say('No file is open to split.')
+
+  def splitAndMove(self, orientation: str) -> None:
+    """Moves the file shown into a new group, at the right of its group
+    or under it, by 'right' or 'down'."""
+    if not self.__window_tabs__.splitAndMove(orientation):
+      self.say('Split and Move needs another tab in the group.')
+
+  def moveToOpposite(self) -> None:
+    """Moves the file shown into the next group."""
+    if not self.__window_tabs__.moveToOpposite():
+      self.say('Move to Opposite Group needs two groups.')
+
+  def unsplit(self) -> None:
+    """Moves the tabs of the active group into the one next to it."""
+    if not self.__window_tabs__.unsplit():
+      self.say('The editors are not split.')
+
+  def unsplitAll(self) -> None:
+    """Moves every tab into one group."""
+    if not self.__window_tabs__.unsplitAll():
+      self.say('The editors are not split.')
+
+  def _showTabMenu(self, editor: CodeEditor, point: QPoint) -> None:
+    """Shows the menu of a tab clicked by the right button, its editor
+    shown: the commands that close tabs and split the editors."""
+    menu = self.__tab_menu__
+    if menu is None:
+      menu = Menu(self)
+      commands = self.__window_commands__
+      for name in ('Close Tab', 'Close Other Tabs', 'Close All Tabs', '',
+                   'Split Right', 'Split Down', 'Split and Move Right',
+                   'Split and Move Down', 'Move to Opposite Group',
+                   'Unsplit', 'Unsplit All', '', 'Select in Project'):
+        if name:
+          menu.addAction(commands[name])
+        else:
+          menu.addSeparator()
+      self.__tab_menu__ = menu
+    split = len(self.__window_tabs__.getGroups()) > 1
+    for name in ('Move to Opposite Group', 'Unsplit', 'Unsplit All'):
+      self.__window_commands__[name].setEnabled(split)
+    menu.exec(point)
+    for name in ('Move to Opposite Group', 'Unsplit', 'Unsplit All'):
+      self.__window_commands__[name].setEnabled(True)
+
   def openFind(self, replace: bool) -> None:
     """Opens the find bar, with the replacement or without."""
     if self.getCurrent() is not None:
@@ -2107,8 +2425,9 @@ class IdeWindow(QMainWindow):
     Gives what Alt+Enter offers at the cursor of an editor, for each
     problem an inspection found there, or on the cursor's line when none
     is under it: first its fixes, see 'QuickFixes', with Rename for a
-    name that hides a built-in or reads as a digit and Remove All Unused
-    Imports for an import; then the comments that suppress it, for its
+    name that hides a built-in or reads as a digit, Remove All Unused
+    Imports for an import, and the imports 'ImportFinder' finds for an
+    unresolved reference; then the comments that suppress it, for its
     line, its statement, function, class or file, as 'Suppressions'
     writes them; turning its inspection off in the profile in use; and
     the settings of its inspection. Each row holds the function that
@@ -2144,6 +2463,8 @@ class IdeWindow(QMainWindow):
       if key == 'unusedImport':
         fixes.append(Row('Remove All Unused Imports', key, ('F', 'green'),
                          self.removeUnusedImports))
+      if key == 'unresolvedReference':
+        fixes.extend(self._findImportRows(editor, problem))
       title = Inspections.getEntry(key)[2]
       name = Inspections.getSuppressName(key)
       for scope, _ in Suppressions.findScopes(tree, problem):
@@ -2161,12 +2482,32 @@ class IdeWindow(QMainWindow):
                           self.openSettings(key))))
     return fixes + rows
 
+  def _findImportRows(self, editor: CodeEditor, problem: Problem
+                      ) -> List[Row]:
+    """Gives the rows of Alt+Enter that import a name no scope binds,
+    each as 'ImportFinder' finds and writes it."""
+    row = editor.toPlainText().split('\n')[problem.getLine() - 1]
+    name = row[problem.getColumn():problem.getColumn() + problem.getLength()]
+    if not name.isidentifier():
+      return []
+    symbols = [] if self.__window_index__ is None else (
+        self.__window_index__.getSymbols())
+    rows = []
+    for statement in ImportFinder.findImports(name, editor.getPath(),
+                                              symbols):
+      rows.append(Row(statement, "Import '%s'" % name, ('I', 'green'),
+                      lambda statement=statement: self._applyFix(
+                          editor, lambda: ImportFinder.addImport(
+                              editor.toPlainText(), statement),
+                          statement)))
+    return rows
+
   def _applyFix(self, editor: CodeEditor, maker: Callable[[], str],
                 title: str) -> None:
     """Puts in the text a quick fix makes, as one step to undo."""
     try:
       text = maker()
-    except (ValueError, RuntimeError) as refusal:
+    except (ValueError, RuntimeError, SyntaxError) as refusal:
       self.say(str(refusal))
       return
     if text == editor.toPlainText():
@@ -2542,7 +2883,7 @@ class IdeWindow(QMainWindow):
     at first, by 0."""
     size = CodeStyle.getFontSize() + step if step else Session.FONT_SIZE
     CodeStyle.setFontSize(size)
-    for editor in self.__window_tabs__.getEditors():
+    for editor in self.__window_tabs__.getViews():
       editor.applyStyle()
     for panel in (self.__run_panel__, self.__console_panel__):
       panel.getOutput().applyStyle()

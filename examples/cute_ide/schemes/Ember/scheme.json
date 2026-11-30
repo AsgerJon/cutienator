@@ -2,6 +2,7 @@
   "name": "Ember",
   "author": "Cute IDE",
   "description": "Each docstring is a window into an autumn forest at dusk, with a rust and amber sky, falling leaves and layers of trees; the function bodies lie on a faint litter of leaves.",
+  "placeholder": true,
   "pools": {
     "dusk": [
       "art/dusk_1.png",

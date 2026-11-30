@@ -118,6 +118,8 @@ from ._file_search import FileSearch
 from ._project_index import ProjectIndex
 from ._completion_source import CompletionSource
 from ._import_cleaner import ImportCleaner
+from ._import_finder import ImportFinder
+from ._editor_group import EditorGroup
 from ._code_formatter import CodeFormatter
 from ._copyright_notice import CopyrightNotice
 from ._session import Session
@@ -161,6 +163,10 @@ from ._local_history_dialog import LocalHistoryDialog
 from ._run_config import RunConfig
 from ._run_config_dialog import RunConfigDialog
 from ._ide_window import IdeWindow
+from ._project_maker import ProjectMaker
+from ._new_project_dialog import NewProjectDialog
+from ._start_window import StartWindow
+from ._ide_launcher import IdeLauncher
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -168,7 +174,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 __all__ = [
     'TextUnits', 'PythonLexer', 'Problem', 'OutlineEntry', 'CodeAnalysis',
     'FuzzyMatch', 'TextSearch', 'SearchHit', 'FileSearch', 'ProjectIndex',
-    'CompletionSource', 'ImportCleaner', 'CodeFormatter', 'CopyrightNotice',
+    'CompletionSource', 'ImportCleaner', 'ImportFinder', 'EditorGroup',
+    'CodeFormatter', 'CopyrightNotice',
     'Session', 'NavigationHistory', 'IdeSettings',
     'CodeStyle', 'PythonHighlighter', 'FoldRanges', 'BracketMatcher',
     'EditActions', 'LineMarks', 'GitChanges', 'LineGutter', 'CodeEditor',
@@ -180,21 +187,19 @@ __all__ = [
     'DiffHighlighter',
     'DiffDialog',
     'LocalHistoryDialog', 'RunConfig', 'RunConfigDialog', 'IdeWindow',
+    'ProjectMaker', 'NewProjectDialog', 'StartWindow', 'IdeLauncher',
     'main',
 ]
 
 
 def main(folder: Optional[str] = None) -> int:
-  """Opens the window of Cute IDE on a folder, or the folder of the last
-  run, or the folder Python runs in, and gives what the loop of events of
-  Qt ended with."""
+  """Begins Cute IDE on a folder given, else with its start window, or
+  the last project where the setting 'startWindow' is off, see
+  'IdeLauncher'; gives what the loop of events of Qt ended with."""
   import sys
   from cutienator.QtWidgets import QApplication
   app = QApplication(sys.argv)
   Theme.apply(app)
-  window = IdeWindow()
-  window.setSession(Session.load())
-  window.build()
-  window.restoreSession(folder)
-  window.show()
+  launcher = IdeLauncher()
+  launcher.begin(folder)
   return QApplication.exec()

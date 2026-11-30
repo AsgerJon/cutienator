@@ -48,7 +48,11 @@ class IdeSettings:
 
   The editor: 'stickyLines', the most headers of the blocks the top of
   the view is in, as a 'class' and a 'def', drawn at the top of it, 0
-  for none.
+  for none; 'startWindow', whether Cute IDE begins with its start
+  window, the projects to choose from, rather than the last project;
+  'hoverDocs', whether the mouse resting on a class or a
+  function shows what it accepts, and 'hoverDelay', after how many
+  milliseconds.
 
   The actions on save, each run when the user saves, not when the IDE
   saves by itself, and run before it is asked whether the file has
@@ -241,6 +245,9 @@ class IdeSettings:
       'colorScheme': ('Cute Dark',),
       'colorSchemes': ({},),
       'stickyLines': (5, 0, 10),
+      'hoverDocs': (True,),
+      'startWindow': (True,),
+      'hoverDelay': (1000, 100, 5000),
   }
 
   #  Fallback Variables

@@ -25,6 +25,9 @@ class SchemePack:
 
   - 'name', the scheme's name, and optionally 'author' and
     'description';
+  - 'placeholder', optionally: true where the pictures are placeholder
+    art, drawn by code, waiting for an artist's own; the settings say
+    so;
   - 'base', optionally, the scheme Cute IDE comes with its colors start
     from, 'Cute Dark' by default, and 'colors', what it changes of them,
     as a scheme the user saves; see 'ColorScheme';
@@ -54,9 +57,9 @@ class SchemePack:
   - {"window": POOL, "opacity": 0.25}: for 'docstring', 'classBody'
     and 'defBody' only. Each docstring or body is a window into a
     picture of its own, drawn from the pool once for what it belongs
-    to and kept, see 'ArtDistributor'; as it scrolls from the top of
-    the view to the bottom, the window shows the picture from its top
-    to its bottom.
+    to and kept, see 'ArtDistributor'. The picture stands still in the
+    view, covering it; as the text scrolls, the window slides over it
+    and shows what lies behind.
 
   'load' refuses a scheme it cannot read whole, naming the file and the
   key: a name it does not know, a value of the wrong kind, a color that
@@ -159,6 +162,11 @@ class SchemePack:
             path, key, ' that is not empty' if key == 'name' else '',
             value))
       setattr(pack, '__pack_%s__' % key, value)
+    placeholder = record.get('placeholder', False)
+    if not isinstance(placeholder, bool):
+      raise ValueError("%s: 'placeholder' is true or false, not %r." % (
+          path, placeholder))
+    pack.__pack_placeholder__ = placeholder
     base = record.get('base', ColorScheme.DEFAULT)
     if base not in ColorScheme.PRESETS:
       raise ValueError("%s: 'base' is one of %s, not %r." % (
@@ -212,8 +220,8 @@ class SchemePack:
 
   #  Class Variables
   FILE = 'scheme.json'
-  KEYS = ('name', 'author', 'description', 'base', 'colors', 'fonts',
-          'pools', 'regions')
+  KEYS = ('name', 'author', 'description', 'placeholder', 'base',
+          'colors', 'fonts', 'pools', 'regions')
   #  The kinds of lines and the blocks a fill is given to.
   KINDS = ('class', 'def', 'decorator', 'docstring', 'comment', 'import',
            'code', 'defBody', 'classBody', 'module')
@@ -228,6 +236,7 @@ class SchemePack:
   __pack_name__ = ''
   __pack_author__ = ''
   __pack_description__ = ''
+  __pack_placeholder__ = False
   __pack_base__ = None
   __pack_colors__ = None
   __pack_fonts__ = ()
@@ -268,6 +277,11 @@ class SchemePack:
   def getColors(self) -> Dict[str, str]:
     """Gives the scheme's colors: those of its base, with its own."""
     return dict(self.__pack_colors__)
+
+  def isPlaceholder(self) -> bool:
+    """Tells whether its pictures are placeholder art, drawn by code,
+    waiting for an artist's own."""
+    return self.__pack_placeholder__
 
   def getAuthor(self) -> str:
     """Gives who made the scheme, '' where it does not say."""

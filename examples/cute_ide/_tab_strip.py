@@ -11,7 +11,9 @@ from cutienator.QtWidgets import QTabBar, QWidget
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Callable, Optional
 
-  from cutienator.QtGui import QKeyEvent, QMouseEvent, QWheelEvent
+  from cutienator.QtCore import QPoint
+  from cutienator.QtGui import QContextMenuEvent, QKeyEvent, QMouseEvent
+  from cutienator.QtGui import QWheelEvent
 
 
 class TabStrip(QTabBar):
@@ -21,7 +23,9 @@ class TabStrip(QTabBar):
   each, the function of notes is called, and the owner reads which tab
   is current and their order. Qt would tell by the signals
   'currentChanged' and 'tabMoved'. A click of the middle button closes
-  a tab: the function of closing is given its index.
+  a tab: the function of closing is given its index. A click of the
+  right button chooses a tab and gives its index to the function of
+  menus.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -39,6 +43,7 @@ class TabStrip(QTabBar):
   #  Private Variables
   __note_action__ = None
   __close_action__ = None
+  __menu_action__ = None
 
   #  Public Variables
 
@@ -60,6 +65,11 @@ class TabStrip(QTabBar):
   def setCloseAction(self, action: Callable[[int], None]) -> None:
     """Sets the function given the index of a tab to close."""
     self.__close_action__ = action
+
+  def setMenuAction(self, action: Callable[[int, QPoint], None]) -> None:
+    """Sets the function given the index of a tab clicked by the right
+    button, and the place on the screen, for a menu."""
+    self.__menu_action__ = action
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -120,6 +130,16 @@ class TabStrip(QTabBar):
       return
     super().mouseReleaseEvent(event)
     self._note()
+
+  def contextMenuEvent(self, event: QContextMenuEvent) -> None:
+    """Chooses the tab under the mouse, and gives it to the function of
+    menus."""
+    index = self.tabAt(event.pos())
+    if index < 0 or self.__menu_action__ is None:
+      return
+    self.setCurrentIndex(index)
+    self._note()
+    self.__menu_action__(index, event.globalPos())
 
   def wheelEvent(self, event: QWheelEvent) -> None:
     """Chooses the tab next to the current one."""

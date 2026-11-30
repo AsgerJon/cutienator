@@ -2,6 +2,7 @@
   "name": "Sakura",
   "author": "Cute IDE",
   "description": "Spring cherry blossoms on pale paper: each docstring is a window onto branches, petals and soft pink hills, and the class bodies lie on faint blossom paper.",
+  "placeholder": true,
   "base": "Cute Light",
   "colors": {
     "keyword": "#b0235f",

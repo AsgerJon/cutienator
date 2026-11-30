@@ -10,6 +10,7 @@ import os
 import re
 import stat
 import tempfile
+import time
 import tokenize
 from collections import Counter
 from typing import TYPE_CHECKING
@@ -19,7 +20,7 @@ from worktoy.waitaminute import MissingVariable
 from cutienator.QtCore import QEvent, QPointF, QRect, QRectF, Qt
 from cutienator.QtGui import QColor, QFontMetricsF, QKeyEvent, QKeySequence
 from cutienator.QtGui import QPainter, QPainterPath, QPalette, QPen
-from cutienator.QtGui import QTextCursor
+from cutienator.QtGui import QGuiApplication, QTextCursor
 from cutienator.QtWidgets import QFrame, QPlainTextEdit, QToolTip, QWidget
 
 from ..cute_kit import Row, RowList
@@ -43,7 +44,7 @@ from ._text_units import TextUnits
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Dict, List, Optional, Tuple
 
-  from cutienator.QtCore import QPoint
+  from cutienator.QtCore import QPoint, QTimerEvent
   from cutienator.QtGui import QFocusEvent, QMouseEvent
   from cutienator.QtGui import QPaintEvent, QResizeEvent, QTextBlock
   from cutienator.QtGui import QWheelEvent
@@ -63,7 +64,8 @@ class CodeEditor(QPlainTextEdit):
   line under each problem, and a box at the end of each line folded.
 
   Keys: Return indents the new line; Tab and Shift+Tab indent; Home
-  goes to the code of the line; brackets and quotes come in pairs;
+  goes to the code of the line; brackets and quotes come in pairs, by
+  AltGr too (see 'findTyped');
   Backspace takes back a unit of indentation; Ctrl+Space, a '.' or two
   letters of a name offer names to finish it (see 'CompletionSource');
   Ctrl and a click go to where the name is defined; Extend Selection
@@ -79,6 +81,13 @@ class CodeEditor(QPlainTextEdit):
   line the debugger stopped at, drawn across the editor; and the
   changes since git's last commit, as 'GitChanges', which the window
   finds again as typing pauses.
+
+  'createTwin' gives another editor of the same document, as a split of
+  the editors shows a file twice: what is typed in one shows in the
+  other, with one history to undo; the file, its problems, marks and
+  changes are theirs together, and set in one is set in all (see
+  'getFamily'); each has its own cursor, scroll and find. Folding is the
+  document's, so a fold shows in both.
 
   cutienator has no signals yet: Qt would tell of a change of the text
   by 'textChanged', of the cursor by 'cursorPositionChanged'. The window
@@ -114,6 +123,25 @@ class CodeEditor(QPlainTextEdit):
     has them, as 'Ctrl+Right'; the keypad is no part of them."""
     combined = event.keyCombination().toCombined()
     return QKeySequence(combined).toString().replace('Num+', '')
+
+  @staticmethod
+  def findTyped(event: QKeyEvent) -> str:
+    """
+    Gives the character a key event types, or '' for none: one with
+    neither Ctrl nor Alt, or a sign that is no letter or digit with Alt.
+    AltGr, which types '{', '[', '@' and '|' on many keyboards, comes as
+    Alt on some systems and as Ctrl+Alt on Windows; a letter or a digit
+    with Alt or Ctrl is a command.
+    """
+    text = event.text()
+    if len(text) != 1 or not text.isprintable():
+      return ''
+    keys = event.modifiers()
+    ctrl = bool(keys & Qt.KeyboardModifier.ControlModifier)
+    alt = bool(keys & Qt.KeyboardModifier.AltModifier)
+    if not (ctrl or alt) or (alt and not text.isalnum()):
+      return text
+    return ''
 
   @staticmethod
   def readStamp(path: str) -> Optional[Tuple[int, int]]:
@@ -162,6 +190,15 @@ class CodeEditor(QPlainTextEdit):
       'attribute': ('a', 'yellow'), 'builtin': ('b', 'violet'),
       'keyword': ('k', 'highlight'), 'word': ('w', 'muted'),
   }
+
+  #  What is of the file and not of a view of it: given by one editor of
+  #  a family to the others whenever it changes; see '_shareFile'.
+  SHARED = ('__editor_path__', '__untitled_name__', '__line_ending__',
+            '__disk_stamp__', '__indent_unit__', '__editor_highlighter__',
+            '__editor_analysis__', '__parsed_analysis__',
+            '__problem_lines__', '__editor_breakpoints__',
+            '__editor_bookmarks__', '__execution_line__',
+            '__editor_changes__', '__change_marks__')
 
   #  Fallback Variables
 
@@ -224,6 +261,18 @@ class CodeEditor(QPlainTextEdit):
   __editor_changes__ = None
   __change_marks__ = None
   __editor_settings__ = None
+  #  The editors showing this editor's document, itself among them, one
+  #  list they share; see 'createTwin'.
+  __editor_family__ = None
+  __focus_action__ = None
+  #  The text the last 'copyText' or 'cutText' with no selection took,
+  #  a whole line, for 'pasteText' to know it; of every editor.
+  __line_clip__ = None
+  #  The name the mouse rests on: where it begins, in Qt's units, where
+  #  the mouse is on the screen, since when, and the problems there; and
+  #  the same when its tip is shown; see 'getHover'.
+  __hover_spot__ = None
+  __hover_shown__ = None
 
   #  Public Variables
 
@@ -232,6 +281,21 @@ class CodeEditor(QPlainTextEdit):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def getFamily(self) -> List[CodeEditor]:
+    """Gives the editors showing this editor's document, itself among
+    them, in the order they were made."""
+    if self.__editor_family__ is None:
+      self.__editor_family__ = [self]
+    return list(self.__editor_family__)
+
+  def getHover(self) -> Optional[Tuple[int, QPoint, float, List[str]]]:
+    """Gives the name the mouse rests on and its tip is not shown for
+    yet: where the name begins, in Qt's units, where the mouse is on the
+    screen, since when, by 'time.perf_counter', and the messages of the
+    problems there; or None."""
+    spot = self.__hover_spot__
+    return None if spot is None or spot is self.__hover_shown__ else spot
 
   def getPath(self) -> Optional[str]:
     """Gives the path of the file, or None for a file not saved yet."""
@@ -533,15 +597,33 @@ class CodeEditor(QPlainTextEdit):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def markHoverShown(self) -> None:
+    """Notes that the tip of the name the mouse rests on is shown."""
+    self.__hover_shown__ = self.__hover_spot__
+
+  def clearHover(self) -> None:
+    """Forgets the name the mouse rested on, and hides its tip, as after
+    a key, a scroll or the mouse leaving."""
+    if self.__hover_shown__ is not None:
+      QToolTip.hideText()
+    self.__hover_spot__ = None
+    self.__hover_shown__ = None
+
+  def setFocusAction(self, action: Callable[[CodeEditor], None]) -> None:
+    """Sets the function told, with the editor, that it took the keys."""
+    self.__focus_action__ = action
+
   def setPath(self, path: str) -> None:
     """Sets the path of the file, as after it is saved somewhere else,
     and colors it as Python if its suffix says so."""
     self.__editor_path__ = os.path.abspath(path)
     self._setupHighlighter()
+    self._shareFile()
 
   def setUntitledName(self, name: str) -> None:
     """Sets the name of the file until it is saved."""
     self.__untitled_name__ = name
+    self._shareFile()
 
   def setIndentUnit(self, unit: str) -> None:
     """Sets the unit of indentation."""
@@ -578,6 +660,7 @@ class CodeEditor(QPlainTextEdit):
     self.__problem_lines__ = lines
     self.viewport().update()
     self.getGutter().update()
+    self._shareFile()
 
   def setMatches(self, spans: List[Tuple[int, int]], current: int) -> None:
     """Sets the places the find bar found, in Qt's units, and the one
@@ -625,6 +708,7 @@ class CodeEditor(QPlainTextEdit):
       self.__execution_line__ = line
       self.viewport().update()
       self.getGutter().update()
+      self._shareFile()
 
   def setChanges(self, changes: Optional[GitChanges]) -> None:
     """Sets the changes since git's last commit, or None."""
@@ -633,6 +717,7 @@ class CodeEditor(QPlainTextEdit):
     if marks != self.__change_marks__:
       self.__change_marks__ = marks
       self.getGutter().update()
+    self._shareFile()
 
   def applyColors(self) -> None:
     """Takes the colors of the scheme of 'CodeStyle': the ground, the
@@ -663,6 +748,20 @@ class CodeEditor(QPlainTextEdit):
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _shareFile(self) -> None:
+    """Gives the other editors of the family what is of the file, see
+    'SHARED', and has them drawn again."""
+    family = self.getFamily()
+    if len(family) < 2:
+      return
+    for other in family:
+      if other is self:
+        continue
+      for name in self.SHARED:
+        setattr(other, name, getattr(self, name))
+      other.viewport().update()
+      other.getGutter().update()
+
   def _noteCursor(self) -> None:
     """The cursor moved: shows its line if folded, finds the partner of
     its bracket, and draws again."""
@@ -689,6 +788,7 @@ class CodeEditor(QPlainTextEdit):
     super().__init__(parent)
     self.setFrameShape(QFrame.Shape.NoFrame)
     self.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
+    self.setCenterOnScroll(True)
     self.setCursorWidth(2)
     self.viewport().setMouseTracking(True)
     palette = self.palette()
@@ -751,7 +851,7 @@ class CodeEditor(QPlainTextEdit):
         else:
           span = self.findSpan(line, name)
           if span is not None:
-            self._drawWindow(painter, rect, top, line, span, fill)
+            self._drawWindow(painter, rect, span, fill)
     if not cursor.hasSelection():
       number = cursor.blockNumber()
       for block, top, line, text in lines:
@@ -804,16 +904,17 @@ class CodeEditor(QPlainTextEdit):
       painter.drawPixmap(rect, picture, rect)
     painter.restore()
 
-  def _drawWindow(self, painter: QPainter, rect: QRectF, top: float,
-                  line: int, span: Tuple[str, int, int, str],
+  def _drawWindow(self, painter: QPainter, rect: QRectF,
+                  span: Tuple[str, int, int, str],
                   fill: Dict[str, Any]) -> None:
     """
     Draws behind a line of a docstring or a body its window into the
     picture granted to what it belongs to, see 'ArtDistributor'.
 
-    The picture is as wide as the view, and at least as high as the
-    span; as the span goes from the top of the view to the bottom, the
-    window shows the picture from its top to its bottom.
+    The picture stands still in the view: it covers the whole view, by
+    its proportions, its middle kept, and stays where it is as the text
+    scrolls; the lines of the span are a window sliding over it, each
+    showing the part of the picture behind it.
     """
     pack = CodeStyle.getSchemePack()
     folder = pack.getFolder()
@@ -821,20 +922,13 @@ class CodeEditor(QPlainTextEdit):
              for path in pack.getPool(fill['window'])]
     granted = CodeStyle.getArtDistributor().grant(
         pack.getName(), fill['window'], span[3], names)
-    height = self.getLineHeight()
-    spanTop = top - (line - span[1]) * height
-    spanHeight = (span[2] - span[1] + 1) * height
     view = self.viewport()
-    picture = CodeStyle.getWidePicture(os.path.join(folder, granted),
-                                       view.width(), int(spanHeight + 1))
-    through = (spanTop + spanHeight) / (view.height() + spanHeight)
-    through = min(1.0, max(0.0, through))
-    shift = through * (picture.height() - spanHeight)
+    picture = CodeStyle.getCoverPicture(os.path.join(folder, granted),
+                                        view.width(), view.height())
     painter.save()
     painter.setClipRect(rect)
     painter.setOpacity(fill['opacity'])
-    painter.drawPixmap(QPointF((view.width() - picture.width()) / 2,
-                               spanTop - shift), picture)
+    painter.drawPixmap(QPointF(0, 0), picture)
     painter.restore()
 
   def _drawGuides(self, painter: QPainter, lines: List[Line], left: float,
@@ -1094,6 +1188,34 @@ class CodeEditor(QPlainTextEdit):
     return super().event(event)
 
   def keyPressEvent(self, event: QKeyEvent) -> None:
+    """The smart keys of the editor, see the class; after them the view
+    scrolls no more than it takes to show the cursor, but by a page for
+    Page Up and Page Down."""
+    Key, Standard = Qt.Key, QKeySequence.StandardKey
+    self.clearHover()
+    keys = event.modifiers() & ~Qt.KeyboardModifier.KeypadModifier
+    bar = self.verticalScrollBar()
+    if keys == Qt.KeyboardModifier.ControlModifier and event.key() in (
+        Key.Key_Up.value, Key.Key_Down.value):
+      self._hideCompletion()
+      step = 1 if event.key() == Key.Key_Down.value else -1
+      bar.setValue(bar.value() + step)
+      return
+    for standard, action in ((Standard.Cut, self.cutText),
+                             (Standard.Copy, self.copyText),
+                             (Standard.Paste, self.pasteText)):
+      if event.matches(standard):
+        before = bar.value()
+        action()
+        self._afterType('')
+        self._scrollLess(before)
+        return
+    before = bar.value()
+    self._pressKey(event)
+    if event.key() not in (Key.Key_PageUp.value, Key.Key_PageDown.value):
+      self._scrollLess(before)
+
+  def _pressKey(self, event: QKeyEvent) -> None:
     """The smart keys of the editor; see the class."""
     key, Key = event.key(), Qt.Key
     keys = event.modifiers()
@@ -1153,13 +1275,12 @@ class CodeEditor(QPlainTextEdit):
       EditActions.smartHome(self, shift)
       self._afterType('')
       return
-    text = event.text()
-    if len(text) == 1 and not ctrl and not alt:
-      if EditActions.typePair(self, text):
-        self._afterType(text)
-        return
+    text = self.findTyped(event)
+    if text and EditActions.typePair(self, text):
+      self._afterType(text)
+      return
     super().keyPressEvent(event)
-    self._afterType('' if ctrl or alt else text)
+    self._afterType(text)
 
   def mousePressEvent(self, event: QMouseEvent) -> None:
     """Unfolds at a box of a fold; with Ctrl, goes to where the name
@@ -1188,10 +1309,13 @@ class CodeEditor(QPlainTextEdit):
     self._noteCursor()
 
   def mouseMoveEvent(self, event: QMouseEvent) -> None:
-    """Selects while a button is held; else tells the problem under the
-    mouse in a tip."""
+    """Selects while a button is held, the view scrolling a line at a
+    time past its edge; else tells the problem under the mouse in a
+    tip."""
+    before = self.verticalScrollBar().value()
     super().mouseMoveEvent(event)
     if event.buttons() & Qt.MouseButton.LeftButton:
+      self._scrollLess(before)
       return
     point = event.position()
     cursor = self.cursorForPosition(point.toPoint())
@@ -1202,22 +1326,52 @@ class CodeEditor(QPlainTextEdit):
     if problems:
       QToolTip.showText(event.globalPosition().toPoint(),
                         '\n'.join(p.getMessage() for p in problems), self)
-    else:
+    elif self.__hover_shown__ is None:
       QToolTip.hideText()
+    word = self.getWordAt(cursor.position())
+    start = None if word is None or column >= len(text) else word[0]
+    held = self.__hover_spot__
+    if start is None:
+      self.__hover_spot__ = None
+      self.__hover_shown__ = None
+    elif held is None or held[0] != start:
+      self.__hover_spot__ = (start, event.globalPosition().toPoint(),
+                             time.perf_counter(), [
+                                 p.getMessage() for p in problems])
+      self.__hover_shown__ = None
+
+  def leaveEvent(self, event: QEvent) -> None:
+    """The mouse left: nothing is hovered."""
+    self.clearHover()
+    super().leaveEvent(event)
 
   def wheelEvent(self, event: QWheelEvent) -> None:
     """Zooms with Ctrl held; else scrolls."""
     self._hideCompletion()
+    self.clearHover()
     if event.modifiers() & Qt.KeyboardModifier.ControlModifier:
       if self.__zoom_action__ is not None:
         self.__zoom_action__(1 if event.angleDelta().y() > 0 else -1)
       return
     super().wheelEvent(event)
 
+  def focusInEvent(self, event: QFocusEvent) -> None:
+    """Tells the function of focus that the editor took the keys."""
+    super().focusInEvent(event)
+    if self.__focus_action__ is not None:
+      self.__focus_action__(self)
+
   def focusOutEvent(self, event: QFocusEvent) -> None:
     """Hides the names offered."""
     self._hideCompletion()
     super().focusOutEvent(event)
+
+  def timerEvent(self, event: QTimerEvent) -> None:
+    """Qt's timers: of the cursor's blink, and of the scroll while the
+    mouse selects past the edge of the view, a line at a time."""
+    before = self.verticalScrollBar().value()
+    super().timerEvent(event)
+    self._scrollLess(before)
 
   def resizeEvent(self, event: QResizeEvent) -> None:
     """Keeps the gutter as high as the editor."""
@@ -1225,8 +1379,13 @@ class CodeEditor(QPlainTextEdit):
     self._placeGutter()
 
   def scrollContentsBy(self, dx: int, dy: int) -> None:
-    """Scrolls, and the gutter with it."""
+    """Scrolls, and the gutter with it. Qt moves what is drawn already
+    and draws only the strip scrolled into view; with the pictures of a
+    scheme in a folder the whole view is drawn again, as a picture of a
+    window stands still in the view while the text moves over it."""
     super().scrollContentsBy(dx, dy)
+    if CodeStyle.getSchemePack() is not None:
+      self.viewport().update()
     self.getGutter().update()
     self._hideCompletion()
 
@@ -1433,6 +1592,121 @@ class CodeEditor(QPlainTextEdit):
       painter.drawText(QPointF(left + 4, box.top() + 2 + index * height
                                + metrics.ascent()), line)
 
+  def _scrollLess(self, before: int) -> None:
+    """
+    Where the view scrolled from a line at the top since, scrolls it
+    back as far as the cursor stays shown: to the cursor's line at the
+    top when it is above, or at the bottom when below.
+
+    The editor lets the view scroll past the end of the text until the
+    last line is at the top, as Qt does with 'centerOnScroll'; which also
+    has Qt put the cursor in the middle of the view each time it leaves
+    it. This takes that back.
+    """
+    bar = self.verticalScrollBar()
+    now = bar.value()
+    if now == before:
+      return
+    line = self.textCursor().block().firstLineNumber()
+    rows = max(int(self.viewport().height() // self.getLineHeight()), 1)
+    if line < before:
+      wanted = line
+    elif line > before + rows - 1:
+      wanted = line - rows + 1
+    else:
+      wanted = before
+    if wanted != now:
+      bar.setValue(wanted)
+
+  def _findLineSpan(self) -> Tuple[int, int, str]:
+    """Gives where the line of the cursor begins and ends in Qt's units,
+    its line break counted, the one before it for the last line, and its
+    text with a line break."""
+    block = self.textCursor().block()
+    start = block.position()
+    end = start + block.length()
+    if not block.next().isValid():
+      end -= 1
+      if block.previous().isValid():
+        start -= 1
+    return start, end, block.text() + '\n'
+
+  def copyText(self) -> None:
+    """Copies the selection; with none, the line of the cursor, with its
+    line break, which 'pasteText' then puts above a line."""
+    cursor = self.textCursor()
+    if cursor.hasSelection():
+      self.copy()
+      return
+    text = self._findLineSpan()[2]
+    QGuiApplication.clipboard().setText(text)
+    CodeEditor.__line_clip__ = text
+
+  def cutText(self) -> None:
+    """Cuts the selection; with none, the line of the cursor, with its
+    line break, the cursor kept at its column on the line that takes its
+    place."""
+    cursor = self.textCursor()
+    if cursor.hasSelection():
+      self.cut()
+      return
+    start, end, text = self._findLineSpan()
+    column = cursor.positionInBlock()
+    QGuiApplication.clipboard().setText(text)
+    CodeEditor.__line_clip__ = text
+    editing = QTextCursor(self.document())
+    editing.setPosition(start)
+    editing.setPosition(end, QTextCursor.MoveMode.KeepAnchor)
+    editing.removeSelectedText()
+    block = editing.block()
+    cursor = QTextCursor(block)
+    cursor.setPosition(block.position() + min(column, block.length() - 1))
+    self.setTextCursor(cursor)
+
+  def pasteText(self) -> None:
+    """Pastes; a line 'copyText' or 'cutText' took with no selection goes
+    above the line of the cursor, the cursor staying at its place."""
+    cursor = self.textCursor()
+    text = QGuiApplication.clipboard().text()
+    if cursor.hasSelection() or not text or (
+        text != CodeEditor.__line_clip__):
+      self.paste()
+      return
+    held = cursor.position()
+    editing = QTextCursor(self.document())
+    editing.setPosition(cursor.block().position())
+    editing.insertText(text)
+    cursor.setPosition(held + len(text.encode('utf-16-le')) // 2)
+    self.setTextCursor(cursor)
+
+  def createTwin(self) -> CodeEditor:
+    """Gives a new editor of this editor's document, in its family, at
+    the same place; see the class."""
+    twin = type(self)()
+    twin.setDocument(self.document())
+    self.getFamily()
+    self.__editor_family__.append(twin)
+    twin.__editor_family__ = self.__editor_family__
+    for name in self.SHARED:
+      setattr(twin, name, getattr(self, name))
+    twin.applySettings(self.getSettings())
+    twin.applyStyle()
+    cursor = twin.textCursor()
+    cursor.setPosition(self.textCursor().position())
+    twin.setTextCursor(cursor)
+    twin.poll()
+    return twin
+
+  def leaveFamily(self) -> None:
+    """Takes the editor out of its family, as before it is closed; the
+    document goes to one that stays, so it lives on with it."""
+    family = self.__editor_family__
+    if family is None or len(family) < 2:
+      return
+    family.remove(self)
+    self.__editor_family__ = [self]
+    self.document().setParent(family[0])
+
   def loadFile(self, path: str) -> None:
     """
     Reads a file of UTF-8 into the editor.
@@ -1455,6 +1729,7 @@ class CodeEditor(QPlainTextEdit):
     self.__disk_stamp__ = self.readStamp(self.__editor_path__)
     self.applySettings(self.getSettings())
     self._noteCursor()
+    self._shareFile()
 
   def saveFile(self, path: Optional[str] = None) -> None:
     """
@@ -1489,6 +1764,7 @@ class CodeEditor(QPlainTextEdit):
       self.setPath(target)
     self.document().setModified(False)
     self.__disk_stamp__ = self.readStamp(target)
+    self._shareFile()
 
   def reloadFile(self) -> None:
     """Reads the file again, as after it changed on the disk, as one
@@ -1496,6 +1772,7 @@ class CodeEditor(QPlainTextEdit):
     with open(self.__editor_path__, 'rb') as file:
       text = file.read().decode('utf-8').replace('\r\n', '\n')
     self.__disk_stamp__ = self.readStamp(self.__editor_path__)
+    self._shareFile()
     if text == self.toPlainText():
       self.document().setModified(False)
       return
@@ -1685,6 +1962,7 @@ class CodeEditor(QPlainTextEdit):
     whether it is set now."""
     now = self.__editor_breakpoints__.toggleLine(line)
     self.getGutter().update()
+    self._shareFile()
     if self.__breakpoint_action__ is not None:
       self.__breakpoint_action__(self)
     return now
@@ -1693,6 +1971,7 @@ class CodeEditor(QPlainTextEdit):
     """Sets the breakpoints at lines from 1, and no others."""
     self.__editor_breakpoints__.setLines(line - 1 for line in lines)
     self.getGutter().update()
+    self._shareFile()
     if self.__breakpoint_action__ is not None:
       self.__breakpoint_action__(self)
 
@@ -1701,6 +1980,7 @@ class CodeEditor(QPlainTextEdit):
     it is set now."""
     now = self.__editor_bookmarks__.toggleLine(line)
     self.getGutter().update()
+    self._shareFile()
     return now
 
   def showChange(self, line: int, point: QPoint) -> None:

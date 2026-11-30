@@ -151,12 +151,12 @@ def tester03() -> int:
 def tester04() -> int:
   """
   Launches Cute IDE, the third example program of cutienator in
-  'examples/cute_ide': an editor of Python with the tools of an IDE, on
-  the folder 'examples' itself, so it opens on its own code. The run ends
-  when its window is closed.
+  'examples/cute_ide': an editor of Python with the tools of an IDE. It
+  begins with its start window, the projects opened before to choose
+  from and New Project; the folder 'examples' is among them once opened.
+  The run ends when its last window is closed.
   """
-  here = os.path.dirname(os.path.abspath(__file__))
-  return launchCuteIde(os.path.join(here, 'examples'))
+  return launchCuteIde()
 
 
 def tester05() -> int:

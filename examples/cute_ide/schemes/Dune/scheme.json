@@ -2,6 +2,7 @@
   "name": "Dune",
   "author": "Cute IDE",
   "description": "Warm ochre, terracotta and indigo on a dark sand ground; each docstring is a window into a desert at dusk or by night, with long shadows, ripples and a low sun or moon.",
+  "placeholder": true,
   "base": "Cute Dark",
   "colors": {
     "keyword": "#e8805c bold",

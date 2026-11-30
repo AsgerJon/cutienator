@@ -3,6 +3,7 @@
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import copy
 import json
 import os
 import tempfile
@@ -12,7 +13,7 @@ from ._ide_settings import IdeSettings
 from ._run_config import RunConfig
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Dict, List, Optional, Tuple
+  from typing import Any, Dict, List, Optional, Tuple
 
 
 class Session:
@@ -67,6 +68,11 @@ class Session:
     session.__session_files__ = [
         (str(p), int(n)) for p, n in record.get('files', ())]
     session.__session_current__ = record.get('current')
+    try:
+      session.setLayout(record.get('layout'))
+      session.setSplit(record.get('split'))
+    except ValueError as refusal:
+      raise ValueError(cls._describeRefusal(path, str(refusal)))
     session.__recent_folders__ = list(record.get('recentFolders', ()))
     session.__recent_files__ = list(record.get('recentFiles', ()))
     session.__font_size__ = float(record.get('fontSize', cls.FONT_SIZE))
@@ -113,6 +119,13 @@ class Session:
   __session_folder__ = None
   __session_files__ = None
   __session_current__ = None
+  #  How the editors were split, as 'EditorTabs.getRecord' gives it, or
+  #  None when they were not.
+  __session_split__ = None
+  #  The panels of the window as Qt saves them, where each is, its size
+  #  and whether it is shown, and the window's own size and place, each
+  #  as base64 text; None before the window was first closed.
+  __session_layout__ = None
   __recent_folders__ = None
   __recent_files__ = None
   __font_size__ = None
@@ -140,6 +153,17 @@ class Session:
   def getFiles(self) -> List[Tuple[str, int]]:
     """Gives the files open, each with where its cursor was."""
     return list(self.__session_files__ or ())
+
+  def getLayout(self) -> Optional[Dict[str, str]]:
+    """Gives the panels and the window as Qt saved them, 'state' and
+    'geometry', each as base64 text, or None."""
+    held = self.__session_layout__
+    return None if held is None else dict(held)
+
+  def getSplit(self) -> Optional[Dict[str, Any]]:
+    """Gives how the editors were split, or None when they were not; see
+    'EditorTabs.getRecord'."""
+    return copy.deepcopy(self.__session_split__)
 
   def getCurrent(self) -> Optional[str]:
     """Gives the file shown, or None."""
@@ -194,6 +218,60 @@ class Session:
     shown."""
     self.__session_files__ = list(files)
     self.__session_current__ = current
+
+  def setLayout(self, record: Optional[Dict[str, str]]) -> None:
+    """
+    Sets the panels and the window as Qt saved them, 'state' and
+    'geometry', each as base64 text, or None.
+
+    Raises
+    ------
+
+    ValueError
+      The record is not of that form.
+    """
+    if record is None:
+      self.__session_layout__ = None
+      return
+    if not isinstance(record, dict) or set(record) != {
+        'state', 'geometry'} or not all(
+        isinstance(value, str) for value in record.values()):
+      raise ValueError('a layout of the window that is not one')
+    self.__session_layout__ = dict(record)
+
+  def setSplit(self, record: Optional[Dict[str, Any]]) -> None:
+    """
+    Sets how the editors are split, or None when they are not; see
+    'EditorTabs.getRecord'.
+
+    Raises
+    ------
+
+    ValueError
+      The record is not of that form.
+    """
+    if record is None:
+      self.__session_split__ = None
+      return
+    if not isinstance(record, dict) or record.get('orientation') not in (
+        'right', 'down') or not isinstance(record.get('active'), int):
+      raise ValueError('a split of the editors that is not one')
+    groups = []
+    for group in record.get('groups', ()):
+      current = group.get('current')
+      if current is not None and not isinstance(current, str):
+        raise ValueError('a split of the editors that is not one')
+      groups.append({'files': [[str(p), int(n)] for p, n in group.get(
+          'files', ())], 'current': current})
+    self.__session_split__ = {'orientation': record['orientation'],
+                              'groups': groups,
+                              'active': record['active']}
+
+  def removeRecentFolder(self, folder: str) -> None:
+    """Takes a folder off the folders opened before; the folder itself
+    stays as it is."""
+    self.__recent_folders__ = [one for one in self.getRecentFolders()
+                               if one != folder]
 
   def noteFile(self, path: str) -> None:
     """Notes a file opened, among the recent ones."""
@@ -280,6 +358,8 @@ class Session:
         'folder': self.__session_folder__,
         'files': [list(pair) for pair in self.getFiles()],
         'current': self.__session_current__,
+        'split': self.__session_split__,
+        'layout': self.__session_layout__,
         'recentFolders': self.getRecentFolders(),
         'recentFiles': self.getRecentFiles(),
         'fontSize': self.getFontSize(),
